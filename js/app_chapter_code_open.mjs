@@ -5,6 +5,7 @@ export function app_chapter_code_open(chapter_code) {
   function transform(hash) {
     property_set(hash, "c", chapter_code);
     property_set(hash, "v", "");
+    property_set(hash, "b", "");
   }
   html_hash_transform(transform);
   window_reload();
