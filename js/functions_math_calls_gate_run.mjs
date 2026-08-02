@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { functions_math_calls_pending } from "./functions_math_calls_pending.mjs";
+import { functions_builtin_calls_pending } from "./functions_builtin_calls_pending.mjs";
 import { list_empty_is_assert_json } from "./list_empty_is_assert_json.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_size } from "./list_size.mjs";
@@ -12,9 +12,9 @@ export async function functions_math_calls_gate_run() {
   "Only what the pass would actually move is counted. A call handing over more than the function beside it takes is left standing on purpose, and so is a method written inside a sentence or a word being matched against as text, so counting those would make the gate unpassable while nothing was wrong.";
   "Throws so the dispatcher seam exits nonzero.";
   arguments_assert(arguments, 0);
-  let pending = await functions_math_calls_pending();
+  let pending = await functions_builtin_calls_pending();
   let names = list_map_property(pending, "name");
-  let f_name = fn_name("functions_math_calls_repair");
+  let f_name = fn_name("functions_builtin_calls_repair");
   list_empty_is_assert_json(names, {
     hint: text_combine_multiple([
       "a built-in Math method is still being called where the repo keeps a name for it - move every one of them with ",
