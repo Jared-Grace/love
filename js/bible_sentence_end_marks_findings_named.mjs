@@ -1,5 +1,5 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { bible_sentence_end_marks_findings_ended_none } from "./bible_sentence_end_marks_findings_ended_none.mjs";
+import { bible_sentence_end_marks_findings_sorted } from "./bible_sentence_end_marks_findings_sorted.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { bible_folders_sentence_end_unmarked } from "./bible_folders_sentence_end_unmarked.mjs";
@@ -8,13 +8,15 @@ import { property_equals } from "./property_equals.mjs";
 import { not } from "./not.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { list_intersection } from "./list_intersection.mjs";
-export function bible_sentence_end_marks_findings_named_wrongly(
+export function bible_sentence_end_marks_findings_named(
   recorded,
   property_name,
   shipped,
 ) {
+  "Everything the sorting found, with the three faults in the written-down list of languages that write no marks added to it: a bible finishing no sentence and not named, a name pointing at no bible anybody ships, and a name given to a bible that does finish its sentences.";
+  "It asks the sorting for its answer rather than taking one, because the naming questions are read out of the sorted kinds and out of nothing else. Asked over the record directly they would gather up the never measured and the unreachable alongside the real cases, and offer all of them the one repair that only fits the real ones.";
   arguments_assert(arguments, 3);
-  let r = bible_sentence_end_marks_findings_ended_none(
+  let r = bible_sentence_end_marks_findings_sorted(
     recorded,
     property_name,
     shipped,

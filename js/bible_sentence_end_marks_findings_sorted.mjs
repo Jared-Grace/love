@@ -4,11 +4,13 @@ import { list_difference } from "./list_difference.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { not } from "./not.mjs";
-export function bible_sentence_end_marks_findings_ended_none(
+export function bible_sentence_end_marks_findings_sorted(
   recorded,
   property_name,
   shipped,
 ) {
+  "Sort what the measuring left behind into the kinds a person can act on: never measured, measured and no longer shipped, never answered for, empty in storage, read and empty, and read and finishing nothing.";
+  "It is the half of the findings that asks nothing about the list of languages that write no marks. Every kind here is read off the record and the shipping list alone, so the naming question can be asked afterwards over a set already sorted rather than by subtracting one big list from another and offering everything that falls out the same single repair.";
   arguments_assert(arguments, 3);
   let measured = list_map_property(recorded, property_name);
   let unmeasured = list_difference(shipped, measured);
