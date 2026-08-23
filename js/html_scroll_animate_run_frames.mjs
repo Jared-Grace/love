@@ -1,7 +1,7 @@
-import { html_scroll_animate_animate_animate_frames } from "./html_scroll_animate_animate_animate_frames.mjs";
+import { html_scroll_animate_frames } from "./html_scroll_animate_frames.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
-export function html_scroll_animate_animate_animate(
+export function html_scroll_animate_run_frames(
   r,
   element,
   target_left,
@@ -12,7 +12,7 @@ export function html_scroll_animate_animate_animate(
   arguments_assert(arguments, 6);
   let from_top = property_get(r, "from_top");
   let token = property_get(r, "token");
-  let animate = html_scroll_animate_animate_animate_frames(
+  let animate = html_scroll_animate_frames(
     r,
     element,
     token,
