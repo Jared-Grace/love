@@ -21,7 +21,7 @@ import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_content_edge_gap } from "./app_shared_content_edge_gap.mjs";
 import { app_shared_style_control_font_size } from "./app_shared_style_control_font_size.mjs";
 import { app_g_view_render_study_style_word } from "./app_g_view_render_study_style_word.mjs";
-export function app_g_view_render_study_fresh_fresh(
+export function app_g_view_render_study_fresh(
   word_index,
   text,
   overlay,
