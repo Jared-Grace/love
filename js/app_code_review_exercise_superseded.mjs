@@ -9,7 +9,7 @@ import { html_clear } from "./html_clear.mjs";
 import { app_code_quiz_correction } from "./app_code_quiz_correction.mjs";
 import { app_code_quiz_reveal_button } from "./app_code_quiz_reveal_button.mjs";
 import { not } from "./not.mjs";
-export function app_code_review_exercise(
+export function app_code_review_exercise_superseded(
   parent,
   exercise,
   on_correct,
