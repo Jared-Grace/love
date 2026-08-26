@@ -6,7 +6,7 @@ import { null_is } from "./null_is.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { text_combine } from "./text_combine.mjs";
-export function app_code_quiz_token_run_together_text(
+export function app_code_quiz_token_run_together_parts(
   chosen,
   token,
   tokens_unique,
