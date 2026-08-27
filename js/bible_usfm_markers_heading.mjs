@@ -1,5 +1,5 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-export function usfm_markers_heading() {
+export function bible_usfm_markers_heading() {
   arguments_assert(arguments, 0);
   ("The usfm line marks whose line is a heading - a title the translators wrote over a passage rather than words of the passage.");
   ("Every one of them is dropped wherever a passage is laid out to be read, and the reason is the same reason the verse reader drops them: nobody said these words. They are a modern editor's summary of what follows, set in the same type as scripture and separated from it by nothing but a line break, so a reader who keeps them ends up with a translator's sentence sitting in the middle of a psalm looking exactly like the psalm.");

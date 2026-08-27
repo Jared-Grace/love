@@ -9,7 +9,10 @@ import { ternary } from "./ternary.mjs";
 import { list_add } from "./list_add.mjs";
 import { list_join_space } from "./list_join_space.mjs";
 import { text_trim } from "./text_trim.mjs";
-export function usfm_verse_numbers_inlined(usfm_line, verse_numbers_shown) {
+export function bible_usfm_verse_numbers_inlined(
+  usfm_line,
+  verse_numbers_shown,
+) {
   arguments_assert(arguments, 2);
   ("$plain usfm_line");
   ("$plain verse_numbers_shown");

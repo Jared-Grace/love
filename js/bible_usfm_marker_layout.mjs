@@ -1,16 +1,16 @@
 import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_empty_is } from "./text_empty_is.mjs";
-import { usfm_markers_dropped } from "./usfm_markers_dropped.mjs";
+import { bible_usfm_markers_dropped } from "./bible_usfm_markers_dropped.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { usfm_markers_heading } from "./usfm_markers_heading.mjs";
+import { bible_usfm_markers_heading } from "./bible_usfm_markers_heading.mjs";
 import { or } from "./or.mjs";
 import { equal } from "./equal.mjs";
 import { text_last } from "./text_last.mjs";
 import { list_index_of } from "./list_index_of.mjs";
-import { usfm_markers_paragraph } from "./usfm_markers_paragraph.mjs";
+import { bible_usfm_markers_paragraph } from "./bible_usfm_markers_paragraph.mjs";
 import { ternary } from "./ternary.mjs";
-export function usfm_marker_layout(marker) {
+export function bible_usfm_marker_layout(marker) {
   arguments_assert(arguments, 1);
   ("$plain marker");
   ("What one usfm line mark asks of the page - whether its line is thrown away, is a break, starts a paragraph or is another line of the paragraph already running, and how far in it stands.");
@@ -27,9 +27,9 @@ export function usfm_marker_layout(marker) {
     };
     return plain;
   }
-  let dropped_markers = usfm_markers_dropped();
+  let dropped_markers = bible_usfm_markers_dropped();
   let dropped = list_includes(dropped_markers, marker);
-  let heading_markers = usfm_markers_heading();
+  let heading_markers = bible_usfm_markers_heading();
   let heading = list_includes(heading_markers, marker);
   let unsaid = or(dropped, heading);
   if (unsaid) {
@@ -55,7 +55,7 @@ export function usfm_marker_layout(marker) {
     depth = list_index_of(digits, last);
   }
   let indent = multiply(2, depth);
-  let paragraph_markers = usfm_markers_paragraph();
+  let paragraph_markers = bible_usfm_markers_paragraph();
   let paragraph = list_includes(paragraph_markers, marker);
   let kind = ternary(paragraph, "paragraph", "line");
   let layout = {

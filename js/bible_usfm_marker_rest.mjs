@@ -5,7 +5,7 @@ import { text_slice_from } from "./text_slice_from.mjs";
 import { text_split_first } from "./text_split_first.mjs";
 import { text_size } from "./text_size.mjs";
 import { text_trim } from "./text_trim.mjs";
-export function usfm_marker_rest(line) {
+export function bible_usfm_marker_rest(line) {
   arguments_assert(arguments, 1);
   ("$plain line");
   ("One line of usfm split into the mark that opens it and everything that mark carries.");

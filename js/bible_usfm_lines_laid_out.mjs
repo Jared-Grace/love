@@ -5,17 +5,17 @@ import { list_last } from "./list_last.mjs";
 import { text_empty_is } from "./text_empty_is.mjs";
 import { list_add } from "./list_add.mjs";
 import { usfm_spans_removed } from "./usfm_spans_removed.mjs";
-import { usfm_marker_rest } from "./usfm_marker_rest.mjs";
+import { bible_usfm_marker_rest } from "./bible_usfm_marker_rest.mjs";
 import { property_get } from "./property_get.mjs";
-import { usfm_marker_layout } from "./usfm_marker_layout.mjs";
+import { bible_usfm_marker_layout } from "./bible_usfm_marker_layout.mjs";
 import { not } from "./not.mjs";
-import { usfm_verse_numbers_inlined } from "./usfm_verse_numbers_inlined.mjs";
+import { bible_usfm_verse_numbers_inlined } from "./bible_usfm_verse_numbers_inlined.mjs";
 import { usfm_markers_removed } from "./usfm_markers_removed.mjs";
 import { usfm_supplied_quotes_removed } from "./usfm_supplied_quotes_removed.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { text_repeated } from "./text_repeated.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
-export function usfm_lines_laid_out(usfm_lines, verse_numbers_shown) {
+export function bible_usfm_lines_laid_out(usfm_lines, verse_numbers_shown) {
   arguments_assert(arguments, 2);
   ("$plain usfm_lines");
   ("$plain verse_numbers_shown");
@@ -42,10 +42,10 @@ export function usfm_lines_laid_out(usfm_lines, verse_numbers_shown) {
   for (let usfm_line of usfm_lines) {
     let unfootnoted = usfm_spans_removed(usfm_line, "f");
     let unreferenced = usfm_spans_removed(unfootnoted, "x");
-    let split = usfm_marker_rest(unreferenced);
+    let split = bible_usfm_marker_rest(unreferenced);
     let marker = property_get(split, "marker");
     let rest = property_get(split, "rest");
-    let layout = usfm_marker_layout(marker);
+    let layout = bible_usfm_marker_layout(marker);
     let kind = property_get(layout, "kind");
     let broken = equal(kind, "break");
     if (broken) {
@@ -57,7 +57,10 @@ export function usfm_lines_laid_out(usfm_lines, verse_numbers_shown) {
       laid_out = false;
     }
     if (laid_out) {
-      let numbered = usfm_verse_numbers_inlined(rest, verse_numbers_shown);
+      let numbered = bible_usfm_verse_numbers_inlined(
+        rest,
+        verse_numbers_shown,
+      );
       let words = usfm_markers_removed(numbered);
       let said = usfm_supplied_quotes_removed(words);
       let text = text_trim(said);

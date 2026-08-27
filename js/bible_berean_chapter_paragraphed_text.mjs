@@ -1,9 +1,9 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { berean_book_path } from "./berean_book_path.mjs";
 import { file_read } from "./file_read.mjs";
-import { usfm_chapter_paragraphed_text } from "./usfm_chapter_paragraphed_text.mjs";
+import { bible_usfm_chapter_paragraphed_text } from "./bible_usfm_chapter_paragraphed_text.mjs";
 import { em_dashes_closed } from "./em_dashes_closed.mjs";
-export async function berean_chapter_paragraphed_text(
+export async function bible_berean_chapter_paragraphed_text(
   book_code,
   chapter_number,
   verse_numbers_shown,
@@ -18,7 +18,7 @@ export async function berean_chapter_paragraphed_text(
   ("That is the same judgement the section titles get, one layer down. Everything here comes out of the file; nothing comes out of this repo.");
   let file_path = berean_book_path(book_code);
   let usfm = await file_read(file_path);
-  let body = usfm_chapter_paragraphed_text(
+  let body = bible_usfm_chapter_paragraphed_text(
     usfm,
     chapter_number,
     verse_numbers_shown,

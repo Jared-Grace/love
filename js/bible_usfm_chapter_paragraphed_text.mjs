@@ -1,11 +1,11 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { usfm_continuation_lines_joined } from "./usfm_continuation_lines_joined.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { usfm_lines_chapter_taken } from "./usfm_lines_chapter_taken.mjs";
-import { usfm_lines_laid_out } from "./usfm_lines_laid_out.mjs";
+import { bible_usfm_lines_chapter_taken } from "./bible_usfm_lines_chapter_taken.mjs";
+import { bible_usfm_lines_laid_out } from "./bible_usfm_lines_laid_out.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { text_trim } from "./text_trim.mjs";
-export function usfm_chapter_paragraphed_text(
+export function bible_usfm_chapter_paragraphed_text(
   usfm,
   chapter_number,
   verse_numbers_shown,
@@ -20,8 +20,8 @@ export function usfm_chapter_paragraphed_text(
   ("The chapter is found by its own mark. Nothing is searched for and no chapters are counted through, so a book numbering its chapters unusually still answers to the number the printing actually writes.");
   let joined = usfm_continuation_lines_joined(usfm);
   let lines = text_split_newline(joined);
-  let chapter_lines = usfm_lines_chapter_taken(lines, chapter_number);
-  let laid_out = usfm_lines_laid_out(chapter_lines, verse_numbers_shown);
+  let chapter_lines = bible_usfm_lines_chapter_taken(lines, chapter_number);
+  let laid_out = bible_usfm_lines_laid_out(chapter_lines, verse_numbers_shown);
   let text = list_join_newline(laid_out);
   let trimmed = text_trim(text);
   return trimmed;

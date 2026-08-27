@@ -1,12 +1,12 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_trim } from "./text_trim.mjs";
-import { usfm_marker_rest } from "./usfm_marker_rest.mjs";
+import { bible_usfm_marker_rest } from "./bible_usfm_marker_rest.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { text_split_first } from "./text_split_first.mjs";
 import { not } from "./not.mjs";
 import { list_add } from "./list_add.mjs";
-export function usfm_lines_chapter_taken(lines, chapter_number) {
+export function bible_usfm_lines_chapter_taken(lines, chapter_number) {
   arguments_assert(arguments, 2);
   ("$plain lines");
   ("$plain chapter_number");
@@ -18,7 +18,7 @@ export function usfm_lines_chapter_taken(lines, chapter_number) {
   let inside = false;
   for (let line of lines) {
     let trimmed = text_trim(line);
-    let split = usfm_marker_rest(trimmed);
+    let split = bible_usfm_marker_rest(trimmed);
     let marker = property_get(split, "marker");
     let chaptered = equal(marker, "c");
     if (chaptered) {
