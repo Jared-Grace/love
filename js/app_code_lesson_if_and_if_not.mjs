@@ -1,3 +1,5 @@
+import { app_code_if_either_decoys } from "./app_code_if_either_decoys.mjs";
+import { app_code_if_boolean_flipped } from "./app_code_if_boolean_flipped.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_operator_bang_symbol } from "./js_operator_bang_symbol.mjs";
 import { fruits_of_the_spirit } from "./fruits_of_the_spirit.mjs";
@@ -15,12 +17,6 @@ import { list_map } from "./list_map.mjs";
 import { app_code_if_codes_halves } from "./app_code_if_codes_halves.mjs";
 import { app_code_batch_question_answer_fns } from "./app_code_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { list_first } from "./list_first.mjs";
-import { text_includes } from "./text_includes.mjs";
-import { not } from "./not.mjs";
-import { text_replace } from "./text_replace.mjs";
-import { list_skip } from "./list_skip.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { app_code_container_light_blue } from "./app_code_container_light_blue.mjs";
 import { app_code_remember_from_lesson } from "./app_code_remember_from_lesson.mjs";
@@ -89,40 +85,14 @@ export function app_code_lesson_if_and_if_not() {
     batch_get,
     eval_console_log_lines,
   );
-  function flipped(code3) {
-    "the same program with the name holding the opposite";
-    let lines3 = text_split_newline(code3);
-    let first = list_first(lines3);
-    let held = text_includes(first, "true");
-    let from = "true";
-    let to = "false";
-    if (not(held)) {
-      from = "false";
-      to = "true";
-    }
-    let first_after = text_replace(first, from, to);
-    let rest = list_skip(lines3, 1);
-    let lines4 = list_concat([first_after], rest);
-    let joined2 = list_join_newline(lines4);
-    return joined2;
-  }
   function decoys(question, answer) {
     "the other word, and both words";
-    let code5 = flipped(question);
-    let other = eval_console_log_lines(code5);
-    let both = list_join_newline([answer, other]);
-    let text = text_split_newline(question);
-    let input = list_first(text);
-    let first_runs = text_includes(input, "true");
-    if (not(first_runs)) {
-      both = list_join_newline([other, answer]);
-    }
-    let found = [other, both];
+    let found = app_code_if_either_decoys(question, answer);
     return found;
   }
   function backwards_decoys(question, answer) {
     "the same program with the name holding the opposite";
-    let code4 = flipped(answer);
+    let code4 = app_code_if_boolean_flipped(answer);
     let found2 = [code4];
     return found2;
   }
