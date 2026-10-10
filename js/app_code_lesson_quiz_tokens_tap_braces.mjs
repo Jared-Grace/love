@@ -19,5 +19,6 @@ export function app_code_lesson_quiz_tokens_tap_braces(
     false,
     js_code_brace_is,
     "Braces chosen:",
+    false,
   );
 }
