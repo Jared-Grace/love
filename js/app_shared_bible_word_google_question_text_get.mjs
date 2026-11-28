@@ -20,6 +20,7 @@ export function app_shared_bible_word_google_question_text_get(
     por: 'Explique o que a palavra "{word}" significa neste versículo: {reference} "{verse}"',
     ind: 'Jelaskan arti kata "{word}" dalam ayat ini: {reference} "{verse}"',
     fra: "Explique ce que veut dire le mot « {word} » dans ce verset : {reference} « {verse} »",
+    jpn: "この節で「{word}」という言葉が何を意味するか説明してください：{reference}「{verse}」",
     translated_from: {
       urd: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       tgl: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
@@ -27,6 +28,7 @@ export function app_shared_bible_word_google_question_text_get(
       por: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       ind: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       fra: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
+      jpn: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
