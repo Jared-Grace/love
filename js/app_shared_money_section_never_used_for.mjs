@@ -67,6 +67,15 @@ export function app_shared_money_section_never_used_for() {
         "S'il arrive plus que ce dont le travail a besoin, nous arrêtons de recevoir des dons, ou nous payons davantage de personnes parmi celles qui contribuent. Nous ne gardons pas la différence, et nous n'envoyons pas votre argent là où vous ne l'avez pas choisi.",
       ],
     },
+    jpn: {
+      title: "献金が決して使われないこと",
+      lines: [
+        "利益のためには決して使いません。",
+        "聖書は金銭を貪らないようにと言っています（テモテへの手紙第一 3:3）。ですから私たちの目的は自分を豊かにすることではありません。今日、飢えて差し迫った必要の中にいる人があまりにも多く、私たちが自分のために利益を蓄えることはできません。",
+        "また、あなたの献金を受け取って、あなたに代わって別の目的に回すことも私たちの目的ではありません。",
+        "働きに必要な額より多く集まったら、献金の受け取りをやめるか、働きに加わる人々の中で報酬を受ける人を広げます。差額を自分のものにすることも、あなたが選んでいない所にお金を送ることもしません。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -114,6 +123,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       fra: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      jpn: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
