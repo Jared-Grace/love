@@ -10,6 +10,7 @@ export function app_shared_bible_books_text() {
     por: "Livros",
     ind: "Kitab",
     fra: "Livres",
+    jpn: "書",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -17,6 +18,7 @@ export function app_shared_bible_books_text() {
       por: "Books",
       ind: "Books",
       fra: "Books",
+      jpn: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
