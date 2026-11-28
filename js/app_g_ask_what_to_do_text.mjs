@@ -11,6 +11,7 @@ export function app_g_ask_what_to_do_text() {
     por: "O que você gostaria de fazer?",
     ind: "Apa yang ingin kamu lakukan?",
     fra: "Que voulez-vous faire ?",
+    jpn: "何をしたいですか？",
     translated_from: {
       urd: "What would you like to do?",
       tgl: "What would you like to do?",
@@ -18,6 +19,7 @@ export function app_g_ask_what_to_do_text() {
       por: "What would you like to do?",
       ind: "What would you like to do?",
       fra: "What would you like to do?",
+      jpn: "What would you like to do?",
     },
   };
   let text = app_shared_text_reader_language(texts);
