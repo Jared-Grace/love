@@ -11,6 +11,7 @@ export function app_g_prayer_waiting_text() {
     por: "Esperando no Senhor...",
     ind: "Menantikan Tuhan...",
     fra: "En attendant le Seigneur...",
+    jpn: "主を待ち望んでいます…",
     translated_from: {
       urd: "Waiting on the Lord...",
       tgl: "Waiting on the Lord...",
@@ -18,6 +19,7 @@ export function app_g_prayer_waiting_text() {
       por: "Waiting on the Lord...",
       ind: "Waiting on the Lord...",
       fra: "Waiting on the Lord...",
+      jpn: "Waiting on the Lord...",
     },
   };
   let text = app_shared_text_reader_language(texts);
