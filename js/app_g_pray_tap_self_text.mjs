@@ -11,6 +11,7 @@ export function app_g_pray_tap_self_text() {
     por: "Para orar, toque ou clique em você mesmo (você brilha em branco)",
     ind: "Untuk berdoa, ketuk atau klik dirimu sendiri (kamu bercahaya putih)",
     fra: "Pour prier, touchez ou cliquez sur vous-même (vous brillez en blanc)",
+    jpn: "祈るには、自分自身をタップまたはクリックしてください（あなたは白く光っています）",
     translated_from: {
       urd: "To pray, tap or click on yourself (You glow with white)",
       tgl: "To pray, tap or click on yourself (You glow with white)",
@@ -18,6 +19,7 @@ export function app_g_pray_tap_self_text() {
       por: "To pray, tap or click on yourself (You glow with white)",
       ind: "To pray, tap or click on yourself (You glow with white)",
       fra: "To pray, tap or click on yourself (You glow with white)",
+      jpn: "To pray, tap or click on yourself (You glow with white)",
     },
   };
   let text = app_shared_text_reader_language(texts);
