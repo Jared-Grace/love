@@ -9,6 +9,7 @@ export function app_shared_all_apps_button_text() {
     por: " Todos os aplicativos",
     ind: " Semua aplikasi",
     fra: " Toutes les applications",
+    jpn: " すべてのアプリ",
     translated_from: {
       urd: " All apps",
       tgl: " All apps",
@@ -16,6 +17,7 @@ export function app_shared_all_apps_button_text() {
       por: " All apps",
       ind: " All apps",
       fra: " All apps",
+      jpn: " All apps",
     },
   };
   let label = app_shared_text_reader_language(texts);
