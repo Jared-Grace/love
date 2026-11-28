@@ -39,6 +39,10 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Ce téléchargement n'a pas fini. Voulez-vous vérifier votre connexion et réessayer ",
       after: " ?",
     },
+    jpn: {
+      before: "ダウンロードが完了しませんでした。接続を確認して、",
+      after: "をもう一度試しますか？",
+    },
     translated_from: {
       urd: {
         before:
@@ -66,6 +70,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       fra: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      jpn: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
