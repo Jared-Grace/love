@@ -9,6 +9,7 @@ export function app_shared_languages_selected_text() {
     por: "Idiomas escolhidos:",
     ind: "Bahasa yang dipilih:",
     fra: "Langues choisies :",
+    jpn: "選んだ言語：",
     translated_from: {
       urd: "Selected languages:",
       tgl: "Selected languages:",
@@ -16,6 +17,7 @@ export function app_shared_languages_selected_text() {
       por: "Selected languages:",
       ind: "Selected languages:",
       fra: "Selected languages:",
+      jpn: "Selected languages:",
     },
   };
   let v = app_shared_text_reader_language(texts);
