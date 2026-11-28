@@ -13,6 +13,7 @@ export function app_shared_contact_prompt_text() {
     por: "Há algo que você gostaria de dizer ao desenvolvedor?",
     ind: "Adakah yang ingin kamu sampaikan kepada pengembang?",
     fra: "Voulez-vous dire quelque chose au développeur ?",
+    jpn: "開発者に伝えたいことはありますか？",
     translated_from: {
       urd: "Is there anything you would like to tell the developer?",
       tgl: "Is there anything you would like to tell the developer?",
@@ -20,6 +21,7 @@ export function app_shared_contact_prompt_text() {
       por: "Is there anything you would like to tell the developer?",
       ind: "Is there anything you would like to tell the developer?",
       fra: "Is there anything you would like to tell the developer?",
+      jpn: "Is there anything you would like to tell the developer?",
     },
   };
   let text = app_shared_text_reader_language(texts);
