@@ -11,6 +11,7 @@ export function app_shared_gear_settings_text() {
     por: " Configurações",
     ind: " Pengaturan",
     fra: " Paramètres",
+    jpn: " 設定",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -18,6 +19,7 @@ export function app_shared_gear_settings_text() {
       por: " Settings",
       ind: " Settings",
       fra: " Settings",
+      jpn: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
