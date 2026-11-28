@@ -49,6 +49,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Donnez comme vous l'avez décidé dans votre cœur, sans regret et sans contrainte (2 Corinthiens 9.7).",
       ],
     },
+    jpn: {
+      title: "献金は歓迎しますが、献げるよう迫ることは決してありません",
+      lines: [
+        "いやいやながらでも、強いられてでもなく、自分の心で決めたとおりに献げてください（コリント人への手紙第二 9:7）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -81,6 +87,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       fra: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      jpn: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
