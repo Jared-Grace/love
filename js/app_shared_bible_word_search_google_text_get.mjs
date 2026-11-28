@@ -9,6 +9,7 @@ export function app_shared_bible_word_search_google_text_get() {
     por: "🔍 Pesquisar no Google",
     ind: "🔍 Cari di Google",
     fra: "🔍 Rechercher sur Google",
+    jpn: "🔍 Googleで検索",
     translated_from: {
       urd: "🔍 Search Google",
       tgl: "🔍 Search Google",
@@ -16,6 +17,7 @@ export function app_shared_bible_word_search_google_text_get() {
       por: "🔍 Search Google",
       ind: "🔍 Search Google",
       fra: "🔍 Search Google",
+      jpn: "🔍 Search Google",
     },
   };
   let v = app_shared_text_reader_language(texts);
