@@ -33,6 +33,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Dieu dit dans ",
       after: "",
     },
+    jpn: {
+      before: "",
+      after: "で神はこう言われます",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -55,6 +59,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       fra: {
+        before: "God says in ",
+        after: "",
+      },
+      jpn: {
         before: "God says in ",
         after: "",
       },
