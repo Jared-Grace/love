@@ -16,6 +16,7 @@ export function html_button_biblehub_open_commentary(
     por: "Comentário",
     ind: "Tafsiran",
     fra: "Commentaire",
+    jpn: "注解",
     translated_from: {
       urd: "Commentary",
       tgl: "Commentary",
@@ -23,6 +24,7 @@ export function html_button_biblehub_open_commentary(
       por: "Commentary",
       ind: "Commentary",
       fra: "Commentary",
+      jpn: "Commentary",
     },
   };
   let text = app_shared_text_reader_language(texts);
