@@ -34,6 +34,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Tout enregistrer (",
       after: ")",
     },
+    jpn: {
+      before: " ",
+      after: "件すべてを保存",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -56,6 +60,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       fra: {
+        before: " Save all ",
+        after: " of them",
+      },
+      jpn: {
         before: " Save all ",
         after: " of them",
       },
