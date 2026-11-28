@@ -15,6 +15,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
     por: "Qual versículo do capítulo {chapter} do livro de {book} você quer escolher?",
     ind: "Ayat mana dari pasal {chapter} kitab {book} yang ingin kamu pilih?",
     fra: "Quel verset du chapitre {chapter} du livre de {book} voulez-vous choisir ?",
+    jpn: "{book} {chapter}章のどの節を選びますか？",
     translated_from: {
       urd: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
@@ -22,6 +23,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
       por: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       ind: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       fra: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
+      jpn: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
