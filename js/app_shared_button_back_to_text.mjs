@@ -36,6 +36,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Retour à ",
       after: "",
     },
+    jpn: {
+      before: " ",
+      after: "に戻る",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -58,6 +62,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       fra: {
+        before: " Back to ",
+        after: "",
+      },
+      jpn: {
         before: " Back to ",
         after: "",
       },
