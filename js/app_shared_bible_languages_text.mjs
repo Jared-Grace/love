@@ -11,6 +11,7 @@ export function app_shared_bible_languages_text() {
     por: " Escolher idiomas",
     ind: " Pilih bahasa",
     fra: " Choisir les langues",
+    jpn: " 言語を選ぶ",
     translated_from: {
       urd: " Choose languages",
       tgl: " Choose languages",
@@ -18,6 +19,7 @@ export function app_shared_bible_languages_text() {
       por: " Choose languages",
       ind: " Choose languages",
       fra: " Choose languages",
+      jpn: " Choose languages",
     },
   };
   let label = app_shared_text_reader_language(texts);
