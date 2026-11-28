@@ -17,6 +17,7 @@ export function app_shared_language_sort_action_text(mode) {
       por: "Ordenar por mais falantes",
       ind: "Urutkan menurut penutur terbanyak",
       fra: "Trier par nombre de locuteurs",
+      jpn: "話者の多い順に並べる",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -24,6 +25,7 @@ export function app_shared_language_sort_action_text(mode) {
         por: "Sort by most speakers",
         ind: "Sort by most speakers",
         fra: "Sort by most speakers",
+        jpn: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -37,6 +39,7 @@ export function app_shared_language_sort_action_text(mode) {
     por: "Ordenar de A a Z",
     ind: "Urutkan A sampai Z",
     fra: "Trier de A à Z",
+    jpn: "A〜Z順に並べる",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -44,6 +47,7 @@ export function app_shared_language_sort_action_text(mode) {
       por: "Sort A to Z",
       ind: "Sort A to Z",
       fra: "Sort A to Z",
+      jpn: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
