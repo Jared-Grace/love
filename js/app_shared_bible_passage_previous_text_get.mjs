@@ -9,6 +9,7 @@ export function app_shared_bible_passage_previous_text_get() {
     por: "Passagem anterior",
     ind: "Perikop sebelumnya",
     fra: "Passage précédent",
+    jpn: "前の箇所",
     translated_from: {
       urd: "Previous passage",
       tgl: "Previous passage",
@@ -16,6 +17,7 @@ export function app_shared_bible_passage_previous_text_get() {
       por: "Previous passage",
       ind: "Previous passage",
       fra: "Previous passage",
+      jpn: "Previous passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
