@@ -9,6 +9,7 @@ export function app_shared_biblehub_word_text_get() {
     por: "Abrir a palavra no BibleHub",
     ind: "Buka kata ini di BibleHub",
     fra: "Ouvrir le mot dans BibleHub",
+    jpn: "BibleHubで単語を開く",
     translated_from: {
       urd: "Open word in BibleHub",
       tgl: "Open word in BibleHub",
@@ -16,6 +17,7 @@ export function app_shared_biblehub_word_text_get() {
       por: "Open word in BibleHub",
       ind: "Open word in BibleHub",
       fra: "Open word in BibleHub",
+      jpn: "Open word in BibleHub",
     },
   };
   let v = app_shared_text_reader_language(texts);
