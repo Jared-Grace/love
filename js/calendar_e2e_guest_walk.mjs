@@ -1,8 +1,8 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { not } from "./not.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
 import { playwright_test_blank_device } from "./playwright_test_blank_device.mjs";
 export async function calendar_e2e_guest_walk(url) {
@@ -110,9 +110,14 @@ export async function calendar_e2e_guest_walk(url) {
         await page.goto(url);
         async function lambda_open() {
           await confirm_press(page, via);
-          await page.getByText("Before you pick a time").waitFor({
-            timeout: 30000,
-          });
+          ("Waits for the button, not the words above it: those words were reworded twice in a week, and each time the walk stopped here on a page that was right.");
+          await page
+            .getByRole("button", {
+              name: "Get your ",
+            })
+            .waitFor({
+              timeout: 30000,
+            });
           let shown = await page.innerText("body");
           if (shown.includes("Pick a day of the week")) {
             failures.push(flow.via + ": times show before any code");
