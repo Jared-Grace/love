@@ -52,6 +52,13 @@ export function app_shared_money_section_purpose_love() {
         "La parole de Dieu nous a été donnée gratuitement. Alors nous vous la donnons gratuitement (Matthieu 10.8).",
       ],
     },
+    jpn: {
+      title: "私たちの目的は利益ではなく愛です",
+      lines: [
+        "私たちの目的は神のことばを分かち合うことです。",
+        "神のことばは私たちに無償で与えられました。ですから私たちも無償であなたに与えます（マタイの福音書 10:8）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -89,6 +96,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       fra: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      jpn: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
