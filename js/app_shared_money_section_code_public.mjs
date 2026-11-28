@@ -53,6 +53,13 @@ export function app_shared_money_section_code_public() {
         "Paul a dit à l'Église de ne pas se traîner les uns les autres devant des juges du monde (1 Corinthiens 6.1-8). Nous n'allons pas utiliser le droit d'auteur d'un gouvernement pour poursuivre un frère parce qu'il partage la Bible. S'il y a quelque chose à régler, cela se règle devant l'Église, et non devant un gouvernement du monde.",
       ],
     },
+    jpn: {
+      title: "ソースコードは公開されています",
+      lines: [
+        "誰でもソースコードを取って使うことができます。別の場所で同じものを作ることも含みます。ソースコードは https://github.com/Jared-Grace/love にあります",
+        "パウロは教会に、互いを世の裁判官の前に訴え出ないようにと言いました（コリント人への手紙第一 6:1-8）。私たちは、聖書を分かち合った兄弟を政府の著作権で訴えるようなことはしません。解決すべきことがあれば、世の政府ではなく、教会の前で解決します。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -90,6 +97,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       fra: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      jpn: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
