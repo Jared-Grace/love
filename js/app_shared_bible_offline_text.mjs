@@ -10,6 +10,7 @@ export function app_shared_bible_offline_text() {
     por: " Baixar para usar sem internet",
     ind: " Unduh untuk dipakai tanpa internet",
     fra: " Télécharger pour lire sans internet",
+    jpn: " オフライン用にダウンロード",
     translated_from: {
       urd: " Download for offline",
       tgl: " Download for offline",
@@ -17,6 +18,7 @@ export function app_shared_bible_offline_text() {
       por: " Download for offline",
       ind: " Download for offline",
       fra: " Download for offline",
+      jpn: " Download for offline",
     },
   };
   let label = app_shared_text_reader_language(texts);
