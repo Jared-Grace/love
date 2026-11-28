@@ -34,6 +34,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Ce lien demande un élément (",
       after: ") que nous n'avons pas",
     },
+    jpn: {
+      before: "このリンクが求める",
+      after: "はありません",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -56,6 +60,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       fra: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      jpn: {
         before: "This link asks for a ",
         after: " we do not have",
       },
