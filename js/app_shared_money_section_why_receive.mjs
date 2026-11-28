@@ -59,6 +59,14 @@ export function app_shared_money_section_why_receive() {
         "Des dons faits librement, jamais exigés, peuvent pourvoir aux besoins des serviteurs de Dieu.",
       ],
     },
+    jpn: {
+      title: "では、なぜ何かを受け取るのですか？",
+      lines: [
+        "脱穀をしている牛に口籠をはめてはならない（申命記 25:4。パウロもテモテへの手紙第一 5:18で働き手について同じことを言っています）。",
+        "牛は、他の人のために働き続けられるよう食べさせてもらいます。",
+        "強いられたものではなく、自由に献げられた献金が、神に仕える人々を支えることができます。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -101,6 +109,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       fra: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      jpn: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
