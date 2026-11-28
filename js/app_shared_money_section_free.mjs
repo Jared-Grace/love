@@ -60,6 +60,14 @@ export function app_shared_money_section_free() {
         "Si vous n'avez pas d'argent à donner, vous avez quand même accès à tout.",
       ],
     },
+    jpn: {
+      title: "すべて無料です。これからもずっと無料です",
+      lines: [
+        "支払いが必要なものは何もありません。",
+        "何かを使うために支払いを強いられることは決してありません。",
+        "献げるお金がなくても、すべてを使うことができます。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -102,6 +110,14 @@ export function app_shared_money_section_free() {
         ],
       },
       fra: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      jpn: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
