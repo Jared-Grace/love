@@ -11,6 +11,7 @@ export function app_shared_button_back_text() {
     por: " Voltar",
     ind: " Kembali",
     fra: " Retour",
+    jpn: " 戻る",
     translated_from: {
       urd: " Back",
       tgl: " Back",
@@ -18,6 +19,7 @@ export function app_shared_button_back_text() {
       por: " Back",
       ind: " Back",
       fra: " Back",
+      jpn: " Back",
     },
   };
   let label = app_shared_text_reader_language(texts);
