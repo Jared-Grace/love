@@ -11,6 +11,7 @@ export function html_button_share_text() {
     por: " Compartilhar",
     ind: " Bagikan",
     fra: " Partager",
+    jpn: " 共有",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -18,6 +19,7 @@ export function html_button_share_text() {
       por: " Share",
       ind: " Share",
       fra: " Share",
+      jpn: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
