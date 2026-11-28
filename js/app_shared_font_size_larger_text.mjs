@@ -12,6 +12,7 @@ export function app_shared_font_size_larger_text() {
     por: " Letra maior",
     ind: " Huruf lebih besar",
     fra: " Texte plus grand",
+    jpn: " 文字を大きく",
     translated_from: {
       urd: " Font size larger",
       tgl: " Font size larger",
@@ -19,6 +20,7 @@ export function app_shared_font_size_larger_text() {
       por: " Font size larger",
       ind: " Font size larger",
       fra: " Font size larger",
+      jpn: " Font size larger",
     },
   };
   let label = app_shared_text_reader_language(texts);
