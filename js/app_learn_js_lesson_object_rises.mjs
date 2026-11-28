@@ -26,6 +26,7 @@ import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_wr
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged } from "./app_learn_js_lesson_code_logged.mjs";
 import { html_text_set_code_dark_lines } from "./html_text_set_code_dark_lines.mjs";
+import { app_learn_js_lesson_inputs_remembered_attach } from "./app_learn_js_lesson_inputs_remembered_attach.mjs";
 export function app_learn_js_lesson_object_rises() {
   arguments_assert(arguments, 0);
   ("each rise kept as an object: let item = a[i]; small keeps the smallest so far, let rise = item - small; and rises.push({ item, small, rise }); then console.log(rises)");
@@ -220,5 +221,6 @@ export function app_learn_js_lesson_object_rises() {
     quiz_backwards_answer_count_override: null,
     forwards_answer_count_override: null,
   });
+  app_learn_js_lesson_inputs_remembered_attach(lesson, input_by_code);
   return lesson;
 }

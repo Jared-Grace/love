@@ -1,4 +1,3 @@
-import { not } from "./not.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_first } from "./list_first.mjs";
 import { list_skip } from "./list_skip.mjs";
@@ -6,6 +5,7 @@ import { list_map } from "./list_map.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { not } from "./not.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { list_without } from "./list_without.mjs";
 import { list_unique } from "./list_unique.mjs";
@@ -16,6 +16,7 @@ import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_code_logged } from "./app_learn_js_lesson_code_logged.mjs";
 import { html_text_set_code_dark_lines } from "./html_text_set_code_dark_lines.mjs";
+import { app_learn_js_lesson_inputs_remembered_attach } from "./app_learn_js_lesson_inputs_remembered_attach.mjs";
 export function app_learn_js_lesson_second_generic(options) {
   "a lesson whose questions are one program written several ways: the first way is right, the others are the wrong programs. Each question's input (an array, or a few numbers) is remembered by the code it made, so the wrong programs and the wrong answers are worked out from the same input";
   "2026-11-20, for the four second-biggest lessons, at the human's asking: they differ only in the program and its inputs, so they share this. A wrong program is offered only when it writes out something other than the right one; a wrong answer is what a wrong program writes out, then the lesson's own extra answers, each once, at most three, never the right one.";
@@ -106,5 +107,6 @@ export function app_learn_js_lesson_second_generic(options) {
     quiz_backwards_answer_count_override: null,
     forwards_answer_count_override: null,
   });
+  app_learn_js_lesson_inputs_remembered_attach(lesson, inputs_by_code);
   return lesson;
 }
