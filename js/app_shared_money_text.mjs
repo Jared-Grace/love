@@ -11,6 +11,7 @@ export function app_shared_money_text() {
     por: " O que acontece com o dinheiro aqui",
     ind: " Apa yang terjadi dengan uang di sini",
     fra: " Ce que devient l'argent ici",
+    jpn: " ここでのお金の扱い",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -18,6 +19,7 @@ export function app_shared_money_text() {
       por: " What happens with money here",
       ind: " What happens with money here",
       fra: " What happens with money here",
+      jpn: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
