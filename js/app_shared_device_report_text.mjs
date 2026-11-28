@@ -12,6 +12,7 @@ export function app_shared_device_report_text() {
     por: " Enviar informações do dispositivo",
     ind: " Kirim info perangkat",
     fra: " Envoyer les infos de l'appareil",
+    jpn: " 端末情報を送信",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -19,6 +20,7 @@ export function app_shared_device_report_text() {
       por: " Upload device info",
       ind: " Upload device info",
       fra: " Upload device info",
+      jpn: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
