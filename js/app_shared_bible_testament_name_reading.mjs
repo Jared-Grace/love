@@ -27,6 +27,7 @@ export function app_shared_bible_testament_name_reading(name) {
       por: "Novo Testamento",
       ind: "Perjanjian Baru",
       fra: "Nouveau Testament",
+      jpn: "新約聖書",
       translated_from: {
         urd: "New Testament",
         tgl: "New Testament",
@@ -34,6 +35,7 @@ export function app_shared_bible_testament_name_reading(name) {
         por: "New Testament",
         ind: "New Testament",
         fra: "New Testament",
+        jpn: "New Testament",
       },
     };
     let r2 = app_shared_text_reader_language(texts);
