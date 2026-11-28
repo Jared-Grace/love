@@ -11,6 +11,7 @@ export function app_shared_bible_licences_text() {
     por: " As Bíblias daqui e quem as deu",
     ind: " Alkitab di sini, dan siapa yang memberikannya",
     fra: " Les Bibles ici, et qui les a données",
+    jpn: " ここにある聖書と、提供してくれた人々",
     translated_from: {
       urd: " The Bibles here, and who gave them",
       tgl: " The Bibles here, and who gave them",
@@ -18,6 +19,7 @@ export function app_shared_bible_licences_text() {
       por: " The Bibles here, and who gave them",
       ind: " The Bibles here, and who gave them",
       fra: " The Bibles here, and who gave them",
+      jpn: " The Bibles here, and who gave them",
     },
   };
   let label = app_shared_text_reader_language(texts);
