@@ -438,6 +438,10 @@ SAID_ALONE_BIBLE_OTHER_PATH = (
     Path(__file__).resolve().parents[2]
     / "data/given/speech_pronunciations_alone_bible_other.json"
 )
+SAID_ALONE_THE_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "data/given/speech_pronunciations_alone_the.json"
+)
 
 
 def said_alone_bible_other():
@@ -450,10 +454,17 @@ def said_alone_bible_other():
 
     The name is what gets recorded, so it is looked up whole and said from the
     file; it is never handed to the reader, which would spell out the digit.
+
+    ★ "the-2" COMES FROM A SECOND FILE, written by `english_the_said_write`:
+    "the" said as "thee", chosen on the card by the next word rather than by
+    the verse, so a separate command owns it and re-running either one never
+    drops the other's names.
     """
-    if not SAID_ALONE_BIBLE_OTHER_PATH.exists():
-        return {}
-    return json.loads(SAID_ALONE_BIBLE_OTHER_PATH.read_text(encoding="utf-8"))
+    found = {}
+    for path in (SAID_ALONE_BIBLE_OTHER_PATH, SAID_ALONE_THE_PATH):
+        if path.exists():
+            found.update(json.loads(path.read_text(encoding="utf-8")))
+    return found
 
 
 def said_alone_voice_spelling(said, voice):
