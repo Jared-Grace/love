@@ -9,6 +9,7 @@ export function html_button_copy_text() {
     por: " Copiar",
     ind: " Salin",
     fra: " Copier",
+    jpn: " コピー",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -16,6 +17,7 @@ export function html_button_copy_text() {
       por: " Copy",
       ind: " Copy",
       fra: " Copy",
+      jpn: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
