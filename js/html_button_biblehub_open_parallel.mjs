@@ -16,6 +16,7 @@ export function html_button_biblehub_open_parallel(
     por: "Paralelo",
     ind: "Paralel",
     fra: "Parallèle",
+    jpn: "対照",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -23,6 +24,7 @@ export function html_button_biblehub_open_parallel(
       por: "Parallel",
       ind: "Parallel",
       fra: "Parallel",
+      jpn: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
