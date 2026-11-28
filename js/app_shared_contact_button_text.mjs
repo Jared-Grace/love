@@ -9,6 +9,7 @@ export function app_shared_contact_button_text() {
     por: " Falar com o desenvolvedor",
     ind: " Hubungi pengembang",
     fra: " Contacter le développeur",
+    jpn: " 開発者に連絡する",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -16,6 +17,7 @@ export function app_shared_contact_button_text() {
       por: " Contact the developer",
       ind: " Contact the developer",
       fra: " Contact the developer",
+      jpn: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
