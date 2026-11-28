@@ -12,6 +12,7 @@ export function app_shared_contact_placeholder_text() {
     por: "Por favor, escreva sua mensagem aqui",
     ind: "Silakan tulis pesanmu di sini",
     fra: "Veuillez écrire votre message ici",
+    jpn: "ここにメッセージを書いてください",
     translated_from: {
       urd: "Please write your message here",
       tgl: "Please write your message here",
@@ -19,6 +20,7 @@ export function app_shared_contact_placeholder_text() {
       por: "Please write your message here",
       ind: "Please write your message here",
       fra: "Please write your message here",
+      jpn: "Please write your message here",
     },
   };
   let text = app_shared_text_reader_language(texts);
