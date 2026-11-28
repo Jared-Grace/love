@@ -9,6 +9,7 @@ export function app_shared_bible_licences_heading_text() {
     por: "As Bíblias deste aplicativo e quem as deu",
     ind: "Alkitab di aplikasi ini, dan siapa yang memberikannya",
     fra: "Les Bibles de cette application, et qui les a données",
+    jpn: "このアプリの聖書と、それを提供してくれた人々",
     translated_from: {
       urd: "The Bibles in this app, and who gave them",
       tgl: "The Bibles in this app, and who gave them",
@@ -16,6 +17,7 @@ export function app_shared_bible_licences_heading_text() {
       por: "The Bibles in this app, and who gave them",
       ind: "The Bibles in this app, and who gave them",
       fra: "The Bibles in this app, and who gave them",
+      jpn: "The Bibles in this app, and who gave them",
     },
   };
   let text = app_shared_text_reader_language(texts);
