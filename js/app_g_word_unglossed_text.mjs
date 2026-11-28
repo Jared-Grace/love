@@ -12,6 +12,7 @@ export function app_g_word_unglossed_text() {
     por: "Ainda não há nada escrito para esta palavra.",
     ind: "Belum ada yang ditulis untuk kata ini.",
     fra: "Rien n'est encore écrit pour ce mot.",
+    jpn: "この単語にはまだ何も書かれていません。",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -19,6 +20,7 @@ export function app_g_word_unglossed_text() {
       por: "There is nothing written for this word yet.",
       ind: "There is nothing written for this word yet.",
       fra: "There is nothing written for this word yet.",
+      jpn: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
