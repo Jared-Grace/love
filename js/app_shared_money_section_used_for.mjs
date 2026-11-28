@@ -45,6 +45,12 @@ export function app_shared_money_section_used_for() {
         "Les dons vont aux personnes qui font le travail : leur salaire, et de quoi pourvoir aux besoins de leur propre famille. L'Écriture dit qu'un homme doit prendre soin de sa famille (1 Timothée 5.8).",
       ],
     },
+    jpn: {
+      title: "献金は何に使われますか？",
+      lines: [
+        "献金は働きをしている人々に渡ります。その人たちの賃金となり、自分の家族を養うために使われます。聖書は、人は自分の家族を養わなければならないと言っています（テモテへの手紙第一 5:8）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -77,6 +83,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       fra: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      jpn: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
