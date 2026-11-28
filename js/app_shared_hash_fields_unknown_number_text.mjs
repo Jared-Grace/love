@@ -34,6 +34,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "L'élément ",
       after: " de ce lien n'est pas un nombre",
     },
+    jpn: {
+      before: "このリンクの",
+      after: "は数字ではありません",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -56,6 +60,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       fra: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      jpn: {
         before: "The ",
         after: " in this link is not a number",
       },
