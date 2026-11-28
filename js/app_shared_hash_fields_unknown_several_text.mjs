@@ -10,6 +10,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     por: "Este link pede coisas que não temos",
     ind: "Tautan ini meminta hal-hal yang tidak kami miliki",
     fra: "Ce lien demande des choses que nous n'avons pas",
+    jpn: "このリンクが求めるものはありません",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -17,6 +18,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       por: "This link asks for things we do not have",
       ind: "This link asks for things we do not have",
       fra: "This link asks for things we do not have",
+      jpn: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
