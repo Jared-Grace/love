@@ -32,6 +32,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "Libérer l'espace utilisé par ",
       after: "",
     },
+    jpn: {
+      before: "",
+      after: "が使っている容量を解放する",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -54,6 +58,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       fra: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      jpn: {
         before: "Free the space ",
         after: " uses",
       },
