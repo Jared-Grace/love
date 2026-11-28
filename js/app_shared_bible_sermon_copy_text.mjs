@@ -9,6 +9,7 @@ export function app_shared_bible_sermon_copy_text() {
     por: " Copiar sermão",
     ind: " Salin khotbah",
     fra: " Copier le sermon",
+    jpn: " 説教をコピー",
     translated_from: {
       urd: " Copy sermon",
       tgl: " Copy sermon",
@@ -16,6 +17,7 @@ export function app_shared_bible_sermon_copy_text() {
       por: " Copy sermon",
       ind: " Copy sermon",
       fra: " Copy sermon",
+      jpn: " Copy sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
