@@ -1,6 +1,4 @@
-import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
-import { modulo } from "./modulo.mjs";
-import { multiply } from "./multiply.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { not } from "./not.mjs";
@@ -9,18 +7,13 @@ import { playwright_test_blank } from "./playwright_test_blank.mjs";
 import { playwright_test_blank_device } from "./playwright_test_blank_device.mjs";
 export async function calendar_e2e_guest_walk(url) {
   "$plain url";
-  "Walks the calendar booking page at url (a host's link, #host=<name>) as new guests do, in a fresh browser each time: on WhatsApp on a desktop (first checking a mistyped number is refused plainly), on Messenger as an iPhone and on WhatsApp as an Android phone. Each gets a code, checks the screen says plainly there is no meeting yet and shows no times, opens the private link and finds the same code waiting, and finds the form again behind Change it; then checks that Host sign in clears the booking screen. Answers {ok, failures, flows}.";
+  "Walks the calendar booking page at url (a host's link, #host=<name>) as new guests do, in a fresh browser each time: on WhatsApp on a desktop, on Messenger as an iPhone and on WhatsApp as an Android phone. Each presses its app's Confirm button, gets a code, checks the screen asks to confirm first and shows no times, then reloads, presses Confirm again and finds the same code waiting; then checks that Host sign in clears the booking screen. Answers {ok, failures, flows}.";
+  'REWRITTEN FOR THE SCREENS AS THEY ARE (2026-11-28): the guest no longer types a name, number or profile link - the host reads those off the code\'s message - and the private link moved off the code screen into the host\'s reply. The walk had kept looking for the old form, so every release stopped at it (human, 2026-11-28: "live").';
   "Meant for before a release (human: \"this site will need E2E testing to confirm everything still works when releasing new versions\"). It needs a page whose spam check passes in a headless browser - the dev build and the test Worker do; a real Turnstile key will not.";
   "★ IT STOPS AT THE CODE. Since 2026-11-20 a guest proves who they are before any time shows, and only the host can confirm a code - so the times, Book and the limit per guest are not walked here; the server's own handling of them is what a proven guest reaches.";
-  "Each walk deletes the guest it made, through the private link's key, so the host's page is left with no E2E Test waiting for a code. A walk stopped before that leaves one, named E2E Test so the host can tell, listed for 7 days.";
+  "Each walk deletes the guest it made, through the key the page keeps in the browser, so the host's page is left with no E2E Test waiting for a code. A walk stopped before that leaves one, named E2E Test so the host can tell, listed for 7 days.";
   let failures = [];
   let flows = [];
-  ("Each run uses its own number and profile link, within 555-0100 to 555-0199, which are set aside for fiction.");
-  let left = date_now_milliseconds();
-  let run_pair = modulo(left, 50);
-  let p = multiply(run_pair, 2);
-  let run_number = "+1 904 555 01" + String(p).padStart(2, "0");
-  let run_profile = "facebook.com/e2e.test." + run_pair;
   let api_base = url.includes("christarose.org/")
     ? new URL(url).origin + "/calendar/api/"
     : "https://calendar.christarose.workers.dev/calendar/api/";
@@ -49,26 +42,18 @@ export async function calendar_e2e_guest_walk(url) {
         shown.slice(-300),
     );
   }
-  async function form_fill(page, via, contact) {
-    "contact is the WhatsApp number, or for Messenger the Facebook profile link. A host taking Messenger asks which app first.";
-    let shown = await page.innerText("body");
-    if (shown.includes("How do you want to meet?")) {
-      let words = equal(via, "messenger")
-        ? "Facebook Messenger meeting"
-        : "WhatsApp meeting";
-      ("Matched as part of the button's name, because the chosen app's button reads \"✓ \" before its words - a walk filling the form a second time looked for the bare words and found no such button.");
-      await page
-        .getByRole("button", {
-          name: words,
-        })
-        .click();
-    }
-    await page.getByPlaceholder("Your name").fill("E2E Test");
-    if (equal(via, "messenger")) {
-      await page.getByPlaceholder("facebook.com/your.name").fill(contact);
-    } else {
-      await page.getByPlaceholder("+1 555 123 4567").first().fill(contact);
-    }
+  async function confirm_press(page, via) {
+    "Presses the first screen's button for via, which opens that app's code - the form before a code is sent, the code screen after.";
+    let words = equal(via, "messenger")
+      ? "Confirm your Facebook profile to meet on Messenger"
+      : "Confirm your WhatsApp phone number";
+    await page
+      .getByRole("button", {
+        name: words,
+      })
+      .click({
+        timeout: 30000,
+      });
   }
   async function code_press_until(page, wanted, wait_ms) {
     "The spam check takes a few seconds to pass after the page opens, and Get your code pressed before it only says to wait - so it is pressed again while that is all it says, and any other answer throws, leaving the page as it is for the caller to read.";
@@ -116,13 +101,15 @@ export async function calendar_e2e_guest_walk(url) {
       code: null,
     };
     flows.push(flow);
-    let contact = equal(via, "messenger") ? run_profile : run_number;
-    let app_name = equal(via, "messenger") ? "Messenger" : "WhatsApp";
+    let confirmed = equal(via, "messenger")
+      ? "Facebook profile"
+      : "WhatsApp phone number";
     let key = null;
     async function on_page(page) {
       try {
         await page.goto(url);
         async function lambda_open() {
+          await confirm_press(page, via);
           await page.getByText("Before you pick a time").waitFor({
             timeout: 30000,
           });
@@ -132,21 +119,8 @@ export async function calendar_e2e_guest_walk(url) {
           }
         }
         await step_run(flow, "form", lambda_open);
-        async function lambda_bad_number() {
-          "A guest who mistypes their number must be told so plainly and given no code.";
-          await form_fill(page, via, "12");
-          await code_press_until(
-            page,
-            "That WhatsApp number does not look right.",
-            3000,
-          );
-        }
-        if (equal(via, "whatsapp") && equal(device_name, "desktop")) {
-          await step_run(flow, "bad number", lambda_bad_number);
-        }
         async function lambda_code() {
-          await form_fill(page, via, contact);
-          ("15 seconds, because a phone's browser on a slow answer drew the code screen after 5 had passed, and the walk read a page that was right as a failure.");
+          "15 seconds, because a phone's browser on a slow answer drew the code screen after 5 had passed, and the walk read a page that was right as a failure.";
           await code_press_until(page, "First confirm your", 15000);
         }
         await step_run(flow, "get code", lambda_code);
@@ -156,27 +130,12 @@ export async function calendar_e2e_guest_walk(url) {
           flow.code = code ? code[0] : null;
           ("The code screen's words as ",
             fn_name("app_calendar_guest_proof_waiting"),
-            " draws them: Messenger copies the code first and sends second, so its steps run to 4; WhatsApp sends with the code typed in.");
-          let wanted = equal(via, "messenger")
-            ? [
-                "⚠️ First confirm your Messenger. Then you can pick a time.",
-                "1. Copy this code:",
-                "Copy code",
-                "2. Send the code to me on Messenger:",
-                "Send code on Messenger",
-                "3. I will message you back on Messenger.",
-                "4. Then open this page again and pick a time.",
-                "Copy your private link",
-              ]
-            : [
-                "⚠️ First confirm your WhatsApp. Then you can pick a time.",
-                "1. Send me this code on WhatsApp",
-                "Send code on WhatsApp",
-                "Copy code",
-                "2. I will message you back on WhatsApp",
-                "3. Then open this page again and pick a time.",
-                "Copy your private link",
-              ];
+            " draws them before Copy code is pressed: one step per screen, copy first for both apps.");
+          let wanted = [
+            "First confirm your " + confirmed,
+            "Copy this code:",
+            "Copy code",
+          ];
           for (let words of wanted) {
             let b2 = shown.includes(words);
             if (not(b2)) {
@@ -195,54 +154,35 @@ export async function calendar_e2e_guest_walk(url) {
           }
         }
         await step_run(flow, "code screen", lambda_screen);
-        let link = null;
-        async function lambda_link() {
-          link = await page
-            .locator("a[href*='key=']")
-            .first()
-            .getAttribute("href", {
-              timeout: 10000,
-            });
-          let v = link.split("#")[1].replaceAll(",", "&");
-          key = new URLSearchParams(v).get("key");
+        async function lambda_key() {
+          "The page keeps the guest's key in the browser, filed as JSON {value} under the app's name and the word guest_key.";
+          function key_read() {
+            let combined = text_combine_multiple([
+              fn_name("app_calendar"),
+              " guest_key",
+            ]);
+            let kept = localStorage.getItem(combined);
+            let r4 = kept ? JSON.parse(kept).value : null;
+            return r4;
+          }
+          key = await page.evaluate(key_read);
+          if (equal(key, null)) {
+            failures.push(flow.via + ": no guest key kept in the browser");
+          }
         }
-        await step_run(flow, "private link", lambda_link);
+        await step_run(flow, "guest key", lambda_key);
         async function lambda_back() {
-          "The private link differs from the booking page only after the #, and going to such a link never reloads the page - so it is reloaded.";
-          await page.goto(link);
           await page.reload();
+          await confirm_press(page, via);
           await page.getByText("First confirm your").waitFor({
             timeout: 30000,
           });
           let shown = await page.innerText("body");
           if (flow.code && not(shown.includes(flow.code))) {
-            failures.push(
-              flow.via + ": the private link shows a different code",
-            );
+            failures.push(flow.via + ": coming back shows a different code");
           }
         }
-        await step_run(flow, "back with link", lambda_back);
-        async function lambda_change() {
-          let words = equal(via, "messenger")
-            ? "Wrong profile link? Change it"
-            : "Wrong number? Change it";
-          await page
-            .getByRole("button", {
-              name: words,
-              exact: true,
-            })
-            .click({
-              timeout: 10000,
-            });
-          await page
-            .getByRole("button", {
-              name: "Get your ",
-            })
-            .waitFor({
-              timeout: 30000,
-            });
-        }
-        await step_run(flow, "change it", lambda_change);
+        await step_run(flow, "back again", lambda_back);
         flow.reached = "done";
       } catch (err) {
         let shown = await page_text_or_empty(page);
@@ -279,7 +219,7 @@ export async function calendar_e2e_guest_walk(url) {
     flows.push(flow);
     try {
       await page.goto(url);
-      await page.getByText("Before you pick a time").waitFor({
+      await page.getByText("Confirm your WhatsApp phone number").waitFor({
         timeout: 30000,
       });
       flow.reached = "press";
