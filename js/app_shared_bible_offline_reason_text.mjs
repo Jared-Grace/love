@@ -9,6 +9,7 @@ export function app_shared_bible_offline_reason_text() {
     por: "Um idioma guardado abre sem internet, e abre mais rápido",
     ind: "Bahasa yang disimpan bisa dibuka tanpa internet, dan terbuka lebih cepat",
     fra: "Une langue enregistrée s'ouvre sans internet, et elle s'ouvre plus vite",
+    jpn: "保存した言語はインターネットなしで開け、より速く開きます",
     translated_from: {
       urd: "A saved language opens with no internet, and it opens faster",
       tgl: "A saved language opens with no internet, and it opens faster",
@@ -16,6 +17,7 @@ export function app_shared_bible_offline_reason_text() {
       por: "A saved language opens with no internet, and it opens faster",
       ind: "A saved language opens with no internet, and it opens faster",
       fra: "A saved language opens with no internet, and it opens faster",
+      jpn: "A saved language opens with no internet, and it opens faster",
     },
   };
   let text = app_shared_text_reader_language(texts);
