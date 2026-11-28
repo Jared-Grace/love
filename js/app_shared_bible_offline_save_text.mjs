@@ -33,6 +33,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Enregistrer ",
       after: "",
     },
+    jpn: {
+      before: " ",
+      after: "を保存",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -55,6 +59,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       fra: {
+        before: " Save ",
+        after: "",
+      },
+      jpn: {
         before: " Save ",
         after: "",
       },
