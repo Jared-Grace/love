@@ -1,14 +1,14 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
-import { subtract } from "./subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_e2e_test_hosts_remove } from "./calendar_e2e_test_hosts_remove.mjs";
 import { calendar_e2e_test_host_add } from "./calendar_e2e_test_host_add.mjs";
 import { not } from "./not.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_map } from "./list_map.mjs";
+import { subtract } from "./subtract.mjs";
 export async function calendar_e2e_life_walk() {
   arguments_assert(arguments, 0);
   ("Walks a whole guest and host life on the test server, one request at a time, the way the pages send them (human, 2026-11-29: \"calendar needs to have a lot of testing to make sure it works so that any future deploys won't break existing users\"). A host cannot sign in with Facebook from a script, so a throwaway host is written into the test database; everything after that goes through the server: the guest asks for a code, cannot book yet, the host sees the code waiting and confirms it, the guest's own link key works and so does the first key, the guest books once and every week, both sides see the meetings, the guest cancels both and deletes themself, and the old key is then refused. Throwaway hosts are removed before and after, whatever happened. Answers {ok, steps, failed}: steps lists each step passed, failed names the first one that did not, with what the server said.");
@@ -148,7 +148,7 @@ export async function calendar_e2e_life_walk() {
       "own_link_key_works",
       equal(own_link.status, 200) &&
         own_link.body.proof &&
-        own_link.body.proof.confirmed_at,
+        own_link.body.proof.proven,
       own_link,
     );
     let fresh = await calendar_e2e_test_ask(
