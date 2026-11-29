@@ -3,6 +3,7 @@ import { fn_name } from "./fn_name.mjs";
 import { bible_word_article_offers_at_with_cited } from "./bible_word_article_offers_at_with_cited.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_shared_bible_verse_reference_reading } from "./app_shared_bible_verse_reference_reading.mjs";
+import { english_word_sound_spoken } from "./english_word_sound_spoken.mjs";
 import { app_shared_bible_word_overlay_articles_open_google } from "./app_shared_bible_word_overlay_articles_open_google.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_shared_bible_word_search_google_text_get } from "./app_shared_bible_word_search_google_text_get.mjs";
@@ -69,6 +70,13 @@ export async function app_shared_bible_word_overlay_articles_open({
       verse_number,
     );
   }
+  let spoken = english_word_sound_spoken(
+    word,
+    words,
+    index,
+    chapter_code,
+    verse_number,
+  );
   let r = app_shared_bible_word_overlay_articles_open_google({
     word,
     language_code,
@@ -77,8 +85,7 @@ export async function app_shared_bible_word_overlay_articles_open({
     known,
     reference,
     verse_text,
-    chapter_code,
-    verse_number,
+    spoken,
   });
   let google = property_get(r, "google");
   let recent_names = property_get(r, "recent_names");

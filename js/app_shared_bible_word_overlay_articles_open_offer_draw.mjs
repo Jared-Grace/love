@@ -19,10 +19,9 @@ export function app_shared_bible_word_overlay_articles_open_offer_draw(
   word,
   language_code,
   strong_url,
-  chapter_code,
-  verse_number,
+  spoken,
 ) {
-  arguments_assert(arguments, 5);
+  arguments_assert(arguments, 4);
   let overlay = app_shared_overlay_card_closable();
   let card = property_get(overlay, "body");
   let big = property_get(overlay, "title");
@@ -41,12 +40,7 @@ export function app_shared_bible_word_overlay_articles_open_offer_draw(
   });
   let right = ebible_language_en_code();
   if (equal(language_code, right)) {
-    app_shared_bible_word_sound_buttons(
-      choices,
-      word,
-      chapter_code,
-      verse_number,
-    );
+    app_shared_bible_word_sound_buttons(choices, word, spoken);
   }
   let b = null_is(strong_url);
   if (not(b)) {
