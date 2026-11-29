@@ -52,6 +52,15 @@ export function app_shared_bible_share_card(url, text, single) {
     ind: "Salin ayat-ayat",
     fra: "Copier les versets",
     jpn: "節をコピー",
+    translated_from: {
+      urd: "Copy verses",
+      tgl: "Copy verses",
+      spa: "Copy verses",
+      por: "Copy verses",
+      ind: "Copy verses",
+      fra: "Copy verses",
+      jpn: "Copy verses",
+    },
   };
   let link_texts = {
     eng: "Copy verses with link",
@@ -62,6 +71,15 @@ export function app_shared_bible_share_card(url, text, single) {
     ind: "Salin ayat-ayat dengan tautan",
     fra: "Copier les versets avec le lien",
     jpn: "リンク付きで節をコピー",
+    translated_from: {
+      urd: "Copy verses with link",
+      tgl: "Copy verses with link",
+      spa: "Copy verses with link",
+      por: "Copy verses with link",
+      ind: "Copy verses with link",
+      fra: "Copy verses with link",
+      jpn: "Copy verses with link",
+    },
   };
   if (single) {
     copy_texts = {
