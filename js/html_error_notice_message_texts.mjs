@@ -12,9 +12,11 @@ export function html_error_notice_message_texts() {
     por: "Desculpe — isto não terminou de carregar.",
     ind: "Maaf — halaman ini belum selesai dimuat.",
     fra: "Désolé — le chargement n'a pas abouti.",
+    jpn: "申し訳ありません — 読み込みが完了しませんでした。",
     translated_from: {
       ind: "Sorry — this didn't finish loading.",
       fra: "Sorry — this didn't finish loading.",
+      jpn: "Sorry — this didn't finish loading.",
       urd: "Sorry — this didn't finish loading.",
       tgl: "Sorry — this didn't finish loading.",
       spa: "Sorry — this didn't finish loading.",
