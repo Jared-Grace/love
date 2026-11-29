@@ -2,9 +2,9 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_centered } from "./html_centered.mjs";
 import { html_display_none } from "./html_display_none.mjs";
-import { app_shared_button } from "./app_shared_button.mjs";
 import { app_shared_bible_share } from "./app_shared_bible_share.mjs";
 import { html_button_share_text } from "./html_button_share_text.mjs";
+import { app_shared_button } from "./app_shared_button.mjs";
 import { app_shared_bible_biblehub_buttons } from "./app_shared_bible_biblehub_buttons.mjs";
 export function app_shared_bible_read_verse_actions({
   content,
@@ -14,8 +14,6 @@ export function app_shared_bible_read_verse_actions({
   verse_action,
   context,
   verse_chapter_code,
-  t,
-  copy,
   verse_numbers_chosen,
   languages_chosen,
   languages_verses,
@@ -24,8 +22,8 @@ export function app_shared_bible_read_verse_actions({
   let actions = html_div(content);
   html_centered(actions);
   html_display_none(actions);
-  ("The row reads: copy, share, the three ways out to biblehub, then the switch to this verse alone - the order the human asked for. What is done with the picked verses comes first, as on the single-verse screen; the ways out after.");
-  app_shared_button(actions, t, copy);
+  ("The row reads: share, the three ways out to biblehub, then the switch to this verse alone - the order the human asked for. What is done with the picked verses comes first, as on the single-verse screen; the ways out after.");
+  ("2026-11-29: the Copy button that stood first here is gone, at the human's choosing - Share's card now copies the picked verses, alone or with their link.");
   async function share() {
     await app_shared_bible_share(
       verse_book_name,
