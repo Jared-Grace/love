@@ -1,4 +1,3 @@
-import { app_sandbox_previews_photo_organizer_load } from "./app_sandbox_previews_photo_organizer_load.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_sandbox_previews_code_review_load } from "./app_sandbox_previews_code_review_load.mjs";
 import { property_get } from "./property_get.mjs";
@@ -15,6 +14,8 @@ import { app_sandbox_previews_glyph_built_load } from "./app_sandbox_previews_gl
 import { app_sandbox_previews_phone_photos_load } from "./app_sandbox_previews_phone_photos_load.mjs";
 import { app_sandbox_previews_bible_offline_check_load } from "./app_sandbox_previews_bible_offline_check_load.mjs";
 import { app_sandbox_previews_sermon_sweep_load } from "./app_sandbox_previews_sermon_sweep_load.mjs";
+import { app_sandbox_previews_photo_organizer_load } from "./app_sandbox_previews_photo_organizer_load.mjs";
+import { app_sandbox_previews_picture_trial_load } from "./app_sandbox_previews_picture_trial_load.mjs";
 export function app_sandbox_previews() {
   "registry of sandbox previews keyed by URL-hash name: add your own file plus one entry here, then open the sandbox app with #<name> — several people can each preview a different thing on the one sandbox app at once";
   "WHAT IS KEPT HERE IS A WAY TO FETCH EACH PREVIEW RATHER THAN THE PREVIEW ITSELF, so a visit downloads the one preview the address names instead of all of them. The page has only ever shown one at a time, and until now every registration was paid for by everybody: seven previews had grown it to a hundred and forty five KiB, of which two thirds could be reached by exactly one of the seven.";
@@ -98,6 +99,7 @@ export function app_sandbox_previews() {
     bible_offline_check: app_sandbox_previews_bible_offline_check_load,
     sermon_sweep: app_sandbox_previews_sermon_sweep_load,
     photo_organizer: app_sandbox_previews_photo_organizer_load,
+    picture_trial: app_sandbox_previews_picture_trial_load,
   };
   return previews;
 }
