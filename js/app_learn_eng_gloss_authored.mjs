@@ -10,6 +10,7 @@ import { app_learn_eng_gloss_authored_portuguese } from "./app_learn_eng_gloss_a
 import { app_learn_eng_gloss_authored_indonesian } from "./app_learn_eng_gloss_authored_indonesian.mjs";
 import { app_learn_eng_gloss_authored_french } from "./app_learn_eng_gloss_authored_french.mjs";
 import { app_learn_eng_gloss_authored_japanese } from "./app_learn_eng_gloss_authored_japanese.mjs";
+import { app_learn_eng_gloss_authored_vietnamese } from "./app_learn_eng_gloss_authored_vietnamese.mjs";
 export function app_learn_eng_gloss_authored() {
   "Every store of English words explained by hand in a reader's own language - the language, the name its store is kept under, where one of its chapters is published, and how to ask which chapters are.";
   "One list so that the commands an author runs are written once and handed a language code, instead of a copy of every command for every language. A new language is one more entry here plus the few names that must differ per language: the folder its chapters are kept in, its published address, and the two the reader's page asks by name.";
@@ -30,6 +31,15 @@ export function app_learn_eng_gloss_authored() {
   let indonesian = app_learn_eng_gloss_authored_indonesian();
   let french = app_learn_eng_gloss_authored_french();
   let japanese = app_learn_eng_gloss_authored_japanese();
-  let r = [tagalog, spanish, portuguese, indonesian, french, japanese];
+  let vietnamese = app_learn_eng_gloss_authored_vietnamese();
+  let r = [
+    tagalog,
+    spanish,
+    portuguese,
+    indonesian,
+    french,
+    japanese,
+    vietnamese,
+  ];
   return r;
 }
