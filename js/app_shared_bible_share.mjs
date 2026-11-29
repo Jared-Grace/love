@@ -1,3 +1,4 @@
+import { arguments_assert } from "./arguments_assert.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { list_sort_number_mapper } from "./list_sort_number_mapper.mjs";
 import { integer_to_try } from "./integer_to_try.mjs";
@@ -12,13 +13,19 @@ import { html_url_without_hash } from "./html_url_without_hash.mjs";
 import { app_shared_bible_reference_hash_key } from "./app_shared_bible_reference_hash_key.mjs";
 import { app_shared_bible_language_hash_key } from "./app_shared_bible_language_hash_key.mjs";
 import { window_share } from "./window_share.mjs";
-import { app_shared_toast } from "./app_shared_toast.mjs";
+import { app_shared_bible_copy_text } from "./app_shared_bible_copy_text.mjs";
+import { app_shared_bible_share_card } from "./app_shared_bible_share_card.mjs";
 export async function app_shared_bible_share(
   book_name,
   chapter_name,
   verse_numbers_chosen,
   languages_chosen,
+  languages_verses,
+  chapter_code,
+  lines_extra,
 ) {
+  arguments_assert(arguments, 7);
+  ("the verses on screen are handed in as well as the link's parts, because when the phone refuses its own share sheet the card offers the verses themselves to copy or send");
   let sorted = list_copy(verse_numbers_chosen);
   list_sort_number_mapper(sorted, integer_to_try);
   let first = list_first(sorted);
@@ -53,10 +60,15 @@ export async function app_shared_bible_share(
     languages,
   ]);
   let done = await window_share(url);
-  let b = equal(done, "shared");
-  let shown = not(b) && not(equal(done, "cancelled"));
-  if (shown) {
-    ("a copy has nothing of its own to show, so it is said - otherwise the press looks as if it did nothing; the device's reason, when there was one, rides along");
-    app_shared_toast("Link " + done);
+  let refused = equal(done, "refused");
+  if (refused) {
+    ("2026-11-29: the phone refuses every share sheet after the first in a page until a refresh, so a refusal opens our own card - it works however many times Share is pressed");
+    let text = app_shared_bible_copy_text(
+      sorted,
+      languages_verses,
+      chapter_code,
+      lines_extra,
+    );
+    app_shared_bible_share_card(url, text, single);
   }
 }

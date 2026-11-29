@@ -59,6 +59,9 @@ export async function app_shared_bible_home_generic_lambda$a(
     chapter_name,
     verse_numbers_shown,
     bottom,
+    languages_verses,
+    chapter_code,
+    lines_copy_extra,
   );
   ("The picture Bible is only known once the screen has answered, so its place is held here, between share and the biblehub buttons, and handed back for the app that has one to fill. An app without it leaves the place empty, which draws nothing.");
   let pictures_place = html_span(bottom);

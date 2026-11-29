@@ -103,6 +103,7 @@ export async function app_shared_bible_read_verse_row(
     copy,
     verse_numbers_chosen,
     languages_chosen,
+    languages_verses,
   });
   let verse_buttons = property_get(r2, "verse_buttons");
   let actions = property_get(r2, "actions");
