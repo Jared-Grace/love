@@ -1,7 +1,10 @@
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
-import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { calendar_weekly_unavailable_utc } from "./calendar_weekly_unavailable_utc.mjs";
+import { list_map } from "./list_map.mjs";
 import { calendar_send_url } from "./calendar_send_url.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -25,6 +28,33 @@ WHERE meetings.cancelled_at IS NULL AND (meetings.host_uid = ?1 OR meetings.gues
   let upcoming = [];
   for (let meeting of read.results) {
     let next_utc = calendar_meeting_next_utc(meeting, now_iso);
+    ("A weekly meeting carries the earlier weeks it skips, worked out from the one-time meetings someone else holds at this host and time (",
+      fn_name("calendar_weekly_unavailable_utc"),
+      "); never whose they are. Empty for a one-time meeting.");
+    let unavailable_utc = [];
+    if (equal(meeting.weekly, 1) && not_equal(next_utc, null)) {
+      let others = await db
+        .prepare(
+          "SELECT day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute = ?3 AND weekly = 0 AND cancelled_at IS NULL AND day < ?4",
+        )
+        .bind(
+          meeting.host_uid,
+          meeting.guest_uid,
+          meeting.start_minute,
+          meeting.day,
+        )
+        .all();
+      function other_day(o) {
+        let r_day = o.day;
+        return r_day;
+      }
+      let taken_days = list_map(others.results, other_day);
+      unavailable_utc = calendar_weekly_unavailable_utc(
+        meeting,
+        taken_days,
+        now_iso,
+      );
+    }
     if (not_equal(next_utc, null)) {
       upcoming.push({
         id: meeting.id,
@@ -43,6 +73,7 @@ WHERE meetings.cancelled_at IS NULL AND (meetings.host_uid = ?1 OR meetings.gues
               meeting.code,
             ),
         next_utc,
+        unavailable_utc,
         meeting_minutes: meeting.meeting_minutes,
         other: {
           uid: meeting.other_uid,

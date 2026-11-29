@@ -1,8 +1,9 @@
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { calendar_worker_deploy_test } from "./calendar_worker_deploy_test.mjs";
 import { calendar_e2e_life_walk } from "./calendar_e2e_life_walk.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
+import { calendar_e2e_weekly_walk } from "./calendar_e2e_weekly_walk.mjs";
 import { calendar_worker_routes } from "./calendar_worker_routes.mjs";
 import { calendar_worker_stage } from "./calendar_worker_stage.mjs";
 import { npx_run } from "./npx_run.mjs";
@@ -15,6 +16,10 @@ export async function calendar_worker_deploy_live() {
   await calendar_worker_deploy_test();
   let life = await calendar_e2e_life_walk();
   true_is_assert_json(life.ok, life);
+  (fn_name("calendar_e2e_weekly_walk"),
+    " then books every week over a week someone else holds: the taken week must be listed as unavailable, and the phone alarms must hold every meeting and drop a cancelled one.");
+  let weekly = await calendar_e2e_weekly_walk();
+  true_is_assert_json(weekly.ok, weekly);
   let routes = calendar_worker_routes();
   let folder = await calendar_worker_stage(routes);
   let words = ["wrangler", "deploy"];
