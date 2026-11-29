@@ -18,6 +18,7 @@ export function app_shared_bible_read_verse_actions({
   copy,
   verse_numbers_chosen,
   languages_chosen,
+  languages_verses,
 }) {
   arguments_assert(arguments, 1);
   let actions = html_div(content);
@@ -31,6 +32,9 @@ export function app_shared_bible_read_verse_actions({
       verse_chapter_name,
       verse_numbers_chosen,
       languages_chosen,
+      languages_verses,
+      verse_chapter_code,
+      [],
     );
   }
   let text = html_button_share_text();
