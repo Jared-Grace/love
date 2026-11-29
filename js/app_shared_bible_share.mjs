@@ -12,7 +12,6 @@ import { list_join } from "./list_join.mjs";
 import { html_url_without_hash } from "./html_url_without_hash.mjs";
 import { app_shared_bible_reference_hash_key } from "./app_shared_bible_reference_hash_key.mjs";
 import { app_shared_bible_language_hash_key } from "./app_shared_bible_language_hash_key.mjs";
-import { window_share } from "./window_share.mjs";
 import { app_shared_bible_copy_text } from "./app_shared_bible_copy_text.mjs";
 import { app_shared_bible_share_card } from "./app_shared_bible_share_card.mjs";
 export async function app_shared_bible_share(
@@ -59,16 +58,12 @@ export async function app_shared_bible_share(
     "=",
     languages,
   ]);
-  let done = await window_share(url);
-  let refused = equal(done, "refused");
-  if (refused) {
-    ("2026-11-29: the phone refuses every share sheet after the first in a page until a refresh, so a refusal opens our own card - it works however many times Share is pressed");
-    let text = app_shared_bible_copy_text(
-      sorted,
-      languages_verses,
-      chapter_code,
-      lines_extra,
-    );
-    app_shared_bible_share_card(url, text, single);
-  }
+  ("2026-11-29: Share always opens our own card, asked for by the human (\"can the share button always be the same?\"). The phone refuses every share sheet after the first in a page until a refresh, so a press that sometimes opened the phone's sheet and sometimes our card would look different from one press to the next. The phone's own sheet is still on the card, as its last button.");
+  let text = app_shared_bible_copy_text(
+    sorted,
+    languages_verses,
+    chapter_code,
+    lines_extra,
+  );
+  app_shared_bible_share_card(url, text, single);
 }

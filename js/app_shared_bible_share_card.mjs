@@ -7,13 +7,18 @@ import { html_div } from "./html_div.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { list_join_newline_2 } from "./list_join_newline_2.mjs";
 import { window_open_url_prefix_query } from "./window_open_url_prefix_query.mjs";
+import { window_share } from "./window_share.mjs";
+import { equal } from "./equal.mjs";
+import { emoji_x_red } from "./emoji_x_red.mjs";
+import { app_shared_toast } from "./app_shared_toast.mjs";
 import { clipboard_copy } from "./clipboard_copy.mjs";
 import { emoji_check } from "./emoji_check.mjs";
-import { app_shared_toast } from "./app_shared_toast.mjs";
-import { app_shared_button } from "./app_shared_button.mjs";
 import { app_shared_text_reader_language } from "./app_shared_text_reader_language.mjs";
+import { emoji_copy } from "./emoji_copy.mjs";
+import { app_shared_button } from "./app_shared_button.mjs";
+import { emoji_link } from "./emoji_link.mjs";
 export function app_shared_bible_share_card(url, text, single) {
-  "the card Share opens when the phone's own share sheet will not: Facebook, Messenger and WhatsApp each open with the verse link ready, and two copies - the verse alone, and the verse with its link. single says whether one verse or several are being shared, which is all the copy buttons' words depend on.";
+  "the card every press of Share opens: two copies - the verse alone, and the verse with its link - then Facebook, Messenger and WhatsApp, each opening with the verse link ready, then the phone's own share sheet. single says whether one verse or several are being shared, which is all the copy buttons' words depend on.";
   '2026-11-29, asked for by the human after the phone refused every share but the first in a page ("InvalidStateError") until a refresh: the card works however many times it is opened. The human asked for the two copies by name: "copy passage/verse only" and "copy passage/verse with link".';
   "Facebook opens a new post with the link and its preview in it - the human asked whether it would be a status, and it is. Messenger sends it to one person. WhatsApp carries the verse words as well as the link, because a WhatsApp message shows no preview text of its own the way a Facebook post does.";
   'Read and rejected: "passage" in the copy buttons\' words - "verses" says the same thing in plain words and is one word in every language below, where "passage" has no common translation in several.';
@@ -91,6 +96,15 @@ export function app_shared_bible_share_card(url, text, single) {
       ind: "Salin ayat",
       fra: "Copier le verset",
       jpn: "節をコピー",
+      translated_from: {
+        urd: "Copy verse",
+        tgl: "Copy verse",
+        spa: "Copy verse",
+        por: "Copy verse",
+        ind: "Copy verse",
+        fra: "Copy verse",
+        jpn: "Copy verse",
+      },
     };
     link_texts = {
       eng: "Copy verse with link",
@@ -101,7 +115,44 @@ export function app_shared_bible_share_card(url, text, single) {
       ind: "Salin ayat dengan tautan",
       fra: "Copier le verset avec le lien",
       jpn: "リンク付きで節をコピー",
+      translated_from: {
+        urd: "Copy verse with link",
+        tgl: "Copy verse with link",
+        spa: "Copy verse with link",
+        por: "Copy verse with link",
+        ind: "Copy verse with link",
+        fra: "Copy verse with link",
+        jpn: "Copy verse with link",
+      },
     };
+  }
+  let more_texts = {
+    eng: "More apps",
+    urd: "مزید ایپس",
+    tgl: "Iba pang app",
+    spa: "Más apps",
+    por: "Mais apps",
+    ind: "Aplikasi lain",
+    fra: "Autres applis",
+    jpn: "その他のアプリ",
+    translated_from: {
+      urd: "More apps",
+      tgl: "More apps",
+      spa: "More apps",
+      por: "More apps",
+      ind: "More apps",
+      fra: "More apps",
+      jpn: "More apps",
+    },
+  };
+  async function more() {
+    "the phone's own share sheet, for any app not on the card. The phone refuses it after the first in a page until a refresh (InvalidStateError on the human's phone, 2026-11-29), and nothing a page does closes it, so a refusal is said with an X rather than left looking dead - every other button still works.";
+    let done = await window_share(url);
+    let refused = equal(done, "refused");
+    if (refused) {
+      let x = emoji_x_red();
+      app_shared_toast(x);
+    }
   }
   async function copy_alone() {
     await clipboard_copy(text);
@@ -113,11 +164,16 @@ export function app_shared_bible_share_card(url, text, single) {
     let check2 = emoji_check();
     app_shared_toast(check2);
   }
-  app_shared_button(choices, "Facebook", facebook);
-  app_shared_button(choices, "Messenger", messenger);
-  app_shared_button(choices, "WhatsApp", whatsapp);
+  ("2026-11-29, the order and the pictures the human asked for: the copies first, then the apps, then the phone's own sheet. Facebook, Messenger and WhatsApp have no picture of their own among the emoji, so each has the nearest one - a blue book, a speech bubble, a green circle.");
   let copy_label = app_shared_text_reader_language(copy_texts);
-  app_shared_button(choices, copy_label, copy_alone);
+  let copy_emoji = emoji_copy();
+  app_shared_button(choices, copy_emoji + " " + copy_label, copy_alone);
   let link_label = app_shared_text_reader_language(link_texts);
-  app_shared_button(choices, link_label, copy_with_link);
+  let link_emoji = emoji_link();
+  app_shared_button(choices, link_emoji + " " + link_label, copy_with_link);
+  app_shared_button(choices, "📘 Facebook", facebook);
+  app_shared_button(choices, "💬 Messenger", messenger);
+  app_shared_button(choices, "🟢 WhatsApp", whatsapp);
+  let more_label = app_shared_text_reader_language(more_texts);
+  app_shared_button(choices, "📱 " + more_label, more);
 }

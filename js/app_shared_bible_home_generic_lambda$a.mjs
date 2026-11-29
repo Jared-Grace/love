@@ -1,8 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { null_not_is } from "./null_not_is.mjs";
-import { list_copy } from "./list_copy.mjs";
-import { app_shared_bible_home_copy_button } from "./app_shared_bible_home_copy_button.mjs";
 import { app_shared_bible_home_share_button } from "./app_shared_bible_home_share_button.mjs";
 import { html_span } from "./html_span.mjs";
 import { app_shared_bible_biblehub_buttons } from "./app_shared_bible_biblehub_buttons.mjs";
@@ -28,11 +26,6 @@ export async function app_shared_bible_home_generic_lambda$a(
   let passage = property_get(shown, "passage");
   let verse_numbers_shown = property_get(shown, "verse_numbers_shown");
   let passage_is = null_not_is(passage);
-  ("Copy starts with every verse on the screen already picked when the screen shows a passage, so one press copies the whole passage. One verse on the screen starts with nothing picked, as it always did, and the press picks it.");
-  let verse_numbers_chosen = [];
-  if (passage_is) {
-    verse_numbers_chosen = list_copy(verse_numbers_shown);
-  }
   let p_verse = property_get(r, "p_verse");
   let top = property_get(r, "top");
   let verse_current = property_get(r, "verse_current");
@@ -43,16 +36,8 @@ export async function app_shared_bible_home_generic_lambda$a(
   let chapter_name = property_get(r, "chapter_name");
   let book_name = property_get(r, "book_name");
   let chapter_code = property_get(r, "chapter_code");
-  ("The row under the verse reads: copy, share, in pictures, the three ways out to biblehub, whole chapter - the order the human asked for. What is done with this verse comes first, then where else it can be seen, then leaving it for the chapter.");
-  app_shared_bible_home_copy_button({
-    bottom,
-    verse_number,
-    chapter_code,
-    languages_verses,
-    p_verse,
-    lines_copy_extra,
-    verse_numbers_chosen,
-  });
+  ("The row under the verse reads: share, in pictures, the three ways out to biblehub, whole chapter - the order the human asked for. What is done with this verse comes first, then where else it can be seen, then leaving it for the chapter.");
+  ("2026-11-29: the Copy button that stood first here is gone, at the human's choosing - Share's card now copies the verse, alone or with its link, so one button sends it anywhere and the row is shorter. Copying takes two taps instead of one; the human weighed that and chose one button.");
   app_shared_bible_home_share_button(
     hash,
     book_name,

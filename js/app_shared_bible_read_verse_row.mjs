@@ -34,7 +34,6 @@ export async function app_shared_bible_read_verse_row(
     show_language_names,
     verse_action,
     context,
-    t,
     languages_chosen,
     verse_rows,
   },
@@ -90,7 +89,6 @@ export async function app_shared_bible_read_verse_row(
     verse_chapter_code,
   );
   let update = property_get(r, "update");
-  let copy = property_get(r, "copy");
   let r2 = app_shared_bible_read_verse_actions({
     content,
     verse_chapter_name,
@@ -99,8 +97,6 @@ export async function app_shared_bible_read_verse_row(
     verse_action,
     context,
     verse_chapter_code,
-    t,
-    copy,
     verse_numbers_chosen,
     languages_chosen,
     languages_verses,
