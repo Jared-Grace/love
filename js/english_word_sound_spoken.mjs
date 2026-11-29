@@ -1,8 +1,9 @@
-import { less_than } from "./less_than.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
 import { equal } from "./equal.mjs";
+import { less_than } from "./less_than.mjs";
+import { list_get } from "./list_get.mjs";
 import { english_the_thee_before_is } from "./english_the_thee_before_is.mjs";
 import { null_is } from "./null_is.mjs";
 import { text_to } from "./text_to.mjs";
@@ -29,7 +30,7 @@ export function english_word_sound_spoken(
   if (equal(lower, "the")) {
     let next_index = index + 1;
     if (less_than(next_index, words.length)) {
-      let next_word = words[next_index];
+      let next_word = list_get(words, next_index);
       if (english_the_thee_before_is(next_word)) {
         let r2 = "the-2";
         return r2;
