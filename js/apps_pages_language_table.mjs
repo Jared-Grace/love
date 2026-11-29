@@ -1,47 +1,43 @@
-import { fn_name } from "./fn_name.mjs";
 export function apps_pages_language_table() {
-  ("Each app's language pages as plain data: the language code, the page title and the page description. Generated - do not edit; run ",
-    fn_name("app_learn_eng_pages_language_table_write"),
-    ".");
+  "Each app's language pages as plain data: the language code, the page title and the page description. Generated - do not edit; run app_learn_eng_pages_language_table_write.";
   let r = {
-    learn_eng: [
-      {
-        code: "urd",
-        title: "انگریزی سیکھیں",
-        description:
-          "بائبل کی ایک آیت پہلے اردو میں اور پھر انگریزی میں پڑھیں، انگریزی کے ہر لفظ کی وضاحت اردو میں۔",
-      },
-      {
-        code: "tgl",
-        title: "Matuto ng Ingles",
-        description:
-          "Basahin ang isang talata ng Bibliya sa Tagalog at pagkatapos sa Ingles na ipinaliliwanag sa Tagalog ang bawat salitang Ingles.",
-      },
-      {
-        code: "spa",
-        title: "Aprende inglés",
-        description:
-          "Lee un versículo de la Biblia en español y luego en inglés con cada palabra en inglés explicada en español.",
-      },
-      {
-        code: "por",
-        title: "Aprenda inglês",
-        description:
-          "Leia um versículo da Bíblia em português e depois em inglês, com cada palavra em inglês explicada em português.",
-      },
-      {
-        code: "ind",
-        title: "Belajar bahasa Inggris",
-        description:
-          "Baca satu ayat Alkitab dalam bahasa Indonesia, lalu dalam bahasa Inggris, dengan setiap kata bahasa Inggris dijelaskan dalam bahasa Indonesia.",
-      },
-      {
-        code: "fra",
-        title: "Apprendre l'anglais",
-        description:
-          "Lisez un verset de la Bible en français, puis en anglais, avec chaque mot anglais expliqué en français.",
-      },
-    ],
-  };
+ "learn_eng": [
+  {
+   "code": "urd",
+   "title": "انگریزی سیکھیں",
+   "description": "بائبل کی ایک آیت پہلے اردو میں اور پھر انگریزی میں پڑھیں، انگریزی کے ہر لفظ کی وضاحت اردو میں۔"
+  },
+  {
+   "code": "tgl",
+   "title": "Matuto ng Ingles",
+   "description": "Basahin ang isang talata ng Bibliya sa Tagalog at pagkatapos sa Ingles na ipinaliliwanag sa Tagalog ang bawat salitang Ingles."
+  },
+  {
+   "code": "spa",
+   "title": "Aprende inglés",
+   "description": "Lee un versículo de la Biblia en español y luego en inglés con cada palabra en inglés explicada en español."
+  },
+  {
+   "code": "por",
+   "title": "Aprenda inglês",
+   "description": "Leia um versículo da Bíblia em português e depois em inglês, com cada palavra em inglês explicada em português."
+  },
+  {
+   "code": "ind",
+   "title": "Belajar bahasa Inggris",
+   "description": "Baca satu ayat Alkitab dalam bahasa Indonesia, lalu dalam bahasa Inggris, dengan setiap kata bahasa Inggris dijelaskan dalam bahasa Indonesia."
+  },
+  {
+   "code": "fra",
+   "title": "Apprendre l'anglais",
+   "description": "Lisez un verset de la Bible en français, puis en anglais, avec chaque mot anglais expliqué en français."
+  },
+  {
+   "code": "jpn",
+   "title": "英語を学ぶ",
+   "description": "聖書の一節をまず日本語で、次に英語で読みます。英語の単語はひとつずつ日本語で説明されています。"
+  }
+ ]
+};
   return r;
 }
