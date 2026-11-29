@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's picture: an open book with a red record dot, the same drawing as the
+     Play Store icon (512 px). Drawn on a 512 grid and shrunk to 80% so it stays inside the
+     part every launcher's mask keeps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        <group
+            android:translateX="256"
+            android:translateY="300">
+            <path
+                android:fillColor="#F6EFE0"
+                android:pathData="M0,-40 C-50,-80 -120,-86 -176,-70 L-176,96 C-120,80 -50,86 0,124 Z" />
+            <path
+                android:fillColor="#FFFAF0"
+                android:pathData="M0,-40 C50,-80 120,-86 176,-70 L176,96 C120,80 50,86 0,124 Z" />
+            <path
+                android:strokeColor="#C9BFA8"
+                android:strokeWidth="5"
+                android:pathData="M0,-40 L0,124" />
+            <path
+                android:strokeColor="#B9AE96"
+                android:strokeWidth="7"
+                android:strokeLineCap="round"
+                android:pathData="M-146,-38 C-110,-48 -70,-46 -32,-26 M-146,-6 C-110,-16 -70,-14 -32,6 M-146,26 C-110,16 -70,18 -32,38 M-146,58 C-110,48 -70,50 -32,70 M146,-38 C110,-48 70,-46 32,-26 M146,-6 C110,-16 70,-14 32,6 M146,26 C110,16 70,18 32,38 M146,58 C110,48 70,50 32,70" />
+        </group>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M256,88 a62,62 0 1,0 0.01,0 Z" />
+        <path
+            android:fillColor="#E0262F"
+            android:pathData="M256,102 a48,48 0 1,0 0.01,0 Z" />
+    </group>
+</vector>
