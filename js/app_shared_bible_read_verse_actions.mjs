@@ -25,15 +25,15 @@ export function app_shared_bible_read_verse_actions({
   ("The row reads: share, the three ways out to biblehub, then the switch to this verse alone - the order the human asked for. What is done with the picked verses comes first, as on the single-verse screen; the ways out after.");
   ("2026-11-29: the Copy button that stood first here is gone, at the human's choosing - Share's card now copies the picked verses, alone or with their link.");
   async function share() {
-    await app_shared_bible_share(
-      verse_book_name,
-      verse_chapter_name,
+    await app_shared_bible_share({
+      book_name: verse_book_name,
+      chapter_name: verse_chapter_name,
       verse_numbers_chosen,
       languages_chosen,
       languages_verses,
-      verse_chapter_code,
-      [],
-    );
+      chapter_code: verse_chapter_code,
+      lines_extra: [],
+    });
   }
   let text = html_button_share_text();
   app_shared_button(actions, text, share);

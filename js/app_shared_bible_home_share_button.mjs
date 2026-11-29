@@ -19,15 +19,15 @@ export function app_shared_bible_home_share_button(
   ("the languages have to be read again rather than taken from the languages_chosen already standing here: that one holds whole language objects and the share link wants the codes that go in the hash, which is what the chapter reader's variable of the same name holds. two shapes, one word - so the shape is named here instead.");
   let language_codes = app_shared_bible_hash_to_languages_chosen(hash);
   async function share() {
-    await app_shared_bible_share(
+    await app_shared_bible_share({
       book_name,
       chapter_name,
-      verse_numbers,
-      language_codes,
+      verse_numbers_chosen: verse_numbers,
+      languages_chosen: language_codes,
       languages_verses,
       chapter_code,
-      lines_copy_extra,
-    );
+      lines_extra: lines_copy_extra,
+    });
   }
   let share_text = html_button_share_text();
   app_shared_button(bottom, share_text, share);

@@ -14,7 +14,7 @@ import { app_shared_bible_reference_hash_key } from "./app_shared_bible_referenc
 import { app_shared_bible_language_hash_key } from "./app_shared_bible_language_hash_key.mjs";
 import { app_shared_bible_copy_text } from "./app_shared_bible_copy_text.mjs";
 import { app_shared_bible_share_card } from "./app_shared_bible_share_card.mjs";
-export async function app_shared_bible_share(
+export async function app_shared_bible_share({
   book_name,
   chapter_name,
   verse_numbers_chosen,
@@ -22,8 +22,8 @@ export async function app_shared_bible_share(
   languages_verses,
   chapter_code,
   lines_extra,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   ("the verses on screen are handed in as well as the link's parts, because when the phone refuses its own share sheet the card offers the verses themselves to copy or send");
   let sorted = list_copy(verse_numbers_chosen);
   list_sort_number_mapper(sorted, integer_to_try);
