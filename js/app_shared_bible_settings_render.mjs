@@ -11,6 +11,8 @@ import { app_shared_device_report_send } from "./app_shared_device_report_send.m
 import { emoji_check } from "./emoji_check.mjs";
 import { text_combine } from "./text_combine.mjs";
 import { html_text_set } from "./html_text_set.mjs";
+import { app_shared_data_delete_request_text } from "./app_shared_data_delete_request_text.mjs";
+import { app_shared_data_delete_request_send } from "./app_shared_data_delete_request_send.mjs";
 import { app_shared_bible_settings_sign_in_key } from "./app_shared_bible_settings_sign_in_key.mjs";
 import { property_get_or_null } from "./property_get_or_null.mjs";
 import { app_shared_bible_settings_sign_in } from "./app_shared_bible_settings_sign_in.mjs";
@@ -57,6 +59,20 @@ export async function app_shared_bible_settings_render({
     html_text_set(report_button, sent_text);
   }
   report_button = app_shared_button_wide(container, report_text, report_send);
+  ("A way to ask for what this phone has sent to be deleted sits under the device report, the other entry that is about what leaves the phone (human 2026-11-29: a button that only sends the request; the deletion is built once somebody uses it). Like the report, the tick on it afterwards is the whole of the answer.");
+  let delete_text = app_shared_data_delete_request_text();
+  let delete_button = null;
+  async function delete_request() {
+    await app_shared_data_delete_request_send();
+    let left = emoji_check();
+    let sent_text = text_combine(left, delete_text);
+    html_text_set(delete_button, sent_text);
+  }
+  delete_button = app_shared_button_wide(
+    container,
+    delete_text,
+    delete_request,
+  );
   ("Sign in only in an app that wrote how to (human 2026-11-27: show Send and Back up only when signed in) - every other reader has nobody to sign in.");
   let sign_in_key = app_shared_bible_settings_sign_in_key();
   let sign_in = property_get_or_null(context, sign_in_key);
