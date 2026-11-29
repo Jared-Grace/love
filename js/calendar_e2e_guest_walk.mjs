@@ -161,16 +161,17 @@ export async function calendar_e2e_guest_walk(url) {
         await step_run(flow, "code screen", lambda_screen);
         async function lambda_key() {
           "The page keeps the guest's key in the browser, filed as JSON {value} under the app's name and the word guest_key.";
-          function key_read() {
-            let combined = text_combine_multiple([
-              fn_name("app_calendar"),
-              " guest_key",
-            ]);
-            let kept = localStorage.getItem(combined);
+          "The name it is filed under is worked out here and handed in, because the reader runs inside the browser, where none of this file's imports exist.";
+          let combined = text_combine_multiple([
+            fn_name("app_calendar"),
+            " guest_key",
+          ]);
+          function key_read(name) {
+            let kept = localStorage.getItem(name);
             let r4 = kept ? JSON.parse(kept).value : null;
             return r4;
           }
-          key = await page.evaluate(key_read);
+          key = await page.evaluate(key_read, combined);
           if (equal(key, null)) {
             failures.push(flow.via + ": no guest key kept in the browser");
           }
