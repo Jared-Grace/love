@@ -1,8 +1,10 @@
 import { fn_name } from "./fn_name.mjs";
+import { ebible_folder_japanese } from "./ebible_folder_japanese.mjs";
 export function ebible_languages_more_rows() {
   ("Every language eBible gives away on terms this repo may ship that the hand-written list does not already carry, one translation each, three words to a language: what it is called, the folder its chapters sit in, and its short code. Read back into whole records by ",
     fn_name("ebible_languages_from_rows"),
     " - an edit made here is thrown away the next time it is generated.");
+  let r = ebible_folder_japanese();
   let v = [
     ["'Olelo Hawai'i (Hawaiian)", "haw1868", "haw"],
     ["Abureni", "mgj", "mgj"],
@@ -315,7 +317,7 @@ export function ebible_languages_more_rows() {
     ["മലയാളം (Malayalam)", "mal", "mal"],
     ["ရခိုင် (Rakhine)", "rki", "rki"],
     ["한국인 (Korean)", "kor", "kor"],
-    ["日本語 (Japanese)", "jpn1965", "jpn"],
+    ["日本語 (Japanese)", r, "jpn"],
   ];
   return v;
 }
