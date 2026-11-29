@@ -53,8 +53,10 @@ export async function app_shared_bible_share(
     languages,
   ]);
   let done = await window_share(url);
-  if (equal(done, "copied")) {
-    ("a copy has nothing of its own to show, so it is said - otherwise the press looks as if it did nothing");
-    app_shared_toast("Link copied");
+  let b = equal(done, "shared");
+  let shown = not(b) && not(equal(done, "cancelled"));
+  if (shown) {
+    ("a copy has nothing of its own to show, so it is said - otherwise the press looks as if it did nothing; the device's reason, when there was one, rides along");
+    app_shared_toast("Link " + done);
   }
 }
