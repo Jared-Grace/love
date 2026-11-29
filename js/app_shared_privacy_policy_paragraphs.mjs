@@ -20,7 +20,7 @@ export function app_shared_privacy_policy_paragraphs() {
       "Bible text and the other things an app needs are downloaded from Google storage as you read. Those files are the same for everybody, and they are only ever read.",
     ],
     [
-      "Three things can leave your device. Each is filed under a random number your browser made up the first time it needed one. That number is not a name and is not connected to one.",
+      "Four things can leave your device. Each is filed under a random number your browser made up the first time it needed one. That number is not a name and is not connected to one.",
     ],
     [
       "Visits. At most once a day for each app you open, your browser sends the date and the app's name. Nothing else about you or your device is sent.",
@@ -30,6 +30,9 @@ export function app_shared_privacy_policy_paragraphs() {
     ],
     [
       "Messages, only when you send one. If you write a message on a contact screen and press send, three things are stored: the message you wrote, the address of the page you wrote it on, and the time.",
+    ],
+    [
+      "Device information, only when you press Upload device info in a Bible app's settings. It sends the size of your screen and window, the browser's name, the letter size you chose, the address of the page, the time, and the names of what this website has stored on your device with how long each is - never what is stored.",
     ],
     [
       "None of these can be read back. The place they are kept is closed to reading over the web, so no visitor to this website can read them, including their own. Only the person who runs this website can read them, with the website's own administrative credentials.",
@@ -50,12 +53,12 @@ export function app_shared_privacy_policy_paragraphs() {
       ".",
     ],
     [
-      "To have a message you sent deleted, or to ask anything about this, send a message from the ",
+      "To have everything your device has sent deleted, press Request data deletion in a Bible app's settings. To ask anything about this, send a message from the ",
       {
         text: "message page",
         url: cloudflare_site_url() + "/message",
       },
-      ". Send it from the same device you wrote the first one on, because the random number is the only thing tying the two together and it belongs to that browser.",
+      ". Do either from the same device that sent the data, because the random number is the only thing tying them together and it belongs to that browser.",
     ],
     [
       "This page changes when what this website does changes. The date below says when it last did.",
