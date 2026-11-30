@@ -41,6 +41,11 @@ export function apps_pages_language_table() {
    "code": "vie",
    "title": "Học tiếng Anh",
    "description": "Đọc một câu Kinh Thánh bằng tiếng Việt trước, rồi bằng tiếng Anh. Mỗi từ tiếng Anh được giải thích bằng tiếng Việt."
+  },
+  {
+   "code": "swh",
+   "title": "Jifunze Kiingereza",
+   "description": "Soma mstari wa Biblia kwanza kwa Kiswahili, kisha kwa Kiingereza. Kila neno la Kiingereza limeelezwa kwa Kiswahili."
   }
  ]
 };
