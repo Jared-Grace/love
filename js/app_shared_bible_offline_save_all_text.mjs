@@ -38,6 +38,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " ",
       after: "件すべてを保存",
     },
+    vie: {
+      before: " Lưu cả ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -64,6 +68,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       jpn: {
+        before: " Save all ",
+        after: " of them",
+      },
+      vie: {
         before: " Save all ",
         after: " of them",
       },
