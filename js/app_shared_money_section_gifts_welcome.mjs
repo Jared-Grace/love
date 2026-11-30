@@ -68,6 +68,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Toa kama ulivyokusudia moyoni mwako, si kwa huzuni wala si kwa kulazimishwa (2 Wakorintho 9:7).",
       ],
     },
+    ukr: {
+      title: "Дари вітаються, але ніхто ніколи не тисне, щоб ви давали",
+      lines: [
+        "Давайте так, як вирішили у своєму серці, не з жалем і не тому, що вас примушують (2 Коринтян 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -118,6 +124,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       swh: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      ukr: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
