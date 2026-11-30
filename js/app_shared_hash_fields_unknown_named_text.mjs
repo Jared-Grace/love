@@ -42,6 +42,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Đường dẫn này yêu cầu một ",
       after: " mà chúng tôi không có",
     },
+    swh: {
+      before: "Kiungo hiki kinaomba ",
+      after: " ambayo hatuna",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -72,6 +76,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       vie: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      swh: {
         before: "This link asks for a ",
         after: " we do not have",
       },
