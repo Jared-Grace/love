@@ -39,6 +39,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "",
       after: "のどの章を選びますか？",
     },
+    vie: {
+      before: "Bạn muốn chọn chương nào trong sách ",
+      after: "?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -65,6 +69,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       jpn: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      vie: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
