@@ -40,6 +40,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "Giải phóng dung lượng mà ",
       after: " đang dùng",
     },
+    swh: {
+      before: "Futa nafasi ambayo ",
+      after: " inatumia",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -70,6 +74,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       vie: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      swh: {
         before: "Free the space ",
         after: " uses",
       },
