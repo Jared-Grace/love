@@ -68,6 +68,14 @@ export function app_shared_money_section_free() {
         "献げるお金がなくても、すべてを使うことができます。",
       ],
     },
+    vie: {
+      title: "Mọi thứ đều miễn phí, và sẽ luôn miễn phí",
+      lines: [
+        "Không có gì phải trả tiền.",
+        "Bạn sẽ không bao giờ bị buộc phải trả tiền để dùng bất cứ thứ gì.",
+        "Nếu bạn không có tiền để dâng, bạn vẫn được dùng mọi thứ.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -118,6 +126,14 @@ export function app_shared_money_section_free() {
         ],
       },
       jpn: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      vie: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
