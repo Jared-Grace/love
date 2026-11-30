@@ -1,12 +1,12 @@
+import { arguments_assert } from "./arguments_assert.mjs";
+import { calendar_db_named } from "./calendar_db_named.mjs";
 import { greater_than } from "./greater_than.mjs";
+import { not } from "./not.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { less_than } from "./less_than.mjs";
-import { equal } from "./equal.mjs";
-import { not } from "./not.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { calendar_db_named } from "./calendar_db_named.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
+import { equal } from "./equal.mjs";
 import { calendar_db_upcoming } from "./calendar_db_upcoming.mjs";
 import { calendar_db_host_alarms } from "./calendar_db_host_alarms.mjs";
 export async function calendar_saved_rows_check(database_name) {
@@ -27,6 +27,7 @@ export async function calendar_saved_rows_check(database_name) {
     .prepare(
       "SELECT id, host_uid, guest_uid, host_timezone, day, weekday, start_minute, weekly, cancelled_at FROM meetings",
     )
+    .bind()
     .all();
   let rows = read.results;
   let people = new Set();
@@ -70,7 +71,7 @@ export async function calendar_saved_rows_check(database_name) {
     let where = "person " + people_index;
     try {
       let listed = await calendar_db_upcoming(db, uid, now_iso);
-      for (let meeting of listed.meetings) {
+      for (let meeting of listed) {
         meetings_listed += 1;
         let b2 = moment_ahead(meeting.next_utc);
         if (not(b2)) {
@@ -102,11 +103,11 @@ export async function calendar_saved_rows_check(database_name) {
       }
     } catch (e) {
       problems.push(
-        where + ": meetings list threw " + String(e.message).slice(0, 120),
+        where + ": meetings list threw " + String(e.message).slice(-300),
       );
     }
   }
-  let hosts = await db.prepare("SELECT slug FROM hosts").all();
+  let hosts = await db.prepare("SELECT slug FROM hosts").bind().all();
   let host_index = 0;
   let rings = 0;
   for (let host of hosts.results) {
@@ -130,9 +131,7 @@ export async function calendar_saved_rows_check(database_name) {
         problems.push(where + ": alarms are not soonest first");
       }
     } catch (e) {
-      problems.push(
-        where + ": alarms threw " + String(e.message).slice(0, 120),
-      );
+      problems.push(where + ": alarms threw " + String(e.message).slice(-300));
     }
   }
   let r3 = {
