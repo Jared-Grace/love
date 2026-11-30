@@ -12,6 +12,7 @@ export function app_shared_languages_prompt_text() {
     jpn: "聖書の節をどの言語に翻訳しますか？（複数可）",
     vie: "Bạn muốn các câu Kinh Thánh được dịch sang một hay nhiều ngôn ngữ nào?",
     swh: "Ungependa mistari ya Biblia itafsiriwe katika lugha ipi au lugha zipi?",
+    ukr: "Якою мовою або якими мовами ви хочете бачити переклад біблійних віршів?",
     translated_from: {
       urd: "What language or languages you want the Bible verses to be translated into?",
       tgl: "What language or languages you want the Bible verses to be translated into?",
@@ -22,6 +23,7 @@ export function app_shared_languages_prompt_text() {
       jpn: "What language or languages you want the Bible verses to be translated into?",
       vie: "What language or languages you want the Bible verses to be translated into?",
       swh: "What language or languages you want the Bible verses to be translated into?",
+      ukr: "What language or languages you want the Bible verses to be translated into?",
     },
   };
   let text = app_shared_text_reader_language(texts);
