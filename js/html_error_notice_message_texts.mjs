@@ -13,7 +13,9 @@ export function html_error_notice_message_texts() {
     ind: "Maaf — halaman ini belum selesai dimuat.",
     fra: "Désolé — le chargement n'a pas abouti.",
     jpn: "申し訳ありません — 読み込みが完了しませんでした。",
+    vie: "Xin lỗi — trang này chưa tải xong.",
     translated_from: {
+      vie: "Sorry — this didn't finish loading.",
       ind: "Sorry — this didn't finish loading.",
       fra: "Sorry — this didn't finish loading.",
       jpn: "Sorry — this didn't finish loading.",
