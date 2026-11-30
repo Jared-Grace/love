@@ -39,6 +39,8 @@ export async function app_shared_bible_chapter_done_is(
     chapter_code,
     names,
   );
-  let all = equal(list_size(finished), list_size(passages));
+  let left = list_size(finished);
+  let right = list_size(passages);
+  let all = equal(left, right);
   return all;
 }
