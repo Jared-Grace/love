@@ -15,7 +15,18 @@ export function app_learn_js_lesson_quiz_multiple_choice_quiz_question_text(
   );
   let quiz_answer = property_get(r2, "quiz_answer");
   let quiz_answer_text = property_get(r2, "quiz_answer_text");
-  let r = app_learn_js_lesson_quiz_multiple_choice_tailored(r2, quiz_answer);
+  app_learn_js_lesson_quiz_multiple_choice_tailored(r2, quiz_answer);
+  let r2_r = property_get(r2, "r3");
+  let r = {
+    question_property: property_get(r2, "question_property"),
+    quiz_question_text: property_get(r2, "quiz_question_text"),
+    answer_count_max: property_get(r2, "answer_count_max"),
+    next_get: property_get(r2, "next_get"),
+    distractor_count: property_get(r2, "distractor_count"),
+    seen: property_get(r2, "seen"),
+    distractors: property_get(r2, "distractors"),
+    answer_property: property_get(r2_r, "answer_property"),
+  };
   let answer_property = property_get(r, "answer_property");
   let distractors = property_get(r, "distractors");
   let seen = property_get(r, "seen");

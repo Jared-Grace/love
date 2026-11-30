@@ -1,3 +1,4 @@
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_copy } from "./list_copy.mjs";
@@ -10,17 +11,15 @@ export function app_learn_js_lesson_quiz_multiple_choice_tailored(
   quiz_answer,
 ) {
   arguments_assert(arguments, 2);
-  let question_property = property_get(r, "question_property");
+  ("2026-11-30: adds the tailored decoys and hands nothing back. It used to return a record copied field by field from r, which ",
+    fn_name("functions_repack_only_gate_run"),
+    " refuses; the one caller now reads those fields off r itself.");
   let quiz_question = property_get(r, "quiz_question");
-  let quiz_question_text = property_get(r, "quiz_question_text");
-  let answer_count_max = property_get(r, "answer_count_max");
-  let next_get = property_get(r, "next_get");
   let distractor_count = property_get(r, "distractor_count");
   let seen = property_get(r, "seen");
   let distractors = property_get(r, "distractors");
   let has_decoys = property_get(r, "has_decoys");
   let r3 = property_get(r, "r3");
-  let answer_property = property_get(r3, "answer_property");
   let decoy_fn = property_get(r3, "decoy_fn");
   if (has_decoys) {
     ("seed the TAILORED wrong answers first (the tempting mistakes for this question, e.g. the rounded-UP value), so they are guaranteed to appear; the loop below then fills any remaining slots with random distractors from other questions. Opt-in via info.decoys - lessons without it behave exactly as before");
@@ -39,15 +38,4 @@ export function app_learn_js_lesson_quiz_multiple_choice_tailored(
     }
     each(tailored, add_decoy);
   }
-  let r4 = {
-    question_property,
-    quiz_question_text,
-    answer_count_max,
-    next_get,
-    distractor_count,
-    seen,
-    distractors,
-    answer_property,
-  };
-  return r4;
 }

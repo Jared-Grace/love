@@ -8,16 +8,19 @@ import { html_div } from "./html_div.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_calendar_guest } from "./app_calendar_guest.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
-import { function_one_at_a_time } from "./function_one_at_a_time.mjs";
+import { not } from "./not.mjs";
+import { calendar_api_call } from "./calendar_api_call.mjs";
+import { app_shared_toast } from "./app_shared_toast.mjs";
+import { html_hash_set_object } from "./html_hash_set_object.mjs";
 import { each } from "./each.mjs";
+import { app_shared_confirm_over_red } from "./app_shared_confirm_over_red.mjs";
+import { app_shared_button_red } from "./app_shared_button_red.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { app_calendar_host } from "./app_calendar_host.mjs";
 import { firebase_auth_ensure } from "./firebase_auth_ensure.mjs";
-import { calendar_api_call } from "./calendar_api_call.mjs";
-import { not } from "./not.mjs";
 import { equal } from "./equal.mjs";
+import { function_one_at_a_time } from "./function_one_at_a_time.mjs";
 import { firebase_sign_out } from "./firebase_sign_out.mjs";
-import { app_shared_toast } from "./app_shared_toast.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_footer } from "./app_shared_footer.mjs";
@@ -39,6 +42,8 @@ export async function app_calendar(context) {
   let meetings_area = html_div(root);
   let guest_area = html_div(root);
   ('Sharing is one of the booking card\'s main choices, not a card of its own under it (human, 2026-11-25: "Share this website with someone else ... would be the main choices"), so the page has no share area.');
+  ('A guest can delete everything the calendar keeps about them, from the device that holds their key (human, 2026-11-30, chose a delete button before the privacy page promises one, "but safe"). It sits in its own area under the booking screen, so redrawing the booking screen after a booking never takes it away.');
+  let forget_area = html_div(root);
   let host_area = html_div(root);
   function lambda2(k) {
     guest_key = k;
@@ -60,7 +65,46 @@ export async function app_calendar(context) {
         false,
       );
     }
+    forget_draw();
   };
+  function forget_draw() {
+    html_clear(forget_area);
+    if (not(guest_key)) {
+      return;
+    }
+    async function forget_run() {
+      let deleted = await calendar_api_call("POST", "delete_me", {}, guest_key);
+      if (not(deleted.body.ok)) {
+        app_shared_toast("Could not delete. Try again.");
+        return;
+      }
+      ("The key goes from this browser and from the address, or a reload of a #key= link would bring back a key the server no longer knows.");
+      guest_key = null;
+      storage_local_set(app_calendar, "guest_key", null);
+      if (hash.key) {
+        html_hash_set_object(
+          slug
+            ? {
+                host: slug,
+              }
+            : {},
+        );
+      }
+      each([booked_area, meetings_area, forget_area], html_clear);
+      await guest_show();
+      app_shared_toast("Your details are deleted.");
+    }
+    ("Asks first, in a box over the page, as cancelling a meeting does: nothing can bring the details back.");
+    function forget_ask() {
+      app_shared_confirm_over_red(
+        "Delete your name, your number or profile link, and every meeting you booked? This cannot be undone.",
+        "Yes, delete your details",
+        "Keep your details",
+        forget_run,
+      );
+    }
+    app_shared_button_red(forget_area, "Delete your details", forget_ask);
+  }
   await guest_show();
   async function changed() {
     'A change to the meetings - a cancel - takes the "Booked" box off the top too, since it may name the meeting just cancelled (human, 2026-11-24: "if book meeting and cancel then \\"Booked\\" at the top should go away?").';
@@ -79,7 +123,10 @@ export async function app_calendar(context) {
   ('ONE SIGN-IN OR SIGN-OUT AT A TIME (human, 2026-11-28: "just saw two host sign out (or maybe sign in) - not sure how"): each clears the host area, waits, then draws; a second tap during the wait drew a second copy, so it is ignored until the first is done.');
   async function lambda3() {
     "Signing in as host clears the booking screen and the guest's meetings above (human: the button \"doesn't remove top\"), so the host page stands alone.";
-    each([host_area, guest_area, meetings_area, booked_area], html_clear);
+    each(
+      [host_area, guest_area, meetings_area, booked_area, forget_area],
+      html_clear,
+    );
     ('2026-11-15: a line says it is loading while the host\'s settings and the sign-in are fetched; the page sat blank white meanwhile (human: "host sign in just blank white for a while - maybe should show loading?"). The host screen clears it once its settings arrive.');
     html_div_text(host_area, "Loading...");
     if (host_key) {

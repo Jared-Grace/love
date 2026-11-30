@@ -8,6 +8,7 @@ import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
 import { calendar_e2e_page_unavailable_shows } from "./calendar_e2e_page_unavailable_shows.mjs";
+import { calendar_e2e_page_forget } from "./calendar_e2e_page_forget.mjs";
 export async function calendar_e2e_weekly_walk() {
   arguments_assert(arguments, 0);
   ('Walks a weekly booking over a week someone else holds, on the test server (human, 2026-11-29: "if they choose weekly but some date(s) are unavailable, then those should be listed clearly as unavailable when they see their upcoming meetings ... and later weekly requests should be synced by alarms app?"). A second guest books one time a week out; the first guest then books that time every week from the week before. The first guest\'s weekly meeting must list the taken week as unavailable, for the guest and for the host, and the alarms list must hold every confirmed meeting. When the second guest cancels, the week is no longer listed and the alarms list loses it. Throwaway hosts are removed before and after, whatever happened. Answers {ok, steps, failed}.');
@@ -261,6 +262,26 @@ export async function calendar_e2e_weekly_walk() {
     );
     let eq3 = equal(alarms_closed.body.meetings.length, 4);
     check("alarms_skip_closed_week", eq3, alarms_closed);
+    let forgot = await calendar_e2e_page_forget(key_a);
+    check("page_deletes_guest", forgot.ok, forgot);
+    let after_forget = await calendar_e2e_test_ask(
+      "GET",
+      "upcoming",
+      {},
+      key_a,
+    );
+    let n = not(equal(after_forget.status, 200) && after_forget.body.ok);
+    check("deleted_key_answers_nothing", n, after_forget);
+    let alarms_forgot = await calendar_e2e_test_ask(
+      "GET",
+      "alarms",
+      {
+        host: slug,
+      },
+      null,
+    );
+    let eq4 = equal(alarms_forgot.body.meetings.length, 0);
+    check("alarms_drop_deleted_guest", eq4, alarms_forgot);
   } catch (e) {
     if (equal(failed, null)) {
       failed = {
