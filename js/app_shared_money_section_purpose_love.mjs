@@ -66,6 +66,13 @@ export function app_shared_money_section_purpose_love() {
         "Lời Đức Chúa Trời đã được ban cho chúng tôi cách nhưng không. Vì vậy chúng tôi cũng ban cho bạn cách nhưng không (Ma-thi-ơ 10:8).",
       ],
     },
+    swh: {
+      title: "Kusudi letu ni upendo, si faida",
+      lines: [
+        "Kusudi letu ni kushiriki neno la Mungu.",
+        "Neno la Mungu tumepewa bure. Kwa hiyo tunawapa ninyi bure (Mathayo 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -117,6 +124,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       vie: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      swh: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
