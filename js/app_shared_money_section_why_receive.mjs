@@ -67,6 +67,14 @@ export function app_shared_money_section_why_receive() {
         "強いられたものではなく、自由に献げられた献金が、神に仕える人々を支えることができます。",
       ],
     },
+    vie: {
+      title: "Vậy tại sao lại nhận gì cả?",
+      lines: [
+        "Đừng khớp miệng con bò đang đạp lúa (Phục Truyền 25:4, và Phao-lô nói lại điều này về người làm công trong 1 Ti-mô-thê 5:18).",
+        "Con bò được cho ăn để nó tiếp tục làm việc cho người khác.",
+        "Những món quà được dâng cách tự nguyện, không bao giờ bị đòi hỏi, có thể nuôi những người hầu việc Đức Chúa Trời.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -117,6 +125,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       jpn: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      vie: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
