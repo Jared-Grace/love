@@ -11,6 +11,7 @@ export function app_shared_bible_licences_unreachable_text() {
     ind: "Daftar pemberi tidak dapat diambil sekarang. Daftar ini membutuhkan internet, dan akan muncul di sini saat internet kembali",
     fra: "Les remerciements n'ont pas pu être chargés pour le moment. Ils ont besoin d'internet, et ils apparaîtront ici quand il sera revenu",
     jpn: "今はクレジットを取得できませんでした。インターネットが必要です。接続が戻ればここに表示されます",
+    vie: "Hiện chưa tải được phần ghi công. Cần có internet, và khi có mạng trở lại thì phần này sẽ hiện ra",
     translated_from: {
       urd: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tgl: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
@@ -19,6 +20,7 @@ export function app_shared_bible_licences_unreachable_text() {
       ind: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       fra: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       jpn: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
+      vie: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
     },
   };
   let text = app_shared_text_reader_language(texts);
