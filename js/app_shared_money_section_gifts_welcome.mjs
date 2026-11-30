@@ -62,6 +62,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Hãy dâng theo điều bạn đã quyết định trong lòng, không miễn cưỡng và không vì bị ép buộc (2 Cô-rinh-tô 9:7).",
       ],
     },
+    swh: {
+      title: "Zawadi zinakaribishwa, na hakuna shinikizo kamwe la kutoa",
+      lines: [
+        "Toa kama ulivyokusudia moyoni mwako, si kwa huzuni wala si kwa kulazimishwa (2 Wakorintho 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -106,6 +112,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       vie: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      swh: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
