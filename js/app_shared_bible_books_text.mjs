@@ -12,6 +12,7 @@ export function app_shared_bible_books_text() {
     fra: "Livres",
     jpn: "書",
     vie: "Các sách",
+    swh: "Vitabu",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -21,6 +22,7 @@ export function app_shared_bible_books_text() {
       fra: "Books",
       jpn: "Books",
       vie: "Books",
+      swh: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
