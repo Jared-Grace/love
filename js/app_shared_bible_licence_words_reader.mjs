@@ -24,6 +24,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       ind: "Ketentuan tidak dapat dibaca",
       fra: "Conditions non lues",
       jpn: "条件を読み込めませんでした",
+      vie: "Chưa đọc được điều khoản",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -32,6 +33,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         ind: "Terms not read",
         fra: "Terms not read",
         jpn: "Terms not read",
+        vie: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
