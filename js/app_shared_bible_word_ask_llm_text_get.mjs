@@ -15,6 +15,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
     ind: "🤖 Tanya {name}",
     fra: "🤖 Demander à {name}",
     jpn: "🤖 {name}に聞く",
+    vie: "🤖 Hỏi {name}",
     translated_from: {
       urd: "🤖 Ask {name}",
       tgl: "🤖 Ask {name}",
@@ -23,6 +24,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
       ind: "🤖 Ask {name}",
       fra: "🤖 Ask {name}",
       jpn: "🤖 Ask {name}",
+      vie: "🤖 Ask {name}",
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
