@@ -211,6 +211,45 @@ export async function calendar_e2e_weekly_walk() {
       " sends four), and the second guest's one week. Five after it.");
     let eq2 = equal(alarms_after.body.meetings.length, 5);
     check("alarms_drop_cancelled", eq2, alarms_after);
+    ('Then the host closes the first week of the weekly series, the whole day (human, 2026-11-30, chose "show host closed days as unavailable"). The weekly meeting must list that week as not available, name the week after it as next, and the alarms must leave it out: four rings - the first guest\'s one week before, and three of the four weekly weeks.');
+    let series_first_ms = Date.parse(first.start_utc) + multiply(14, 86400000);
+    let closed_utc = new Date(series_first_ms).toISOString();
+    let closed_day = closed_utc.slice(0, 10);
+    let closing = await calendar_e2e_test_ask(
+      "POST",
+      "dated_save",
+      {
+        day: closed_day,
+        start_minute: 0,
+        end_minute: 1440,
+        open: false,
+      },
+      host_key,
+    );
+    check(
+      "host_closes_a_week",
+      equal(closing.status, 200) && closing.body.ok,
+      closing,
+    );
+    let closed_list = await calendar_e2e_test_ask("GET", "upcoming", {}, key_a);
+    let closed_weekly = weekly_of(closed_list);
+    let next_after = Date.parse(closed_utc) + multiply(7, 86400000);
+    check(
+      "guest_sees_closed_week",
+      lists_only(closed_weekly, closed_utc) &&
+        equal(Date.parse(closed_weekly.next_utc), next_after),
+      closed_list,
+    );
+    let alarms_closed = await calendar_e2e_test_ask(
+      "GET",
+      "alarms",
+      {
+        host: slug,
+      },
+      null,
+    );
+    let eq3 = equal(alarms_closed.body.meetings.length, 4);
+    check("alarms_skip_closed_week", eq3, alarms_closed);
   } catch (e) {
     if (equal(failed, null)) {
       failed = {

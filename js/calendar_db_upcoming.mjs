@@ -1,10 +1,13 @@
-import { fn_name } from "./fn_name.mjs";
+import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
-import { calendar_weekly_unavailable_utc } from "./calendar_weekly_unavailable_utc.mjs";
 import { list_map } from "./list_map.mjs";
+import { calendar_weekly_unavailable_utc } from "./calendar_weekly_unavailable_utc.mjs";
+import { calendar_weekly_closed_utc } from "./calendar_weekly_closed_utc.mjs";
+import { calendar_meeting_next_utcs } from "./calendar_meeting_next_utcs.mjs";
 import { calendar_send_url } from "./calendar_send_url.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -54,6 +57,34 @@ WHERE meetings.cancelled_at IS NULL AND (meetings.host_uid = ?1 OR meetings.gues
         taken_days,
         now_iso,
       );
+      ("★ WEEKS THE HOST HAS CLOSED ARE UNAVAILABLE TOO (human, 2026-11-30, chose \"show host closed days as unavailable\"): every closed stretch on the meeting's weekday that touches its minutes, from the series' first day on (",
+        fn_name("calendar_weekly_closed_utc"),
+        "). The next time shown then skips a closed week, so the page never names as next a week it also lists as not available.");
+      let busy_read = await db
+        .prepare(
+          "SELECT day, start_minute, end_minute FROM openings_dated WHERE host_uid = ?1 AND open = 0 AND day >= ?2",
+        )
+        .bind(meeting.host_uid, meeting.day)
+        .all();
+      let closed_utc = calendar_weekly_closed_utc(
+        meeting,
+        meeting.meeting_minutes,
+        busy_read.results,
+        now_iso,
+      );
+      let starts = calendar_meeting_next_utcs(
+        meeting,
+        now_iso,
+        closed_utc.length + 1,
+      );
+      function open_start(s) {
+        let b2 = closed_utc.includes(s);
+        let r_open = not(b2);
+        return r_open;
+      }
+      next_utc = starts.find(open_start) ?? null;
+      let v = unavailable_utc.concat(closed_utc);
+      unavailable_utc = [...new Set(v)].sort();
     }
     if (not_equal(next_utc, null)) {
       upcoming.push({

@@ -1,5 +1,8 @@
+import { fn_name } from "./fn_name.mjs";
+import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
+import { calendar_weekly_closed_utc } from "./calendar_weekly_closed_utc.mjs";
 import { calendar_meeting_next_utcs } from "./calendar_meeting_next_utcs.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -27,9 +30,34 @@ WHERE meetings.host_uid = ?1 AND meetings.cancelled_at IS NULL AND meetings.conf
     .bind(host.uid)
     .all();
   ('★ A WEEKLY MEETING SENDS ITS NEXT FOUR WEEKS, each its own entry (human, 2026-11-30, chose to send the alarms "more than one week ahead"): the phone keeps the last answer it read, so a phone that cannot reach the server for up to four weeks still rings every week. The phone sets one alarm per entry and already did, so no phone app needs changing. Weeks someone else holds are not among them - those are before the weekly series starts, and the one-time meetings of the same booking ring for them on their own.');
+  ('A week the host has closed does not ring (human, 2026-11-30, chose "show host closed days as unavailable"): the same closed weeks the meetings list names as not available (',
+    fn_name("calendar_weekly_closed_utc"),
+    ") are left out of the four, so a closed week leaves a gap rather than reaching a fifth week.");
+  let busy_read = await db
+    .prepare(
+      "SELECT day, start_minute, end_minute FROM openings_dated WHERE host_uid = ?1 AND open = 0",
+    )
+    .bind(host.uid)
+    .all();
   let meetings = [];
   for (let meeting of read.results) {
-    for (let start_utc of calendar_meeting_next_utcs(meeting, now_iso, 4)) {
+    let closed_utc = equal(meeting.weekly, 1)
+      ? calendar_weekly_closed_utc(
+          meeting,
+          meeting.meeting_minutes,
+          busy_read.results,
+          now_iso,
+        )
+      : [];
+    function open_start(s) {
+      let b2 = closed_utc.includes(s);
+      let r_open = not(b2);
+      return r_open;
+    }
+    let starts = calendar_meeting_next_utcs(meeting, now_iso, 4).filter(
+      open_start,
+    );
+    for (let start_utc of starts) {
       meetings.push({
         start_utc,
         duration_minutes: meeting.meeting_minutes,

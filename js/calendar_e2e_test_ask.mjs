@@ -1,10 +1,10 @@
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { assert } from "./assert.mjs";
 import { equal } from "./equal.mjs";
 import { json_from } from "./json_from.mjs";
 import { http_generic } from "./http_generic.mjs";
 import { buffer_text_to } from "./buffer_text_to.mjs";
+import { less_than } from "./less_than.mjs";
 export async function calendar_e2e_test_ask(method, route, body, key) {
   arguments_assert(arguments, 4);
   ("Asks the calendar test server one question the way a page does and answers {status, body}. The site is fixed to the test server's workers.dev address and the route must be one the server answers, so nothing passed in can steer it anywhere else (human, 2026-11-29: \"calendar needs to have a lot of testing to make sure it works so that any future deploys won't break existing users\"). The repo's request answers bytes for a 2xx and throws for anything else, the throw carrying {statusCode, said} as JSON; both are turned back into {status, body}, because a refusal (401, 403, 409) is an answer a test checks, not a failure of the request.");
@@ -20,6 +20,7 @@ export async function calendar_e2e_test_ask(method, route, body, key) {
     "settings",
     "upcoming",
     "host_rules_save",
+    "dated_save",
   ];
   let b = routes.includes(route);
   assert(b);
