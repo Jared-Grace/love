@@ -12,6 +12,7 @@ export function app_g_ask_what_to_say_text() {
     fra: "Que voulez-vous dire ?",
     jpn: "何と言いたいですか？",
     vie: "Bạn muốn nói gì?",
+    swh: "Ungependa kusema nini?",
     translated_from: {
       urd: "What would you like to say?",
       tgl: "What would you like to say?",
@@ -21,6 +22,7 @@ export function app_g_ask_what_to_say_text() {
       fra: "What would you like to say?",
       jpn: "What would you like to say?",
       vie: "What would you like to say?",
+      swh: "What would you like to say?",
     },
   };
   let text = app_shared_text_reader_language(texts);
