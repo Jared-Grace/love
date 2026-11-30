@@ -55,6 +55,13 @@ export function app_shared_money_section_gifts_welcome() {
         "いやいやながらでも、強いられてでもなく、自分の心で決めたとおりに献げてください（コリント人への手紙第二 9:7）。",
       ],
     },
+    vie: {
+      title:
+        "Chúng tôi vui lòng nhận quà tặng, và không bao giờ ép buộc ai phải dâng",
+      lines: [
+        "Hãy dâng theo điều bạn đã quyết định trong lòng, không miễn cưỡng và không vì bị ép buộc (2 Cô-rinh-tô 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -93,6 +100,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       jpn: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      vie: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
