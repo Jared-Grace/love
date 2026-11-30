@@ -12,6 +12,7 @@ export function app_shared_bible_offline_starting_text() {
     jpn: "ダウンロードを開始しています",
     vie: "Đang bắt đầu tải xuống",
     swh: "Tunaanza kupakua",
+    ukr: "Починаємо завантаження",
     translated_from: {
       urd: "Starting the download",
       tgl: "Starting the download",
@@ -22,6 +23,7 @@ export function app_shared_bible_offline_starting_text() {
       jpn: "Starting the download",
       vie: "Starting the download",
       swh: "Starting the download",
+      ukr: "Starting the download",
     },
   };
   let text = app_shared_text_reader_language(texts);
