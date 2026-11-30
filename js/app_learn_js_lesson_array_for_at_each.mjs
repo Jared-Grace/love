@@ -1,20 +1,22 @@
-import { floor } from "./floor.mjs";
-import { less_than } from "./less_than.mjs";
-import { equal } from "./equal.mjs";
-import { multiply } from "./multiply.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { less_than } from "./less_than.mjs";
+import { equal } from "./equal.mjs";
+import { multiply } from "./multiply.mjs";
+import { list_get } from "./list_get.mjs";
+import { floor } from "./floor.mjs";
+import { not } from "./not.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { list_set } from "./list_set.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_at } from "./app_learn_js_lesson_array_for_at.mjs";
 import { app_learn_js_lesson_array_for_push_if_e } from "./app_learn_js_lesson_array_for_push_if_e.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs } from "./app_learn_js_lesson_code_logged_wrong_programs.mjs";
 export function app_learn_js_lesson_array_for_at_each() {
@@ -74,7 +76,8 @@ export function app_learn_js_lesson_array_for_at_each() {
     function lambda2() {
       let left = Math.random();
       let p3 = multiply(left, others.length);
-      let r2 = others[floor(p3)];
+      let index = floor(p3);
+      let r2 = list_get(others, index);
       return r2;
     }
     let list = new Array(count).fill(0);
@@ -93,7 +96,7 @@ export function app_learn_js_lesson_array_for_at_each() {
       }
     }
     for (let p2 of places2) {
-      items5[p2] = "joy";
+      list_set(items5, p2, "joy");
     }
     return items5;
   }

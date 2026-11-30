@@ -1,21 +1,22 @@
-import { floor } from "./floor.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
 import { multiply } from "./multiply.mjs";
+import { list_get } from "./list_get.mjs";
+import { floor } from "./floor.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { not } from "./not.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { list_map } from "./list_map.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_pair } from "./app_learn_js_lesson_array_for_pair.mjs";
 import { app_learn_js_lesson_array_for_count } from "./app_learn_js_lesson_array_for_count.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs } from "./app_learn_js_lesson_code_logged_wrong_programs.mjs";
 export function app_learn_js_lesson_array_for_count_right() {
@@ -69,7 +70,8 @@ export function app_learn_js_lesson_array_for_count_right() {
   function letter() {
     let left = Math.random();
     let p = multiply(left, letters.length);
-    let l = letters[floor(p)];
+    let index = floor(p);
+    let l = list_get(letters, index);
     return l;
   }
   function other_letter(l2) {
