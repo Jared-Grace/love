@@ -13,6 +13,7 @@ export function app_shared_bible_verse_next_text_get() {
     jpn: "次の節",
     vie: "Câu tiếp theo",
     swh: "Mstari unaofuata",
+    ukr: "Наступний вірш",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -23,6 +24,7 @@ export function app_shared_bible_verse_next_text_get() {
       jpn: "Next verse",
       vie: "Next verse",
       swh: "Next verse",
+      ukr: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
