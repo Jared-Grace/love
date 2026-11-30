@@ -59,6 +59,13 @@ export function app_shared_money_section_purpose_love() {
         "神のことばは私たちに無償で与えられました。ですから私たちも無償であなたに与えます（マタイの福音書 10:8）。",
       ],
     },
+    vie: {
+      title: "Mục đích của chúng tôi là tình yêu, không phải lợi nhuận",
+      lines: [
+        "Mục đích của chúng tôi là chia sẻ lời Đức Chúa Trời.",
+        "Lời Đức Chúa Trời đã được ban cho chúng tôi cách nhưng không. Vì vậy chúng tôi cũng ban cho bạn cách nhưng không (Ma-thi-ơ 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -103,6 +110,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       jpn: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      vie: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
