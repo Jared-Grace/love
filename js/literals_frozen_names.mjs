@@ -102,6 +102,7 @@ export function literals_frozen_names() {
     fn_name("app_bible_record_takes_indexeddb_name"),
     fn_name("app_bible_record_takes_indexeddb_store"),
     fn_name("gloss_upload_namespace_en_learn_bible_japanese"),
+    fn_name("gloss_upload_namespace_en_learn_bible_vietnamese"),
   ];
   return names;
 }
