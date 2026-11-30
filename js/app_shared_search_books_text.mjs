@@ -12,6 +12,7 @@ export function app_shared_search_books_text() {
     fra: "Rechercher un livre",
     jpn: "書を検索",
     vie: "Tìm sách",
+    swh: "Tafuta vitabu",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -21,6 +22,7 @@ export function app_shared_search_books_text() {
       fra: "Search books",
       jpn: "Search books",
       vie: "Search books",
+      swh: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
