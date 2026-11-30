@@ -13,6 +13,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     jpn: "このリンクが求めるものはありません",
     vie: "Đường dẫn này yêu cầu những thứ mà chúng tôi không có",
     swh: "Kiungo hiki kinaomba vitu ambavyo hatuna",
+    ukr: "Це посилання просить те, чого в нас немає",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -23,6 +24,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       jpn: "This link asks for things we do not have",
       vie: "This link asks for things we do not have",
       swh: "This link asks for things we do not have",
+      ukr: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
