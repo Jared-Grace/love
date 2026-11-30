@@ -47,6 +47,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "Ungependa kuchagua sura ipi ya kitabu cha ",
       after: "?",
     },
+    ukr: {
+      before: "Який розділ книги ",
+      after: " ви хочете вибрати?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -81,6 +85,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       swh: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      ukr: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
