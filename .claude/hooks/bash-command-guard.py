@@ -1810,6 +1810,25 @@ def is_safe_gzip_stdout(words):
     return stdout and files > 0
 
 
+def is_safe_zcat(words):
+    """True iff `words` is `zcat` with only the flags `is_safe_gzip_stdout`
+    accepts. zcat is `gzip -cd`, so it always writes to standard output and
+    never creates or replaces a file; it is judged as exactly that."""
+    return words[:1] == ["zcat"] and is_safe_gzip_stdout(["gzip", "-cd"] + words[1:])
+
+
+BC_SAFE_FLAGS = {"-l", "-q", "-lq", "-ql", "--mathlib", "--quiet"}
+
+
+def is_safe_bc_stdin(words):
+    """True iff `words` is `bc` reading its sums from standard input (the
+    `paste -sd+ | bc` total). GNU bc has no shell escape and no file write -
+    unlike dc, whose `!` runs a command, so only the word `bc` matches. No file
+    argument is accepted: the sums arrive through the pipe, and anything else
+    is weighed rather than assumed."""
+    return words[:1] == ["bc"] and all(w in BC_SAFE_FLAGS for w in words[1:])
+
+
 def is_safe_lslocks(words):
     """True iff `words` is `lslocks` with only display flags, or `-p PID`.
     It prints the table of file locks the kernel keeps (what `cat
@@ -3230,6 +3249,8 @@ def check_simple_commands(tokens, safe_verbs, safe_exact_commands):
             and not is_safe_loginctl_list(words)
             and not is_safe_systemctl_list(words)
             and not is_safe_gzip_stdout(words)
+            and not is_safe_zcat(words)
+            and not is_safe_bc_stdin(words)
             and not is_safe_colon_noop(words)
             and not is_safe_fuser_list(words)
             # `unwrapped`, like the sandboxed-node templates and unlike the
