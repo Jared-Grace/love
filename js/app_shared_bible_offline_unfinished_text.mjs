@@ -43,6 +43,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
       before: "ダウンロードが完了しませんでした。接続を確認して、",
       after: "をもう一度試しますか？",
     },
+    vie: {
+      before:
+        "Lần tải đó chưa xong. Bạn có muốn kiểm tra kết nối rồi thử tải lại ",
+      after: " không?",
+    },
     translated_from: {
       urd: {
         before:
@@ -75,6 +80,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       jpn: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      vie: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
