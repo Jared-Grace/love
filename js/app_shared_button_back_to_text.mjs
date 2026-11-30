@@ -48,6 +48,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Rudi kwenye ",
       after: "",
     },
+    ukr: {
+      before: " Назад: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -82,6 +86,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       swh: {
+        before: " Back to ",
+        after: "",
+      },
+      ukr: {
         before: " Back to ",
         after: "",
       },
