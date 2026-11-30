@@ -29,7 +29,7 @@ import sys
 
 sys.path.insert(0, os.getcwd())
 from bible_pronunciations import lexicon_text_now, said_text_now
-from text_to_speech import g2p_with, guessed_is
+from text_to_speech import GUESS_RATING_MAX, g2p_with, token_rating
 
 WORD_LIST = "/usr/share/dict/american-english"
 
@@ -64,6 +64,20 @@ def phonemes_of(arpabet):
     return out
 
 
+def sounded_out(g2p, word):
+    """Whether the reader made this word up from its spelling, by a rating it gave.
+
+    ★ A WORD WITH NO RATING AT ALL IS NOT A GUESS HERE, THOUGH guessed_is
+    COUNTS IT AS ONE.  The reader leaves the rating off a word it put together
+    from parts - "water's" is "water" plus its ending, said with the soft
+    American t the voice's own dictionary gives.  CMUdict writes every t hard,
+    so taking those 268 Bible possessives from it would have made them worse.
+    """
+    _, tokens = g2p(word)
+    ratings = [token_rating(tk) for tk in tokens if any(c.isalpha() for c in tk.text)]
+    return any(r is not None and r <= GUESS_RATING_MAX for r in ratings)
+
+
 def readings(path):
     """Each word CMUdict reads exactly one way, with that reading."""
     seen = {}
@@ -89,7 +103,7 @@ def main():
             continue
         if not word.replace("'", "").isalpha():
             continue
-        if not guessed_is(g2p, word):
+        if not sounded_out(g2p, word):
             continue
         out[word] = phonemes_of(phones)
     print(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True))
