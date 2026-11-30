@@ -41,6 +41,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Lưu ",
       after: "",
     },
+    swh: {
+      before: " Hifadhi ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -71,6 +75,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       vie: {
+        before: " Save ",
+        after: "",
+      },
+      swh: {
         before: " Save ",
         after: "",
       },
