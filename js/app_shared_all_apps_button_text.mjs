@@ -11,6 +11,7 @@ export function app_shared_all_apps_button_text() {
     fra: " Toutes les applications",
     jpn: " すべてのアプリ",
     vie: " Tất cả ứng dụng",
+    swh: " Programu zote",
     translated_from: {
       urd: " All apps",
       tgl: " All apps",
@@ -20,6 +21,7 @@ export function app_shared_all_apps_button_text() {
       fra: " All apps",
       jpn: " All apps",
       vie: " All apps",
+      swh: " All apps",
     },
   };
   let label = app_shared_text_reader_language(texts);
