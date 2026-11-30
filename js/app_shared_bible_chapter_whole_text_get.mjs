@@ -13,6 +13,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     ind: "Seluruh pasal",
     fra: "Chapitre entier",
     jpn: "章全体",
+    vie: "Cả chương",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -21,6 +22,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       ind: "Whole chapter",
       fra: "Whole chapter",
       jpn: "Whole chapter",
+      vie: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
