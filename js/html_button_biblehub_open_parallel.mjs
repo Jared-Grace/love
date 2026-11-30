@@ -18,6 +18,7 @@ export function html_button_biblehub_open_parallel(
     fra: "Parallèle",
     jpn: "対照",
     vie: "Song song",
+    swh: "Sambamba",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -27,6 +28,7 @@ export function html_button_biblehub_open_parallel(
       fra: "Parallel",
       jpn: "Parallel",
       vie: "Parallel",
+      swh: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
