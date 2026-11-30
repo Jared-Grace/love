@@ -7,6 +7,7 @@ import { fn_name } from "./fn_name.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
+import { calendar_e2e_page_unavailable_shows } from "./calendar_e2e_page_unavailable_shows.mjs";
 export async function calendar_e2e_weekly_walk() {
   arguments_assert(arguments, 0);
   ('Walks a weekly booking over a week someone else holds, on the test server (human, 2026-11-29: "if they choose weekly but some date(s) are unavailable, then those should be listed clearly as unavailable when they see their upcoming meetings ... and later weekly requests should be synced by alarms app?"). A second guest books one time a week out; the first guest then books that time every week from the week before. The first guest\'s weekly meeting must list the taken week as unavailable, for the guest and for the host, and the alarms list must hold every confirmed meeting. When the second guest cancels, the week is no longer listed and the alarms list loses it. Throwaway hosts are removed before and after, whatever happened. Answers {ok, steps, failed}.');
@@ -164,6 +165,10 @@ export async function calendar_e2e_weekly_walk() {
         lists_only(weekly_of(host_list), second.start_utc),
       host_list,
     );
+    let page_seen = await calendar_e2e_page_unavailable_shows(key_a, host_key, [
+      second.start_utc,
+    ]);
+    check("page_shows_week_unavailable", page_seen.ok, page_seen);
     let alarms = await calendar_e2e_test_ask(
       "GET",
       "alarms",
@@ -240,6 +245,12 @@ export async function calendar_e2e_weekly_walk() {
         equal(Date.parse(closed_weekly.next_utc), next_after),
       closed_list,
     );
+    let page_closed = await calendar_e2e_page_unavailable_shows(
+      key_a,
+      host_key,
+      [closed_utc],
+    );
+    check("page_shows_closed_week", page_closed.ok, page_closed);
     let alarms_closed = await calendar_e2e_test_ask(
       "GET",
       "alarms",
