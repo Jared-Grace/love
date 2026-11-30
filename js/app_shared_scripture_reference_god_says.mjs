@@ -41,6 +41,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Đức Chúa Trời phán trong ",
       after: "",
     },
+    swh: {
+      before: "Mungu anasema katika ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -71,6 +75,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       vie: {
+        before: "God says in ",
+        after: "",
+      },
+      swh: {
         before: "God says in ",
         after: "",
       },
