@@ -15,6 +15,7 @@ export function app_shared_device_report_text() {
     jpn: " 端末情報を送信",
     vie: " Gửi thông tin thiết bị",
     swh: " Tuma taarifa za kifaa",
+    ukr: " Надіслати дані про пристрій",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -25,6 +26,7 @@ export function app_shared_device_report_text() {
       jpn: " Upload device info",
       vie: " Upload device info",
       swh: " Upload device info",
+      ukr: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
