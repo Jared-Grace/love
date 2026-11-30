@@ -63,6 +63,12 @@ export function app_shared_money_section_used_for() {
         "Zawadi zinawaendea watu wanaofanya kazi hii - mishahara yao, na kuzitunza familia zao. Maandiko yanasema mtu lazima aitunze familia yake (1 Timotheo 5:8).",
       ],
     },
+    ukr: {
+      title: "На що йде дар?",
+      lines: [
+        "Дари йдуть людям, які виконують роботу, — на їхню платню і на утримання їхніх сімей. Писання каже, що людина має дбати про свою сім'ю (1 Тимофія 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -113,6 +119,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       swh: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      ukr: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
