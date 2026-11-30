@@ -123,6 +123,7 @@ export function app_shared_bible_book_section_name_reading(name) {
       jpn: "未分類",
       vie: "Chưa phân loại",
       swh: "Bila kundi",
+      ukr: "Без категорії",
       translated_from: {
         urd: "Uncategorized",
         tgl: "Uncategorized",
@@ -133,6 +134,7 @@ export function app_shared_bible_book_section_name_reading(name) {
         jpn: "Uncategorized",
         vie: "Uncategorized",
         swh: "Uncategorized",
+        ukr: "Uncategorized",
       },
     };
     let r11 = app_shared_text_reader_language(texts);
