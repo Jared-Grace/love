@@ -12,6 +12,7 @@ export function app_shared_loading_wait_texts() {
     ind: "Tunggu sebentar",
     fra: "Un instant, s'il vous plaît",
     jpn: "少々お待ちください",
+    vie: "Xin chờ một chút",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -20,6 +21,7 @@ export function app_shared_loading_wait_texts() {
       ind: "One moment, please",
       fra: "One moment, please",
       jpn: "One moment, please",
+      vie: "One moment, please",
     },
   };
   return texts;
