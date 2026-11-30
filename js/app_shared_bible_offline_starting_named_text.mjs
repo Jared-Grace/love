@@ -45,6 +45,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "Tunaanza kupakua ",
       after: "",
     },
+    ukr: {
+      before: "Починаємо завантажувати ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -79,6 +83,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       swh: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      ukr: {
         before: "Starting the download of ",
         after: "",
       },
