@@ -1,17 +1,21 @@
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { not } from "./not.mjs";
+import { calendar_e2e_walk_page_secret } from "./calendar_e2e_walk_page_secret.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
 import { playwright_test_blank_device } from "./playwright_test_blank_device.mjs";
-export async function calendar_e2e_guest_walk_secret(url) {
+export async function calendar_e2e_guest_walk_secret(url, walk_secret) {
   "$plain url";
-  "Walks the calendar booking page at url (a host's link, #host=<name>) as new guests do, in a fresh browser each time: on WhatsApp on a desktop, on Messenger as an iPhone and on WhatsApp as an Android phone. Each presses its app's Confirm button, gets a code, checks the screen asks to confirm first and shows no times, then reloads, presses Confirm again and finds the same code waiting; then checks that Host sign in clears the booking screen. Answers {ok, failures, flows}.";
-  'REWRITTEN FOR THE SCREENS AS THEY ARE (2026-11-28): the guest no longer types a name, number or profile link - the host reads those off the code\'s message - and the private link moved off the code screen into the host\'s reply. The walk had kept looking for the old form, so every release stopped at it (human, 2026-11-28: "live").';
-  "Meant for before a release (human: \"this site will need E2E testing to confirm everything still works when releasing new versions\"). It needs a page whose spam check passes in a headless browser - the dev build and the test Worker do; a real Turnstile key will not.";
-  "★ IT STOPS AT THE CODE. Since 2026-11-20 a guest proves who they are before any time shows, and only the host can confirm a code - so the times, Book and the limit per guest are not walked here; the server's own handling of them is what a proven guest reaches.";
-  "Each walk deletes the guest it made, through the key the page keeps in the browser, so the host's page is left with no E2E Test waiting for a code. A walk stopped before that leaves one, named E2E Test so the host can tell, listed for 7 days.";
+  ("walk_secret is null for a page whose spam check passes in a headless browser anyway (the dev build on the test Worker), or the calendar walk secret for the LIVE page: each page then sends it to the calendar server and gets a spam check that passes at once - see ",
+    fn_name("calendar_e2e_walk_page_secret"),
+    ".");
+  ("Walks the calendar booking page at url (a host's link, #host=<name>) as new guests do, in a fresh browser each time: on WhatsApp on a desktop, on Messenger as an iPhone and on WhatsApp as an Android phone. Each presses its app's Confirm button, gets a code, checks the screen asks to confirm first and shows no times, then reloads, presses Confirm again and finds the same code waiting; then checks that Host sign in clears the booking screen. Answers {ok, failures, flows}.");
+  ("REWRITTEN FOR THE SCREENS AS THEY ARE (2026-11-28): the guest no longer types a name, number or profile link - the host reads those off the code's message - and the private link moved off the code screen into the host's reply. The walk had kept looking for the old form, so every release stopped at it (human, 2026-11-28: \"live\").");
+  ('Meant for before a release (human: "this site will need E2E testing to confirm everything still works when releasing new versions"). It needs a page whose spam check passes in a headless browser - the dev build and the test Worker do; a real Turnstile key will not.');
+  ("★ IT STOPS AT THE CODE. Since 2026-11-20 a guest proves who they are before any time shows, and only the host can confirm a code - so the times, Book and the limit per guest are not walked here; the server's own handling of them is what a proven guest reaches.");
+  ("Each walk deletes the guest it made, through the key the page keeps in the browser, so the host's page is left with no E2E Test waiting for a code. A walk stopped before that leaves one, named E2E Test so the host can tell, listed for 7 days.");
   let failures = [];
   let flows = [];
   let api_base = url.includes("christarose.org/")
@@ -107,6 +111,7 @@ export async function calendar_e2e_guest_walk_secret(url) {
     let key = null;
     async function on_page(page) {
       try {
+        await calendar_e2e_walk_page_secret(page, walk_secret);
         await page.goto(url);
         async function lambda_open() {
           await confirm_press(page, via);
@@ -224,6 +229,7 @@ export async function calendar_e2e_guest_walk_secret(url) {
     };
     flows.push(flow);
     try {
+      await calendar_e2e_walk_page_secret(page, walk_secret);
       await page.goto(url);
       await page.getByText("Confirm your WhatsApp phone number").waitFor({
         timeout: 30000,

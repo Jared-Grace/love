@@ -1,12 +1,13 @@
-import { divide_floor } from "./divide_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { json_to } from "./json_to.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_facebook_login } from "./calendar_facebook_login.mjs";
 import { not } from "./not.mjs";
+import { calendar_walk_secret_matches } from "./calendar_walk_secret_matches.mjs";
 import { firebase_id_token_keys } from "./firebase_id_token_keys.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
+import { divide_floor } from "./divide_floor.mjs";
 import { firebase_project_name_jg } from "./firebase_project_name_jg.mjs";
 import { firebase_id_token_verify } from "./firebase_id_token_verify.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -55,6 +56,12 @@ export async function calendar_worker_fetch(request, env) {
       return r8;
     },
     turnstile_ok: async function lambda3(token) {
+      'A browser walk over the live page sends the calendar walk secret as X-Calendar-Walk and passes the spam check without one (human, 2026-11-30: "a file that has a secret guid ... and the server reads from the file so the guid is only known to that file"). Only the spam check: the code, the rate limit and every rule still apply. A Worker with no CALENDAR_WALK_SECRET lets nobody past this way.';
+      let walk_given = request.headers.get("X-Calendar-Walk") ?? "";
+      let walk_kept = env.CALENDAR_WALK_SECRET ?? "";
+      if (calendar_walk_secret_matches(walk_given, walk_kept)) {
+        return true;
+      }
       let form = new URLSearchParams({
         secret: env.TURNSTILE_SECRET,
         response: token,
