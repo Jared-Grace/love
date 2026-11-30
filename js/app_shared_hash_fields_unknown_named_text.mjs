@@ -46,6 +46,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Kiungo hiki kinaomba ",
       after: " ambayo hatuna",
     },
+    ukr: {
+      before: "Це посилання просить ",
+      after: ", якого в нас немає",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -80,6 +84,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       swh: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      ukr: {
         before: "This link asks for a ",
         after: " we do not have",
       },
