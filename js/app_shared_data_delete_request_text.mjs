@@ -14,6 +14,7 @@ export function app_shared_data_delete_request_text() {
     jpn: " データの削除を依頼",
     vie: " Yêu cầu xóa dữ liệu",
     swh: " Omba data yako ifutwe",
+    ukr: " Попросити видалити дані",
     translated_from: {
       urd: " Request data deletion",
       tgl: " Request data deletion",
@@ -24,6 +25,7 @@ export function app_shared_data_delete_request_text() {
       jpn: " Request data deletion",
       vie: " Request data deletion",
       swh: " Request data deletion",
+      ukr: " Request data deletion",
     },
   };
   let label = app_shared_text_reader_language(texts);
