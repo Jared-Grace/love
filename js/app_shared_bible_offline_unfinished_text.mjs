@@ -48,6 +48,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Lần tải đó chưa xong. Bạn có muốn kiểm tra kết nối rồi thử tải lại ",
       after: " không?",
     },
+    swh: {
+      before:
+        "Upakuaji huo haukumaliza. Ungependa kuangalia muunganisho wako na kujaribu ",
+      after: " tena?",
+    },
     translated_from: {
       urd: {
         before:
@@ -85,6 +90,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       vie: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      swh: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
