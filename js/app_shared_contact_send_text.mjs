@@ -13,6 +13,7 @@ export function app_shared_contact_send_text() {
     ind: " Kirim",
     fra: " Envoyer",
     jpn: " 送信",
+    vie: " Gửi",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -21,6 +22,7 @@ export function app_shared_contact_send_text() {
       ind: " Send",
       fra: " Send",
       jpn: " Send",
+      vie: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
