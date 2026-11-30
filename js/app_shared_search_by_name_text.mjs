@@ -13,6 +13,7 @@ export function app_shared_search_by_name_text() {
     jpn: "名前で検索",
     vie: "Tìm theo tên",
     swh: "Tafuta kwa jina",
+    ukr: "Шукати за назвою",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -23,6 +24,7 @@ export function app_shared_search_by_name_text() {
       jpn: "Search by name",
       vie: "Search by name",
       swh: "Search by name",
+      ukr: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
