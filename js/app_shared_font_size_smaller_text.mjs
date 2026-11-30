@@ -14,6 +14,7 @@ export function app_shared_font_size_smaller_text() {
     fra: " Texte plus petit",
     jpn: " 文字を小さく",
     vie: " Chữ nhỏ hơn",
+    swh: " Herufi ndogo zaidi",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -23,6 +24,7 @@ export function app_shared_font_size_smaller_text() {
       fra: " Font size smaller",
       jpn: " Font size smaller",
       vie: " Font size smaller",
+      swh: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
