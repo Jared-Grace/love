@@ -39,6 +39,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: "はこの端末に保存されています",
     },
+    vie: {
+      before: " ",
+      after: " đã được lưu trên thiết bị này",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -65,6 +69,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       jpn: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      vie: {
         before: " ",
         after: " is saved on this device",
       },
