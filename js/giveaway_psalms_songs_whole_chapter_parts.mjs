@@ -3,7 +3,7 @@ import { psalms_song_file_read_or_null } from "./psalms_song_file_read_or_null.m
 import { equal } from "./equal.mjs";
 import { list_map_filter_null_not_is } from "./list_map_filter_null_not_is.mjs";
 import { list_unique } from "./list_unique.mjs";
-import { psalms_chapters_verse_last } from "./psalms_chapters_verse_last.mjs";
+import { psalms_chapters_verse_last_cache } from "./psalms_chapters_verse_last_cache.mjs";
 import { giveaway_psalms_songs_rows_whole_chapter_parts } from "./giveaway_psalms_songs_rows_whole_chapter_parts.mjs";
 export async function giveaway_psalms_songs_whole_chapter_parts(rows) {
   arguments_assert(arguments, 1);
@@ -23,7 +23,7 @@ export async function giveaway_psalms_songs_whole_chapter_parts(rows) {
   }
   let chapters_all = list_map_filter_null_not_is(rows, chapter_or_null);
   let chapters = list_unique(chapters_all);
-  let verse_last_by_chapter = await psalms_chapters_verse_last(chapters);
+  let verse_last_by_chapter = await psalms_chapters_verse_last_cache(chapters);
   let found = giveaway_psalms_songs_rows_whole_chapter_parts(
     rows,
     verse_last_by_chapter,
