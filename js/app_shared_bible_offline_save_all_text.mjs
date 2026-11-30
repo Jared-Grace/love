@@ -42,6 +42,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Lưu cả ",
       after: "",
     },
+    swh: {
+      before: " Hifadhi zote ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -72,6 +76,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       vie: {
+        before: " Save all ",
+        after: " of them",
+      },
+      swh: {
         before: " Save all ",
         after: " of them",
       },
