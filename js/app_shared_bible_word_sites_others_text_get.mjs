@@ -12,6 +12,7 @@ export function app_shared_bible_word_sites_others_text_get() {
     jpn: "その他：",
     vie: "Khác:",
     swh: "Nyingine:",
+    ukr: "Інші:",
     translated_from: {
       urd: "Others:",
       tgl: "Others:",
@@ -22,6 +23,7 @@ export function app_shared_bible_word_sites_others_text_get() {
       jpn: "Others:",
       vie: "Others:",
       swh: "Others:",
+      ukr: "Others:",
     },
   };
   let v = app_shared_text_reader_language(texts);
