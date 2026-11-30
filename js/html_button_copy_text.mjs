@@ -11,6 +11,7 @@ export function html_button_copy_text() {
     fra: " Copier",
     jpn: " コピー",
     vie: " Sao chép",
+    swh: " Nakili",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -20,6 +21,7 @@ export function html_button_copy_text() {
       fra: " Copy",
       jpn: " Copy",
       vie: " Copy",
+      swh: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
