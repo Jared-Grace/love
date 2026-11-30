@@ -41,6 +41,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "Đang bắt đầu tải ",
       after: "",
     },
+    swh: {
+      before: "Tunaanza kupakua ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -71,6 +75,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       vie: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      swh: {
         before: "Starting the download of ",
         after: "",
       },
