@@ -13,6 +13,7 @@ export function g_prayer_prompt() {
     jpn: "神に何を祈りたいですか？",
     vie: "Bạn muốn cầu nguyện điều gì với Đức Chúa Trời?",
     swh: "Ungependa kumwomba Mungu nini?",
+    ukr: "Про що ви хочете помолитися Богу?",
     translated_from: {
       urd: "What would you like to pray to God?",
       tgl: "What would you like to pray to God?",
@@ -23,6 +24,7 @@ export function g_prayer_prompt() {
       jpn: "What would you like to pray to God?",
       vie: "What would you like to pray to God?",
       swh: "What would you like to pray to God?",
+      ukr: "What would you like to pray to God?",
     },
   };
   let v = app_shared_text_reader_language(texts);
