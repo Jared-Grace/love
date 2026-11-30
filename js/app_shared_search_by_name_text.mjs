@@ -11,6 +11,7 @@ export function app_shared_search_by_name_text() {
     ind: "Cari menurut nama",
     fra: "Rechercher par nom",
     jpn: "名前で検索",
+    vie: "Tìm theo tên",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -19,6 +20,7 @@ export function app_shared_search_by_name_text() {
       ind: "Search by name",
       fra: "Search by name",
       jpn: "Search by name",
+      vie: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
