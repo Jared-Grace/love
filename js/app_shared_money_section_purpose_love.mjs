@@ -73,6 +73,13 @@ export function app_shared_money_section_purpose_love() {
         "Neno la Mungu tumepewa bure. Kwa hiyo tunawapa ninyi bure (Mathayo 10:8).",
       ],
     },
+    ukr: {
+      title: "Наша мета — любов, а не прибуток",
+      lines: [
+        "Наша мета — ділитися Божим словом.",
+        "Боже слово дано нам даром. Тож ми даром даємо вам (Матвія 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -131,6 +138,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       swh: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      ukr: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
