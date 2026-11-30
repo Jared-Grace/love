@@ -67,7 +67,8 @@ export function app_learn_js_lesson_object_list_index() {
       let index = floor(p2);
       let left2 = Math.random();
       let p3 = multiply(left2, 2);
-      let property = list_get(properties, floor(p3));
+      let index2 = floor(p3);
+      let property = list_get(properties, index2);
       let v = program_with(drawn, index, property);
       codes.push(v);
     }
@@ -106,10 +107,13 @@ export function app_learn_js_lesson_object_list_index() {
     let p = properties.indexOf(read.property);
     let candidates = [];
     for (let person of drawn) {
-      candidates.push(list_get(person, p));
+      let item = list_get(person, p);
+      candidates.push(item);
     }
     let read_person = list_get(drawn, read.index);
-    candidates.push(list_get(read_person, subtract(1, p)));
+    let index3 = subtract(1, p);
+    let item2 = list_get(read_person, index3);
+    candidates.push(item2);
     let found = list_without(candidates, answer);
     let once = list_unique(found);
     return once;
