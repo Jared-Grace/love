@@ -13,6 +13,7 @@ import { app_shared_bible_open } from "./app_shared_bible_open.mjs";
 import { emoji_book_open } from "./emoji_book_open.mjs";
 import { app_shared_button_wide_text_combine } from "./app_shared_button_wide_text_combine.mjs";
 import { app_shared_bible_reference_entries } from "./app_shared_bible_reference_entries.mjs";
+import { property_set } from "./property_set.mjs";
 import { app_shared_bible_verse_block } from "./app_shared_bible_verse_block.mjs";
 import { app_shared_bible_books_audience } from "./app_shared_bible_books_audience.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -61,6 +62,11 @@ export function app_bible_search_results_verse_button(
       reference,
       languages_chosen,
     );
+    ("EACH ENTRY SAYS WHICH VERSE IT IS, so a word tapped in a search result asks Google and the AIs to explain it in its verse, quoting the verse and naming it, the same as a word tapped in the reader. Without it, the human found 2026-11-30, a tap here searched for the word alone with (Bible) after it, while the same word tapped in the reader got the whole verse and its reference.");
+    for (let entry of entries) {
+      property_set(entry, "chapter_code", chapter_code);
+      property_set(entry, "verse_number", verse_number);
+    }
     ("the reference heads the verse the way it does in the supper and verses apps, set back so the words of the verse are what the eye lands on. On the screen it is in the app's own language, which is english for now, because the screen is read by the person using the app.");
     app_shared_bible_verse_block(div_verse, reference, entries);
     ("What is copied is for an audience, so its reference names the book in the first bible chosen - the language the paste puts first. The same verse then pastes the same way from this app and from the bible reader.");
