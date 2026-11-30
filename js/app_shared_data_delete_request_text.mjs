@@ -12,6 +12,7 @@ export function app_shared_data_delete_request_text() {
     ind: " Minta penghapusan data",
     fra: " Demander la suppression des données",
     jpn: " データの削除を依頼",
+    vie: " Yêu cầu xóa dữ liệu",
     translated_from: {
       urd: " Request data deletion",
       tgl: " Request data deletion",
@@ -20,6 +21,7 @@ export function app_shared_data_delete_request_text() {
       ind: " Request data deletion",
       fra: " Request data deletion",
       jpn: " Request data deletion",
+      vie: " Request data deletion",
     },
   };
   let label = app_shared_text_reader_language(texts);
