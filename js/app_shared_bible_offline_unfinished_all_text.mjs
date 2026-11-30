@@ -38,6 +38,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "次のものが完了しませんでした：",
       after: "。接続を確認して、もう一度試しますか？",
     },
+    vie: {
+      before: "Những mục này chưa tải xong: ",
+      after: ". Bạn có muốn kiểm tra kết nối rồi thử lại không?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -64,6 +68,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       jpn: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      vie: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
