@@ -12,7 +12,9 @@ export function html_error_notice_button_texts() {
     ind: "Coba lagi",
     fra: "Réessayer",
     jpn: "もう一度試す",
+    vie: "Thử lại",
     translated_from: {
+      vie: "Try again",
       ind: "Try again",
       fra: "Try again",
       jpn: "Try again",
