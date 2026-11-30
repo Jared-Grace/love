@@ -1,11 +1,12 @@
-import { floor } from "./floor.mjs";
-import { equal } from "./equal.mjs";
-import { multiply } from "./multiply.mjs";
-import { subtract } from "./subtract.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { equal } from "./equal.mjs";
+import { not } from "./not.mjs";
+import { multiply } from "./multiply.mjs";
+import { floor } from "./floor.mjs";
 import { list_map } from "./list_map.mjs";
+import { subtract } from "./subtract.mjs";
+import { list_set } from "./list_set.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_found } from "./app_learn_js_lesson_array_for_found.mjs";
@@ -92,7 +93,8 @@ export function app_learn_js_lesson_array_for_all_same() {
       let right = subtract(count, 2);
       let p3 = multiply(left3, right);
       let at = 1 + floor(p3);
-      items5[at] = other_than(d3);
+      let value2 = other_than(d3);
+      list_set(items5, at, value2);
     }
     return items5;
   }
