@@ -10,6 +10,7 @@ export function app_shared_bible_offline_starting_text() {
     ind: "Memulai unduhan",
     fra: "Démarrage du téléchargement",
     jpn: "ダウンロードを開始しています",
+    vie: "Đang bắt đầu tải xuống",
     translated_from: {
       urd: "Starting the download",
       tgl: "Starting the download",
@@ -18,6 +19,7 @@ export function app_shared_bible_offline_starting_text() {
       ind: "Starting the download",
       fra: "Starting the download",
       jpn: "Starting the download",
+      vie: "Starting the download",
     },
   };
   let text = app_shared_text_reader_language(texts);
