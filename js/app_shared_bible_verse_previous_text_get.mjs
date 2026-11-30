@@ -12,6 +12,7 @@ export function app_shared_bible_verse_previous_text_get() {
     ind: "Ayat sebelumnya",
     fra: "Verset précédent",
     jpn: "前の節",
+    vie: "Câu trước",
     translated_from: {
       urd: "Previous verse",
       tgl: "Previous verse",
@@ -20,6 +21,7 @@ export function app_shared_bible_verse_previous_text_get() {
       ind: "Previous verse",
       fra: "Previous verse",
       jpn: "Previous verse",
+      vie: "Previous verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
