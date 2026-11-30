@@ -38,6 +38,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "このリンクが求める",
       after: "はありません",
     },
+    vie: {
+      before: "Đường dẫn này yêu cầu một ",
+      after: " mà chúng tôi không có",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -64,6 +68,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       jpn: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      vie: {
         before: "This link asks for a ",
         after: " we do not have",
       },
