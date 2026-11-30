@@ -13,7 +13,9 @@ export function html_error_notice_button_texts() {
     fra: "Réessayer",
     jpn: "もう一度試す",
     vie: "Thử lại",
+    swh: "Jaribu tena",
     translated_from: {
+      swh: "Try again",
       vie: "Try again",
       ind: "Try again",
       fra: "Try again",

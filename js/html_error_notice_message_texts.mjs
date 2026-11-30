@@ -14,7 +14,9 @@ export function html_error_notice_message_texts() {
     fra: "Désolé — le chargement n'a pas abouti.",
     jpn: "申し訳ありません — 読み込みが完了しませんでした。",
     vie: "Xin lỗi — trang này chưa tải xong.",
+    swh: "Samahani — ukurasa huu haujamaliza kupakia.",
     translated_from: {
+      swh: "Sorry — this didn't finish loading.",
       vie: "Sorry — this didn't finish loading.",
       ind: "Sorry — this didn't finish loading.",
       fra: "Sorry — this didn't finish loading.",

@@ -6,6 +6,7 @@ import { app_learn_eng_store_indonesian } from "./app_learn_eng_store_indonesian
 import { app_learn_eng_store_french } from "./app_learn_eng_store_french.mjs";
 import { app_learn_eng_store_japanese } from "./app_learn_eng_store_japanese.mjs";
 import { app_learn_eng_store_vietnamese } from "./app_learn_eng_store_vietnamese.mjs";
+import { app_learn_eng_store_swahili } from "./app_learn_eng_store_swahili.mjs";
 export function app_learn_eng_stores() {
   "Every store of English words explained in a reader's own language, each beside the language it explains in - how to fetch one of its chapters, and how to ask which chapters it has published.";
   "The app offers exactly these languages and nothing else, because a language here is only readable once somebody has explained the English in it word by word. So a new language is one more entry here, and the offering, the fetching and the chapter list all follow from it rather than each having to be told.";
@@ -18,6 +19,7 @@ export function app_learn_eng_stores() {
   let french = app_learn_eng_store_french();
   let japanese = app_learn_eng_store_japanese();
   let vietnamese = app_learn_eng_store_vietnamese();
+  let swahili = app_learn_eng_store_swahili();
   let r = [
     urdu,
     tagalog,
@@ -27,6 +29,7 @@ export function app_learn_eng_stores() {
     french,
     japanese,
     vietnamese,
+    swahili,
   ];
   return r;
 }
