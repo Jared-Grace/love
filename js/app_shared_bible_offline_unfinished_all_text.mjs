@@ -42,6 +42,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "Những mục này chưa tải xong: ",
       after: ". Bạn có muốn kiểm tra kết nối rồi thử lại không?",
     },
+    swh: {
+      before: "Hivi havikumaliza: ",
+      after: ". Ungependa kuangalia muunganisho wako na kujaribu tena?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -72,6 +76,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       vie: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      swh: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
