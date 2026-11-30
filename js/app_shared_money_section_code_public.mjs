@@ -60,6 +60,13 @@ export function app_shared_money_section_code_public() {
         "パウロは教会に、互いを世の裁判官の前に訴え出ないようにと言いました（コリント人への手紙第一 6:1-8）。私たちは、聖書を分かち合った兄弟を政府の著作権で訴えるようなことはしません。解決すべきことがあれば、世の政府ではなく、教会の前で解決します。",
       ],
     },
+    vie: {
+      title: "Mã nguồn được công khai",
+      lines: [
+        "Bất kỳ ai cũng có thể lấy mã nguồn và sử dụng, kể cả để làm lại điều tương tự ở nơi khác. Mã nguồn ở https://github.com/Jared-Grace/love",
+        "Phao-lô dặn hội thánh đừng kéo nhau ra trước các quan tòa thế gian (1 Cô-rinh-tô 6:1-8). Chúng tôi sẽ không dùng luật bản quyền của chính quyền để kiện một anh em vì người ấy chia sẻ Kinh Thánh. Nếu có điều gì cần giải quyết, thì giải quyết trước hội thánh, không phải trước chính quyền thế gian.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -104,6 +111,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       jpn: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      vie: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
