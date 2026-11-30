@@ -1,12 +1,12 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_e2e_test_hosts_remove } from "./calendar_e2e_test_hosts_remove.mjs";
 import { calendar_e2e_test_host_add } from "./calendar_e2e_test_host_add.mjs";
 import { not } from "./not.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
+import { multiply } from "./multiply.mjs";
 export async function calendar_e2e_weekly_walk() {
   arguments_assert(arguments, 0);
   ('Walks a weekly booking over a week someone else holds, on the test server (human, 2026-11-29: "if they choose weekly but some date(s) are unavailable, then those should be listed clearly as unavailable when they see their upcoming meetings ... and later weekly requests should be synced by alarms app?"). A second guest books one time a week out; the first guest then books that time every week from the week before. The first guest\'s weekly meeting must list the taken week as unavailable, for the guest and for the host, and the alarms list must hold every confirmed meeting. When the second guest cancels, the week is no longer listed and the alarms list loses it. Throwaway hosts are removed before and after, whatever happened. Answers {ok, steps, failed}.');
@@ -174,7 +174,7 @@ export async function calendar_e2e_weekly_walk() {
     );
     check(
       "alarms_hold_every_meeting",
-      equal(alarms.status, 200) && equal(alarms.body.meetings.length, 3),
+      equal(alarms.status, 200) && equal(alarms.body.meetings.length, 6),
       alarms,
     );
     let b_list = await calendar_e2e_test_ask("GET", "upcoming", {}, key_b);
@@ -206,7 +206,10 @@ export async function calendar_e2e_weekly_walk() {
       },
       null,
     );
-    let eq2 = equal(alarms_after.body.meetings.length, 2);
+    ("Six rings before the cancel: the first guest's one week before the held one, the next four weeks of their weekly series (",
+      fn_name("calendar_db_host_alarms"),
+      " sends four), and the second guest's one week. Five after it.");
+    let eq2 = equal(alarms_after.body.meetings.length, 5);
     check("alarms_drop_cancelled", eq2, alarms_after);
   } catch (e) {
     if (equal(failed, null)) {

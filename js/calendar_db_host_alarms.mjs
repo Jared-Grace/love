@@ -1,7 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
-import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
-import { not_equal } from "./not_equal.mjs";
+import { calendar_meeting_next_utcs } from "./calendar_meeting_next_utcs.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
 export async function calendar_db_host_alarms(db, slug, now_iso) {
@@ -27,10 +26,10 @@ WHERE meetings.host_uid = ?1 AND meetings.cancelled_at IS NULL AND meetings.conf
     )
     .bind(host.uid)
     .all();
+  ('★ A WEEKLY MEETING SENDS ITS NEXT FOUR WEEKS, each its own entry (human, 2026-11-30, chose to send the alarms "more than one week ahead"): the phone keeps the last answer it read, so a phone that cannot reach the server for up to four weeks still rings every week. The phone sets one alarm per entry and already did, so no phone app needs changing. Weeks someone else holds are not among them - those are before the weekly series starts, and the one-time meetings of the same booking ring for them on their own.');
   let meetings = [];
   for (let meeting of read.results) {
-    let start_utc = calendar_meeting_next_utc(meeting, now_iso);
-    if (not_equal(start_utc, null)) {
+    for (let start_utc of calendar_meeting_next_utcs(meeting, now_iso, 4)) {
       meetings.push({
         start_utc,
         duration_minutes: meeting.meeting_minutes,
