@@ -11,6 +11,7 @@ export function app_shared_bible_word_search_google_text_get() {
     fra: "🔍 Rechercher sur Google",
     jpn: "🔍 Googleで検索",
     vie: "🔍 Tìm trên Google",
+    swh: "🔍 Tafuta kwenye Google",
     translated_from: {
       urd: "🔍 Search Google",
       tgl: "🔍 Search Google",
@@ -20,6 +21,7 @@ export function app_shared_bible_word_search_google_text_get() {
       fra: "🔍 Search Google",
       jpn: "🔍 Search Google",
       vie: "🔍 Search Google",
+      swh: "🔍 Search Google",
     },
   };
   let v = app_shared_text_reader_language(texts);
