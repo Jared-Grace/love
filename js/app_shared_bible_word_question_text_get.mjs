@@ -15,6 +15,7 @@ export function app_shared_bible_word_question_text_get(word) {
     ind: 'Apa arti kata "{word}" dalam Alkitab?',
     fra: "Que veut dire le mot « {word} » dans la Bible ?",
     jpn: "聖書で「{word}」という言葉は何を意味しますか？",
+    vie: 'Từ "{word}" có nghĩa gì trong Kinh Thánh?',
     translated_from: {
       urd: 'What does the word "{word}" mean in the Bible?',
       tgl: 'What does the word "{word}" mean in the Bible?',
@@ -23,6 +24,7 @@ export function app_shared_bible_word_question_text_get(word) {
       ind: 'What does the word "{word}" mean in the Bible?',
       fra: 'What does the word "{word}" mean in the Bible?',
       jpn: 'What does the word "{word}" mean in the Bible?',
+      vie: 'What does the word "{word}" mean in the Bible?',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
