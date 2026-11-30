@@ -22,6 +22,7 @@ export function app_shared_bible_word_google_question_text_get(
     fra: "Explique ce que veut dire le mot « {word} » dans ce verset : {reference} « {verse} »",
     jpn: "この節で「{word}」という言葉が何を意味するか説明してください：{reference}「{verse}」",
     vie: 'Hãy giải thích từ "{word}" có nghĩa gì trong câu này: {reference} "{verse}"',
+    swh: 'Eleza maana ya neno "{word}" katika mstari huu: {reference} "{verse}"',
     translated_from: {
       urd: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       tgl: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
@@ -31,6 +32,7 @@ export function app_shared_bible_word_google_question_text_get(
       fra: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       jpn: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       vie: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
+      swh: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
