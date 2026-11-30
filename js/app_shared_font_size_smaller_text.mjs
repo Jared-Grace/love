@@ -13,6 +13,7 @@ export function app_shared_font_size_smaller_text() {
     ind: " Huruf lebih kecil",
     fra: " Texte plus petit",
     jpn: " 文字を小さく",
+    vie: " Chữ nhỏ hơn",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -21,6 +22,7 @@ export function app_shared_font_size_smaller_text() {
       ind: " Font size smaller",
       fra: " Font size smaller",
       jpn: " Font size smaller",
+      vie: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
