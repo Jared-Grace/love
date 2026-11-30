@@ -15,6 +15,7 @@ export function app_shared_contact_send_text() {
     jpn: " 送信",
     vie: " Gửi",
     swh: " Tuma",
+    ukr: " Надіслати",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -25,6 +26,7 @@ export function app_shared_contact_send_text() {
       jpn: " Send",
       vie: " Send",
       swh: " Send",
+      ukr: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
