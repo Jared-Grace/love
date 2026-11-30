@@ -6,6 +6,7 @@ import { true_is_assert_json } from "./true_is_assert_json.mjs";
 import { calendar_e2e_weekly_walk } from "./calendar_e2e_weekly_walk.mjs";
 import { calendar_api_shapes_old_missing } from "./calendar_api_shapes_old_missing.mjs";
 import { equal } from "./equal.mjs";
+import { calendar_saved_rows_check } from "./calendar_saved_rows_check.mjs";
 import { calendar_worker_routes } from "./calendar_worker_routes.mjs";
 import { calendar_worker_stage } from "./calendar_worker_stage.mjs";
 import { npx_run } from "./npx_run.mjs";
@@ -27,6 +28,9 @@ export async function calendar_worker_deploy_live() {
   let old_missing = await calendar_api_shapes_old_missing(life.shapes);
   let enabled = equal(old_missing.length, 0);
   true_is_assert_json(enabled, old_missing);
+  ("★ EVERY MEETING ALREADY SAVED ON THE LIVE DATABASE MUST READ RIGHT UNDER THIS CODE (human, 2026-11-30, chose to run the saved-rows check before every live deploy). calendar_saved_rows_check runs this machine's code - the code about to go out - over the live rows, reading only, so a change that would break someone's booked meeting stops here, before the live server is touched.");
+  let saved = await calendar_saved_rows_check("calendar");
+  true_is_assert_json(equal(saved.problems.length, 0), saved);
   let routes = calendar_worker_routes();
   let folder = await calendar_worker_stage(routes);
   let words = ["wrangler", "deploy"];
