@@ -46,6 +46,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Hifadhi zote ",
       after: "",
     },
+    ukr: {
+      before: " Зберегти всі (",
+      after: ")",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -80,6 +84,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       swh: {
+        before: " Save all ",
+        after: " of them",
+      },
+      ukr: {
         before: " Save all ",
         after: " of them",
       },
