@@ -46,6 +46,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "",
       after: " katika kiungo hiki si namba",
     },
+    ukr: {
+      before: "У цьому посиланні ",
+      after: " — не число",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -80,6 +84,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       swh: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      ukr: {
         before: "The ",
         after: " in this link is not a number",
       },
