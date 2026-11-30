@@ -29,6 +29,7 @@ export function app_shared_bible_testament_name_reading(name) {
       fra: "Nouveau Testament",
       jpn: "新約聖書",
       vie: "Tân Ước",
+      swh: "Agano Jipya",
       translated_from: {
         urd: "New Testament",
         tgl: "New Testament",
@@ -38,6 +39,7 @@ export function app_shared_bible_testament_name_reading(name) {
         fra: "New Testament",
         jpn: "New Testament",
         vie: "New Testament",
+        swh: "New Testament",
       },
     };
     let r2 = app_shared_text_reader_language(texts);
