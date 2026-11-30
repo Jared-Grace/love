@@ -13,6 +13,7 @@ export function app_shared_bible_books_question_text() {
     ind: "Kitab Alkitab mana yang ingin kamu pilih?",
     fra: "Quel livre de la Bible voulez-vous choisir ?",
     jpn: "聖書のどの書を選びますか？",
+    vie: "Bạn muốn chọn sách nào trong Kinh Thánh?",
     translated_from: {
       urd: "What book of the Bible do you want to choose?",
       tgl: "What book of the Bible do you want to choose?",
@@ -21,6 +22,7 @@ export function app_shared_bible_books_question_text() {
       ind: "What book of the Bible do you want to choose?",
       fra: "What book of the Bible do you want to choose?",
       jpn: "What book of the Bible do you want to choose?",
+      vie: "What book of the Bible do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language(texts);
