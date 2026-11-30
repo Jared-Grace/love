@@ -19,6 +19,7 @@ export function html_button_biblehub_open_commentary(
     jpn: "注解",
     vie: "Giải nghĩa",
     swh: "Ufafanuzi",
+    ukr: "Коментар",
     translated_from: {
       urd: "Commentary",
       tgl: "Commentary",
@@ -29,6 +30,7 @@ export function html_button_biblehub_open_commentary(
       jpn: "Commentary",
       vie: "Commentary",
       swh: "Commentary",
+      ukr: "Commentary",
     },
   };
   let text = app_shared_text_reader_language(texts);
