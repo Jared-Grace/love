@@ -13,6 +13,7 @@ export function app_shared_about_text() {
     fra: " À propos",
     jpn: " このアプリについて",
     vie: " Giới thiệu",
+    swh: " Kuhusu",
     translated_from: {
       urd: " About",
       tgl: " About",
@@ -22,6 +23,7 @@ export function app_shared_about_text() {
       fra: " About",
       jpn: " About",
       vie: " About",
+      swh: " About",
     },
   };
   let label = app_shared_text_reader_language(texts);
