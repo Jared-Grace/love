@@ -13,6 +13,7 @@ export function app_shared_bible_offline_try_again_text() {
     fra: " Réessayer",
     jpn: " もう一度試す",
     vie: " Thử lại",
+    swh: " Jaribu tena",
     translated_from: {
       urd: " Try again",
       tgl: " Try again",
@@ -22,6 +23,7 @@ export function app_shared_bible_offline_try_again_text() {
       fra: " Try again",
       jpn: " Try again",
       vie: " Try again",
+      swh: " Try again",
     },
   };
   let label = app_shared_text_reader_language(texts);
