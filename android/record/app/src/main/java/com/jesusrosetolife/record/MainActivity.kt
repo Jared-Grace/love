@@ -191,6 +191,7 @@ class MainActivity : AppCompatActivity() {
         }
         camera_layer.visibility = View.VISIBLE
         record_button.text = "Record"
+        record_button.isEnabled = true
         recorder.open { error -> runOnUiThread { page_tell("The camera did not open: $error") } }
     }
 
@@ -207,8 +208,18 @@ class MainActivity : AppCompatActivity() {
             return
         }
         take.delete()
-        record_button.text = "Stop recording"
-        recorder.start(take) { file, error ->
+        // "Recording" only once the camera says it is (human 2026-11-30: the first word was
+        // lost to the moment a phone takes to start). REJECTED: a 3-2-1 count - every take
+        // would wait for it; this way the wait is only as long as the phone really needs.
+        // Until then the button is off, so a second tap cannot stop what has not begun.
+        record_button.text = "Starting…"
+        record_button.isEnabled = false
+        val started = {
+            record_button.text = "🔴 Recording - tap to stop"
+            record_button.isEnabled = true
+        }
+        recorder.start(take, started) { file, error ->
+            record_button.isEnabled = true
             camera_layer.visibility = View.GONE
             recorder.close()
             page_tell(if (file == null) error ?: "no recording" else "")

@@ -84,11 +84,15 @@ class CameraRecorder(
 
     // The microphone permission is asked for by the activity before the camera is opened.
     @SuppressLint("MissingPermission")
-    fun start(file: File, done: (File?, String?) -> Unit) {
+    // `started` is called once the camera says it is really recording, which on a phone is a
+    // moment after start is asked for - a reader told "recording" on the tap lost their first
+    // word into that moment (human 2026-11-30), so the screen says so only once this comes.
+    fun start(file: File, started: () -> Unit, done: (File?, String?) -> Unit) {
         val v = video ?: return done(null, "the camera is not open")
         val options = FileOutputOptions.Builder(file).build()
         recording = v.output.prepareRecording(activity, options).withAudioEnabled()
             .start(ContextCompat.getMainExecutor(activity)) { event ->
+                if (event is VideoRecordEvent.Start) started()
                 if (event is VideoRecordEvent.Finalize) {
                     recording = null
                     if (event.hasError()) done(null, "recording error ${event.error}") else done(file, null)
