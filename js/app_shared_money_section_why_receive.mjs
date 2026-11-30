@@ -75,6 +75,14 @@ export function app_shared_money_section_why_receive() {
         "Những món quà được dâng cách tự nguyện, không bao giờ bị đòi hỏi, có thể nuôi những người hầu việc Đức Chúa Trời.",
       ],
     },
+    swh: {
+      title: "Basi kwa nini kupokea chochote?",
+      lines: [
+        "Usimfunge maksai kinywa anapopura nafaka (Kumbukumbu La Torati 25:4, na Paulo anasema hivyo tena kuhusu watenda kazi katika 1 Timotheo 5:18).",
+        "Maksai hulishwa ili aendelee kuzalisha kwa ajili ya wengine.",
+        "Zawadi zinazotolewa kwa hiari, kamwe si za kudaiwa, zinaweza kuwatunza watumishi wa Mungu.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -133,6 +141,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       vie: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      swh: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
