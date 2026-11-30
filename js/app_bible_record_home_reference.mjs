@@ -15,8 +15,8 @@ export async function app_bible_record_home_reference(screen, chapter_code) {
       : "Choose a project";
     html_text_set(project_button, label);
   }
-  function project_change() {
-    app_bible_record_project_choose(project_label);
+  async function project_change() {
+    await app_bible_record_project_choose(project_label);
   }
   let bar = property_get(screen, "bar");
   project_button = app_shared_button_wide(bar, "", project_change);

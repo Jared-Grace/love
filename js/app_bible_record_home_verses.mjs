@@ -57,7 +57,7 @@ export async function app_bible_record_home_verses(
     let p = list_last_property(verses, "p");
     let verse_numbers = property_get(passage, "verse_numbers");
     let entry = entry_for(verse_numbers);
-    function project_ensure(then) {
+    async function project_ensure(then) {
       function chosen() {
         project_label();
         then();
@@ -66,7 +66,7 @@ export async function app_bible_record_home_verses(
         chosen();
         return;
       }
-      app_bible_record_project_choose(chosen);
+      await app_bible_record_project_choose(chosen);
     }
     await app_bible_record_inline(
       p,
