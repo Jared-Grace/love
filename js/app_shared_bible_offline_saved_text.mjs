@@ -43,6 +43,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " đã được lưu trên thiết bị này",
     },
+    swh: {
+      before: " ",
+      after: " imehifadhiwa kwenye kifaa hiki",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -73,6 +77,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       vie: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      swh: {
         before: " ",
         after: " is saved on this device",
       },
