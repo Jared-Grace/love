@@ -84,6 +84,14 @@ export function app_shared_money_section_free() {
         "Kama huna pesa ya kutoa, bado unaweza kutumia kila kitu.",
       ],
     },
+    ukr: {
+      title: "Усе безкоштовне і завжди буде безкоштовним",
+      lines: [
+        "Ніщо не вимагає оплати.",
+        "Вас ніколи не змусять платити, щоб чимось користуватися.",
+        "Якщо у вас немає грошей, щоб дати, ви все одно маєте доступ до всього.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -150,6 +158,14 @@ export function app_shared_money_section_free() {
         ],
       },
       swh: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      ukr: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
