@@ -12,6 +12,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
     jpn: "AIに聞く：",
     vie: "Hỏi AI:",
     swh: "Uliza AI:",
+    ukr: "Запитати ШІ:",
     translated_from: {
       urd: "Ask an AI:",
       tgl: "Ask an AI:",
@@ -22,6 +23,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
       jpn: "Ask an AI:",
       vie: "Ask an AI:",
       swh: "Ask an AI:",
+      ukr: "Ask an AI:",
     },
   };
   let v = app_shared_text_reader_language(texts);
