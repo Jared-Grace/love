@@ -14,6 +14,7 @@ export function app_shared_loading_wait_texts() {
     jpn: "少々お待ちください",
     vie: "Xin chờ một chút",
     swh: "Subiri kidogo, tafadhali",
+    ukr: "Хвилинку, будь ласка",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -24,6 +25,7 @@ export function app_shared_loading_wait_texts() {
       jpn: "One moment, please",
       vie: "One moment, please",
       swh: "One moment, please",
+      ukr: "One moment, please",
     },
   };
   return texts;
