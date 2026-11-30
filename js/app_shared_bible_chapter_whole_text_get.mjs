@@ -14,6 +14,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     fra: "Chapitre entier",
     jpn: "章全体",
     vie: "Cả chương",
+    swh: "Sura nzima",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -23,6 +24,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       fra: "Whole chapter",
       jpn: "Whole chapter",
       vie: "Whole chapter",
+      swh: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
