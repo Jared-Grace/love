@@ -14,6 +14,7 @@ export function app_shared_bible_verse_absent_text() {
     jpn: "読んでいる聖書には、ここに言葉がありませんでした。その聖書にはこの節がないか、言葉がまだ届いていないのかもしれません。別の聖書にはこの節があるでしょうか？",
     vie: "Bản Kinh Thánh bạn đang đọc không có chữ nào ở đây. Có thể bản đó không có câu này, hoặc chữ chưa tải về kịp. Một bản Kinh Thánh khác có câu này không?",
     swh: "Biblia unayosoma haikutoa maneno hapa. Huenda Biblia hiyo haina mstari huu, au maneno hayajafika bado. Je, Biblia nyingine ingekuwa na mstari huu?",
+    ukr: "Біблія, яку ви читаєте, не має тут слів. Можливо, у цій Біблії немає цього вірша, або слова не завантажилися. Може, цей вірш є в іншій Біблії?",
     translated_from: {
       urd: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       tgl: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
@@ -24,6 +25,7 @@ export function app_shared_bible_verse_absent_text() {
       jpn: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       vie: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       swh: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
+      ukr: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
     },
   };
   let text = app_shared_text_reader_language(texts);
