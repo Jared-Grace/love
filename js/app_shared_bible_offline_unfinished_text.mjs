@@ -53,6 +53,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Upakuaji huo haukumaliza. Ungependa kuangalia muunganisho wako na kujaribu ",
       after: " tena?",
     },
+    ukr: {
+      before:
+        "Це завантаження не завершилося. Хочете перевірити з'єднання і ще раз спробувати ",
+      after: "?",
+    },
     translated_from: {
       urd: {
         before:
@@ -95,6 +100,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       swh: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      ukr: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
