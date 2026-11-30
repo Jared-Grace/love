@@ -36,7 +36,7 @@ export function app_bible_emoji_chapter_index(content, chapters) {
       let chosen = property_get(book, "book_code");
       app_shared_bible_book_open(chosen);
     }
-    app_shared_bible_books_search_render(content, books, on_book, "");
+    app_shared_bible_books_search_render(content, books, on_book, "", []);
     return;
   }
   function on_back() {

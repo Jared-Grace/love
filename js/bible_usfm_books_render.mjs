@@ -32,5 +32,6 @@ export async function bible_usfm_books_render(
     books,
     on_book,
     book_code_current,
+    [],
   );
 }

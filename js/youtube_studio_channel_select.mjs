@@ -9,6 +9,7 @@ export async function youtube_studio_channel_select(channel_id) {
   "★ IT FINDS THE CHANNEL BY TRYING, NOT BY ITS NAME. youtube's channel switcher lists the channels by name and handle, never by id; so each entry is chosen in turn until studio, opened bare, lands on channel_id. Names change and ids do not, so nothing here has to be kept in step with a rename.";
   "The choice is kept in the profile, so the next upload starts on that channel; every uploader calls this first, so none relies on what the one before it left.";
   "★ THE ENTRY IS CLICKED AS A MOUSE CLICKS IT. A click sent from a script inside the page chose nothing - all eleven entries were tried that way on 2026-11-30 and studio stayed on the lyric channel - so the browser is told to move the pointer there and press.";
+  "★ AN ENTRY IS SKIPPED BY ITS TEXT, NOT ITS PLACE. The switcher leaves out or moves the channel spoken as now, so after each switch the list shifts; going by position on 2026-11-30 tried eleven places and never reached the reading channel. Each round takes the first entry whose text has not been tried yet.";
   "BROWSER-SERIALIZED - do NOT auto-canonicalize";
   let browser = await puppeteer.launch({
     headless: true,
@@ -39,24 +40,34 @@ export async function youtube_studio_channel_select(channel_id) {
     }
     await page.goto("https://www.youtube.com/channel_switcher");
     await sleep(4000);
-    let count = await page.evaluate(
-      "document.querySelectorAll('ytd-account-item-renderer').length",
-    );
-    for (let i = 0; i < count; i++) {
-      if (i > 0) {
+    let tried = [];
+    while (true) {
+      if (tried.length > 0) {
         await page.goto("https://www.youtube.com/channel_switcher");
         await sleep(4000);
       }
+      let texts = await page.evaluate(
+        "Array.from(document.querySelectorAll('ytd-account-item-renderer')).map(e => (e.innerText || '').replace(/\\s+/g, ' ').trim())",
+      );
+      function lambda(t) {
+        let r3 = !tried.includes(t);
+        return r3;
+      }
+      let index = texts.findIndex(lambda);
+      if (index < 0) {
+        break;
+      }
+      tried.push(texts[index]);
       let items = await page.$$("ytd-account-item-renderer");
-      await items[i].scrollIntoView();
-      await items[i].click();
+      await items[index].scrollIntoView();
+      await items[index].click();
       await sleep(6000);
       await page.goto("https://studio.youtube.com/");
       await sleep(4000);
       if (page.url().includes(wanted)) {
         let r2 = {
           switched: true,
-          tried: i + 1,
+          tried: tried.length,
         };
         return r2;
       }
@@ -65,7 +76,7 @@ export async function youtube_studio_channel_select(channel_id) {
       "no channel in the switcher opens studio on " +
         channel_id +
         " - tried " +
-        count +
+        tried.length +
         ", studio is on " +
         page.url(),
     );

@@ -17,6 +17,7 @@ export function app_shared_bible_books_render(
   books,
   on_open,
   current_book_code,
+  done_book_codes,
 ) {
   "draw the Old-and-New-Testament to section to books tree as nested cards: a testament card holds a bold centered title and its section cards; each section card holds a blue heading and its book buttons. every shown book is sized together at the end, so a narrow search of a few books gets big targets while the whole canon stays compact";
   html_clear(list_div);

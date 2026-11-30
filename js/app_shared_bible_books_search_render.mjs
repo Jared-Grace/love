@@ -10,6 +10,7 @@ export function app_shared_bible_books_search_render(
   books,
   on_open,
   current_book_code,
+  done_book_codes,
 ) {
   "a search box on top for readers who know the name, and the full canon grouped by section below for readers who browse; the box itself is the shared one every picker in the app uses, so a search reads and looks the same wherever it is met";
   "both bible readers choose a book the same way, so the whole picker is drawn here once: the verse reader opens it as its own screen and the whole-chapter reader opens it in place over the text, and all that differs between them is where it is drawn and what a chosen book does";
@@ -20,6 +21,7 @@ export function app_shared_bible_books_search_render(
       books,
       on_open,
       current_book_code,
+      [],
     );
   }
   ("the picker opens with the question it is asking, above the search box, the same way the chapter and verse pickers do");

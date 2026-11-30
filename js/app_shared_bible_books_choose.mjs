@@ -23,5 +23,6 @@ export function app_shared_bible_books_choose(
     books,
     on_open,
     current_book_code,
+    [],
   );
 }

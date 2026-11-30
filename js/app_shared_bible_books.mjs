@@ -45,5 +45,6 @@ export async function app_shared_bible_books(context) {
     books,
     on_open,
     current_book_code,
+    [],
   );
 }
