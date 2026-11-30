@@ -12,6 +12,7 @@ export function app_shared_bible_offline_free_all_text() {
     jpn: "すべてが使っている容量を解放する",
     vie: "Giải phóng dung lượng mà tất cả đang dùng",
     swh: "Futa nafasi ambayo zote zinatumia",
+    ukr: "Звільнити місце, яке займають усі вони",
     translated_from: {
       urd: "Free the space all of them use",
       tgl: "Free the space all of them use",
@@ -22,6 +23,7 @@ export function app_shared_bible_offline_free_all_text() {
       jpn: "Free the space all of them use",
       vie: "Free the space all of them use",
       swh: "Free the space all of them use",
+      ukr: "Free the space all of them use",
     },
   };
   let text = app_shared_text_reader_language(texts);
