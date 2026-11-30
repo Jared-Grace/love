@@ -1,10 +1,10 @@
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { path_without_extension } from "./path_without_extension.mjs";
 import { path_base } from "./path_base.mjs";
+import { path_without_extension } from "./path_without_extension.mjs";
 import { facebook_bible_chapter_name } from "./facebook_bible_chapter_name.mjs";
-import { facebook_bible_chapter_url } from "./facebook_bible_chapter_url.mjs";
 import { app_bible_record_tester_steps } from "./app_bible_record_tester_steps.mjs";
+import { facebook_bible_chapter_url } from "./facebook_bible_chapter_url.mjs";
 import { file_overwrite } from "./file_overwrite.mjs";
 export async function app_bible_record_chapter_video_description_file_write(
   file_path,
@@ -21,7 +21,10 @@ export async function app_bible_record_chapter_video_description_file_write(
   let lines2 = app_bible_record_tester_steps();
   let lines = [
     name + " read aloud",
-    "Read " + name + " here: " + facebook_bible_chapter_url(chapter_code),
+    "Read " +
+      name +
+      " (BSB) for free here: " +
+      facebook_bible_chapter_url(chapter_code),
     "",
   ].concat(lines2);
   let path_words = file_path + ".description.txt";
