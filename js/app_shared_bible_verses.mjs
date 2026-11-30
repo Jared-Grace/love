@@ -65,7 +65,13 @@ export async function app_shared_bible_verses(context) {
   let property_name2 = verse_number_key();
   let current = property_get(r, property_name2);
   if (passages_are) {
-    app_shared_bible_passages_pick(context, card, downloaded, current);
+    await app_shared_bible_passages_pick(
+      context,
+      card,
+      downloaded,
+      current,
+      chapter_code,
+    );
   } else {
     let e = ebible_folder_english();
     let verses = await ebible_verses_browser(e, chapter_code);

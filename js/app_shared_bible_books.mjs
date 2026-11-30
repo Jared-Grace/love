@@ -1,16 +1,18 @@
-import { app_shared_screen_set_write } from "./app_shared_screen_set_write.mjs";
-import { app_shared_bible_index_flat_offered } from "./app_shared_bible_index_flat_offered.mjs";
+import { app_shared_bible_screen_content } from "./app_shared_bible_screen_content.mjs";
+import { property_get } from "./property_get.mjs";
+import { html_hash_object_get } from "./html_hash_object_get.mjs";
+import { app_shared_bible_hash_book_code } from "./app_shared_bible_hash_book_code.mjs";
 import { app_shared_bible_hash_to_languages_chosen } from "./app_shared_bible_hash_to_languages_chosen.mjs";
 import { ebible_languages_to_bible_folders } from "./ebible_languages_to_bible_folders.mjs";
+import { app_shared_bible_index_flat_offered } from "./app_shared_bible_index_flat_offered.mjs";
 import { ebible_index_flat_books_browser } from "./ebible_index_flat_books_browser.mjs";
 import { ebible_index_flat_book_chapter_codes } from "./ebible_index_flat_book_chapter_codes.mjs";
 import { list_first } from "./list_first.mjs";
-import { app_shared_bible_hash_book_code } from "./app_shared_bible_hash_book_code.mjs";
-import { app_shared_bible_screen_content } from "./app_shared_bible_screen_content.mjs";
-import { html_hash_object_get } from "./html_hash_object_get.mjs";
 import { app_shared_bible_chapter_set } from "./app_shared_bible_chapter_set.mjs";
+import { app_shared_screen_set_write } from "./app_shared_screen_set_write.mjs";
 import { app_shared_bible_chapters } from "./app_shared_bible_chapters.mjs";
-import { property_get } from "./property_get.mjs";
+import { app_shared_bible_passages_done_names } from "./app_shared_bible_passages_done_names.mjs";
+import { app_shared_bible_books_done } from "./app_shared_bible_books_done.mjs";
 import { app_shared_bible_books_search_render } from "./app_shared_bible_books_search_render.mjs";
 export async function app_shared_bible_books(context) {
   let opened = await app_shared_bible_screen_content(context);
@@ -40,11 +42,19 @@ export async function app_shared_bible_books(context) {
       write,
     );
   }
+  ("A BOOK WHOSE CHAPTERS ARE ALL FINISHED IS GREEN (human 2026-11-30: in the recorder, a book with every passage recorded). Worked out before drawing, because the search draws the list again on every letter typed.");
+  let names = await app_shared_bible_passages_done_names(context);
+  let done_book_codes = await app_shared_bible_books_done(
+    context,
+    list,
+    books,
+    names,
+  );
   app_shared_bible_books_search_render(
     content,
     books,
     on_open,
     current_book_code,
-    [],
+    done_book_codes,
   );
 }

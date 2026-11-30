@@ -16,10 +16,11 @@ export function app_shared_bible_chapters_card(
   ("the book's name is drawn bold inside the question, so the book being chosen from stands out from the words asking about it");
   let parts = app_shared_bible_chapters_question_parts(book_name);
   let card = app_shared_bible_picker_card_parts_bold(content, parts);
-  app_shared_bible_chapters_render(
+  let buttons = app_shared_bible_chapters_render(
     card,
     chapter_codes,
     on_open,
     current_chapter_code,
   );
+  return buttons;
 }

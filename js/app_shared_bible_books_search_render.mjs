@@ -21,7 +21,7 @@ export function app_shared_bible_books_search_render(
       books,
       on_open,
       current_book_code,
-      [],
+      done_book_codes,
     );
   }
   ("the picker opens with the question it is asking, above the search box, the same way the chapter and verse pickers do");
