@@ -37,6 +37,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "",
       after: "で神はこう言われます",
     },
+    vie: {
+      before: "Đức Chúa Trời phán trong ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -63,6 +67,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       jpn: {
+        before: "God says in ",
+        after: "",
+      },
+      vie: {
         before: "God says in ",
         after: "",
       },
