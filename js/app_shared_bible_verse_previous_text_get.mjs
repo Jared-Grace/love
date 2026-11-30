@@ -14,6 +14,7 @@ export function app_shared_bible_verse_previous_text_get() {
     jpn: "前の節",
     vie: "Câu trước",
     swh: "Mstari uliotangulia",
+    ukr: "Попередній вірш",
     translated_from: {
       urd: "Previous verse",
       tgl: "Previous verse",
@@ -24,6 +25,7 @@ export function app_shared_bible_verse_previous_text_get() {
       jpn: "Previous verse",
       vie: "Previous verse",
       swh: "Previous verse",
+      ukr: "Previous verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
