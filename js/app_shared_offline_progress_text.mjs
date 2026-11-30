@@ -20,6 +20,7 @@ export function app_shared_offline_progress_text(name, done, total) {
     fra: "Enregistrement de {name} : {done} chapitres sur {total}",
     jpn: "{name}を保存中：{total}章中{done}章",
     vie: "Đang lưu {name}: {done} trên {total} chương",
+    swh: "Tunahifadhi {name}: sura {done} kati ya {total}",
     translated_from: {
       urd: "Saving {name}: {done} of {total} chapters",
       tgl: "Saving {name}: {done} of {total} chapters",
@@ -29,6 +30,7 @@ export function app_shared_offline_progress_text(name, done, total) {
       fra: "Saving {name}: {done} of {total} chapters",
       jpn: "Saving {name}: {done} of {total} chapters",
       vie: "Saving {name}: {done} of {total} chapters",
+      swh: "Saving {name}: {done} of {total} chapters",
     },
   };
   let fills = {
