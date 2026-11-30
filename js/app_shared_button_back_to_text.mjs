@@ -40,6 +40,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " ",
       after: "に戻る",
     },
+    vie: {
+      before: " Quay lại ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -66,6 +70,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       jpn: {
+        before: " Back to ",
+        after: "",
+      },
+      vie: {
         before: " Back to ",
         after: "",
       },
