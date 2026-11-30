@@ -37,6 +37,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " ",
       after: "を保存",
     },
+    vie: {
+      before: " Lưu ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -63,6 +67,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       jpn: {
+        before: " Save ",
+        after: "",
+      },
+      vie: {
         before: " Save ",
         after: "",
       },
