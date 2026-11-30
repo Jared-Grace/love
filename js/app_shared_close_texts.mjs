@@ -12,6 +12,7 @@ export function app_shared_close_texts() {
     fra: "Fermer",
     jpn: "閉じる",
     vie: "Đóng",
+    swh: "Funga",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -21,6 +22,7 @@ export function app_shared_close_texts() {
       fra: "Close",
       jpn: "Close",
       vie: "Close",
+      swh: "Close",
     },
   };
   return r;
