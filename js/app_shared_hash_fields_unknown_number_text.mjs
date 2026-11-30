@@ -42,6 +42,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "",
       after: " trong đường dẫn này không phải là một con số",
     },
+    swh: {
+      before: "",
+      after: " katika kiungo hiki si namba",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -72,6 +76,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       vie: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      swh: {
         before: "The ",
         after: " in this link is not a number",
       },
