@@ -83,6 +83,14 @@ export function app_shared_money_section_why_receive() {
         "Zawadi zinazotolewa kwa hiari, kamwe si za kudaiwa, zinaweza kuwatunza watumishi wa Mungu.",
       ],
     },
+    ukr: {
+      title: "Тоді навіщо взагалі щось приймати?",
+      lines: [
+        "Не зав'язуй рота волові, коли він молотить (Повторення Закону 25:4; Павло повторює це про працівників у 1 Тимофія 5:18).",
+        "Вола годують, щоб він і далі працював для інших.",
+        "Дари, дані добровільно, а не вимагані, можуть забезпечити Божих служителів.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -149,6 +157,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       swh: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      ukr: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
