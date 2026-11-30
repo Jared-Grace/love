@@ -85,6 +85,15 @@ export function app_shared_money_section_never_used_for() {
         "Nếu nhận được nhiều hơn công việc cần, chúng tôi sẽ ngừng nhận quà, hoặc trả công cho thêm những người đang cùng góp sức. Chúng tôi không giữ phần dư, và không gửi tiền của bạn đến nơi bạn không chọn.",
       ],
     },
+    swh: {
+      title: "Zawadi haitumiki kamwe kwa nini",
+      lines: [
+        "Kamwe si kwa faida.",
+        "Maandiko yanasema tusiwe wapenda fedha (1 Timotheo 3:3), kwa hiyo kusudi letu si kujitajirisha. Leo kuna watu wengi mno wenye njaa na wenye mahitaji ya haraka, hatuwezi kujiwekea faida.",
+        "Pia si kusudi letu kupokea zawadi yako na kuitoa kwa kusudi lingine kwa niaba yako.",
+        "Kama kinachoingia ni zaidi ya kazi inavyohitaji, tunaacha kupokea zawadi, au tunaongeza wanaolipwa miongoni mwa watu wanaochangia kazi. Hatubaki na ziada, wala hatupeleki pesa yako mahali ambapo hukuchagua.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -150,6 +159,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       vie: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      swh: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
