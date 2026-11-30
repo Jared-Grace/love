@@ -1829,6 +1829,16 @@ def is_safe_bc_stdin(words):
     return words[:1] == ["bc"] and all(w in BC_SAFE_FLAGS for w in words[1:])
 
 
+def is_safe_wrangler_whoami(words):
+    """True iff `words` is exactly `npx wrangler whoami`: it prints which
+    Cloudflare account wrangler is signed in as, and changes nothing there.
+    Only this one word is matched - every other wrangler subcommand can deploy,
+    delete or run SQL against a live database, so `npx wrangler` as a whole
+    stays the human's call. The repo has wrangler installed, so npx runs that
+    copy rather than fetching one."""
+    return words == ["npx", "wrangler", "whoami"]
+
+
 def is_safe_lslocks(words):
     """True iff `words` is `lslocks` with only display flags, or `-p PID`.
     It prints the table of file locks the kernel keeps (what `cat
@@ -3251,6 +3261,7 @@ def check_simple_commands(tokens, safe_verbs, safe_exact_commands):
             and not is_safe_gzip_stdout(words)
             and not is_safe_zcat(words)
             and not is_safe_bc_stdin(words)
+            and not is_safe_wrangler_whoami(words)
             and not is_safe_colon_noop(words)
             and not is_safe_fuser_list(words)
             # `unwrapped`, like the sandboxed-node templates and unlike the
