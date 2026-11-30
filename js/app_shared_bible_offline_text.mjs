@@ -13,6 +13,7 @@ export function app_shared_bible_offline_text() {
     jpn: " オフライン用にダウンロード",
     vie: " Tải xuống để dùng ngoại tuyến",
     swh: " Pakua kwa matumizi bila intaneti",
+    ukr: " Завантажити для роботи без інтернету",
     translated_from: {
       urd: " Download for offline",
       tgl: " Download for offline",
@@ -23,6 +24,7 @@ export function app_shared_bible_offline_text() {
       jpn: " Download for offline",
       vie: " Download for offline",
       swh: " Download for offline",
+      ukr: " Download for offline",
     },
   };
   let label = app_shared_text_reader_language(texts);
