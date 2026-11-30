@@ -26,10 +26,13 @@ export function app_learn_js_lesson_object_list_total() {
   ("No stepping: the tracer cannot yet read an object.");
   ("The writing is a first draft by Claude 2026-11-26.");
   let names = ["bread", "fish", "oil", "figs", "honey", "salt"];
-  function program_with(input, i_start, add, log_inside) {
+  function program_with(input, i_start, add_operator, log_inside) {
     "the items, total starting at 0, the loop adding each price, then total written out";
     let log_line = "console.log(total);";
-    let body = ["  let item = items[i];", "  total " + add + " item.price;"];
+    let body = [
+      "  let item = items[i];",
+      "  total " + add_operator + " item.price;",
+    ];
     let inside = log_inside ? ["  " + log_line] : [];
     let after = log_inside ? [] : [log_line];
     let lines = app_learn_js_objects_array_lines("items", input.items, [
