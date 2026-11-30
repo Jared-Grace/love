@@ -12,6 +12,7 @@ export function app_shared_bible_licences_heading_text() {
     jpn: "このアプリの聖書と、それを提供してくれた人々",
     vie: "Các bản Kinh Thánh trong ứng dụng này, và những người đã tặng",
     swh: "Biblia zilizo katika programu hii, na waliozitoa",
+    ukr: "Біблії в цьому застосунку і хто їх дав",
     translated_from: {
       urd: "The Bibles in this app, and who gave them",
       tgl: "The Bibles in this app, and who gave them",
@@ -22,6 +23,7 @@ export function app_shared_bible_licences_heading_text() {
       jpn: "The Bibles in this app, and who gave them",
       vie: "The Bibles in this app, and who gave them",
       swh: "The Bibles in this app, and who gave them",
+      ukr: "The Bibles in this app, and who gave them",
     },
   };
   let text = app_shared_text_reader_language(texts);
