@@ -14,8 +14,10 @@ export function html_error_notice_button_texts() {
     jpn: "もう一度試す",
     vie: "Thử lại",
     swh: "Jaribu tena",
+    ukr: "Спробувати ще раз",
     translated_from: {
       swh: "Try again",
+      ukr: "Try again",
       vie: "Try again",
       ind: "Try again",
       fra: "Try again",

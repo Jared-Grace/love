@@ -15,8 +15,10 @@ export function html_error_notice_message_texts() {
     jpn: "申し訳ありません — 読み込みが完了しませんでした。",
     vie: "Xin lỗi — trang này chưa tải xong.",
     swh: "Samahani — ukurasa huu haujamaliza kupakia.",
+    ukr: "Вибачте — сторінка не завантажилася до кінця.",
     translated_from: {
       swh: "Sorry — this didn't finish loading.",
+      ukr: "Sorry — this didn't finish loading.",
       vie: "Sorry — this didn't finish loading.",
       ind: "Sorry — this didn't finish loading.",
       fra: "Sorry — this didn't finish loading.",
