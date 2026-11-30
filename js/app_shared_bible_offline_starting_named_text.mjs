@@ -37,6 +37,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "",
       after: "のダウンロードを開始しています",
     },
+    vie: {
+      before: "Đang bắt đầu tải ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -63,6 +67,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       jpn: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      vie: {
         before: "Starting the download of ",
         after: "",
       },
