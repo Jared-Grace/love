@@ -14,6 +14,7 @@ export function app_shared_button_back_text() {
     jpn: " 戻る",
     vie: " Quay lại",
     swh: " Rudi",
+    ukr: " Назад",
     translated_from: {
       urd: " Back",
       tgl: " Back",
@@ -24,6 +25,7 @@ export function app_shared_button_back_text() {
       jpn: " Back",
       vie: " Back",
       swh: " Back",
+      ukr: " Back",
     },
   };
   let label = app_shared_text_reader_language(texts);
