@@ -45,6 +45,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Hifadhi ",
       after: "",
     },
+    ukr: {
+      before: " Зберегти ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -79,6 +83,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       swh: {
+        before: " Save ",
+        after: "",
+      },
+      ukr: {
         before: " Save ",
         after: "",
       },
