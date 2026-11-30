@@ -1,9 +1,12 @@
+import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_e2e_test_hosts_remove } from "./calendar_e2e_test_hosts_remove.mjs";
 import { calendar_e2e_test_host_add } from "./calendar_e2e_test_host_add.mjs";
 import { not } from "./not.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { calendar_api_shapes_merge } from "./calendar_api_shapes_merge.mjs";
+import { calendar_api_shape } from "./calendar_api_shape.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
@@ -18,6 +21,7 @@ export async function calendar_e2e_life_walk() {
   let host_key = host.host_key;
   let steps = [];
   let failed = null;
+  let shapes = {};
   function check(step, passed, said) {
     if (not(passed)) {
       failed = {
@@ -32,6 +36,16 @@ export async function calendar_e2e_life_walk() {
       );
     }
     steps.push(step);
+    ('Each passed step also keeps the shape of the answer it got, so a deploy can check that an older page still finds every field it used to read (human, 2026-11-30, chose to test "the old page against the new server"). A step met more than once keeps every shape it saw.');
+    if (
+      not_equal(said, null) &&
+      equal(typeof said, "object") &&
+      "status" in said
+    ) {
+      shapes = calendar_api_shapes_merge(shapes, {
+        [step]: calendar_api_shape(said),
+      });
+    }
   }
   function book_body(slot, weekly) {
     let r = {
@@ -241,6 +255,7 @@ export async function calendar_e2e_life_walk() {
     ok: equal(failed, null),
     steps,
     failed,
+    shapes,
   };
   return r4;
 }

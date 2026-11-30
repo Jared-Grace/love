@@ -4,9 +4,12 @@ import { calendar_worker_deploy_test } from "./calendar_worker_deploy_test.mjs";
 import { calendar_e2e_life_walk } from "./calendar_e2e_life_walk.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
 import { calendar_e2e_weekly_walk } from "./calendar_e2e_weekly_walk.mjs";
+import { calendar_api_shapes_old_missing } from "./calendar_api_shapes_old_missing.mjs";
+import { equal } from "./equal.mjs";
 import { calendar_worker_routes } from "./calendar_worker_routes.mjs";
 import { calendar_worker_stage } from "./calendar_worker_stage.mjs";
 import { npx_run } from "./npx_run.mjs";
+import { calendar_api_shapes_remember } from "./calendar_api_shapes_remember.mjs";
 export async function calendar_worker_deploy_live() {
   arguments_assert(arguments, 0);
   ("Sends the live calendar Worker to its routes on christarose.org. Run it only once the human has entered the real TURNSTILE_SECRET and FACEBOOK_APP_SECRET on it; until then every booking on the live page is refused.");
@@ -20,6 +23,10 @@ export async function calendar_worker_deploy_live() {
     " then books every week over a week someone else holds: the taken week must be listed as unavailable, and the phone alarms must hold every meeting and drop a cancelled one.");
   let weekly = await calendar_e2e_weekly_walk();
   true_is_assert_json(weekly.ok, weekly);
+  ('★ AN OLDER PAGE MUST STILL READ EVERYTHING IT USED TO (human, 2026-11-30, chose to test "the old page against the new server"). Every answer the life walk got is held against the record of what the live server has ever sent; a field gone, or changed to another kind of value, throws naming it before the live server is touched. Once live, what was sent is added to the record, which is committed with the next commit.');
+  let old_missing = await calendar_api_shapes_old_missing(life.shapes);
+  let enabled = equal(old_missing.length, 0);
+  true_is_assert_json(enabled, old_missing);
   let routes = calendar_worker_routes();
   let folder = await calendar_worker_stage(routes);
   let words = ["wrangler", "deploy"];
@@ -30,5 +37,6 @@ export async function calendar_worker_deploy_live() {
     },
     180000,
   );
+  await calendar_api_shapes_remember(life.shapes);
   return printed;
 }
