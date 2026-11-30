@@ -36,6 +36,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "",
       after: "が使っている容量を解放する",
     },
+    vie: {
+      before: "Giải phóng dung lượng mà ",
+      after: " đang dùng",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -62,6 +66,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       jpn: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      vie: {
         before: "Free the space ",
         after: " uses",
       },
