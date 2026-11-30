@@ -14,6 +14,7 @@ export function app_shared_bible_verse_words_none_text() {
     fra: "Cette Bible n'a pas de mots pour ce verset.",
     jpn: "この聖書にはこの節の言葉がありません。",
     vie: "Bản Kinh Thánh này không có chữ cho câu này.",
+    swh: "Biblia hii haina maneno kwa mstari huu.",
     translated_from: {
       urd: "This Bible has no words for this verse.",
       tgl: "This Bible has no words for this verse.",
@@ -23,6 +24,7 @@ export function app_shared_bible_verse_words_none_text() {
       fra: "This Bible has no words for this verse.",
       jpn: "This Bible has no words for this verse.",
       vie: "This Bible has no words for this verse.",
+      swh: "This Bible has no words for this verse.",
     },
   };
   let text = app_shared_text_reader_language(texts);
