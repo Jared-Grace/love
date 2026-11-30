@@ -18,6 +18,7 @@ export function html_button_biblehub_open_interlinear(
     fra: "Interlinéaire",
     jpn: "逐語対訳",
     vie: "Liên dòng",
+    swh: "Neno kwa neno",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -27,6 +28,7 @@ export function html_button_biblehub_open_interlinear(
       fra: "Interlinear",
       jpn: "Interlinear",
       vie: "Interlinear",
+      swh: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
