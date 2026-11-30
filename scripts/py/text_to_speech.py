@@ -350,7 +350,34 @@ def g2p_ready():
     """
     from bible_pronunciations import lexicon_text_now, said_text_now
 
-    return g2p_with(lexicon_text_now(), said_text_now())
+    g2p = g2p_with(lexicon_text_now(), said_text_now())
+    cmudict_fill(g2p)
+    return g2p
+
+
+CMUDICT_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "data/given/speech_pronunciations_cmudict.json"
+)
+
+
+def cmudict_fill(g2p):
+    """Puts CMUdict's reading of an ordinary word where the reader had none at all.
+
+    The file is made by cmudict_ordinary.py, which says which words it holds
+    and why.  It goes in last and only into gaps, so every reading this repo
+    or the voice's own dictionary gives still wins; what it replaces is a
+    reading made up from the spelling - "prophesied" sounded out as
+    PROF-uh-seed, "copied" with the wrong last vowel.
+
+    It is filled here rather than in g2p_with, because g2p_with rebuilds the
+    reading of an earlier day from that day's files, and this file had not
+    been written then.
+    """
+    silvers = getattr(g2p.lexicon, "silvers", {})
+    for word, sounds in json.loads(CMUDICT_PATH.read_text()).items():
+        if word not in g2p.lexicon.golds and word not in silvers:
+            g2p.lexicon.golds[word] = sounds
 
 
 def g2p_with(lexicon_text, said_text):
