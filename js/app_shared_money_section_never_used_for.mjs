@@ -94,6 +94,15 @@ export function app_shared_money_section_never_used_for() {
         "Kama kinachoingia ni zaidi ya kazi inavyohitaji, tunaacha kupokea zawadi, au tunaongeza wanaolipwa miongoni mwa watu wanaochangia kazi. Hatubaki na ziada, wala hatupeleki pesa yako mahali ambapo hukuchagua.",
       ],
     },
+    ukr: {
+      title: "На що дар ніколи не йде",
+      lines: [
+        "Ніколи на прибуток.",
+        "Писання каже не бути жадібним до грошей (1 Тимофія 3:3), тож наша мета — не збагатитися. Сьогодні надто багато голодних людей і людей у нагальній потребі, щоб ми збирали прибуток для себе.",
+        "Також наша мета — не отримати ваш дар і віддати його від вашого імені на якусь іншу мету.",
+        "Якщо надходить більше, ніж потрібно для роботи, ми перестаємо приймати дари або платимо ширшому колу людей, які роблять внесок. Ми не залишаємо різницю собі і не відсилаємо ваші гроші туди, куди ви не вибрали.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -168,6 +177,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       swh: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      ukr: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
