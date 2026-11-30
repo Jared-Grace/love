@@ -11,6 +11,7 @@ export function app_shared_contact_button_text() {
     fra: " Contacter le développeur",
     jpn: " 開発者に連絡する",
     vie: " Liên hệ nhà phát triển",
+    swh: " Wasiliana na msanidi",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -20,6 +21,7 @@ export function app_shared_contact_button_text() {
       fra: " Contact the developer",
       jpn: " Contact the developer",
       vie: " Contact the developer",
+      swh: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
