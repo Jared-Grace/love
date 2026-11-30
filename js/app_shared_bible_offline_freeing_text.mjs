@@ -44,6 +44,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "Tunafuta nafasi ambayo ",
       after: " inatumia",
     },
+    ukr: {
+      before: "Звільняємо місце, яке займає ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -78,6 +82,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       swh: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      ukr: {
         before: "Freeing the space ",
         after: " uses",
       },
