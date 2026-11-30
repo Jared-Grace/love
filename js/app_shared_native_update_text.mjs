@@ -13,6 +13,7 @@ export function app_shared_native_update_text() {
     fra: " Mettre à jour l'application",
     jpn: " アプリを更新",
     vie: " Cập nhật ứng dụng",
+    swh: " Sasisha programu",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -22,6 +23,7 @@ export function app_shared_native_update_text() {
       fra: " Update app",
       jpn: " Update app",
       vie: " Update app",
+      swh: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
