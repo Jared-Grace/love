@@ -46,6 +46,7 @@ export function app_shared_bible_share_card(url, text, single) {
     fra: "Copier les versets",
     jpn: "節をコピー",
     vie: "Sao chép các câu",
+    swh: "Nakili mistari",
     translated_from: {
       urd: "Copy verses",
       tgl: "Copy verses",
@@ -55,6 +56,7 @@ export function app_shared_bible_share_card(url, text, single) {
       fra: "Copy verses",
       jpn: "Copy verses",
       vie: "Copy verses",
+      swh: "Copy verses",
     },
   };
   let link_texts = {
@@ -67,6 +69,7 @@ export function app_shared_bible_share_card(url, text, single) {
     fra: "Copier les versets avec le lien",
     jpn: "リンク付きで節をコピー",
     vie: "Sao chép các câu kèm đường dẫn",
+    swh: "Nakili mistari pamoja na kiungo",
     translated_from: {
       urd: "Copy verses with link",
       tgl: "Copy verses with link",
@@ -76,6 +79,7 @@ export function app_shared_bible_share_card(url, text, single) {
       fra: "Copy verses with link",
       jpn: "Copy verses with link",
       vie: "Copy verses with link",
+      swh: "Copy verses with link",
     },
   };
   if (single) {
@@ -128,6 +132,7 @@ export function app_shared_bible_share_card(url, text, single) {
     fra: "Autres applis",
     jpn: "その他のアプリ",
     vie: "Thêm ứng dụng",
+    swh: "Programu zaidi",
     translated_from: {
       urd: "More apps",
       tgl: "More apps",
@@ -137,6 +142,7 @@ export function app_shared_bible_share_card(url, text, single) {
       fra: "More apps",
       jpn: "More apps",
       vie: "More apps",
+      swh: "More apps",
     },
   };
   async function more() {
