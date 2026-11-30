@@ -8,6 +8,7 @@ export async function youtube_studio_channel_select(channel_id) {
   "★ ONE GOOGLE ACCOUNT, MANY CHANNELS, ONE SPOKEN AS AT A TIME. The human's channels all sit under one Google account; the profile speaks as one of them, and studio's address for any other answers 'you don't have permission to view this page' (seen 2026-11-30 for Jewish Bible Reading while the profile spoke as the lyric channel). Naming the channel in the address does not switch it.";
   "★ IT FINDS THE CHANNEL BY TRYING, NOT BY ITS NAME. youtube's channel switcher lists the channels by name and handle, never by id; so each entry is chosen in turn until studio, opened bare, lands on channel_id. Names change and ids do not, so nothing here has to be kept in step with a rename.";
   "The choice is kept in the profile, so the next upload starts on that channel; every uploader calls this first, so none relies on what the one before it left.";
+  "★ THE ENTRY IS CLICKED AS A MOUSE CLICKS IT. A click sent from a script inside the page chose nothing - all eleven entries were tried that way on 2026-11-30 and studio stayed on the lyric channel - so the browser is told to move the pointer there and press.";
   "BROWSER-SERIALIZED - do NOT auto-canonicalize";
   let browser = await puppeteer.launch({
     headless: true,
@@ -46,12 +47,10 @@ export async function youtube_studio_channel_select(channel_id) {
         await page.goto("https://www.youtube.com/channel_switcher");
         await sleep(4000);
       }
-      await page.evaluate(
-        "document.querySelectorAll('ytd-account-item-renderer')[" +
-          i +
-          "].click()",
-      );
-      await sleep(4000);
+      let items = await page.$$("ytd-account-item-renderer");
+      await items[i].scrollIntoView();
+      await items[i].click();
+      await sleep(6000);
       await page.goto("https://studio.youtube.com/");
       await sleep(4000);
       if (page.url().includes(wanted)) {
