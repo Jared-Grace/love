@@ -76,6 +76,14 @@ export function app_shared_money_section_free() {
         "Nếu bạn không có tiền để dâng, bạn vẫn được dùng mọi thứ.",
       ],
     },
+    swh: {
+      title: "Kila kitu ni bure, na kitakuwa bure daima",
+      lines: [
+        "Hakuna kitu kinachohitaji malipo.",
+        "Hutalazimishwa kamwe kulipa ili kutumia chochote.",
+        "Kama huna pesa ya kutoa, bado unaweza kutumia kila kitu.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -134,6 +142,14 @@ export function app_shared_money_section_free() {
         ],
       },
       vie: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      swh: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
