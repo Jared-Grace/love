@@ -10,6 +10,7 @@ export function app_shared_biblehub_word_text_get() {
     ind: "Buka kata ini di BibleHub",
     fra: "Ouvrir le mot dans BibleHub",
     jpn: "BibleHubで単語を開く",
+    vie: "Mở từ này trên BibleHub",
     translated_from: {
       urd: "Open word in BibleHub",
       tgl: "Open word in BibleHub",
@@ -18,6 +19,7 @@ export function app_shared_biblehub_word_text_get() {
       ind: "Open word in BibleHub",
       fra: "Open word in BibleHub",
       jpn: "Open word in BibleHub",
+      vie: "Open word in BibleHub",
     },
   };
   let v = app_shared_text_reader_language(texts);
