@@ -14,6 +14,7 @@ export function app_shared_bible_history_text() {
     fra: " Où vous lisiez (historique)",
     jpn: " 読んでいた箇所（履歴）",
     vie: " Chỗ bạn đã đọc (lịch sử)",
+    swh: " Ulipokuwa ukisoma (historia)",
     translated_from: {
       urd: " Where you were reading (history)",
       tgl: " Where you were reading (history)",
@@ -23,6 +24,7 @@ export function app_shared_bible_history_text() {
       fra: " Where you were reading (history)",
       jpn: " Where you were reading (history)",
       vie: " Where you were reading (history)",
+      swh: " Where you were reading (history)",
     },
   };
   let label = app_shared_text_reader_language(texts);
