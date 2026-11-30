@@ -46,6 +46,11 @@ export function apps_pages_language_table() {
    "code": "swh",
    "title": "Jifunze Kiingereza",
    "description": "Soma mstari wa Biblia kwanza kwa Kiswahili, kisha kwa Kiingereza. Kila neno la Kiingereza limeelezwa kwa Kiswahili."
+  },
+  {
+   "code": "ukr",
+   "title": "Вивчайте англійську",
+   "description": "Спершу прочитайте біблійний вірш українською, потім англійською. Кожне англійське слово пояснено українською."
   }
  ]
 };
