@@ -14,6 +14,7 @@ export function app_shared_about_text() {
     jpn: " このアプリについて",
     vie: " Giới thiệu",
     swh: " Kuhusu",
+    ukr: " Про застосунок",
     translated_from: {
       urd: " About",
       tgl: " About",
@@ -24,6 +25,7 @@ export function app_shared_about_text() {
       jpn: " About",
       vie: " About",
       swh: " About",
+      ukr: " About",
     },
   };
   let label = app_shared_text_reader_language(texts);
