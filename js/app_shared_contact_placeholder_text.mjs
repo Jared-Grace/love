@@ -15,6 +15,7 @@ export function app_shared_contact_placeholder_text() {
     jpn: "ここにメッセージを書いてください",
     vie: "Vui lòng viết tin nhắn của bạn ở đây",
     swh: "Tafadhali andika ujumbe wako hapa",
+    ukr: "Будь ласка, напишіть своє повідомлення тут",
     translated_from: {
       urd: "Please write your message here",
       tgl: "Please write your message here",
@@ -25,6 +26,7 @@ export function app_shared_contact_placeholder_text() {
       jpn: "Please write your message here",
       vie: "Please write your message here",
       swh: "Please write your message here",
+      ukr: "Please write your message here",
     },
   };
   let text = app_shared_text_reader_language(texts);
