@@ -11,6 +11,7 @@ export function app_shared_bible_history_empty_text() {
     ind: "Belum ada. Apa pun yang kamu baca diingat di sini, jadi kamu bisa kembali ke sana jika sebuah tab tertutup.",
     fra: "Rien pour l'instant. Ce que vous lisez est gardé ici, pour que vous puissiez y revenir si un onglet se ferme.",
     jpn: "まだ何もありません。読んでいる箇所はここに記録されるので、タブが閉じてもまた戻って来られます。",
+    vie: "Chưa có gì. Những gì bạn đang đọc sẽ được ghi nhớ ở đây, để bạn có thể quay lại nếu lỡ đóng thẻ.",
     translated_from: {
       urd: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       tgl: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
@@ -19,6 +20,7 @@ export function app_shared_bible_history_empty_text() {
       ind: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       fra: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       jpn: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
+      vie: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
     },
   };
   let text = app_shared_text_reader_language(texts);
