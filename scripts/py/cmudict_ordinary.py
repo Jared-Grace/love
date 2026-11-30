@@ -28,7 +28,8 @@ import os
 import sys
 
 sys.path.insert(0, os.getcwd())
-from text_to_speech import g2p_ready, guessed_is
+from bible_pronunciations import lexicon_text_now, said_text_now
+from text_to_speech import g2p_with, guessed_is
 
 WORD_LIST = "/usr/share/dict/american-english"
 
@@ -80,7 +81,7 @@ def main():
     ordinary = set(
         w.strip() for w in open(WORD_LIST, encoding="utf-8") if w.strip().islower()
     )
-    g2p = g2p_ready()
+    g2p = g2p_with(lexicon_text_now(), said_text_now())
     known = set(g2p.lexicon.golds) | set(getattr(g2p.lexicon, "silvers", {}))
     out = {}
     for word, phones in sorted(readings(sys.argv[1]).items()):

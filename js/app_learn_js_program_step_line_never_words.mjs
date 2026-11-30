@@ -4,6 +4,7 @@ import { not } from "./not.mjs";
 import { app_learn_js_program_line_enclosing } from "./app_learn_js_program_line_enclosing.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_loop_keyword } from "./app_learn_js_program_step_loop_keyword.mjs";
+import { app_learn_js_braces_dots } from "./app_learn_js_braces_dots.mjs";
 export function app_learn_js_program_step_line_never_words(
   lines,
   trace,
@@ -94,6 +95,26 @@ export function app_learn_js_program_step_line_never_words(
         ],
       };
       return r_loop;
+    }
+    if (text.startsWith("function ")) {
+      ("2026-11-30, the human chose these words: a line inside a function's { } that is never entered, because nothing calls the function - or the only call sits inside an if that is false. Not picked: saying which call was skipped, since in a program with no call there is none to name");
+      if (entered) {
+        return null;
+      }
+      let name_end = text.indexOf("(");
+      let function_name = text.slice(9, name_end).trim();
+      let r5 = app_learn_js_braces_dots();
+      let r_function = {
+        reason: "never_runs_function",
+        words: [
+          "The lines inside a function's ",
+          r5,
+          " run only when the function is called, and ",
+          function_name,
+          " is never called here",
+        ],
+      };
+      return r_function;
     }
     let b2 = text.includes("if (");
     if (not(b2)) {
