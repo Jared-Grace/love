@@ -10,6 +10,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
     ind: " Salin Alkitab dan khotbah",
     fra: " Copier la Bible et le sermon",
     jpn: " 聖書と説教をコピー",
+    vie: " Sao chép Kinh Thánh và bài giảng",
     translated_from: {
       urd: " Copy Bible and sermon",
       tgl: " Copy Bible and sermon",
@@ -18,6 +19,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
       ind: " Copy Bible and sermon",
       fra: " Copy Bible and sermon",
       jpn: " Copy Bible and sermon",
+      vie: " Copy Bible and sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
