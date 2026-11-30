@@ -12,6 +12,7 @@ export function app_shared_native_update_text() {
     ind: " Perbarui aplikasi",
     fra: " Mettre à jour l'application",
     jpn: " アプリを更新",
+    vie: " Cập nhật ứng dụng",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -20,6 +21,7 @@ export function app_shared_native_update_text() {
       ind: " Update app",
       fra: " Update app",
       jpn: " Update app",
+      vie: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
