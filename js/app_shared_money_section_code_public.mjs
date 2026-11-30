@@ -67,6 +67,13 @@ export function app_shared_money_section_code_public() {
         "Phao-lô dặn hội thánh đừng kéo nhau ra trước các quan tòa thế gian (1 Cô-rinh-tô 6:1-8). Chúng tôi sẽ không dùng luật bản quyền của chính quyền để kiện một anh em vì người ấy chia sẻ Kinh Thánh. Nếu có điều gì cần giải quyết, thì giải quyết trước hội thánh, không phải trước chính quyền thế gian.",
       ],
     },
+    swh: {
+      title: "Msimbo chanzo uko wazi kwa wote",
+      lines: [
+        "Mtu yeyote anaweza kuchukua msimbo chanzo na kuutumia, hata kujenga kitu kilekile mahali pengine. Msimbo chanzo uko https://github.com/Jared-Grace/love",
+        "Paulo aliliambia kanisa wasipelekane mbele ya mahakimu wa kidunia (1 Wakorintho 6:1-8). Hatutatumia hakimiliki ya serikali kumshtaki ndugu kwa sababu ameshiriki Biblia. Kama kuna jambo la kusuluhisha, linasuluhishwa mbele ya kanisa, si mbele ya serikali ya kidunia.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -118,6 +125,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       vie: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      swh: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
