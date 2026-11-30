@@ -121,6 +121,7 @@ export function app_shared_bible_book_section_name_reading(name) {
       ind: "Tanpa kategori",
       fra: "Sans catégorie",
       jpn: "未分類",
+      vie: "Chưa phân loại",
       translated_from: {
         urd: "Uncategorized",
         tgl: "Uncategorized",
@@ -129,6 +130,7 @@ export function app_shared_bible_book_section_name_reading(name) {
         ind: "Uncategorized",
         fra: "Uncategorized",
         jpn: "Uncategorized",
+        vie: "Uncategorized",
       },
     };
     let r11 = app_shared_text_reader_language(texts);
