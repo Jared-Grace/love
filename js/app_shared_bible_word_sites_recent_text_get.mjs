@@ -11,6 +11,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
     fra: "Récents :",
     jpn: "最近：",
     vie: "Gần đây:",
+    swh: "Za karibuni:",
     translated_from: {
       urd: "Recent:",
       tgl: "Recent:",
@@ -20,6 +21,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
       fra: "Recent:",
       jpn: "Recent:",
       vie: "Recent:",
+      swh: "Recent:",
     },
   };
   let v = app_shared_text_reader_language(texts);
