@@ -44,6 +44,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Quay lại ",
       after: "",
     },
+    swh: {
+      before: " Rudi kwenye ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -74,6 +78,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       vie: {
+        before: " Back to ",
+        after: "",
+      },
+      swh: {
         before: " Back to ",
         after: "",
       },
