@@ -20,6 +20,7 @@ export function app_shared_bible_passages_question_text(
     jpn: "{book} {chapter}章のどの箇所を選びますか？",
     vie: "Bạn muốn chọn đoạn nào trong chương {chapter} của sách {book}?",
     swh: "Ungependa kuchagua kifungu kipi cha sura ya {chapter} ya kitabu cha {book}?",
+    ukr: "Який уривок з розділу {chapter} книги {book} ви хочете вибрати?",
     translated_from: {
       urd: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
@@ -30,6 +31,7 @@ export function app_shared_bible_passages_question_text(
       jpn: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       vie: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       swh: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
+      ukr: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
