@@ -15,6 +15,7 @@ export function app_shared_font_size_larger_text() {
     jpn: " 文字を大きく",
     vie: " Chữ lớn hơn",
     swh: " Herufi kubwa zaidi",
+    ukr: " Більший шрифт",
     translated_from: {
       urd: " Font size larger",
       tgl: " Font size larger",
@@ -25,6 +26,7 @@ export function app_shared_font_size_larger_text() {
       jpn: " Font size larger",
       vie: " Font size larger",
       swh: " Font size larger",
+      ukr: " Font size larger",
     },
   };
   let label = app_shared_text_reader_language(texts);
