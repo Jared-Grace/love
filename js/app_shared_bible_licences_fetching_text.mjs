@@ -13,6 +13,7 @@ export function app_shared_bible_licences_fetching_text() {
     jpn: "クレジットを取得しています",
     vie: "Đang tải phần ghi công",
     swh: "Tunaleta orodha ya waliotoa",
+    ukr: "Завантажуємо подяки",
     translated_from: {
       urd: "Fetching the credits",
       tgl: "Fetching the credits",
@@ -23,6 +24,7 @@ export function app_shared_bible_licences_fetching_text() {
       jpn: "Fetching the credits",
       vie: "Fetching the credits",
       swh: "Fetching the credits",
+      ukr: "Fetching the credits",
     },
   };
   let text = app_shared_text_reader_language(texts);
