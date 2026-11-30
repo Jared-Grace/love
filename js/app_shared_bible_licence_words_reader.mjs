@@ -25,6 +25,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       fra: "Conditions non lues",
       jpn: "条件を読み込めませんでした",
       vie: "Chưa đọc được điều khoản",
+      swh: "Masharti hayakusomwa",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -34,6 +35,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         fra: "Terms not read",
         jpn: "Terms not read",
         vie: "Terms not read",
+        swh: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
