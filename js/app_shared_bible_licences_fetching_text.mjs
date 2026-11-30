@@ -11,6 +11,7 @@ export function app_shared_bible_licences_fetching_text() {
     ind: "Mengambil daftar pemberi",
     fra: "Chargement des remerciements",
     jpn: "クレジットを取得しています",
+    vie: "Đang tải phần ghi công",
     translated_from: {
       urd: "Fetching the credits",
       tgl: "Fetching the credits",
@@ -19,6 +20,7 @@ export function app_shared_bible_licences_fetching_text() {
       ind: "Fetching the credits",
       fra: "Fetching the credits",
       jpn: "Fetching the credits",
+      vie: "Fetching the credits",
     },
   };
   let text = app_shared_text_reader_language(texts);
