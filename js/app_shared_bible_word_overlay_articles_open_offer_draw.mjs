@@ -4,6 +4,7 @@ import { property_get } from "./property_get.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { html_attribute_set } from "./html_attribute_set.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
+import { html_font_size_shrink_to_fit_width } from "./html_font_size_shrink_to_fit_width.mjs";
 import { html_div } from "./html_div.mjs";
 import { ebible_language_en_code } from "./ebible_language_en_code.mjs";
 import { equal } from "./equal.mjs";
@@ -28,10 +29,12 @@ export function app_shared_bible_word_overlay_articles_open_offer_draw(
   html_text_set(big, word);
   html_attribute_set(big, "dir", "auto");
   html_style_assign(big, {
-    "font-size": "2em",
     "font-weight": "bold",
     "margin-bottom": "0.5em",
+    "overflow-wrap": "normal",
   });
+  ("A LONG WORD GETS SMALLER RATHER THAN BROKEN, asked for by the human 2026-11-30: a word too wide for the card used to be split partway through onto a second line. It may still break at a dash or a space, which the human said is fine, since that is where the word already comes apart.");
+  html_font_size_shrink_to_fit_width(big, 2);
   let choices = html_div(card);
   html_style_assign(choices, {
     display: "flex",
