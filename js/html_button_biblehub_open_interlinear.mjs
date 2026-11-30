@@ -17,6 +17,7 @@ export function html_button_biblehub_open_interlinear(
     ind: "Interlinear",
     fra: "Interlinéaire",
     jpn: "逐語対訳",
+    vie: "Liên dòng",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -25,6 +26,7 @@ export function html_button_biblehub_open_interlinear(
       ind: "Interlinear",
       fra: "Interlinear",
       jpn: "Interlinear",
+      vie: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
