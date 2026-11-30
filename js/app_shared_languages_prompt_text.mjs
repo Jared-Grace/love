@@ -10,6 +10,7 @@ export function app_shared_languages_prompt_text() {
     ind: "Ke bahasa apa saja kamu ingin ayat-ayat Alkitab diterjemahkan?",
     fra: "Dans quelle langue ou quelles langues voulez-vous que les versets de la Bible soient traduits ?",
     jpn: "聖書の節をどの言語に翻訳しますか？（複数可）",
+    vie: "Bạn muốn các câu Kinh Thánh được dịch sang một hay nhiều ngôn ngữ nào?",
     translated_from: {
       urd: "What language or languages you want the Bible verses to be translated into?",
       tgl: "What language or languages you want the Bible verses to be translated into?",
@@ -18,6 +19,7 @@ export function app_shared_languages_prompt_text() {
       ind: "What language or languages you want the Bible verses to be translated into?",
       fra: "What language or languages you want the Bible verses to be translated into?",
       jpn: "What language or languages you want the Bible verses to be translated into?",
+      vie: "What language or languages you want the Bible verses to be translated into?",
     },
   };
   let text = app_shared_text_reader_language(texts);
