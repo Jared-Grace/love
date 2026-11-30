@@ -15,6 +15,7 @@ export function app_shared_verses_order_prompt_text() {
     jpn: "節をどの順に並べますか？",
     vie: "Bạn muốn các câu được sắp xếp theo thứ tự nào?",
     swh: "Ungependa mistari ipangwe kwa mpangilio upi?",
+    ukr: "У якому порядку ви хочете бачити вірші?",
     translated_from: {
       urd: "What order do you want the verses in?",
       tgl: "What order do you want the verses in?",
@@ -25,6 +26,7 @@ export function app_shared_verses_order_prompt_text() {
       jpn: "What order do you want the verses in?",
       vie: "What order do you want the verses in?",
       swh: "What order do you want the verses in?",
+      ukr: "What order do you want the verses in?",
     },
   };
   let text = app_shared_text_reader_language(texts);
