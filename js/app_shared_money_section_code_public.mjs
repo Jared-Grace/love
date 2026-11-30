@@ -74,6 +74,13 @@ export function app_shared_money_section_code_public() {
         "Paulo aliliambia kanisa wasipelekane mbele ya mahakimu wa kidunia (1 Wakorintho 6:1-8). Hatutatumia hakimiliki ya serikali kumshtaki ndugu kwa sababu ameshiriki Biblia. Kama kuna jambo la kusuluhisha, linasuluhishwa mbele ya kanisa, si mbele ya serikali ya kidunia.",
       ],
     },
+    ukr: {
+      title: "Вихідний код відкритий",
+      lines: [
+        "Будь-хто може взяти вихідний код і використовувати його, зокрема щоб створити те саме деінде. Вихідний код тут: https://github.com/Jared-Grace/love",
+        "Павло сказав церкві не тягати одне одного до світських суддів (1 Коринтян 6:1-8). Ми не будемо використовувати державне авторське право, щоб судитися з братом за те, що він ділиться Біблією. Якщо щось треба вирішити, це вирішують перед церквою, а не перед світською владою.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -132,6 +139,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       swh: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      ukr: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
