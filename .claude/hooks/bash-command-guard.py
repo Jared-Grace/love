@@ -5753,7 +5753,10 @@ RELATIVE_REDIRECT_RE = re.compile(r"(?<![0-9&>])>>?\s*(?![/&~$])[A-Za-z0-9_.]")
 # the agent may not have set, not a `$(...)`, not /dev/), and is held up only
 # by a loop variable further along - `< js/app_code_lesson_$f.mjs`. Passing the
 # same path as an argument reads identically and runs unasked.
-FED_IN_REPO_FILE_RE = re.compile(r"(?<!<)<\s*(?!/dev/)[A-Za-z0-9_.][A-Za-z0-9_./-]*\$[A-Za-z_]")
+# A target opening on the variable itself (`< $d/$f`) gets the same advice:
+# that is the spelling the tokenizer cannot vouch for, since the value could
+# be /dev/tcp/..., and as an argument it is read as a plain file.
+FED_IN_REPO_FILE_RE = re.compile(r"(?<!<)<\s*(?:(?!/dev/)[A-Za-z0-9_.][A-Za-z0-9_./-]*)?\$[A-Za-z_]")
 
 
 def unread_hint(why, command):
