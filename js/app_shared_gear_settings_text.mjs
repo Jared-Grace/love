@@ -13,6 +13,7 @@ export function app_shared_gear_settings_text() {
     fra: " Paramètres",
     jpn: " 設定",
     vie: " Cài đặt",
+    swh: " Mipangilio",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -22,6 +23,7 @@ export function app_shared_gear_settings_text() {
       fra: " Settings",
       jpn: " Settings",
       vie: " Settings",
+      swh: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
