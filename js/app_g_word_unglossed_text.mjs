@@ -14,6 +14,7 @@ export function app_g_word_unglossed_text() {
     fra: "Rien n'est encore écrit pour ce mot.",
     jpn: "この単語にはまだ何も書かれていません。",
     vie: "Chưa có lời giải thích nào cho từ này.",
+    swh: "Bado hakuna maelezo yaliyoandikwa kwa neno hili.",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -23,6 +24,7 @@ export function app_g_word_unglossed_text() {
       fra: "There is nothing written for this word yet.",
       jpn: "There is nothing written for this word yet.",
       vie: "There is nothing written for this word yet.",
+      swh: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
