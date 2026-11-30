@@ -76,6 +76,15 @@ export function app_shared_money_section_never_used_for() {
         "働きに必要な額より多く集まったら、献金の受け取りをやめるか、働きに加わる人々の中で報酬を受ける人を広げます。差額を自分のものにすることも、あなたが選んでいない所にお金を送ることもしません。",
       ],
     },
+    vie: {
+      title: "Quà tặng không bao giờ được dùng vào việc gì",
+      lines: [
+        "Không bao giờ để kiếm lời.",
+        "Kinh Thánh dạy đừng tham tiền (1 Ti-mô-thê 3:3), nên mục đích của chúng tôi không phải là làm giàu cho mình. Ngày nay có quá nhiều người đói khổ và đang rất cần giúp đỡ, nên chúng tôi không tích trữ lợi nhuận cho riêng mình.",
+        "Mục đích của chúng tôi cũng không phải là nhận quà của bạn rồi thay bạn đem tặng cho một mục đích khác.",
+        "Nếu nhận được nhiều hơn công việc cần, chúng tôi sẽ ngừng nhận quà, hoặc trả công cho thêm những người đang cùng góp sức. Chúng tôi không giữ phần dư, và không gửi tiền của bạn đến nơi bạn không chọn.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -132,6 +141,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       jpn: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      vie: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
