@@ -11,6 +11,7 @@ export function app_shared_search_books_text() {
     ind: "Cari kitab",
     fra: "Rechercher un livre",
     jpn: "書を検索",
+    vie: "Tìm sách",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -19,6 +20,7 @@ export function app_shared_search_books_text() {
       ind: "Search books",
       fra: "Search books",
       jpn: "Search books",
+      vie: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
