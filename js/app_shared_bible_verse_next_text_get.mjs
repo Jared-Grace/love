@@ -11,6 +11,7 @@ export function app_shared_bible_verse_next_text_get() {
     ind: "Ayat berikutnya",
     fra: "Verset suivant",
     jpn: "次の節",
+    vie: "Câu tiếp theo",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -19,6 +20,7 @@ export function app_shared_bible_verse_next_text_get() {
       ind: "Next verse",
       fra: "Next verse",
       jpn: "Next verse",
+      vie: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
