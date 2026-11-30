@@ -19,6 +19,7 @@ export function app_shared_language_sort_action_text(mode) {
       fra: "Trier par nombre de locuteurs",
       jpn: "話者の多い順に並べる",
       vie: "Sắp xếp theo số người nói nhiều nhất",
+      swh: "Panga kwa wazungumzaji wengi zaidi",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -28,6 +29,7 @@ export function app_shared_language_sort_action_text(mode) {
         fra: "Sort by most speakers",
         jpn: "Sort by most speakers",
         vie: "Sort by most speakers",
+        swh: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -43,6 +45,7 @@ export function app_shared_language_sort_action_text(mode) {
     fra: "Trier de A à Z",
     jpn: "A〜Z順に並べる",
     vie: "Sắp xếp từ A đến Z",
+    swh: "Panga kutoka A hadi Z",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -52,6 +55,7 @@ export function app_shared_language_sort_action_text(mode) {
       fra: "Sort A to Z",
       jpn: "Sort A to Z",
       vie: "Sort A to Z",
+      swh: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
