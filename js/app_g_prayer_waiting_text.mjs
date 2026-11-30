@@ -14,6 +14,7 @@ export function app_g_prayer_waiting_text() {
     jpn: "主を待ち望んでいます…",
     vie: "Đang chờ đợi Chúa...",
     swh: "Tunamngoja Bwana...",
+    ukr: "Чекаємо на Господа...",
     translated_from: {
       urd: "Waiting on the Lord...",
       tgl: "Waiting on the Lord...",
@@ -24,6 +25,7 @@ export function app_g_prayer_waiting_text() {
       jpn: "Waiting on the Lord...",
       vie: "Waiting on the Lord...",
       swh: "Waiting on the Lord...",
+      ukr: "Waiting on the Lord...",
     },
   };
   let text = app_shared_text_reader_language(texts);
