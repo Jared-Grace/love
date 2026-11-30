@@ -46,6 +46,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "Hivi havikumaliza: ",
       after: ". Ungependa kuangalia muunganisho wako na kujaribu tena?",
     },
+    ukr: {
+      before: "Ці не завершилися: ",
+      after: ". Хочете перевірити з'єднання і спробувати ще раз?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -80,6 +84,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       swh: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      ukr: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
