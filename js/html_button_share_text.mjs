@@ -14,6 +14,7 @@ export function html_button_share_text() {
     jpn: " 共有",
     vie: " Chia sẻ",
     swh: " Shiriki",
+    ukr: " Поділитися",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -24,6 +25,7 @@ export function html_button_share_text() {
       jpn: " Share",
       vie: " Share",
       swh: " Share",
+      ukr: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
