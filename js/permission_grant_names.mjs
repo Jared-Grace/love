@@ -2876,6 +2876,7 @@ export function permission_grant_names() {
     fn_name("app_learn_eng_gloss_tagalog_chapters_uploaded"),
     fn_name("android_record_build_serve"),
     fn_name("function_temp_write_multiple"),
+    fn_name("qa_gate_running_report"),
   ];
   return names;
 }

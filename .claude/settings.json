@@ -3003,6 +3003,7 @@
       "Bash(node scripts/ai.mjs app_learn_eng_gloss_tagalog_chapters_uploaded:*)",
       "Bash(node scripts/ai.mjs android_record_build_serve:*)",
       "Bash(node scripts/ai.mjs function_temp_write_multiple:*)",
+      "Bash(node scripts/ai.mjs qa_gate_running_report:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5868,7 +5869,8 @@
       "Bash(node scripts/aig.mjs app_shared_open_counts:*)",
       "Bash(node scripts/aig.mjs app_learn_eng_gloss_tagalog_chapters_uploaded:*)",
       "Bash(node scripts/aig.mjs android_record_build_serve:*)",
-      "Bash(node scripts/aig.mjs function_temp_write_multiple:*)"
+      "Bash(node scripts/aig.mjs function_temp_write_multiple:*)",
+      "Bash(node scripts/aig.mjs qa_gate_running_report:*)"
     ],
     "defaultMode": "acceptEdits"
   },
