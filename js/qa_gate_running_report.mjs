@@ -1,4 +1,3 @@
-import { round } from "./round.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { qa_gate_running_folder } from "./qa_gate_running_folder.mjs";
 import { folder_exists } from "./folder_exists.mjs";
@@ -7,15 +6,16 @@ import { qa_gate_timings_read } from "./qa_gate_timings_read.mjs";
 import { folder_read } from "./folder_read.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { path_join } from "./path_join.mjs";
-import { catch_null_async } from "./catch_null_async.mjs";
 import { file_read_json } from "./file_read_json.mjs";
+import { catch_null_async } from "./catch_null_async.mjs";
 import { null_is } from "./null_is.mjs";
 import { process_alive_seconds_or_null } from "./process_alive_seconds_or_null.mjs";
-import { divide } from "./divide.mjs";
 import { subtract } from "./subtract.mjs";
+import { divide } from "./divide.mjs";
 import { property_get_or_null } from "./property_get_or_null.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { greater_than } from "./greater_than.mjs";
+import { round } from "./round.mjs";
 export async function qa_gate_running_report() {
   "Which gate every live gate run is asking right now, how long it has been at it, and how that compares with what the gate usually costs - the slowest first, so a hung gate is at the top with its name on it.";
   "2026-12-01, at the human's asking, after a share hung for over two hours unnamed. Read only: it reads the notes the runs leave and the record of usual costs, and writes and removes nothing.";
@@ -44,7 +44,8 @@ export async function qa_gate_running_report() {
     if (null_is(record)) {
       continue;
     }
-    let alive = process_alive_seconds_or_null(record.pid);
+    let pid2 = String(record.pid);
+    let alive = process_alive_seconds_or_null(pid2);
     if (null_is(alive)) {
       continue;
     }

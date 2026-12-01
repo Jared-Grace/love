@@ -5691,6 +5691,12 @@ def untrusted_piece_hint(words, safe_verbs):
             "the hash written in (`git show 1a2b3c^:js/x.mjs`) - that runs "
             "unasked."
         )
+    if xargs_ps_is(plain):
+        return (
+            "`xargs` builds a command from words read at run time, so it has "
+            "no allow rule. Hand ps the number with a substitution instead - "
+            "`ps -o pid,cmd -p $(ps -o ppid= -p 1234)` runs unasked."
+        )
     if plain[0] in COMMAND_BUILDING_VERBS:
         return (
             f"`{plain[0]}` runs a command it puts together at run time, so no "
@@ -6018,6 +6024,9 @@ def untrusted_piece_fix_known(command, safe_verbs, safe_exact_commands):
     # written in) runs unasked. Sending it back approves nothing.
     if xargs_git_read_is(plain):
         return True
+    # xargs feeding ps: `ps -p $(...)` reads the same and runs unasked.
+    if xargs_ps_is(plain):
+        return True
     # python under `unshare --net` can still write; the read-only bwrap form
     # is its rewording. Sending it back approves nothing.
     if plain[0] == "unshare" and any("python" in w for w in plain):
@@ -6033,6 +6042,12 @@ def untrusted_piece_fix_known(command, safe_verbs, safe_exact_commands):
 CHROME_VERBS = {"google-chrome", "google-chrome-stable", "chromium", "chromium-browser"}
 
 XARGS_GIT_READ_SUBCOMMANDS = {"show", "log", "diff", "cat-file", "rev-parse", "blame"}
+
+
+def xargs_ps_is(plain):
+    """True iff `plain` is xargs whose command is ps: the `ps -p $(...)`
+    rewording reads the same process list and runs unasked."""
+    return bool(plain) and plain[0] == "xargs" and "ps" in plain
 
 
 def xargs_git_read_is(plain):

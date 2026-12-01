@@ -847,6 +847,8 @@
     { "command": "cd /home/j/a/repos/love; npx wrangler whoami 2>&1 | grep -ai \"logged\\|token\\|expired\\|error\" | cut -c1-200 | head -5", "decision": "allow", "why": "wrangler whoami only says which Cloudflare account is signed in" },
     { "command": "node scripts/ai.mjs ai_git 2>&1 | grep -c committed; S=/tmp/x; timeout 90 google-chrome --headless=new --screenshot=$S/sb.png \"http://localhost:8080/dev/sandbox.html#picture_trial\" 2>&1 | tail -1", "decision": "deny", "reason_includes": "playwright_url_screenshot", "why": "a Chrome screenshot has a granted named twin, so the agent is sent back to it" },
     { "command": "timeout 90 google-chrome --headless=new --screenshot=/tmp/x.png http://localhost:8080/", "decision": "deny", "reason_includes": "playwright_url_screenshot", "why": "the same send-back for Chrome alone, under timeout" },
+    { "command": "ps -o ppid= -p 3223741 | xargs -I{} ps -o pid,cmd -p {} | cut -c1-120", "decision": "deny", "reason_includes": "ps -o pid,cmd -p $(ps -o ppid= -p 1234)", "why": "xargs feeding ps is sent back to the substitution form, which runs unasked" },
+    { "command": "ps -o pid,cmd -p $(ps -o ppid= -p 3223741) | cut -c1-120", "decision": "allow", "why": "the reworded parent lookup" },
     { "command": "google-chrome http://localhost:8080/", "decision": "silent", "why": "only a screenshot is sent back; opening a real browser stays the human's call" },
     { "command": "npx wrangler deploy", "decision": "silent", "why": "only whoami is matched; deploy changes the live site" },
     { "command": "npx wrangler whoami --json", "decision": "silent", "why": "the rule is the exact three words, nothing appended" },
