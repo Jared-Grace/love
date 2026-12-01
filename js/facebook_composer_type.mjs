@@ -1,6 +1,5 @@
-import { less_than } from "./less_than.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { sleep } from "./sleep.mjs";
+import { facebook_keyboard_type_lines } from "./facebook_keyboard_type_lines.mjs";
 export async function facebook_composer_type(page, text) {
   "$plain page";
   "$plain text";
@@ -11,15 +10,5 @@ export async function facebook_composer_type(page, text) {
   );
   await box.click();
   await sleep(1000);
-  let lines = text.split("\n");
-  let i = 0;
-  while (less_than(i, lines.length)) {
-    if (greater_than(i, 0)) {
-      await page.keyboard.down("Shift");
-      await page.keyboard.press("Enter");
-      await page.keyboard.up("Shift");
-    }
-    await page.keyboard.type(lines[i]);
-    i = i + 1;
-  }
+  await facebook_keyboard_type_lines(page, text);
 }
