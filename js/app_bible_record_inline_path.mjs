@@ -5,6 +5,7 @@ import { app_bible_record_inline_path_transfer } from "./app_bible_record_inline
 import { bible_reference_unbroken } from "./bible_reference_unbroken.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_button_wide } from "./app_shared_button_wide.mjs";
+import { app_shared_button_danger_gap_above } from "./app_shared_button_danger_gap_above.mjs";
 import { app_bible_record_inline_path_refresh } from "./app_bible_record_inline_path_refresh.mjs";
 import { app_bible_record_inline_path_changed } from "./app_bible_record_inline_path_changed.mjs";
 import { app_bible_record_inline_path_sent_show } from "./app_bible_record_inline_path_sent_show.mjs";
@@ -81,6 +82,8 @@ export async function app_bible_record_inline_path({
     "🗑️ Delete video",
     take_delete,
   );
+  ("DELETE STANDS WELL BELOW THE OTHER BUTTONS (human 2026-12-01: harder to press by accident).");
+  app_shared_button_danger_gap_above(delete_button);
   function refresh() {
     let stop2 = property_get(held, "stop");
     let blob2 = property_get(held, "blob");
