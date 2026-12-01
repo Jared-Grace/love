@@ -1,6 +1,7 @@
 import { facebook_page_open } from "./facebook_page_open.mjs";
 import { folder_gitignore_join } from "./folder_gitignore_join.mjs";
 import { sleep } from "./sleep.mjs";
+import { facebook_keyboard_type_lines } from "./facebook_keyboard_type_lines.mjs";
 export async function facebook_reel_comment(reel_url, text) {
   "$plain reel_url";
   "$plain text";
@@ -28,7 +29,7 @@ export async function facebook_reel_comment(reel_url, text) {
     );
     await box.click();
     await sleep(2000);
-    await page.keyboard.type(text);
+    await facebook_keyboard_type_lines(page, text);
     await sleep(3000);
     await picture_take();
     step = "post comment";
