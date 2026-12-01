@@ -471,6 +471,159 @@ import { app_learn_js_lesson_for_fibonacci } from "./app_learn_js_lesson_for_fib
 import { app_learn_js_lesson_while_digits } from "./app_learn_js_lesson_while_digits.mjs";
 import { app_learn_js_lesson_while_digit_total } from "./app_learn_js_lesson_while_digit_total.mjs";
 import { app_learn_js_lesson_while_collatz } from "./app_learn_js_lesson_while_collatz.mjs";
+import { app_learn_js_lesson_expression_where_b_ends } from "./app_learn_js_lesson_expression_where_b_ends.mjs";
+import { app_learn_js_lesson_expression_where_meet } from "./app_learn_js_lesson_expression_where_meet.mjs";
+import { app_learn_js_lesson_array_for_shift_first_last } from "./app_learn_js_lesson_array_for_shift_first_last.mjs";
+import { app_learn_js_lesson_array_for_at_from } from "./app_learn_js_lesson_array_for_at_from.mjs";
+import { app_learn_js_lesson_array_index_of_from } from "./app_learn_js_lesson_array_index_of_from.mjs";
+import { app_learn_js_lesson_array_last_index_of } from "./app_learn_js_lesson_array_last_index_of.mjs";
+import { app_learn_js_lesson_array_for_product } from "./app_learn_js_lesson_array_for_product.mjs";
+import { app_learn_js_lesson_array_for_big_at } from "./app_learn_js_lesson_array_for_big_at.mjs";
+import { app_learn_js_lesson_array_for_biggest_minus_smallest } from "./app_learn_js_lesson_array_for_biggest_minus_smallest.mjs";
+import { app_learn_js_lesson_array_for_above_average } from "./app_learn_js_lesson_array_for_above_average.mjs";
+import { app_learn_js_lesson_array_for_limit } from "./app_learn_js_lesson_array_for_limit.mjs";
+import { app_learn_js_lesson_array_for_count_between } from "./app_learn_js_lesson_array_for_count_between.mjs";
+import { app_learn_js_lesson_array_for_count_right } from "./app_learn_js_lesson_array_for_count_right.mjs";
+import { app_learn_js_lesson_array_for_all_same } from "./app_learn_js_lesson_array_for_all_same.mjs";
+import { app_learn_js_lesson_array_for_differences } from "./app_learn_js_lesson_array_for_differences.mjs";
+import { app_learn_js_lesson_array_for_steps_up } from "./app_learn_js_lesson_array_for_steps_up.mjs";
+import { app_learn_js_lesson_array_for_biggest_step_up } from "./app_learn_js_lesson_array_for_biggest_step_up.mjs";
+import { app_learn_js_lesson_array_for_at_each } from "./app_learn_js_lesson_array_for_at_each.mjs";
+import { app_learn_js_lesson_array_for_unique } from "./app_learn_js_lesson_array_for_unique.mjs";
+import { app_learn_js_lesson_array_for_seen_twice } from "./app_learn_js_lesson_array_for_seen_twice.mjs";
+import { app_learn_js_lesson_array_for_even_odd } from "./app_learn_js_lesson_array_for_even_odd.mjs";
+import { app_learn_js_lesson_array_shift_push } from "./app_learn_js_lesson_array_shift_push.mjs";
+import { app_learn_js_lesson_array_pop_unshift } from "./app_learn_js_lesson_array_pop_unshift.mjs";
+import { app_learn_js_lesson_array_for_push_all } from "./app_learn_js_lesson_array_for_push_all.mjs";
+import { app_learn_js_lesson_array_for_push_both } from "./app_learn_js_lesson_array_for_push_both.mjs";
+import { app_learn_js_lesson_array_for_in_both } from "./app_learn_js_lesson_array_for_in_both.mjs";
+import { app_learn_js_lesson_array_for_in_a_not_b } from "./app_learn_js_lesson_array_for_in_a_not_b.mjs";
+import { app_learn_js_lesson_array_for_missing } from "./app_learn_js_lesson_array_for_missing.mjs";
+import { app_learn_js_lesson_array_for_biggest_so_far } from "./app_learn_js_lesson_array_for_biggest_so_far.mjs";
+import { app_learn_js_lesson_array_for_rises } from "./app_learn_js_lesson_array_for_rises.mjs";
+import { app_learn_js_lesson_array_for_biggest_rise } from "./app_learn_js_lesson_array_for_biggest_rise.mjs";
+import { app_learn_js_lesson_array_for_in_either } from "./app_learn_js_lesson_array_for_in_either.mjs";
+import { app_learn_js_lesson_array_for_in_one_only } from "./app_learn_js_lesson_array_for_in_one_only.mjs";
+import { app_learn_js_lesson_array_for_all_in_b } from "./app_learn_js_lesson_array_for_all_in_b.mjs";
+import { app_learn_js_lesson_array_for_in_order_inside } from "./app_learn_js_lesson_array_for_in_order_inside.mjs";
+import { app_learn_js_lesson_array_while_walk } from "./app_learn_js_lesson_array_while_walk.mjs";
+import { app_learn_js_lesson_array_while_find } from "./app_learn_js_lesson_array_while_find.mjs";
+import { app_learn_js_lesson_array_while_both_move } from "./app_learn_js_lesson_array_while_both_move.mjs";
+import { app_learn_js_lesson_array_while_smaller_first } from "./app_learn_js_lesson_array_while_smaller_first.mjs";
+import { app_learn_js_lesson_else_if_compare_three } from "./app_learn_js_lesson_else_if_compare_three.mjs";
+import { app_learn_js_lesson_array_while_compare_each } from "./app_learn_js_lesson_array_while_compare_each.mjs";
+import { app_learn_js_lesson_array_while_in_both_order } from "./app_learn_js_lesson_array_while_in_both_order.mjs";
+import { app_learn_js_lesson_array_concat } from "./app_learn_js_lesson_array_concat.mjs";
+import { app_learn_js_lesson_array_for_push_else_concat } from "./app_learn_js_lesson_array_for_push_else_concat.mjs";
+import { app_learn_js_lesson_array_for_push_from } from "./app_learn_js_lesson_array_for_push_from.mjs";
+import { app_learn_js_lesson_array_for_push_first } from "./app_learn_js_lesson_array_for_push_first.mjs";
+import { app_learn_js_lesson_array_for_push_except } from "./app_learn_js_lesson_array_for_push_except.mjs";
+import { app_learn_js_lesson_array_splice_out } from "./app_learn_js_lesson_array_splice_out.mjs";
+import { app_learn_js_lesson_array_for_push_insert } from "./app_learn_js_lesson_array_for_push_insert.mjs";
+import { app_learn_js_lesson_array_splice_in } from "./app_learn_js_lesson_array_splice_in.mjs";
+import { app_learn_js_lesson_array_splice_set } from "./app_learn_js_lesson_array_splice_set.mjs";
+import { app_learn_js_lesson_array_slice } from "./app_learn_js_lesson_array_slice.mjs";
+import { app_learn_js_lesson_array_slice_last } from "./app_learn_js_lesson_array_slice_last.mjs";
+import { app_learn_js_lesson_array_for_push_range } from "./app_learn_js_lesson_array_for_push_range.mjs";
+import { app_learn_js_lesson_array_slice_range } from "./app_learn_js_lesson_array_slice_range.mjs";
+import { app_learn_js_lesson_array_for_join_words } from "./app_learn_js_lesson_array_for_join_words.mjs";
+import { app_learn_js_lesson_array_for_join_after } from "./app_learn_js_lesson_array_for_join_after.mjs";
+import { app_learn_js_lesson_array_for_join_between } from "./app_learn_js_lesson_array_for_join_between.mjs";
+import { app_learn_js_lesson_array_join } from "./app_learn_js_lesson_array_join.mjs";
+import { app_learn_js_lesson_array_for_split } from "./app_learn_js_lesson_array_for_split.mjs";
+import { app_learn_js_lesson_array_for_split_any } from "./app_learn_js_lesson_array_for_split_any.mjs";
+import { app_learn_js_lesson_array_split } from "./app_learn_js_lesson_array_split.mjs";
+import { app_learn_js_lesson_array_slice_separator } from "./app_learn_js_lesson_array_slice_separator.mjs";
+import { app_learn_js_lesson_array_starts_with_at } from "./app_learn_js_lesson_array_starts_with_at.mjs";
+import { app_learn_js_lesson_array_for_split_separator } from "./app_learn_js_lesson_array_for_split_separator.mjs";
+import { app_learn_js_lesson_array_split_space } from "./app_learn_js_lesson_array_split_space.mjs";
+import { app_learn_js_lesson_array_split_join } from "./app_learn_js_lesson_array_split_join.mjs";
+import { app_learn_js_lesson_string_replace_hand } from "./app_learn_js_lesson_string_replace_hand.mjs";
+import { app_learn_js_lesson_string_replace } from "./app_learn_js_lesson_string_replace.mjs";
+import { app_learn_js_lesson_string_replace_all } from "./app_learn_js_lesson_string_replace_all.mjs";
+import { app_learn_js_lesson_array_at_last } from "./app_learn_js_lesson_array_at_last.mjs";
+import { app_learn_js_lesson_array_slice_minus } from "./app_learn_js_lesson_array_slice_minus.mjs";
+import { app_learn_js_lesson_array_reverse_mirror } from "./app_learn_js_lesson_array_reverse_mirror.mjs";
+import { app_learn_js_lesson_array_while_two_indexes } from "./app_learn_js_lesson_array_while_two_indexes.mjs";
+import { app_learn_js_lesson_array_while_reverse } from "./app_learn_js_lesson_array_while_reverse.mjs";
+import { app_learn_js_lesson_array_while_same_both_ways } from "./app_learn_js_lesson_array_while_same_both_ways.mjs";
+import { app_learn_js_lesson_array_for_pair_includes } from "./app_learn_js_lesson_array_for_pair_includes.mjs";
+import { app_learn_js_lesson_array_while_true_find } from "./app_learn_js_lesson_array_while_true_find.mjs";
+import { app_learn_js_lesson_array_pair_sum_step } from "./app_learn_js_lesson_array_pair_sum_step.mjs";
+import { app_learn_js_lesson_array_while_pair_sum } from "./app_learn_js_lesson_array_while_pair_sum.mjs";
+import { app_learn_js_lesson_array_reverse_call } from "./app_learn_js_lesson_array_reverse_call.mjs";
+import { app_learn_js_lesson_array_for_letters } from "./app_learn_js_lesson_array_for_letters.mjs";
+import { app_learn_js_lesson_array_split_letters } from "./app_learn_js_lesson_array_split_letters.mjs";
+import { app_learn_js_lesson_array_split_empty } from "./app_learn_js_lesson_array_split_empty.mjs";
+import { app_learn_js_lesson_array_split_reverse } from "./app_learn_js_lesson_array_split_reverse.mjs";
+import { app_learn_js_lesson_array_join_letters } from "./app_learn_js_lesson_array_join_letters.mjs";
+import { app_learn_js_lesson_array_reverse_word } from "./app_learn_js_lesson_array_reverse_word.mjs";
+import { app_learn_js_lesson_array_reverse_chain } from "./app_learn_js_lesson_array_reverse_chain.mjs";
+import { app_learn_js_lesson_array_reverse_words } from "./app_learn_js_lesson_array_reverse_words.mjs";
+import { app_learn_js_lesson_array_reverse_same } from "./app_learn_js_lesson_array_reverse_same.mjs";
+import { app_learn_js_lesson_array_count_words } from "./app_learn_js_lesson_array_count_words.mjs";
+import { app_learn_js_lesson_array_includes_word } from "./app_learn_js_lesson_array_includes_word.mjs";
+import { app_learn_js_lesson_array_first_word } from "./app_learn_js_lesson_array_first_word.mjs";
+import { app_learn_js_lesson_array_last_word } from "./app_learn_js_lesson_array_last_word.mjs";
+import { app_learn_js_lesson_array_first_two_words } from "./app_learn_js_lesson_array_first_two_words.mjs";
+import { app_learn_js_lesson_array_for_longest_word } from "./app_learn_js_lesson_array_for_longest_word.mjs";
+import { app_learn_js_lesson_array_for_count_word } from "./app_learn_js_lesson_array_for_count_word.mjs";
+import { app_learn_js_lesson_array_for_shortest_word } from "./app_learn_js_lesson_array_for_shortest_word.mjs";
+import { app_learn_js_lesson_array_for_count_long_words } from "./app_learn_js_lesson_array_for_count_long_words.mjs";
+import { app_learn_js_lesson_array_for_keep_long_words } from "./app_learn_js_lesson_array_for_keep_long_words.mjs";
+import { app_learn_js_lesson_array_for_total_letters } from "./app_learn_js_lesson_array_for_total_letters.mjs";
+import { app_learn_js_lesson_array_for_first_letters } from "./app_learn_js_lesson_array_for_first_letters.mjs";
+import { app_learn_js_lesson_array_for_count_starts } from "./app_learn_js_lesson_array_for_count_starts.mjs";
+import { app_learn_js_lesson_array_for_longest_at } from "./app_learn_js_lesson_array_for_longest_at.mjs";
+import { app_learn_js_lesson_array_for_word_average } from "./app_learn_js_lesson_array_for_word_average.mjs";
+import { app_learn_js_lesson_array_for_reverse_each } from "./app_learn_js_lesson_array_for_reverse_each.mjs";
+import { app_learn_js_lesson_array_for_doubled_word } from "./app_learn_js_lesson_array_for_doubled_word.mjs";
+import { app_learn_js_lesson_array_for_count_doubled } from "./app_learn_js_lesson_array_for_count_doubled.mjs";
+import { app_learn_js_lesson_array_for_run_so_far } from "./app_learn_js_lesson_array_for_run_so_far.mjs";
+import { app_learn_js_lesson_array_for_longest_run } from "./app_learn_js_lesson_array_for_longest_run.mjs";
+import { app_learn_js_lesson_array_for_is_last } from "./app_learn_js_lesson_array_for_is_last.mjs";
+import { app_learn_js_lesson_array_for_next_differs } from "./app_learn_js_lesson_array_for_next_differs.mjs";
+import { app_learn_js_lesson_array_for_run_last } from "./app_learn_js_lesson_array_for_run_last.mjs";
+import { app_learn_js_lesson_array_for_each_run } from "./app_learn_js_lesson_array_for_each_run.mjs";
+import { app_learn_js_lesson_array_for_runs_into_one } from "./app_learn_js_lesson_array_for_runs_into_one.mjs";
+import { app_learn_js_lesson_array_for_range } from "./app_learn_js_lesson_array_for_range.mjs";
+import { app_learn_js_lesson_string_upper } from "./app_learn_js_lesson_string_upper.mjs";
+import { app_learn_js_lesson_string_capital_first } from "./app_learn_js_lesson_string_capital_first.mjs";
+import { app_learn_js_lesson_array_for_capital_words } from "./app_learn_js_lesson_array_for_capital_words.mjs";
+import { app_learn_js_lesson_string_lower } from "./app_learn_js_lesson_string_lower.mjs";
+import { app_learn_js_lesson_string_same_any_case } from "./app_learn_js_lesson_string_same_any_case.mjs";
+import { app_learn_js_lesson_array_for_count_any_case } from "./app_learn_js_lesson_array_for_count_any_case.mjs";
+import { app_learn_js_lesson_array_for_count_find_capital } from "./app_learn_js_lesson_array_for_count_find_capital.mjs";
+import { app_learn_js_lesson_array_for_capitals_first } from "./app_learn_js_lesson_array_for_capitals_first.mjs";
+import { app_learn_js_lesson_string_starts_capital } from "./app_learn_js_lesson_string_starts_capital.mjs";
+import { app_learn_js_lesson_array_for_count_capitals } from "./app_learn_js_lesson_array_for_count_capitals.mjs";
+import { app_learn_js_lesson_array_for_keep_capitals } from "./app_learn_js_lesson_array_for_keep_capitals.mjs";
+import { app_learn_js_lesson_string_is_uppercase } from "./app_learn_js_lesson_string_is_uppercase.mjs";
+import { app_learn_js_lesson_string_is_lowercase } from "./app_learn_js_lesson_string_is_lowercase.mjs";
+import { app_learn_js_lesson_string_no_lowercase } from "./app_learn_js_lesson_string_no_lowercase.mjs";
+import { app_learn_js_lesson_string_no_uppercase } from "./app_learn_js_lesson_string_no_uppercase.mjs";
+import { app_learn_js_lesson_string_count_uppercase } from "./app_learn_js_lesson_string_count_uppercase.mjs";
+import { app_learn_js_lesson_string_count_lowercase } from "./app_learn_js_lesson_string_count_lowercase.mjs";
+import { app_learn_js_lesson_string_alternate_upper_first } from "./app_learn_js_lesson_string_alternate_upper_first.mjs";
+import { app_learn_js_lesson_string_alternate_once } from "./app_learn_js_lesson_string_alternate_once.mjs";
+import { app_learn_js_lesson_string_alternate_lower_first } from "./app_learn_js_lesson_string_alternate_lower_first.mjs";
+import { app_learn_js_lesson_string_alternating } from "./app_learn_js_lesson_string_alternating.mjs";
+import { app_learn_js_lesson_string_vowel } from "./app_learn_js_lesson_string_vowel.mjs";
+import { app_learn_js_lesson_string_count_vowels } from "./app_learn_js_lesson_string_count_vowels.mjs";
+import { app_learn_js_lesson_string_vowel_any_case } from "./app_learn_js_lesson_string_vowel_any_case.mjs";
+import { app_learn_js_lesson_string_count_vowels_any_case } from "./app_learn_js_lesson_string_count_vowels_any_case.mjs";
+import { app_learn_js_lesson_function_body } from "./app_learn_js_lesson_function_body.mjs";
+import { app_learn_js_lesson_function_twice } from "./app_learn_js_lesson_function_twice.mjs";
+import { app_learn_js_lesson_function_never } from "./app_learn_js_lesson_function_never.mjs";
+import { app_learn_js_lesson_function_between } from "./app_learn_js_lesson_function_between.mjs";
+import { app_learn_js_lesson_function_two } from "./app_learn_js_lesson_function_two.mjs";
+import { app_learn_js_lesson_function_outside } from "./app_learn_js_lesson_function_outside.mjs";
+import { app_learn_js_lesson_function_if } from "./app_learn_js_lesson_function_if.mjs";
+import { app_learn_js_lesson_function_loop } from "./app_learn_js_lesson_function_loop.mjs";
+import { app_learn_js_lesson_function_input } from "./app_learn_js_lesson_function_input.mjs";
+import { app_learn_js_lesson_function_input_twice } from "./app_learn_js_lesson_function_input_twice.mjs";
+import { app_learn_js_lesson_function_input_variable } from "./app_learn_js_lesson_function_input_variable.mjs";
+import { app_learn_js_lesson_function_input_two } from "./app_learn_js_lesson_function_input_two.mjs";
 export function app_learn_js_lessons_released_fns() {
   "the lessons handed to a learner on either page they are ever sent to - the built site, and latest; every other lesson is still built and still opens on the working copies";
   "A LIST, NOT A CUT. The release used to be every lesson up to one named lesson. That holds only while lessons are added after it, and on 2026-09-17 twenty-six had been put in between released ones - so a rebuild of latest would have handed the learner twenty-six lessons nobody had read through, spread all through a run they were already part way along. A list names each lesson, so a lesson put in anywhere stays out until it is named here.";
@@ -484,6 +637,7 @@ export function app_learn_js_lessons_released_fns() {
   "2026-11-20, at the human's asking - deploy through More looping, lesson 350: every lesson up to and including For with else released, which is the while and for lessons and Not itself, added among the released Statements lessons on 2026-11-12.";
   "2026-11-21, at the human's asking: Fizz and Buzz and FizzBuzz, lessons 351 and 352, released after the human read them through. The other ten read through that day (409 to 411, 422 to 424, 449 to 451, 455) are held back, because they stand on array lessons from 353 on that are not released yet.";
   "2026-11-21, asked next by the human: deploy all array lessons to latest. Every lesson of the Arrays group, 353 array_first through 473 while_collatz, 121 lessons, so the ten held back above go out with the lessons they stand on. Objects, from 474, stay out.";
+  "2026-12-01, at the human's asking - release all lessons, over 600: every lesson latest shows that prod did not, 153 of them - the array and string lessons still out, both where are lessons, and the twelve function lessons - except the Objects group. Eighteen object lessons are still held back from latest for the human's first read, and eleven others on latest stand on them, so all twenty-nine wait together, the way the ten array lessons waited on 2026-11-21. Not picked: releasing exactly what latest shows, which would hand a learner the second half of Objects without its first. The function lessons come after Objects in the course but use no object, so they go out.";
   let fns = [
     app_learn_js_lesson_symbols_digits_numbered,
     app_learn_js_lesson_symbols_digit_number,
@@ -958,6 +1112,159 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_while_digits,
     app_learn_js_lesson_while_digit_total,
     app_learn_js_lesson_while_collatz,
+    app_learn_js_lesson_expression_where_b_ends,
+    app_learn_js_lesson_expression_where_meet,
+    app_learn_js_lesson_array_for_shift_first_last,
+    app_learn_js_lesson_array_for_at_from,
+    app_learn_js_lesson_array_index_of_from,
+    app_learn_js_lesson_array_last_index_of,
+    app_learn_js_lesson_array_for_product,
+    app_learn_js_lesson_array_for_big_at,
+    app_learn_js_lesson_array_for_biggest_minus_smallest,
+    app_learn_js_lesson_array_for_above_average,
+    app_learn_js_lesson_array_for_limit,
+    app_learn_js_lesson_array_for_count_between,
+    app_learn_js_lesson_array_for_count_right,
+    app_learn_js_lesson_array_for_all_same,
+    app_learn_js_lesson_array_for_differences,
+    app_learn_js_lesson_array_for_steps_up,
+    app_learn_js_lesson_array_for_biggest_step_up,
+    app_learn_js_lesson_array_for_at_each,
+    app_learn_js_lesson_array_for_unique,
+    app_learn_js_lesson_array_for_seen_twice,
+    app_learn_js_lesson_array_for_even_odd,
+    app_learn_js_lesson_array_shift_push,
+    app_learn_js_lesson_array_pop_unshift,
+    app_learn_js_lesson_array_for_push_all,
+    app_learn_js_lesson_array_for_push_both,
+    app_learn_js_lesson_array_for_in_both,
+    app_learn_js_lesson_array_for_in_a_not_b,
+    app_learn_js_lesson_array_for_missing,
+    app_learn_js_lesson_array_for_biggest_so_far,
+    app_learn_js_lesson_array_for_rises,
+    app_learn_js_lesson_array_for_biggest_rise,
+    app_learn_js_lesson_array_for_in_either,
+    app_learn_js_lesson_array_for_in_one_only,
+    app_learn_js_lesson_array_for_all_in_b,
+    app_learn_js_lesson_array_for_in_order_inside,
+    app_learn_js_lesson_array_while_walk,
+    app_learn_js_lesson_array_while_find,
+    app_learn_js_lesson_array_while_both_move,
+    app_learn_js_lesson_array_while_smaller_first,
+    app_learn_js_lesson_else_if_compare_three,
+    app_learn_js_lesson_array_while_compare_each,
+    app_learn_js_lesson_array_while_in_both_order,
+    app_learn_js_lesson_array_concat,
+    app_learn_js_lesson_array_for_push_else_concat,
+    app_learn_js_lesson_array_for_push_from,
+    app_learn_js_lesson_array_for_push_first,
+    app_learn_js_lesson_array_for_push_except,
+    app_learn_js_lesson_array_splice_out,
+    app_learn_js_lesson_array_for_push_insert,
+    app_learn_js_lesson_array_splice_in,
+    app_learn_js_lesson_array_splice_set,
+    app_learn_js_lesson_array_slice,
+    app_learn_js_lesson_array_slice_last,
+    app_learn_js_lesson_array_for_push_range,
+    app_learn_js_lesson_array_slice_range,
+    app_learn_js_lesson_array_for_join_words,
+    app_learn_js_lesson_array_for_join_after,
+    app_learn_js_lesson_array_for_join_between,
+    app_learn_js_lesson_array_join,
+    app_learn_js_lesson_array_for_split,
+    app_learn_js_lesson_array_for_split_any,
+    app_learn_js_lesson_array_split,
+    app_learn_js_lesson_array_slice_separator,
+    app_learn_js_lesson_array_starts_with_at,
+    app_learn_js_lesson_array_for_split_separator,
+    app_learn_js_lesson_array_split_space,
+    app_learn_js_lesson_array_split_join,
+    app_learn_js_lesson_string_replace_hand,
+    app_learn_js_lesson_string_replace,
+    app_learn_js_lesson_string_replace_all,
+    app_learn_js_lesson_array_at_last,
+    app_learn_js_lesson_array_slice_minus,
+    app_learn_js_lesson_array_reverse_mirror,
+    app_learn_js_lesson_array_while_two_indexes,
+    app_learn_js_lesson_array_while_reverse,
+    app_learn_js_lesson_array_while_same_both_ways,
+    app_learn_js_lesson_array_for_pair_includes,
+    app_learn_js_lesson_array_while_true_find,
+    app_learn_js_lesson_array_pair_sum_step,
+    app_learn_js_lesson_array_while_pair_sum,
+    app_learn_js_lesson_array_reverse_call,
+    app_learn_js_lesson_array_for_letters,
+    app_learn_js_lesson_array_split_letters,
+    app_learn_js_lesson_array_split_empty,
+    app_learn_js_lesson_array_split_reverse,
+    app_learn_js_lesson_array_join_letters,
+    app_learn_js_lesson_array_reverse_word,
+    app_learn_js_lesson_array_reverse_chain,
+    app_learn_js_lesson_array_reverse_words,
+    app_learn_js_lesson_array_reverse_same,
+    app_learn_js_lesson_array_count_words,
+    app_learn_js_lesson_array_includes_word,
+    app_learn_js_lesson_array_first_word,
+    app_learn_js_lesson_array_last_word,
+    app_learn_js_lesson_array_first_two_words,
+    app_learn_js_lesson_array_for_longest_word,
+    app_learn_js_lesson_array_for_count_word,
+    app_learn_js_lesson_array_for_shortest_word,
+    app_learn_js_lesson_array_for_count_long_words,
+    app_learn_js_lesson_array_for_keep_long_words,
+    app_learn_js_lesson_array_for_total_letters,
+    app_learn_js_lesson_array_for_first_letters,
+    app_learn_js_lesson_array_for_count_starts,
+    app_learn_js_lesson_array_for_longest_at,
+    app_learn_js_lesson_array_for_word_average,
+    app_learn_js_lesson_array_for_reverse_each,
+    app_learn_js_lesson_array_for_doubled_word,
+    app_learn_js_lesson_array_for_count_doubled,
+    app_learn_js_lesson_array_for_run_so_far,
+    app_learn_js_lesson_array_for_longest_run,
+    app_learn_js_lesson_array_for_is_last,
+    app_learn_js_lesson_array_for_next_differs,
+    app_learn_js_lesson_array_for_run_last,
+    app_learn_js_lesson_array_for_each_run,
+    app_learn_js_lesson_array_for_runs_into_one,
+    app_learn_js_lesson_array_for_range,
+    app_learn_js_lesson_string_upper,
+    app_learn_js_lesson_string_capital_first,
+    app_learn_js_lesson_array_for_capital_words,
+    app_learn_js_lesson_string_lower,
+    app_learn_js_lesson_string_same_any_case,
+    app_learn_js_lesson_array_for_count_any_case,
+    app_learn_js_lesson_array_for_count_find_capital,
+    app_learn_js_lesson_array_for_capitals_first,
+    app_learn_js_lesson_string_starts_capital,
+    app_learn_js_lesson_array_for_count_capitals,
+    app_learn_js_lesson_array_for_keep_capitals,
+    app_learn_js_lesson_string_is_uppercase,
+    app_learn_js_lesson_string_is_lowercase,
+    app_learn_js_lesson_string_no_lowercase,
+    app_learn_js_lesson_string_no_uppercase,
+    app_learn_js_lesson_string_count_uppercase,
+    app_learn_js_lesson_string_count_lowercase,
+    app_learn_js_lesson_string_alternate_upper_first,
+    app_learn_js_lesson_string_alternate_once,
+    app_learn_js_lesson_string_alternate_lower_first,
+    app_learn_js_lesson_string_alternating,
+    app_learn_js_lesson_string_vowel,
+    app_learn_js_lesson_string_count_vowels,
+    app_learn_js_lesson_string_vowel_any_case,
+    app_learn_js_lesson_string_count_vowels_any_case,
+    app_learn_js_lesson_function_body,
+    app_learn_js_lesson_function_twice,
+    app_learn_js_lesson_function_never,
+    app_learn_js_lesson_function_between,
+    app_learn_js_lesson_function_two,
+    app_learn_js_lesson_function_outside,
+    app_learn_js_lesson_function_if,
+    app_learn_js_lesson_function_loop,
+    app_learn_js_lesson_function_input,
+    app_learn_js_lesson_function_input_twice,
+    app_learn_js_lesson_function_input_variable,
+    app_learn_js_lesson_function_input_two,
   ];
   return fns;
 }
