@@ -52,7 +52,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private lateinit var camera_layer: FrameLayout
     private lateinit var record_button: Button
+    private lateinit var restart_button: Button
+    private lateinit var close_button: Button
     private lateinit var recorder: CameraRecorder
+
+    // What to do with a take once the camera has finished writing it: "save" hands it to the
+    // page, "restart" records again, "cancel" closes the camera. Stopping always finishes the
+    // file, so this is the only thing that tells a kept take from a thrown-away one.
+    private var after = "save"
 
     // What the page asked to be painted: the passage's reference and the lines and sizes
     // it laid out, for a frame `width` wide. Read on the camera's thread, set on the main one.
@@ -98,11 +105,18 @@ class MainActivity : AppCompatActivity() {
         record_button = Button(this)
         record_button.text = "Record"
         record_button.setOnClickListener { record_toggle() }
-        val close_button = Button(this)
-        close_button.text = "Close"
-        close_button.setOnClickListener { camera_close() }
+        // While recording: Stop and save, Restart, Cancel (human 2026-12-01). Restart and
+        // Cancel throw the new take away and never reach the page, so the take already saved
+        // for the passage stays as it was.
+        restart_button = Button(this)
+        restart_button.text = "Restart"
+        restart_button.setOnClickListener { take_end("restart") }
+        close_button = Button(this)
+        close_button.setOnClickListener { if (recorder.recording_is) take_end("cancel") else camera_close() }
         buttons.addView(record_button)
+        buttons.addView(restart_button)
         buttons.addView(close_button)
+        buttons_idle()
         picture_and_buttons.addView(buttons, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         root.addView(camera_layer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         setContentView(root)
@@ -119,7 +133,9 @@ class MainActivity : AppCompatActivity() {
         recorder = CameraRecorder(this, preview_view, Rational(9, 16)) { canvas, w, h -> words_draw(canvas, w, h) }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (camera_layer.visibility == View.VISIBLE) camera_close()
+                if (camera_layer.visibility == View.VISIBLE) {
+                    if (recorder.recording_is) take_end("cancel") else camera_close()
+                }
                 else if (web.canGoBack()) web.goBack()
                 else finish()
             }
@@ -190,8 +206,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         camera_layer.visibility = View.VISIBLE
-        record_button.text = "Record"
-        record_button.isEnabled = true
+        buttons_idle()
         recorder.open { error -> runOnUiThread { page_tell("The camera did not open: $error") } }
     }
 
@@ -203,26 +218,63 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun record_toggle() {
-        if (recorder.recording_is) {
-            recorder.stop()
-            return
-        }
+        if (recorder.recording_is) take_end("save") else record_start()
+    }
+
+    // Before a take: Record and Close.
+    private fun buttons_idle() {
+        record_button.text = "Record"
+        record_button.isEnabled = true
+        restart_button.visibility = View.GONE
+        close_button.text = "Close"
+        close_button.isEnabled = true
+    }
+
+    private fun buttons_enabled(on: Boolean) {
+        record_button.isEnabled = on
+        restart_button.isEnabled = on
+        close_button.isEnabled = on
+    }
+
+    private fun take_end(what: String) {
+        after = what
+        // Off until the camera has finished the file, so a second tap cannot change its fate.
+        buttons_enabled(false)
+        recorder.stop()
+    }
+
+    private fun record_start() {
         take.delete()
+        after = "save"
         // "Recording" only once the camera says it is (human 2026-11-30: the first word was
         // lost to the moment a phone takes to start). REJECTED: a 3-2-1 count - every take
         // would wait for it; this way the wait is only as long as the phone really needs.
-        // Until then the button is off, so a second tap cannot stop what has not begun.
+        // Until then the buttons are off, so a second tap cannot stop what has not begun.
         record_button.text = "Starting…"
-        record_button.isEnabled = false
+        buttons_enabled(false)
         val started = {
-            record_button.text = "🔴 Recording - tap to stop"
-            record_button.isEnabled = true
+            record_button.text = "🔴 Stop and save"
+            restart_button.visibility = View.VISIBLE
+            close_button.text = "Cancel"
+            buttons_enabled(true)
         }
         recorder.start(take, started) { file, error ->
-            record_button.isEnabled = true
-            camera_layer.visibility = View.GONE
-            recorder.close()
-            page_tell(if (file == null) error ?: "no recording" else "")
+            buttons_idle()
+            when (after) {
+                "restart" -> {
+                    take.delete()
+                    record_start()
+                }
+                "cancel" -> {
+                    take.delete()
+                    camera_close()
+                }
+                else -> {
+                    camera_layer.visibility = View.GONE
+                    recorder.close()
+                    page_tell(if (file == null) error ?: "no recording" else "")
+                }
+            }
         }
     }
 
