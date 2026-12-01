@@ -8,19 +8,19 @@ export function app_shared_privacy_policy_paragraphs() {
   arguments_assert(arguments, 0);
   let paragraphs = [
     [
-      "This website does not ask who you are. There is no account, no sign-up, no password, and no email address to give.",
+      "Most of this website does not ask who you are. There is no account, no sign-up, no password, and no email address to give. The calendar is the one exception, and what it keeps is set out below.",
     ],
     [
       "What an app remembers - the passage you were reading, the settings you chose - is kept by your own browser on your own device. Clearing this website's storage in your browser erases it.",
     ],
     [
-      "Record Bible uses your camera and microphone, only while you record, and only after you allow it. Each recording is kept on your own device. In the Record Bible phone app it never leaves the phone unless you press Download, which saves it to the phone's Downloads folder. On this website it stays on your device too: this website offers no way to make an account, and only someone signed in sees the Send and Back up buttons, which store a recording in Google storage.",
+      "Record Bible uses your camera and microphone, only while you record, and only after you allow it. Each recording is kept on your own device. In the Record Bible phone app it never leaves the phone unless you press Download, which saves it to the phone's Downloads folder. On this website it stays on your device too: this website offers no way to make an account for Record Bible, and only someone signed in sees the Send and Back up buttons, which store a recording in Google storage.",
     ],
     [
       "Bible text and the other things an app needs are downloaded from Google storage as you read. Those files are the same for everybody, and they are only ever read.",
     ],
     [
-      "Four things can leave your device. Each is filed under a random number your browser made up the first time it needed one. That number is not a name and is not connected to one.",
+      "Apart from the calendar, four things can leave your device. Each is filed under a random number your browser made up the first time it needed one. That number is not a name and is not connected to one.",
     ],
     [
       "Visits. At most once a day for each app you open, your browser sends the date and the app's name. Nothing else about you or your device is sent.",
@@ -38,11 +38,31 @@ export function app_shared_privacy_policy_paragraphs() {
       "None of these can be read back. The place they are kept is closed to reading over the web, so no visitor to this website can read them, including their own. Only the person who runs this website can read them, with the website's own administrative credentials.",
     ],
     [
+      "The calendar lets anyone book a time with a host. For now the only host is the person who runs this website.",
+    ],
+    [
+      "A guest sends the host a code from WhatsApp or Messenger. The calendar then keeps the WhatsApp number or Facebook profile link that message came from, the guest's time zone, the code, and each meeting: its time, and when it was booked, confirmed or cancelled. A cancelled meeting is kept, marked cancelled. A guest gives no name.",
+    ],
+    [
+      "Anyone with a host's link sees the host's name and free times, shown in their own time zone. A guest who asks for a code also gets the host's WhatsApp number or Facebook profile link, to send the code to. A host sees the number or profile link, and the meetings, of each guest who booked with them. Nobody else sees any of it.",
+    ],
+    [
+      "Instead of a password, each person gets a long random key that their browser keeps. Only a scrambled form of the key is stored, so a copy of the stored details opens nobody's meetings.",
+    ],
+    [
+      "Before a guest can get a code, Cloudflare checks that a person, not a program, is using the page. The address your connection comes from is used to limit how often it can ask, and is not kept.",
+    ],
+    [
+      "A guest can delete everything the calendar keeps about them with the Delete your details button on the calendar page. It asks first, then deletes at once, and it cannot be undone.",
+    ],
+    [
       "There is no advertising and no other tracking. This website sets no cookies.",
     ],
-    ["Nothing is sold, and nothing is passed on to anybody."],
     [
-      "Cloudflare serves this website, and Google stores its files and what is sent to it. Like any web host, each keeps ordinary records of the requests made to it. Those records are theirs and are covered by their own privacy policies.",
+      "Nothing is sold. Nothing is passed on to anybody, except that a calendar host sees the details of the guests who booked with them.",
+    ],
+    [
+      "Cloudflare serves this website and stores the calendar's details. Google stores the other files and what is sent to it, and handles signing in. Like any web host, each keeps ordinary records of the requests made to it. Those records are theirs and are covered by their own privacy policies.",
     ],
     [
       "You do not have to take any of this on trust. The code this website is built from is public, at ",

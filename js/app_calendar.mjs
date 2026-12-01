@@ -97,7 +97,7 @@ export async function app_calendar(context) {
     ("Asks first, in a box over the page, as cancelling a meeting does: nothing can bring the details back.");
     function forget_ask() {
       app_shared_confirm_over_red(
-        "Delete your name, your number or profile link, and every meeting you booked? This cannot be undone.",
+        "Delete your number or profile link, and every meeting you booked? This cannot be undone.",
         "Yes, delete your details",
         "Keep your details",
         forget_run,
