@@ -14,7 +14,7 @@ import { file_overwrite } from "./file_overwrite.mjs";
 import { web_assets_folder_join } from "./web_assets_folder_join.mjs";
 import { web_assets_upload } from "./web_assets_upload.mjs";
 import { web_assets_url } from "./web_assets_url.mjs";
-export async function english_words_pronunciations_write() {
+export async function app_learn_eng_pronunciations_write() {
   "Writes, and sends up for anyone to fetch, how every English word learn_eng can play aloud is said and which source each sound came from.";
   "★ THE WORDS ARE THE RECORDINGS THAT EXIST, NOT A WORD LIST. A tapped word plays its recording, so the recorded files are the whole of what a reader can hear; one voice's folder names them all, because every word is recorded in every voice.";
   "★ THE OUTSIDE SOURCES' NOTICES GO IN THE FILE. misaki, BibleVox and CMUdict are each free to share on condition that their notice travels with copies, and a file fetched alone has nothing beside it to carry them.";
