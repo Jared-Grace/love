@@ -11,6 +11,8 @@ import { text_includes } from "./text_includes.mjs";
 import { subtract } from "./subtract.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { app_bible_record_draft_path_of } from "./app_bible_record_draft_path_of.mjs";
+import { firebase_size_browser_or_null } from "./firebase_size_browser_or_null.mjs";
+import { equal } from "./equal.mjs";
 import { firebase_upload_blob_browser_quiet } from "./firebase_upload_blob_browser_quiet.mjs";
 import { catch_null_async } from "./catch_null_async.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -45,7 +47,12 @@ export async function app_bible_record_drafts_upload_all(progress) {
     let bare = key.slice(0, difference);
     let sent_path = text_combine_multiple([bare, ".", extension]);
     let path = app_bible_record_draft_path_of(sent_path);
+    ("A TAKE ALREADY THERE IS SKIPPED (human 2026-12-01: 0 of 351 for minutes - every press sent every take again, and each is a large video). Storage is asked how big its copy is, which costs a moment, and a copy the same size as the take is counted as backed up without sending it. Each take backs itself up when it is recorded, so most are usually there already. Same size, not merely present: a copy cut short by a lost connection is sent again.");
     async function upload() {
+      let stored = await firebase_size_browser_or_null(path);
+      if (equal(stored, taken.size)) {
+        return true;
+      }
       await firebase_upload_blob_browser_quiet(path, taken);
       return true;
     }
