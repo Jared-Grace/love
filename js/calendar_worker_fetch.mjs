@@ -1,10 +1,9 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { json_to } from "./json_to.mjs";
-import { equal } from "./equal.mjs";
-import { calendar_facebook_login } from "./calendar_facebook_login.mjs";
 import { not } from "./not.mjs";
 import { calendar_walk_secret_matches } from "./calendar_walk_secret_matches.mjs";
+import { equal } from "./equal.mjs";
 import { firebase_id_token_keys } from "./firebase_id_token_keys.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { divide_floor } from "./divide_floor.mjs";
@@ -16,10 +15,9 @@ export async function calendar_worker_fetch(request, env) {
   arguments_assert(arguments, 2);
   ("The calendar Worker's whole web side: turns a Request into one call of ",
     fn_name("calendar_api_handle"),
-    " and its answer into a JSON Response, and sends /calendar/login/facebook to ",
-    fn_name("calendar_facebook_login"),
-    ". Everything it decides lives in those two; this only translates.");
-  ("env holds DB (the D1 database), RATE (a Workers rate limit binding), TURNSTILE_SECRET, FACEBOOK_APP_ID, FACEBOOK_APP_SECRET. The session key arrives as Authorization: Bearer <key>, never a cookie, so no other site can spend it.");
+    " and its answer into a JSON Response. Everything it decides lives there; this only translates.");
+  ("There is no Facebook sign-in any more (human, 2026-12-01, chose to remove it: nothing on the page reached it, and it was the one thing that could set a cookie, so the privacy page can say this website sets none).");
+  ("env holds DB (the D1 database), RATE (a Workers rate limit binding), TURNSTILE_SECRET, CALENDAR_WALK_SECRET. The session key arrives as Authorization: Bearer <key>, never a cookie, so no other site can spend it.");
   let url = new URL(request.url);
   let json = function lambda(status, value) {
     let json2 = json_to(value);
@@ -32,10 +30,6 @@ export async function calendar_worker_fetch(request, env) {
     });
     return r;
   };
-  if (equal(url.pathname, "/calendar/login/facebook")) {
-    let r2 = await calendar_facebook_login(request, env);
-    return r2;
-  }
   let prefix = "/calendar/api/";
   let b = url.pathname.startsWith(prefix);
   if (not(b)) {
