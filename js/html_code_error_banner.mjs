@@ -1,10 +1,14 @@
-import { server_url_api } from "./server_url_api.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { html_error_banner_copy_button_style } from "./html_error_banner_copy_button_style.mjs";
 import { html_code_style_text } from "./html_code_style_text.mjs";
+import { object_copy } from "./object_copy.mjs";
+import { property_set } from "./property_set.mjs";
+import { app_shared_close_texts } from "./app_shared_close_texts.mjs";
+import { app_shared_text_in_language_code } from "./app_shared_text_in_language_code.mjs";
 import { html_button_copy_text } from "./html_button_copy_text.mjs";
 import { html_error_banner_copied_text } from "./html_error_banner_copied_text.mjs";
 import { html_error_banner_copy_manual_text } from "./html_error_banner_copy_manual_text.mjs";
+import { server_url_api } from "./server_url_api.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { html_code_element } from "./html_code_element.mjs";
 export function html_code_error_banner() {
@@ -22,13 +26,20 @@ export function html_code_error_banner() {
     "position:fixed;left:0;right:0;bottom:0;max-height:60vh;overflow:auto;margin:0;padding:1rem;z-index:2147483647;background:#ffdddd;color:#900;font:0.9rem monospace;white-space:pre-wrap;border-top:0.25rem solid #900";
   let button_style = html_error_banner_copy_button_style();
   let button_style_text = html_code_style_text(button_style);
+  ("A WAY TO PUT IT AWAY (human 2026-12-01: it went red at the bottom, there was copy, but no way to dismiss). The band sits over the bottom of the app, which is where the buttons often are, so a band that cannot be closed shuts the person testing out of the app they were testing. Once closed it stays closed for that page, the same rule the could-not-start notice keeps: an error thrown on every frame would otherwise raise it again the instant it was put away. Each error is still sent to the dev server first, so closing it loses nothing.");
+  let close_style = object_copy(button_style);
+  property_set(close_style, "display", "inline-block");
+  property_set(close_style, "float", "right");
+  let close_style_text = html_code_style_text(close_style);
+  let close_texts = app_shared_close_texts();
+  let close_text = app_shared_text_in_language_code(close_texts, "eng");
   let copy_text = html_button_copy_text();
   let copied_text = html_error_banner_copied_text();
   let manual_text = html_error_banner_copy_manual_text();
   let api_url = server_url_api();
   let code = text_combine_multiple([
     "if (location.pathname.indexOf('/dev/') !== -1) { ",
-    "var dev_error_words = null; var dev_error_button = null; ",
+    "var dev_error_words = null; var dev_error_button = null; var dev_error_closed = false; ",
     "var dev_error_said = function (words) { dev_error_button.textContent = words; }; ",
     "var dev_error_select = function () { ",
     "var range = document.createRange(); range.selectNodeContents(dev_error_words); ",
@@ -62,8 +73,16 @@ export function html_code_error_banner() {
     button_style_text,
     "'); ",
     "dev_error_button.onclick = dev_error_copy; ",
+    "var close = document.createElement('button'); ",
+    "close.setAttribute('style', '",
+    close_style_text,
+    "'); ",
+    "close.textContent = '",
+    close_text,
+    "'; ",
+    "close.onclick = function () { box.style.display = 'none'; dev_error_closed = true; }; ",
     "dev_error_words = document.createElement('span'); ",
-    "box.appendChild(dev_error_button); box.appendChild(dev_error_words); ",
+    "box.appendChild(close); box.appendChild(dev_error_button); box.appendChild(dev_error_words); ",
     "document.body.appendChild(box); }; ",
     "var dev_error_nothing = function () {}; ",
     "var dev_error_send = function (kind, message) { ",
@@ -76,6 +95,7 @@ export function html_code_error_banner() {
     "asked.then(dev_error_nothing, dev_error_nothing); }; ",
     "var dev_error_show = function (kind, message) { ",
     "dev_error_send(kind, message); ",
+    "if (dev_error_closed) { return; } ",
     "if (!dev_error_words) { dev_error_start(); } ",
     "dev_error_words.textContent = dev_error_words.textContent + kind + ': ' + message + '\\n'; ",
     "dev_error_said('",
