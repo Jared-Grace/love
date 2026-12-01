@@ -22,7 +22,7 @@ export function bible_glyph_picture_trial() {
     `<rect x="2" y="3" width="15" height="27" rx="1" fill="#6D4534"/><rect x="4.5" y="5.5" width="10" height="24.5" fill="#321B41"/><path d="M4.5 5.5l6 2.5v22h-6z" fill="#A56953"/><path d="M31 18l-7-6.5V15h-9v6h9v3.5z" fill="#00D26A"/>`,
   );
   let v5 = o(
-    `<path d="M0 26c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 2 2 2 2v6H0z" fill="#00A6ED"/><path d="M11 26v-9" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path d="M26 2L16 12" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><circle cx="13.5" cy="14.5" r="4.5" fill="#FFB02E"/>`,
+    `<path d="M0 26c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 2 2 2 2v6H0z" fill="#00A6ED"/><path d="M11 27v-8" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><path d="M27 2l-9 9" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/><rect x="8" y="10" width="6.5" height="10" rx="2.2" fill="#FFC83D"/><rect x="4" y="15.5" width="6" height="3.6" rx="1.8" fill="#FFC83D" stroke="#D67D00" stroke-width="1"/><rect x="7" y="12" width="11.5" height="6.5" rx="2.6" fill="#FFB02E" stroke="#D67D00" stroke-width="1"/><path d="M9.9 12.5v3.5M12.75 12.5v3.5M15.6 12.5v3.5" stroke="#D67D00" stroke-width="1.1" stroke-linecap="round"/><rect x="16" y="13.5" width="3.8" height="7" rx="1.9" fill="#FFB02E" stroke="#D67D00" stroke-width="1"/>`,
   );
   let v6 = o(
     `<circle cx="16" cy="16" r="13" fill="#F8312F"/><path d="M8 10.5l5.5 2.5M24 10.5l-5.5 2.5" stroke="#402A32" stroke-width="2.2" stroke-linecap="round"/><circle cx="11.5" cy="15.5" r="1.9" fill="#402A32"/><circle cx="20.5" cy="15.5" r="1.9" fill="#402A32"/><path d="M11 24c2-2.5 8-2.5 10 0" stroke="#402A32" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="26" r="3.2" fill="#E6E6E6"/><circle cx="1.8" cy="29" r="1.8" fill="#E6E6E6"/><circle cx="28" cy="26" r="3.2" fill="#E6E6E6"/><circle cx="30.2" cy="29" r="1.8" fill="#E6E6E6"/>`,
@@ -61,7 +61,7 @@ export function bible_glyph_picture_trial() {
     `<path d="M9 3c10.5 4 10.5 22 0 26" stroke="#A56953" stroke-width="3" stroke-linecap="round"/><path d="M9 3v26" stroke="#9B9B9B" stroke-width="1"/><path d="M5 16h21" stroke="#636363" stroke-width="2"/><path d="M30.5 16l-5-3.5v7z" fill="#636363"/><path d="M5 16l-2.5-3M5 16l-2.5 3M7.5 16L5 13M7.5 16L5 19" stroke="#F8312F" stroke-width="1.5" stroke-linecap="round"/>`,
   );
   let v18 = o(
-    `<path d="M4 29l9-12" stroke="#00A6ED" stroke-width="8" stroke-linecap="round"/><path d="M14 16l7.5-8" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><circle cx="23.5" cy="6.5" r="5" fill="#FFC83D"/><path d="M21 4.2h4.5M21 6.8h5" stroke="#D67D00" stroke-width="1.3" stroke-linecap="round"/>`,
+    `<path d="M4 29l8-11" stroke="#00A6ED" stroke-width="8" stroke-linecap="round"/><path d="M12 18l7-8" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><rect x="18" y="2" width="11" height="9.5" rx="2.6" fill="#FFC83D" stroke="#D67D00" stroke-width="1"/><path d="M20.75 2.6v4.6M23.5 2.6v4.6M26.25 2.6v4.6" stroke="#D67D00" stroke-width="1.1" stroke-linecap="round"/><rect x="16.5" y="7.5" width="9" height="4" rx="2" fill="#FFC83D" stroke="#D67D00" stroke-width="1"/>`,
   );
   let v19 = o(
     `<rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="#1C1C1C"/><path d="M8 23a5.5 5.5 0 0 1 0-11 8.5 8.5 0 0 1 16-1 6 6 0 0 1 0 12z" fill="#533566"/><path d="M10 13.5a6 6 0 0 1 10-3" stroke="#6B438B" stroke-width="2" stroke-linecap="round"/>`,

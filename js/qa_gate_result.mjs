@@ -1,3 +1,4 @@
+import { qa_gate_running_note } from "./qa_gate_running_note.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { date_milliseconds_since } from "./date_milliseconds_since.mjs";
 export async function qa_gate_result(gate) {
@@ -10,6 +11,8 @@ export async function qa_gate_result(gate) {
   "How long is counted from just before this gate is asked to just after it answers, while the other shares and whatever else is on the machine run beside it. That is not what the gate would cost on its own, and it is wrong in one direction only, by however much the machine was carrying at the time. Until 2026-11-03 every gate of a share was also asked at once inside one process, and measured on the fifth of September, one run's numbers added up to thirty seven hours inside a run that took twenty eight minutes.";
   "Whoever wants what a gate costs alone times the gates one at a time on a quiet machine, which is a different reading and is kept in a different file. Reading this one against that one, or adding these up and calling the total the work, gives an answer that is out by more than it is worth.";
   let name = gate.name;
+  ("2026-12-01, at the human's asking: which gate this process is on is written down before the gate is asked, so a gate that never answers can be named while it hangs. It is written before the clock starts, so its cost is not counted as the gate's.");
+  await qa_gate_running_note(name);
   let started = date_now_milliseconds();
   let error_message = "";
   let red = 0;
