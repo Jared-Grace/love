@@ -5745,6 +5745,15 @@ def untrusted_piece_hint(words, safe_verbs):
                 "file, or print the text again for the second one. A `>`/`>>` "
                 "into your scratchpad or scripts/temp/ runs unasked."
             )
+        if verb in CHROME_VERBS and "--screenshot" in " ".join(plain):
+            return (
+                "Chrome run from the shell takes any flag and any address, so "
+                "it has no allow rule. Take the picture with the named "
+                "command, which runs unasked: `node scripts/ai.mjs "
+                "playwright_url_screenshot <url> <png path> <width> <height>` "
+                "- the path in the scratchpad or gitignore/ (`s screenshot` "
+                "lists the clicking and waiting variants)."
+            )
         if verb == "unshare" and any("python" in w for w in plain):
             return (
                 "`unshare --net` takes the network away and nothing else, so "
@@ -6013,8 +6022,15 @@ def untrusted_piece_fix_known(command, safe_verbs, safe_exact_commands):
     # is its rewording. Sending it back approves nothing.
     if plain[0] == "unshare" and any("python" in w for w in plain):
         return True
+    # A headless Chrome screenshot has a granted named twin,
+    # playwright_url_screenshot. Sending it back approves nothing.
+    unwrapped_plain = _strip_timing_wrappers(plain)
+    if unwrapped_plain[:1] and unwrapped_plain[0] in CHROME_VERBS and "--screenshot" in " ".join(plain):
+        return True
     return plain[0] == "sed" or script_file_note(words, command) != ""
 
+
+CHROME_VERBS = {"google-chrome", "google-chrome-stable", "chromium", "chromium-browser"}
 
 XARGS_GIT_READ_SUBCOMMANDS = {"show", "log", "diff", "cat-file", "rev-parse", "blame"}
 
@@ -7778,6 +7794,12 @@ def main():
     ) or (
         verb is None
         and refused_piece_program(command, safe_verbs, safe_exact_commands) == "tee"
+    ) or (
+        # A Chrome screenshot has a granted named twin; nothing else of
+        # Chrome's is sent back, so a real browser launch still asks.
+        verb is None
+        and refused_piece_program(command, safe_verbs, safe_exact_commands) in CHROME_VERBS
+        and "--screenshot" in command
     ):
         return decide("deny", (
             REWORD_DENY_LEAD
