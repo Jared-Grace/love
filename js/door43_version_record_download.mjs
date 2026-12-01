@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { door43_version_download } from "./door43_version_download.mjs";
 import { property_get } from "./property_get.mjs";
+import { door43_version_download_kept } from "./door43_version_download_kept.mjs";
 export async function door43_version_record_download(door) {
   arguments_assert(arguments, 1);
   ("$plain door");
@@ -10,6 +10,6 @@ export async function door43_version_record_download(door) {
   let org = property_get(door, "org");
   let door43_folder = property_get(door, "door43_folder");
   let tag = property_get(door, "tag");
-  let file_path = await door43_version_download(org, door43_folder, tag);
+  let file_path = await door43_version_download_kept(org, door43_folder, tag);
   return file_path;
 }
