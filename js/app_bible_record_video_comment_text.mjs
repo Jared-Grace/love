@@ -5,7 +5,7 @@ export function app_bible_record_video_comment_text() {
   arguments_assert(arguments, 0);
   ("ONE STEP TO A LINE, with a blank line between, as the human laid it out on 2026-11-30: read on a phone, a run-on sentence of two links hides where one step ends.");
   let lines = [
-    "I made a free app so you can record your own Bible reading videos like this one! It's for Android and in testing now:",
+    "I made a free Android app so you can record your own Bible reading videos like this one! It's in testing now:",
     "",
     "1. Join https://groups.google.com/g/record-bible-testers",
     "",
