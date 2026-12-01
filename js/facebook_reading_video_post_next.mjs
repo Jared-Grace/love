@@ -7,8 +7,8 @@ import { not } from "./not.mjs";
 import { file_exists } from "./file_exists.mjs";
 import { file_read } from "./file_read.mjs";
 import { youtube_channel_jewish_bible_reading } from "./youtube_channel_jewish_bible_reading.mjs";
-import { facebook_youtube_public_kept } from "./facebook_youtube_public_kept.mjs";
 import { facebook_reading_youtube_kept_path } from "./facebook_reading_youtube_kept_path.mjs";
+import { facebook_youtube_public_kept } from "./facebook_youtube_public_kept.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
 import { path_basename } from "./path_basename.mjs";
@@ -19,6 +19,7 @@ import { file_overwrite_json } from "./file_overwrite_json.mjs";
 import { facebook_posted_history_add } from "./facebook_posted_history_add.mjs";
 import { youtube_video_address } from "./youtube_video_address.mjs";
 import { facebook_reel_comment } from "./facebook_reel_comment.mjs";
+import { app_bible_record_video_comment_text } from "./app_bible_record_video_comment_text.mjs";
 export async function facebook_reading_video_post_next() {
   arguments_assert(arguments, 0);
   ("Posts to facebook the oldest read-aloud psalm video that is public on the Jewish Bible Reading youtube channel and not posted to facebook yet, then comments the chapter's bible link and the same video's youtube link, and records it - one scheduled run is one post.");
@@ -93,6 +94,17 @@ export async function facebook_reading_video_post_next() {
         youtube_comment_error = e.message;
       }
     }
+    ("★ THEN THE APP, IN THE SAME WORDS AS THE YOUTUBE COMMENT (asked 2026-12-01): how to get the free app and record a reading video oneself. One text for both places, so they cannot drift apart.");
+    let app_comment = null;
+    let app_comment_error = null;
+    if (not_equal(r.reel_url, undefined)) {
+      try {
+        let words = app_bible_record_video_comment_text();
+        app_comment = await facebook_reel_comment(r.reel_url, words);
+      } catch (e) {
+        app_comment_error = e.message;
+      }
+    }
     let posted = {
       history,
       posted: v.title,
@@ -105,6 +117,8 @@ export async function facebook_reading_video_post_next() {
       comment_error: r.comment_error,
       youtube_comment,
       youtube_comment_error,
+      app_comment,
+      app_comment_error,
       youtube_error,
     };
     return posted;
