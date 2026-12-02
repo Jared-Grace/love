@@ -13,6 +13,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
     vie: "Hỏi AI:",
     swh: "Uliza AI:",
     ukr: "Запитати ШІ:",
+    pol: "Zapytaj AI:",
     translated_from: {
       urd: "Ask an AI:",
       tgl: "Ask an AI:",
@@ -24,6 +25,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
       vie: "Ask an AI:",
       swh: "Ask an AI:",
       ukr: "Ask an AI:",
+      pol: "Ask an AI:",
     },
   };
   let v = app_shared_text_reader_language(texts);
