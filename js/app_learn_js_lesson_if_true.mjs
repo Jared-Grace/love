@@ -133,6 +133,14 @@ export function app_learn_js_lesson_if_true() {
       brace_right,
       " run",
     ]);
+    app_learn_js_div_cycle_code(box_two, [
+      "The value inside ",
+      left,
+      " and ",
+      right,
+      " is called the condition of the ",
+      keyword,
+    ]);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id_dots(
     "If true",
