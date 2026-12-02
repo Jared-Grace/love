@@ -25,7 +25,7 @@ export function app_shared_names() {
     examples: "Code Examples",
     design: "Designs",
     message: "Message",
-    calendar: "Preaching Calendar",
+    calendar: "Calendar",
     privacy: "Privacy Policy",
     sandbox: "Sandbox",
     g_bible: "g Bible",

@@ -624,6 +624,35 @@ import { app_learn_js_lesson_function_input } from "./app_learn_js_lesson_functi
 import { app_learn_js_lesson_function_input_twice } from "./app_learn_js_lesson_function_input_twice.mjs";
 import { app_learn_js_lesson_function_input_variable } from "./app_learn_js_lesson_function_input_variable.mjs";
 import { app_learn_js_lesson_function_input_two } from "./app_learn_js_lesson_function_input_two.mjs";
+import { app_learn_js_lesson_object_property } from "./app_learn_js_lesson_object_property.mjs";
+import { app_learn_js_lesson_object_property_set } from "./app_learn_js_lesson_object_property_set.mjs";
+import { app_learn_js_lesson_object_two_names } from "./app_learn_js_lesson_object_two_names.mjs";
+import { app_learn_js_lesson_object_log } from "./app_learn_js_lesson_object_log.mjs";
+import { app_learn_js_lesson_object_property_bracket } from "./app_learn_js_lesson_object_property_bracket.mjs";
+import { app_learn_js_lesson_object_property_key } from "./app_learn_js_lesson_object_property_key.mjs";
+import { app_learn_js_lesson_object_property_bracket_set } from "./app_learn_js_lesson_object_property_bracket_set.mjs";
+import { app_learn_js_lesson_object_property_keys_for } from "./app_learn_js_lesson_object_property_keys_for.mjs";
+import { app_learn_js_lesson_object_property_increment } from "./app_learn_js_lesson_object_property_increment.mjs";
+import { app_learn_js_lesson_object_property_key_increment } from "./app_learn_js_lesson_object_property_key_increment.mjs";
+import { app_learn_js_lesson_object_count_words_for } from "./app_learn_js_lesson_object_count_words_for.mjs";
+import { app_learn_js_lesson_object_property_missing } from "./app_learn_js_lesson_object_property_missing.mjs";
+import { app_learn_js_lesson_object_property_add } from "./app_learn_js_lesson_object_property_add.mjs";
+import { app_learn_js_lesson_object_properties_add } from "./app_learn_js_lesson_object_properties_add.mjs";
+import { app_learn_js_lesson_object_has_own } from "./app_learn_js_lesson_object_has_own.mjs";
+import { app_learn_js_lesson_object_has_own_set } from "./app_learn_js_lesson_object_has_own_set.mjs";
+import { app_learn_js_lesson_object_count_words_empty } from "./app_learn_js_lesson_object_count_words_empty.mjs";
+import { app_learn_js_lesson_object_list_index } from "./app_learn_js_lesson_object_list_index.mjs";
+import { app_learn_js_lesson_object_list_people_for } from "./app_learn_js_lesson_object_list_people_for.mjs";
+import { app_learn_js_lesson_object_list_properties_for } from "./app_learn_js_lesson_object_list_properties_for.mjs";
+import { app_learn_js_lesson_object_from_variables } from "./app_learn_js_lesson_object_from_variables.mjs";
+import { app_learn_js_lesson_object_from_variables_same } from "./app_learn_js_lesson_object_from_variables_same.mjs";
+import { app_learn_js_lesson_object_shorthand } from "./app_learn_js_lesson_object_shorthand.mjs";
+import { app_learn_js_lesson_object_push } from "./app_learn_js_lesson_object_push.mjs";
+import { app_learn_js_lesson_object_rises } from "./app_learn_js_lesson_object_rises.mjs";
+import { app_learn_js_lesson_object_list_find } from "./app_learn_js_lesson_object_list_find.mjs";
+import { app_learn_js_lesson_object_list_total } from "./app_learn_js_lesson_object_list_total.mjs";
+import { app_learn_js_lesson_object_list_cheapest } from "./app_learn_js_lesson_object_list_cheapest.mjs";
+import { app_learn_js_lesson_object_list_most_for_price } from "./app_learn_js_lesson_object_list_most_for_price.mjs";
 export function app_learn_js_lessons_released_fns() {
   "the lessons handed to a learner on either page they are ever sent to - the built site, and latest; every other lesson is still built and still opens on the working copies";
   "A LIST, NOT A CUT. The release used to be every lesson up to one named lesson. That holds only while lessons are added after it, and on 2026-09-17 twenty-six had been put in between released ones - so a rebuild of latest would have handed the learner twenty-six lessons nobody had read through, spread all through a run they were already part way along. A list names each lesson, so a lesson put in anywhere stays out until it is named here.";
@@ -638,6 +667,7 @@ export function app_learn_js_lessons_released_fns() {
   "2026-11-21, at the human's asking: Fizz and Buzz and FizzBuzz, lessons 351 and 352, released after the human read them through. The other ten read through that day (409 to 411, 422 to 424, 449 to 451, 455) are held back, because they stand on array lessons from 353 on that are not released yet.";
   "2026-11-21, asked next by the human: deploy all array lessons to latest. Every lesson of the Arrays group, 353 array_first through 473 while_collatz, 121 lessons, so the ten held back above go out with the lessons they stand on. Objects, from 474, stay out.";
   "2026-12-01, at the human's asking - release all lessons, over 600: every lesson latest shows that prod did not, 153 of them - the array and string lessons still out, both where are lessons, and the twelve function lessons - except the Objects group. Eighteen object lessons are still held back from latest for the human's first read, and eleven others on latest stand on them, so all twenty-nine wait together, the way the ten array lessons waited on 2026-11-21. Not picked: releasing exactly what latest shows, which would hand a learner the second half of Objects without its first. The function lessons come after Objects in the course but use no object, so they go out.";
+  "2026-12-02, at the human's asking - the object lessons should be released, they come before functions: all twenty-nine Objects lessons, so every lesson of the course is released.";
   let fns = [
     app_learn_js_lesson_symbols_digits_numbered,
     app_learn_js_lesson_symbols_digit_number,
@@ -1265,6 +1295,35 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_function_input_twice,
     app_learn_js_lesson_function_input_variable,
     app_learn_js_lesson_function_input_two,
+    app_learn_js_lesson_object_property,
+    app_learn_js_lesson_object_property_set,
+    app_learn_js_lesson_object_two_names,
+    app_learn_js_lesson_object_log,
+    app_learn_js_lesson_object_property_bracket,
+    app_learn_js_lesson_object_property_key,
+    app_learn_js_lesson_object_property_bracket_set,
+    app_learn_js_lesson_object_property_keys_for,
+    app_learn_js_lesson_object_property_increment,
+    app_learn_js_lesson_object_property_key_increment,
+    app_learn_js_lesson_object_count_words_for,
+    app_learn_js_lesson_object_property_missing,
+    app_learn_js_lesson_object_property_add,
+    app_learn_js_lesson_object_properties_add,
+    app_learn_js_lesson_object_has_own,
+    app_learn_js_lesson_object_has_own_set,
+    app_learn_js_lesson_object_count_words_empty,
+    app_learn_js_lesson_object_list_index,
+    app_learn_js_lesson_object_list_people_for,
+    app_learn_js_lesson_object_list_properties_for,
+    app_learn_js_lesson_object_from_variables,
+    app_learn_js_lesson_object_from_variables_same,
+    app_learn_js_lesson_object_shorthand,
+    app_learn_js_lesson_object_push,
+    app_learn_js_lesson_object_rises,
+    app_learn_js_lesson_object_list_find,
+    app_learn_js_lesson_object_list_total,
+    app_learn_js_lesson_object_list_cheapest,
+    app_learn_js_lesson_object_list_most_for_price,
   ];
   return fns;
 }
