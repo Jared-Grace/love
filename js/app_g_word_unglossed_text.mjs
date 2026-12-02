@@ -16,6 +16,7 @@ export function app_g_word_unglossed_text() {
     vie: "Chưa có lời giải thích nào cho từ này.",
     swh: "Bado hakuna maelezo yaliyoandikwa kwa neno hili.",
     ukr: "Для цього слова ще нічого не написано.",
+    pol: "Dla tego słowa nic jeszcze nie napisano.",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -27,6 +28,7 @@ export function app_g_word_unglossed_text() {
       vie: "There is nothing written for this word yet.",
       swh: "There is nothing written for this word yet.",
       ukr: "There is nothing written for this word yet.",
+      pol: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
