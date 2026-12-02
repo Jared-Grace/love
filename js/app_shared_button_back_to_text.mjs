@@ -52,6 +52,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Назад: ",
       after: "",
     },
+    pol: {
+      before: " Wróć do: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -90,6 +94,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       ukr: {
+        before: " Back to ",
+        after: "",
+      },
+      pol: {
         before: " Back to ",
         after: "",
       },
