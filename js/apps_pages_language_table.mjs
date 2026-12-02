@@ -51,6 +51,11 @@ export function apps_pages_language_table() {
    "code": "ukr",
    "title": "Вивчайте англійську",
    "description": "Спершу прочитайте біблійний вірш українською, потім англійською. Кожне англійське слово пояснено українською."
+  },
+  {
+   "code": "pol",
+   "title": "Ucz się angielskiego",
+   "description": "Najpierw przeczytaj werset Biblii po polsku, potem po angielsku. Każde angielskie słowo jest wyjaśnione po polsku."
   }
  ]
 };
