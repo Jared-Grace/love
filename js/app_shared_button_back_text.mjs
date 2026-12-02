@@ -15,6 +15,7 @@ export function app_shared_button_back_text() {
     vie: " Quay lại",
     swh: " Rudi",
     ukr: " Назад",
+    pol: " Wstecz",
     translated_from: {
       urd: " Back",
       tgl: " Back",
@@ -26,6 +27,7 @@ export function app_shared_button_back_text() {
       vie: " Back",
       swh: " Back",
       ukr: " Back",
+      pol: " Back",
     },
   };
   let label = app_shared_text_reader_language(texts);
