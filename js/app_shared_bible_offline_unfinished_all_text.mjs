@@ -50,6 +50,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "Ці не завершилися: ",
       after: ". Хочете перевірити з'єднання і спробувати ще раз?",
     },
+    pol: {
+      before: "Te pobrania się nie zakończyły: ",
+      after: ". Czy chcesz sprawdzić połączenie i spróbować ponownie?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -88,6 +92,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       ukr: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      pol: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
