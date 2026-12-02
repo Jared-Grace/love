@@ -16,6 +16,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     vie: "Cả chương",
     swh: "Sura nzima",
     ukr: "Увесь розділ",
+    pol: "Cały rozdział",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -27,6 +28,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       vie: "Whole chapter",
       swh: "Whole chapter",
       ukr: "Whole chapter",
+      pol: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
