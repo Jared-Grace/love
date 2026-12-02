@@ -14,6 +14,7 @@ export function app_shared_bible_books_text() {
     vie: "Các sách",
     swh: "Vitabu",
     ukr: "Книги",
+    pol: "Księgi",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -25,6 +26,7 @@ export function app_shared_bible_books_text() {
       vie: "Books",
       swh: "Books",
       ukr: "Books",
+      pol: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
