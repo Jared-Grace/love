@@ -16,6 +16,7 @@ export function app_shared_contact_send_text() {
     vie: " Gửi",
     swh: " Tuma",
     ukr: " Надіслати",
+    pol: " Wyślij",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -27,6 +28,7 @@ export function app_shared_contact_send_text() {
       vie: " Send",
       swh: " Send",
       ukr: " Send",
+      pol: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
