@@ -50,6 +50,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Зберегти всі (",
       after: ")",
     },
+    pol: {
+      before: " Zapisz wszystkie (",
+      after: ")",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -88,6 +92,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       ukr: {
+        before: " Save all ",
+        after: " of them",
+      },
+      pol: {
         before: " Save all ",
         after: " of them",
       },
