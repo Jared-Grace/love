@@ -13,6 +13,7 @@ export function app_shared_bible_passage_next_text_get() {
     vie: "Đoạn tiếp theo",
     swh: "Kifungu kinachofuata",
     ukr: "Наступний уривок",
+    pol: "Następny fragment",
     translated_from: {
       urd: "Next passage",
       tgl: "Next passage",
@@ -24,6 +25,7 @@ export function app_shared_bible_passage_next_text_get() {
       vie: "Next passage",
       swh: "Next passage",
       ukr: "Next passage",
+      pol: "Next passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
