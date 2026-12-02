@@ -15,6 +15,7 @@ export function app_shared_loading_wait_texts() {
     vie: "Xin chờ một chút",
     swh: "Subiri kidogo, tafadhali",
     ukr: "Хвилинку, будь ласка",
+    pol: "Chwileczkę",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -26,6 +27,7 @@ export function app_shared_loading_wait_texts() {
       vie: "One moment, please",
       swh: "One moment, please",
       ukr: "One moment, please",
+      pol: "One moment, please",
     },
   };
   return texts;
