@@ -14,6 +14,7 @@ export function app_shared_bible_licences_unreachable_text() {
     vie: "Hiện chưa tải được phần ghi công. Cần có internet, và khi có mạng trở lại thì phần này sẽ hiện ra",
     swh: "Orodha ya waliotoa haikuweza kuletwa sasa hivi. Inahitaji intaneti, nayo itakuwa hapa intaneti ikirudi",
     ukr: "Зараз не вдалося завантажити подяки. Для них потрібен інтернет, і вони з'являться тут, коли він повернеться",
+    pol: "Nie udało się teraz pobrać informacji o autorach. Potrzebny jest internet; pojawią się tutaj, gdy wróci połączenie",
     translated_from: {
       urd: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tgl: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
@@ -25,6 +26,7 @@ export function app_shared_bible_licences_unreachable_text() {
       vie: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       swh: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       ukr: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
+      pol: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
     },
   };
   let text = app_shared_text_reader_language(texts);
