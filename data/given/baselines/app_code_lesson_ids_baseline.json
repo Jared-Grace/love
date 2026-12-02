@@ -658,6 +658,10 @@
   "fn_input_sum",
   "fn_input_if",
   "fn_input_loop",
-  "fn_input_array"
+  "fn_input_array",
+  "fn_two_sum",
+  "fn_two_vars",
+  "fn_two_if",
+  "fn_loop_to"
  ]
 }
