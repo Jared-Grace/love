@@ -14,6 +14,7 @@ export function app_shared_bible_history_empty_text() {
     vie: "Chưa có gì. Những gì bạn đang đọc sẽ được ghi nhớ ở đây, để bạn có thể quay lại nếu lỡ đóng thẻ.",
     swh: "Bado hakuna kitu. Chochote unachosoma kinakumbukwa hapa, ili uweze kurudi kwake kama ukurasa utafungwa.",
     ukr: "Поки що нічого. Усе, що ви читаєте, зберігається тут, тож ви зможете повернутися до цього, якщо вкладка закриється.",
+    pol: "Na razie nic. To, co czytasz, jest tu zapamiętywane, więc możesz do tego wrócić, jeśli karta się zamknie.",
     translated_from: {
       urd: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       tgl: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
@@ -25,6 +26,7 @@ export function app_shared_bible_history_empty_text() {
       vie: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       swh: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       ukr: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
+      pol: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
     },
   };
   let text = app_shared_text_reader_language(texts);
