@@ -14,6 +14,7 @@ export function app_shared_close_texts() {
     vie: "Đóng",
     swh: "Funga",
     ukr: "Закрити",
+    pol: "Zamknij",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -25,6 +26,7 @@ export function app_shared_close_texts() {
       vie: "Close",
       swh: "Close",
       ukr: "Close",
+      pol: "Close",
     },
   };
   return r;
