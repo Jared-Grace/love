@@ -13,6 +13,7 @@ export function app_shared_bible_passage_previous_text_get() {
     vie: "Đoạn trước",
     swh: "Kifungu kilichotangulia",
     ukr: "Попередній уривок",
+    pol: "Poprzedni fragment",
     translated_from: {
       urd: "Previous passage",
       tgl: "Previous passage",
@@ -24,6 +25,7 @@ export function app_shared_bible_passage_previous_text_get() {
       vie: "Previous passage",
       swh: "Previous passage",
       ukr: "Previous passage",
+      pol: "Previous passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
