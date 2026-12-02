@@ -16,6 +16,7 @@ export function app_shared_bible_history_text() {
     vie: " Chỗ bạn đã đọc (lịch sử)",
     swh: " Ulipokuwa ukisoma (historia)",
     ukr: " Де ви читали (історія)",
+    pol: " Gdzie czytałeś (historia)",
     translated_from: {
       urd: " Where you were reading (history)",
       tgl: " Where you were reading (history)",
@@ -27,6 +28,7 @@ export function app_shared_bible_history_text() {
       vie: " Where you were reading (history)",
       swh: " Where you were reading (history)",
       ukr: " Where you were reading (history)",
+      pol: " Where you were reading (history)",
     },
   };
   let label = app_shared_text_reader_language(texts);
