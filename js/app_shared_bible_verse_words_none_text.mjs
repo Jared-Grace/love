@@ -16,6 +16,7 @@ export function app_shared_bible_verse_words_none_text() {
     vie: "Bản Kinh Thánh này không có chữ cho câu này.",
     swh: "Biblia hii haina maneno kwa mstari huu.",
     ukr: "У цій Біблії немає слів для цього вірша.",
+    pol: "Ta Biblia nie ma słów dla tego wersetu.",
     translated_from: {
       urd: "This Bible has no words for this verse.",
       tgl: "This Bible has no words for this verse.",
@@ -27,6 +28,7 @@ export function app_shared_bible_verse_words_none_text() {
       vie: "This Bible has no words for this verse.",
       swh: "This Bible has no words for this verse.",
       ukr: "This Bible has no words for this verse.",
+      pol: "This Bible has no words for this verse.",
     },
   };
   let text = app_shared_text_reader_language(texts);
