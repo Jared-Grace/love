@@ -13,6 +13,7 @@ export function app_shared_bible_licences_intro_text() {
     vie: "Mỗi bản Kinh Thánh ở đây đều được chính những người làm ra nó tặng miễn phí. Một số người xin được ghi tên. Đây là danh sách, kèm theo điều khoản của từng bản",
     swh: "Kila Biblia hapa ilitolewa bure na watu walioitengeneza. Baadhi waliomba watajwe kwa jina. Hawa hapa, pamoja na masharti ambayo kila moja ilitolewa kwayo",
     ukr: "Кожну Біблію тут безкоштовно дали люди, які її створили. Деякі попросили, щоб їх за це назвали. Ось вони, разом з умовами, на яких дано кожну",
+    pol: "Każdą Biblię tutaj udostępnili za darmo ludzie, którzy ją przygotowali. Niektórzy prosili, aby w zamian ich wymienić. Oto oni, razem z warunkami, na jakich każda została udostępniona",
     translated_from: {
       urd: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       tgl: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
@@ -24,6 +25,7 @@ export function app_shared_bible_licences_intro_text() {
       vie: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       swh: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       ukr: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
+      pol: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
     },
   };
   let text = app_shared_text_reader_language(texts);
