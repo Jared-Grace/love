@@ -81,6 +81,13 @@ export function app_shared_money_section_code_public() {
         "Павло сказав церкві не тягати одне одного до світських суддів (1 Коринтян 6:1-8). Ми не будемо використовувати державне авторське право, щоб судитися з братом за те, що він ділиться Біблією. Якщо щось треба вирішити, це вирішують перед церквою, а не перед світською владою.",
       ],
     },
+    pol: {
+      title: "Kod źródłowy jest publiczny",
+      lines: [
+        "Każdy może wziąć kod źródłowy i go używać, także po to, by zbudować to samo gdzie indziej. Kod źródłowy jest tutaj: https://github.com/Jared-Grace/love",
+        "Paweł powiedział Kościołowi, aby bracia nie pozywali się nawzajem przed świeckimi sędziami (1 Koryntian 6:1-8). Nie będziemy używać państwowych praw autorskich, aby pozwać brata za dzielenie się Biblią. Jeśli jest coś do rozstrzygnięcia, rozstrzyga się to przed Kościołem, a nie przed świeckim rządem.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -146,6 +153,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       ukr: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      pol: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
