@@ -15,6 +15,7 @@ export function app_shared_bible_licences_text() {
     vie: " Các bản Kinh Thánh ở đây, và những người đã tặng",
     swh: " Biblia zilizo hapa, na waliozitoa",
     ukr: " Біблії тут і хто їх дав",
+    pol: " Biblie tutaj i kto je udostępnił",
     translated_from: {
       urd: " The Bibles here, and who gave them",
       tgl: " The Bibles here, and who gave them",
@@ -26,6 +27,7 @@ export function app_shared_bible_licences_text() {
       vie: " The Bibles here, and who gave them",
       swh: " The Bibles here, and who gave them",
       ukr: " The Bibles here, and who gave them",
+      pol: " The Bibles here, and who gave them",
     },
   };
   let label = app_shared_text_reader_language(texts);
