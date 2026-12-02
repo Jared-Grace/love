@@ -103,6 +103,15 @@ export function app_shared_money_section_never_used_for() {
         "Якщо надходить більше, ніж потрібно для роботи, ми перестаємо приймати дари або платимо ширшому колу людей, які роблять внесок. Ми не залишаємо різницю собі і не відсилаємо ваші гроші туди, куди ви не вибрали.",
       ],
     },
+    pol: {
+      title: "Na co dar nigdy nie jest przeznaczany",
+      lines: [
+        "Nigdy na zysk.",
+        "Pismo mówi, aby nie być chciwym na pieniądze (1 Tymoteusza 3:3), więc naszym celem nie jest wzbogacenie się. Dziś zbyt wielu ludzi jest głodnych i w pilnej potrzebie, abyśmy gromadzili zysk dla siebie.",
+        "Naszym celem nie jest też przyjęcie twojego daru i przekazanie go w twoim imieniu na jakiś inny cel.",
+        "Jeśli wpływa więcej, niż potrzebuje praca, przestajemy przyjmować dary albo poszerzamy grono opłacanych osób spośród tych, którzy w niej pomagają. Nie zatrzymujemy różnicy i nie wysyłamy twoich pieniędzy tam, gdzie tego nie wybrałeś.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -186,6 +195,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       ukr: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      pol: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
