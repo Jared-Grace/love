@@ -91,6 +91,14 @@ export function app_shared_money_section_why_receive() {
         "Дари, дані добровільно, а не вимагані, можуть забезпечити Божих служителів.",
       ],
     },
+    pol: {
+      title: "Dlaczego więc w ogóle cokolwiek przyjmować?",
+      lines: [
+        "Nie zawiązuj pyska wołowi, gdy młóci zboże (Powtórzonego Prawa 25:4; Paweł powtarza to o pracownikach w 1 Tymoteusza 5:18).",
+        "Wół jest karmiony, aby mógł dalej pracować dla innych.",
+        "Dary dawane dobrowolnie, nigdy wymuszane, mogą utrzymywać sługi Boże.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -165,6 +173,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       ukr: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      pol: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
