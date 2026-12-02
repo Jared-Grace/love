@@ -141,11 +141,14 @@ export function app_learn_js_program_trace(code) {
       let arg2_type = property_get(arg2, "type");
       if (
         not_equal(arg2_type, "Literal") &&
-        not_equal(arg2_type, "Identifier")
+        not_equal(arg2_type, "Identifier") &&
+        not_equal(arg2_type, "BinaryExpression") &&
+        not_equal(arg2_type, "ArrayExpression")
       ) {
+        ("2026-12-02, at the human's asking, for a sum and an array as the input: a sum is solved in the call as a sum is anywhere, and an array whose items are written out stands as it is written");
         error({
           message:
-            "only an input that is a value written out or a name is followed so far",
+            "only an input that is a value written out, a name, an operator or an array is followed so far",
           code,
         });
       }
