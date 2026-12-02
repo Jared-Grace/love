@@ -15,6 +15,7 @@ export function app_shared_native_update_text() {
     vie: " Cập nhật ứng dụng",
     swh: " Sasisha programu",
     ukr: " Оновити застосунок",
+    pol: " Zaktualizuj aplikację",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -26,6 +27,7 @@ export function app_shared_native_update_text() {
       vie: " Update app",
       swh: " Update app",
       ukr: " Update app",
+      pol: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
