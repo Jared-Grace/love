@@ -18,6 +18,7 @@ export function app_shared_bible_word_question_text_get(word) {
     vie: 'Từ "{word}" có nghĩa gì trong Kinh Thánh?',
     swh: 'Neno "{word}" lina maana gani katika Biblia?',
     ukr: 'Що означає слово "{word}" у Біблії?',
+    pol: 'Co znaczy słowo "{word}" w Biblii?',
     translated_from: {
       urd: 'What does the word "{word}" mean in the Bible?',
       tgl: 'What does the word "{word}" mean in the Bible?',
@@ -29,6 +30,7 @@ export function app_shared_bible_word_question_text_get(word) {
       vie: 'What does the word "{word}" mean in the Bible?',
       swh: 'What does the word "{word}" mean in the Bible?',
       ukr: 'What does the word "{word}" mean in the Bible?',
+      pol: 'What does the word "{word}" mean in the Bible?',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
