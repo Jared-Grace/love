@@ -15,6 +15,7 @@ export function app_shared_bible_languages_text() {
     vie: " Chọn ngôn ngữ",
     swh: " Chagua lugha",
     ukr: " Вибрати мови",
+    pol: " Wybierz języki",
     translated_from: {
       urd: " Choose languages",
       tgl: " Choose languages",
@@ -26,6 +27,7 @@ export function app_shared_bible_languages_text() {
       vie: " Choose languages",
       swh: " Choose languages",
       ukr: " Choose languages",
+      pol: " Choose languages",
     },
   };
   let label = app_shared_text_reader_language(texts);
