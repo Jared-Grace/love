@@ -49,6 +49,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Бог каже в ",
       after: "",
     },
+    pol: {
+      before: "Bóg mówi w ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -87,6 +91,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       ukr: {
+        before: "God says in ",
+        after: "",
+      },
+      pol: {
         before: "God says in ",
         after: "",
       },
