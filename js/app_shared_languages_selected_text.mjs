@@ -13,6 +13,7 @@ export function app_shared_languages_selected_text() {
     vie: "Ngôn ngữ đã chọn:",
     swh: "Lugha zilizochaguliwa:",
     ukr: "Вибрані мови:",
+    pol: "Wybrane języki:",
     translated_from: {
       urd: "Selected languages:",
       tgl: "Selected languages:",
@@ -24,6 +25,7 @@ export function app_shared_languages_selected_text() {
       vie: "Selected languages:",
       swh: "Selected languages:",
       ukr: "Selected languages:",
+      pol: "Selected languages:",
     },
   };
   let v = app_shared_text_reader_language(texts);
