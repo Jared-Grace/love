@@ -58,6 +58,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Це завантаження не завершилося. Хочете перевірити з'єднання і ще раз спробувати ",
       after: "?",
     },
+    pol: {
+      before:
+        "To pobieranie się nie zakończyło. Czy chcesz sprawdzić połączenie i ponownie spróbować pobrać: ",
+      after: "?",
+    },
     translated_from: {
       urd: {
         before:
@@ -105,6 +110,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       ukr: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      pol: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
