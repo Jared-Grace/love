@@ -23,6 +23,8 @@ import { js_code_parenthesis_left } from "./js_code_parenthesis_left.mjs";
 import { js_code_parenthesis_right } from "./js_code_parenthesis_right.mjs";
 import { js_code_brace_left } from "./js_code_brace_left.mjs";
 import { js_code_brace_right } from "./js_code_brace_right.mjs";
+import { app_learn_js_definition_term } from "./app_learn_js_definition_term.mjs";
+import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { app_learn_js_lesson_statement_title_name_id_dots } from "./app_learn_js_lesson_statement_title_name_id_dots.mjs";
 import { app_learn_js_lesson_code_logged } from "./app_learn_js_lesson_code_logged.mjs";
 import { html_text_set_code_dark_lines } from "./html_text_set_code_dark_lines.mjs";
@@ -133,14 +135,15 @@ export function app_learn_js_lesson_if_true() {
       brace_right,
       " run",
     ]);
-    app_learn_js_div_cycle_code(box_two, [
+    let condition_line = app_learn_js_div_cycle_code(box_two, [
       "The value inside ",
       left,
       " and ",
       right,
-      " is called the condition of the ",
-      keyword,
+      " is called the ",
     ]);
+    app_learn_js_definition_term(condition_line, "condition");
+    app_learn_js_cycle_code(condition_line, [" of the ", keyword]);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id_dots(
     "If true",
