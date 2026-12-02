@@ -1,3 +1,4 @@
+import {getStorage, ref, uploadBytesResumable} from "firebase/storage";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { firebase_app_initialize } from "./firebase_app_initialize.mjs";
 export async function firebase_upload_blob_browser_progress(
