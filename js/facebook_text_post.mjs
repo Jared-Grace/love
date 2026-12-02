@@ -35,6 +35,7 @@ export async function facebook_text_post(text) {
     let expected = text.replace(/\s+/g, " ").trim();
     let landed = false;
     let attempt = 0;
+    let differs = "";
     while (!landed && attempt < 3) {
       step = "write the words";
       if (attempt > 0) {
@@ -52,16 +53,48 @@ export async function facebook_text_post(text) {
       await sleep(3000);
       await picture_take();
       step = "the words landed";
-      landed = await page.evaluate(
-        "(function(t){var b=document.querySelector('[role=dialog][aria-label=\"Create post\"] [role=textbox]');return !!b&&(b.innerText||'').replace(/\\s+/g,' ').trim()===t})(" +
-          JSON.stringify(expected) +
-          ")",
+      ("★ A BOX THAT DIFFERS IS DESCRIBED BY WHERE IT FIRST DIFFERS, KEPT IN THE ERROR. The pictures are written over by every later run, so by the time anyone looks, the error is all that is left of why the box was wrong.");
+      let held = await page.evaluate(
+        "(function(){var b=document.querySelector('[role=dialog][aria-label=\"Create post\"] [role=textbox]');return b?(b.innerText||'').replace(/\\s+/g,' ').trim():null})()",
       );
+      landed = held === expected;
+      if (!landed) {
+        if (held === null) {
+          differs = "no box";
+        } else {
+          let at = 0;
+          while (
+            at < held.length &&
+            at < expected.length &&
+            held[at] === expected[at]
+          ) {
+            at = at + 1;
+          }
+          let v = Math.max(0, at - 30);
+          let v2 = held.slice(v, at + 30);
+          let v3 = Math.max(0, at - 30);
+          let v4 = expected.slice(v3, at + 30);
+          differs =
+            "box has " +
+            held.length +
+            " of " +
+            expected.length +
+            " characters, first differs at " +
+            at +
+            ": box " +
+            JSON.stringify(v2) +
+            " text " +
+            JSON.stringify(v4);
+        }
+      }
       attempt = attempt + 1;
     }
     if (!landed) {
       throw new Error(
-        "the box does not hold the text after " + attempt + " tries",
+        "the box does not hold the text after " +
+          attempt +
+          " tries; last try: " +
+          differs,
       );
     }
     step = "public and no ai label";
