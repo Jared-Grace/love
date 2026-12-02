@@ -50,6 +50,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "У цьому посиланні ",
       after: " — не число",
     },
+    pol: {
+      before: "W tym linku to nie jest liczba: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -88,6 +92,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       ukr: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      pol: {
         before: "The ",
         after: " in this link is not a number",
       },
