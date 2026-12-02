@@ -74,6 +74,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Давайте так, як вирішили у своєму серці, не з жалем і не тому, що вас примушують (2 Коринтян 9:7).",
       ],
     },
+    pol: {
+      title: "Dary są mile widziane i nigdy nie ma presji, aby dawać",
+      lines: [
+        "Dawaj tak, jak postanowiłeś w swoim sercu, nie niechętnie i nie dlatego, że ktoś na ciebie naciskał (2 Koryntian 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -130,6 +136,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       ukr: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      pol: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
