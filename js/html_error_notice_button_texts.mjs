@@ -15,9 +15,11 @@ export function html_error_notice_button_texts() {
     vie: "Thử lại",
     swh: "Jaribu tena",
     ukr: "Спробувати ще раз",
+    pol: "Spróbuj ponownie",
     translated_from: {
       swh: "Try again",
       ukr: "Try again",
+      pol: "Try again",
       vie: "Try again",
       ind: "Try again",
       fra: "Try again",

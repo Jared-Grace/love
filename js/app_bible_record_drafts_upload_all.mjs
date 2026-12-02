@@ -13,7 +13,7 @@ import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { app_bible_record_draft_path_of } from "./app_bible_record_draft_path_of.mjs";
 import { firebase_size_browser_or_null } from "./firebase_size_browser_or_null.mjs";
 import { equal } from "./equal.mjs";
-import { firebase_upload_blob_browser_quiet } from "./firebase_upload_blob_browser_quiet.mjs";
+import { firebase_upload_blob_browser_progress } from "./firebase_upload_blob_browser_progress.mjs";
 import { catch_null_async } from "./catch_null_async.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 export async function app_bible_record_drafts_upload_all(progress) {
@@ -37,7 +37,8 @@ export async function app_bible_record_drafts_upload_all(progress) {
   }
   let takes = list_filter(records, kept);
   let total = list_size(takes);
-  progress(0, total);
+  ("progress is also told (sent, size) in bytes of the video going up now, and 0, 0 between videos (human 2026-12-02: a thin bar of how much of the video has gone up).");
+  progress(0, total, 0, 0);
   for (let record of takes) {
     let key = property_get(record, "key");
     let taken = property_get(record, "value");
@@ -53,7 +54,10 @@ export async function app_bible_record_drafts_upload_all(progress) {
       if (equal(stored, taken.size)) {
         return true;
       }
-      await firebase_upload_blob_browser_quiet(path, taken);
+      function sending(sent, size) {
+        progress(backed_up + failed, total, sent, size);
+      }
+      await firebase_upload_blob_browser_progress(path, taken, sending);
       return true;
     }
     let done = await catch_null_async(upload);
@@ -62,7 +66,7 @@ export async function app_bible_record_drafts_upload_all(progress) {
     } else {
       failed += 1;
     }
-    progress(backed_up + failed, total);
+    progress(backed_up + failed, total, 0, 0);
   }
   let r = {
     backed_up,
