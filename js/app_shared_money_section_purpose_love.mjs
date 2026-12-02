@@ -80,6 +80,13 @@ export function app_shared_money_section_purpose_love() {
         "Боже слово дано нам даром. Тож ми даром даємо вам (Матвія 10:8).",
       ],
     },
+    pol: {
+      title: "Naszym celem jest miłość, a nie zysk",
+      lines: [
+        "Naszym celem jest dzielenie się Słowem Bożym.",
+        "Słowo Boże zostało nam dane za darmo. Dlatego za darmo dajemy je tobie (Mateusza 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -145,6 +152,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       ukr: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      pol: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
