@@ -15,6 +15,7 @@ export function app_shared_money_text() {
     vie: " Tiền ở đây được dùng thế nào",
     swh: " Pesa inatumikaje hapa",
     ukr: " Що тут відбувається з грошима",
+    pol: " Co dzieje się tutaj z pieniędzmi",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -26,6 +27,7 @@ export function app_shared_money_text() {
       vie: " What happens with money here",
       swh: " What happens with money here",
       ukr: " What happens with money here",
+      pol: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
