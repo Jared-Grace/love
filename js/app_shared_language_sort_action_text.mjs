@@ -21,6 +21,7 @@ export function app_shared_language_sort_action_text(mode) {
       vie: "Sắp xếp theo số người nói nhiều nhất",
       swh: "Panga kwa wazungumzaji wengi zaidi",
       ukr: "Спершу мови з найбільшою кількістю мовців",
+      pol: "Sortuj według liczby mówiących",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -32,6 +33,7 @@ export function app_shared_language_sort_action_text(mode) {
         vie: "Sort by most speakers",
         swh: "Sort by most speakers",
         ukr: "Sort by most speakers",
+        pol: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -49,6 +51,7 @@ export function app_shared_language_sort_action_text(mode) {
     vie: "Sắp xếp từ A đến Z",
     swh: "Panga kutoka A hadi Z",
     ukr: "За абеткою",
+    pol: "Sortuj od A do Z",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -60,6 +63,7 @@ export function app_shared_language_sort_action_text(mode) {
       vie: "Sort A to Z",
       swh: "Sort A to Z",
       ukr: "Sort A to Z",
+      pol: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
