@@ -51,6 +51,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " збережено на цьому пристрої",
     },
+    pol: {
+      before: " ",
+      after: " — zapisano na tym urządzeniu",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -89,6 +93,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       ukr: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      pol: {
         before: " ",
         after: " is saved on this device",
       },
