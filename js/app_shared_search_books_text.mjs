@@ -14,6 +14,7 @@ export function app_shared_search_books_text() {
     vie: "Tìm sách",
     swh: "Tafuta vitabu",
     ukr: "Шукати книги",
+    pol: "Szukaj ksiąg",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -25,6 +26,7 @@ export function app_shared_search_books_text() {
       vie: "Search books",
       swh: "Search books",
       ukr: "Search books",
+      pol: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
