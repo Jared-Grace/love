@@ -654,6 +654,10 @@
   "function_input",
   "fn_input_twice",
   "fn_input_var",
-  "fn_input_two"
+  "fn_input_two",
+  "fn_input_sum",
+  "fn_input_if",
+  "fn_input_loop",
+  "fn_input_array"
  ]
 }
