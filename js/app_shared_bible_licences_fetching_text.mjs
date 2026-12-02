@@ -14,6 +14,7 @@ export function app_shared_bible_licences_fetching_text() {
     vie: "Đang tải phần ghi công",
     swh: "Tunaleta orodha ya waliotoa",
     ukr: "Завантажуємо подяки",
+    pol: "Pobieranie informacji o autorach",
     translated_from: {
       urd: "Fetching the credits",
       tgl: "Fetching the credits",
@@ -25,6 +26,7 @@ export function app_shared_bible_licences_fetching_text() {
       vie: "Fetching the credits",
       swh: "Fetching the credits",
       ukr: "Fetching the credits",
+      pol: "Fetching the credits",
     },
   };
   let text = app_shared_text_reader_language(texts);
