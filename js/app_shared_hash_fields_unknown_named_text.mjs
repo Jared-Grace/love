@@ -50,6 +50,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Це посилання просить ",
       after: ", якого в нас немає",
     },
+    pol: {
+      before: "Ten link prosi o coś, czego nie mamy: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -88,6 +92,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       ukr: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      pol: {
         before: "This link asks for a ",
         after: " we do not have",
       },
