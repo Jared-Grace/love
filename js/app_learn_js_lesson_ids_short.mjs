@@ -683,6 +683,11 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_input_if: text_frozen("fn_input_if"),
       app_learn_js_lesson_function_input_loop: text_frozen("fn_input_loop"),
       app_learn_js_lesson_function_input_array: text_frozen("fn_input_array"),
+      app_learn_js_lesson_function_input_two_sum: text_frozen("fn_two_sum"),
+      app_learn_js_lesson_function_input_two_variables:
+        text_frozen("fn_two_vars"),
+      app_learn_js_lesson_function_input_two_if: text_frozen("fn_two_if"),
+      app_learn_js_lesson_function_input_loop_to: text_frozen("fn_loop_to"),
       app_learn_js_lesson_array_log: text_frozen("array_log"),
       app_learn_js_lesson_array_shift_push: text_frozen("shift_push"),
       app_learn_js_lesson_array_pop_unshift: text_frozen("pop_unshift"),

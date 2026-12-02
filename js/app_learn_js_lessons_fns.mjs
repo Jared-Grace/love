@@ -657,6 +657,10 @@ import { app_learn_js_lesson_function_input_sum } from "./app_learn_js_lesson_fu
 import { app_learn_js_lesson_function_input_if } from "./app_learn_js_lesson_function_input_if.mjs";
 import { app_learn_js_lesson_function_input_loop } from "./app_learn_js_lesson_function_input_loop.mjs";
 import { app_learn_js_lesson_function_input_array } from "./app_learn_js_lesson_function_input_array.mjs";
+import { app_learn_js_lesson_function_input_two_sum } from "./app_learn_js_lesson_function_input_two_sum.mjs";
+import { app_learn_js_lesson_function_input_two_variables } from "./app_learn_js_lesson_function_input_two_variables.mjs";
+import { app_learn_js_lesson_function_input_two_if } from "./app_learn_js_lesson_function_input_two_if.mjs";
+import { app_learn_js_lesson_function_input_loop_to } from "./app_learn_js_lesson_function_input_loop_to.mjs";
 export function app_learn_js_lessons_fns() {
   "Every lesson of the code app, as the functions that build them, in the order a learner meets them.";
   "2026-10-15: the step lesson after logging a string taken out, asked for by the human: each of its programs is one line, so there is no next line to choose. Its function and its id step_log_string are kept, so the id is never handed to another lesson.";
@@ -1326,6 +1330,10 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_input_if,
     app_learn_js_lesson_function_input_loop,
     app_learn_js_lesson_function_input_array,
+    app_learn_js_lesson_function_input_two_sum,
+    app_learn_js_lesson_function_input_two_variables,
+    app_learn_js_lesson_function_input_two_if,
+    app_learn_js_lesson_function_input_loop_to,
   ];
   return fns;
 }
