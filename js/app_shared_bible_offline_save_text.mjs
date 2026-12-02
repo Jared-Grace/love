@@ -49,6 +49,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Зберегти ",
       after: "",
     },
+    pol: {
+      before: " Zapisz: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -87,6 +91,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       ukr: {
+        before: " Save ",
+        after: "",
+      },
+      pol: {
         before: " Save ",
         after: "",
       },
