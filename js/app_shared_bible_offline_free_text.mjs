@@ -48,6 +48,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "Звільнити місце, яке займає ",
       after: "",
     },
+    pol: {
+      before: "Zwolnij miejsce zajmowane przez: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -86,6 +90,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       ukr: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      pol: {
         before: "Free the space ",
         after: " uses",
       },
