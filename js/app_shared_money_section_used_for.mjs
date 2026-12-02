@@ -69,6 +69,12 @@ export function app_shared_money_section_used_for() {
         "Дари йдуть людям, які виконують роботу, — на їхню платню і на утримання їхніх сімей. Писання каже, що людина має дбати про свою сім'ю (1 Тимофія 5:8).",
       ],
     },
+    pol: {
+      title: "Na co przeznaczany jest dar?",
+      lines: [
+        "Dary trafiają do ludzi, którzy wykonują pracę - na ich wynagrodzenie i utrzymanie ich rodzin. Pismo mówi, że człowiek musi zatroszczyć się o swój dom (1 Tymoteusza 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -125,6 +131,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       ukr: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      pol: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
