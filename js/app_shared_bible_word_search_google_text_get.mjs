@@ -13,6 +13,7 @@ export function app_shared_bible_word_search_google_text_get() {
     vie: "🔍 Tìm trên Google",
     swh: "🔍 Tafuta kwenye Google",
     ukr: "🔍 Шукати в Google",
+    pol: "🔍 Szukaj w Google",
     translated_from: {
       urd: "🔍 Search Google",
       tgl: "🔍 Search Google",
@@ -24,6 +25,7 @@ export function app_shared_bible_word_search_google_text_get() {
       vie: "🔍 Search Google",
       swh: "🔍 Search Google",
       ukr: "🔍 Search Google",
+      pol: "🔍 Search Google",
     },
   };
   let v = app_shared_text_reader_language(texts);
