@@ -27,6 +27,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       vie: "Chưa đọc được điều khoản",
       swh: "Masharti hayakusomwa",
       ukr: "Умови не прочитано",
+      pol: "Nie udało się odczytać warunków",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -38,6 +39,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         vie: "Terms not read",
         swh: "Terms not read",
         ukr: "Terms not read",
+        pol: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
