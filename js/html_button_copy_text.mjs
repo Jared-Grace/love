@@ -13,6 +13,7 @@ export function html_button_copy_text() {
     vie: " Sao chép",
     swh: " Nakili",
     ukr: " Копіювати",
+    pol: " Kopiuj",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -24,6 +25,7 @@ export function html_button_copy_text() {
       vie: " Copy",
       swh: " Copy",
       ukr: " Copy",
+      pol: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
