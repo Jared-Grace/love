@@ -27,7 +27,7 @@ export function app_shared_taglines() {
     examples: "worked examples of the code these apps are made of",
     design: "every arrangement of six colours, side by side",
     message: "write to the person who made these apps, and be answered",
-    calendar: "ask for a visit to come and preach",
+    calendar: "book a meeting",
     privacy: "what these apps do with anything you give them",
     sandbox: "previews of the pieces these apps are built from",
     g_bible: "the Bible chapter by chapter, with notes you can edit",
