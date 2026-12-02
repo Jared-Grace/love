@@ -22,7 +22,7 @@ export async function app_bible_record_inline_path_backup(
   function progress(finished, total, sent, size) {
     let v2 = String(finished);
     let v3 = String(total);
-    let said = text_combine_multiple([
+    let words = text_combine_multiple([
       "⏳ ",
       v2,
       " of ",
@@ -34,9 +34,9 @@ export async function app_bible_record_inline_path_backup(
       let p = multiply_divide(100, sent, size);
       percent = floor(p);
       let v5 = String(percent);
-      said = text_combine_multiple([said, " ", v5, "%"]);
+      words = text_combine_multiple([words, " ", v5, "%"]);
     }
-    property_set(state, "said", said);
+    property_set(state, "said", words);
     property_set(state, "percent", percent);
     app_bible_record_backup_draw();
   }
