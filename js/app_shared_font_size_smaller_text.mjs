@@ -16,6 +16,7 @@ export function app_shared_font_size_smaller_text() {
     vie: " Chữ nhỏ hơn",
     swh: " Herufi ndogo zaidi",
     ukr: " Менший шрифт",
+    pol: " Mniejsza czcionka",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -27,6 +28,7 @@ export function app_shared_font_size_smaller_text() {
       vie: " Font size smaller",
       swh: " Font size smaller",
       ukr: " Font size smaller",
+      pol: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
