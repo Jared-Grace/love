@@ -13,6 +13,7 @@ export function app_shared_contact_button_text() {
     vie: " Liên hệ nhà phát triển",
     swh: " Wasiliana na msanidi",
     ukr: " Написати розробнику",
+    pol: " Napisz do twórcy",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -24,6 +25,7 @@ export function app_shared_contact_button_text() {
       vie: " Contact the developer",
       swh: " Contact the developer",
       ukr: " Contact the developer",
+      pol: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
