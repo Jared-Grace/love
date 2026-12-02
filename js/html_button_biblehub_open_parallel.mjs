@@ -20,6 +20,7 @@ export function html_button_biblehub_open_parallel(
     vie: "Song song",
     swh: "Sambamba",
     ukr: "Паралельно",
+    pol: "Teksty równoległe",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -31,6 +32,7 @@ export function html_button_biblehub_open_parallel(
       vie: "Parallel",
       swh: "Parallel",
       ukr: "Parallel",
+      pol: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
