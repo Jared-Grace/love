@@ -1,12 +1,12 @@
-import { floor } from "./floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { firebase_auth_ensure } from "./firebase_auth_ensure.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { multiply_divide } from "./multiply_divide.mjs";
-import { html_text_set } from "./html_text_set.mjs";
-import { app_shared_color_green } from "./app_shared_color_green.mjs";
-import { html_style_assign } from "./html_style_assign.mjs";
+import { floor } from "./floor.mjs";
+import { property_set } from "./property_set.mjs";
+import { app_bible_record_backup_draw } from "./app_bible_record_backup_draw.mjs";
+import { app_bible_record_backup_state } from "./app_bible_record_backup_state.mjs";
 import { app_bible_record_drafts_upload_all } from "./app_bible_record_drafts_upload_all.mjs";
 import { property_get } from "./property_get.mjs";
 export async function app_bible_record_inline_path_backup(
@@ -36,29 +36,24 @@ export async function app_bible_record_inline_path_backup(
       let v5 = String(percent);
       said = text_combine_multiple([said, " ", v5, "%"]);
     }
-    html_text_set(backup_button, said);
-    let bar = app_shared_color_green();
-    let v6 = String(percent);
-    html_style_assign(backup_button, {
-      "background-image": text_combine_multiple([
-        "linear-gradient(",
-        bar,
-        ", ",
-        bar,
-        ")",
-      ]),
-      "background-repeat": "no-repeat",
-      "background-position": "left bottom",
-      "background-size": text_combine_multiple([v6, "% 4px"]),
-    });
+    property_set(state, "said", said);
+    property_set(state, "percent", percent);
+    app_bible_record_backup_draw();
   }
+  ("SHOWN ON EVERY PASSAGE (human 2026-12-02: can the progress keep showing on other passages?): the progress is kept page-wide and drawn on every Back up button, so moving to another passage still shows it, and no second backup can start meanwhile.");
+  let state = app_bible_record_backup_state();
   async function work() {
-    counts = await app_bible_record_drafts_upload_all(progress);
+    property_set(state, "running", true);
+    try {
+      counts = await app_bible_record_drafts_upload_all(progress);
+    } finally {
+      property_set(state, "running", false);
+      property_set(state, "percent", 0);
+      property_set(state, "said", "🔄 Back up all unsent videos");
+      app_bible_record_backup_draw();
+    }
   }
   await busy(backup_button, "⏳ Backing up the videos...", work);
-  html_style_assign(backup_button, {
-    "background-image": "none",
-  });
   let backed_up = property_get(counts, "backed_up");
   let failed = property_get(counts, "failed");
   let v = String(backed_up);
@@ -67,5 +62,6 @@ export async function app_bible_record_inline_path_backup(
     let v4 = String(failed);
     said = text_combine_multiple([said, ", ", v4, " failed - try again"]);
   }
-  html_text_set(backup_button, said);
+  property_set(state, "said", said);
+  app_bible_record_backup_draw();
 }

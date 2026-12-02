@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { list_get } from "./list_get.mjs";
 import { app_learn_js_function_declared_lines } from "./app_learn_js_function_declared_lines.mjs";
 import { json_to } from "./json_to.mjs";
-import { list_get } from "./list_get.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -48,9 +48,10 @@ export function app_learn_js_lesson_function_never() {
     return programs;
   }
   function wrong_outputs_of(pair) {
-    "both words, as if declaring greet ran it";
+    "both words, as if declaring greet ran it; and greet's word alone, so both words written in the code are offered and the answer cannot be read off it, added 2026-12-02 at the human's asking";
     let joined = list_join_newline(pair);
-    let outputs = [joined];
+    let first = list_get(pair, 0);
+    let outputs = [joined, first];
     return outputs;
   }
   function inputs_get() {
