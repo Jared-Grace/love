@@ -13,6 +13,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
     vie: "Gần đây:",
     swh: "Za karibuni:",
     ukr: "Недавні:",
+    pol: "Ostatnie:",
     translated_from: {
       urd: "Recent:",
       tgl: "Recent:",
@@ -24,6 +25,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
       vie: "Recent:",
       swh: "Recent:",
       ukr: "Recent:",
+      pol: "Recent:",
     },
   };
   let v = app_shared_text_reader_language(texts);
