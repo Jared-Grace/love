@@ -15,6 +15,7 @@ export function app_g_pray_tap_self_text() {
     vie: "Để cầu nguyện, hãy chạm hoặc bấm vào chính bạn (bạn đang sáng màu trắng)",
     swh: "Ili kuomba, gusa au bofya juu yako mwenyewe (unang'aa kwa rangi nyeupe)",
     ukr: "Щоб помолитися, торкніться себе або натисніть на себе (ви світитеся білим)",
+    pol: "Aby się pomodlić, dotknij lub kliknij siebie (świecisz na biało)",
     translated_from: {
       urd: "To pray, tap or click on yourself (You glow with white)",
       tgl: "To pray, tap or click on yourself (You glow with white)",
@@ -26,6 +27,7 @@ export function app_g_pray_tap_self_text() {
       vie: "To pray, tap or click on yourself (You glow with white)",
       swh: "To pray, tap or click on yourself (You glow with white)",
       ukr: "To pray, tap or click on yourself (You glow with white)",
+      pol: "To pray, tap or click on yourself (You glow with white)",
     },
   };
   let text = app_shared_text_reader_language(texts);
