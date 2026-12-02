@@ -68,7 +68,7 @@ export function app_learn_js_lesson_function_input_if() {
     "an if in the body can check the parameter, so each call can take a different branch";
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
-      "The body of ",
+      "The body of function ",
       "size",
       " has an ",
       "if",
