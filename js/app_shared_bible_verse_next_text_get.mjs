@@ -14,6 +14,7 @@ export function app_shared_bible_verse_next_text_get() {
     vie: "Câu tiếp theo",
     swh: "Mstari unaofuata",
     ukr: "Наступний вірш",
+    pol: "Następny werset",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -25,6 +26,7 @@ export function app_shared_bible_verse_next_text_get() {
       vie: "Next verse",
       swh: "Next verse",
       ukr: "Next verse",
+      pol: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
