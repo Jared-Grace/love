@@ -100,6 +100,14 @@ export function app_shared_money_section_free() {
         "Jeśli nie masz pieniędzy, aby dać, nadal masz dostęp do wszystkiego.",
       ],
     },
+    ron: {
+      title: "Totul este gratuit și va fi mereu",
+      lines: [
+        "Nimic nu cere plată.",
+        "Nu veți fi niciodată obligați să plătiți ca să folosiți ceva.",
+        "Dacă nu aveți bani de dat, aveți totuși acces la tot.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -182,6 +190,14 @@ export function app_shared_money_section_free() {
         ],
       },
       pol: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      ron: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
