@@ -16,6 +16,7 @@ export function app_shared_money_text() {
     swh: " Pesa inatumikaje hapa",
     ukr: " Що тут відбувається з грошима",
     pol: " Co dzieje się tutaj z pieniędzmi",
+    ron: " Ce se întâmplă cu banii aici",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -28,6 +29,7 @@ export function app_shared_money_text() {
       swh: " What happens with money here",
       ukr: " What happens with money here",
       pol: " What happens with money here",
+      ron: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
