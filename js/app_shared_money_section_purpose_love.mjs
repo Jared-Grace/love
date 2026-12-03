@@ -87,6 +87,13 @@ export function app_shared_money_section_purpose_love() {
         "Słowo Boże zostało nam dane za darmo. Dlatego za darmo dajemy je tobie (Mateusza 10:8).",
       ],
     },
+    ron: {
+      title: "Scopul nostru este dragostea, nu profitul",
+      lines: [
+        "Scopul nostru este să împărtășim Cuvântul lui Dumnezeu.",
+        "Cuvântul lui Dumnezeu ne-a fost dat în dar. De aceea vi-l dăm și noi în dar (Matei 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -159,6 +166,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       pol: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      ron: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
