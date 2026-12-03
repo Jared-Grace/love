@@ -75,6 +75,12 @@ export function app_shared_money_section_used_for() {
         "Dary trafiają do ludzi, którzy wykonują pracę - na ich wynagrodzenie i utrzymanie ich rodzin. Pismo mówi, że człowiek musi zatroszczyć się o swój dom (1 Tymoteusza 5:8).",
       ],
     },
+    ron: {
+      title: "Pentru ce este folosit un dar?",
+      lines: [
+        "Darurile merg la oamenii care fac lucrarea - salariile lor și întreținerea propriilor familii. Scriptura spune că omul trebuie să poarte grijă de casa lui (1 Timotei 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -137,6 +143,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       pol: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      ron: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
