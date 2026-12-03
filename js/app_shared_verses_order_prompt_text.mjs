@@ -17,6 +17,7 @@ export function app_shared_verses_order_prompt_text() {
     swh: "Ungependa mistari ipangwe kwa mpangilio upi?",
     ukr: "У якому порядку ви хочете бачити вірші?",
     pol: "W jakiej kolejności chcesz wersety?",
+    ron: "În ce ordine doriți versetele?",
     translated_from: {
       urd: "What order do you want the verses in?",
       tgl: "What order do you want the verses in?",
@@ -29,6 +30,7 @@ export function app_shared_verses_order_prompt_text() {
       swh: "What order do you want the verses in?",
       ukr: "What order do you want the verses in?",
       pol: "What order do you want the verses in?",
+      ron: "What order do you want the verses in?",
     },
   };
   let text = app_shared_text_reader_language(texts);
