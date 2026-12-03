@@ -16,6 +16,7 @@ export function app_shared_loading_wait_texts() {
     swh: "Subiri kidogo, tafadhali",
     ukr: "Хвилинку, будь ласка",
     pol: "Chwileczkę",
+    ron: "Un moment, vă rog",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -28,6 +29,7 @@ export function app_shared_loading_wait_texts() {
       swh: "One moment, please",
       ukr: "One moment, please",
       pol: "One moment, please",
+      ron: "One moment, please",
     },
   };
   return texts;
