@@ -19,6 +19,7 @@ import { app_learn_js_program_step_return_words } from "./app_learn_js_program_s
 import { text_starts_with } from "./text_starts_with.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
+import { list_any } from "./list_any.mjs";
 import { null_is } from "./null_is.mjs";
 import { app_learn_js_expression_operators_count } from "./app_learn_js_expression_operators_count.mjs";
 export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
@@ -436,7 +437,13 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     ["It gives the value after ", "return", " back to the call"],
   ];
   let lead_return = first ? return_lead : [];
-  let calls_is = list_includes(kinds, "call_function");
+  ("2026-12-03: a line whose calls are pressed as it is solved is said as any other line with an expression to solve is, its calls among what is solved");
+  function calls_solved_is(item) {
+    let r50 = property_get_or(item, "calls", false);
+    return r50;
+  }
+  let calls_solved = list_any(actions, calls_solved_is);
+  let calls_is = list_includes(kinds, "call_function") && not(calls_solved);
   let call_lead = [];
   if (calls_is && first) {
     let value6 = list_last_property(actions, "text");
@@ -452,6 +459,13 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     let whole = property_get(action, "whole");
     function said_of(ending) {
       "2026-10-17: an expression solved whole, its operators pressed in the order they go, is said to have more than one operator and to be solved one at a time, since the learner is about to choose which goes first";
+      if (calls_solved) {
+        let r51 = [
+          whole,
+          ", which has a function call in it, so it is solved one step at a time",
+        ];
+        return r51;
+      }
       if (property_exists(action, "tree")) {
         ("2026-12-02, at the human's asking: n * 2 is solved whole too, since n is solved before the *, but it holds one operator, so it is not said to have more than one");
         let tree = property_get(action, "tree");
@@ -509,6 +523,11 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
         solve,
       ]);
       return r26;
+    }
+    if (calls_solved) {
+      ("the trace solves calls on a line alone, never in a condition");
+      let r52 = [["The expression is ", ...said_of("")], solve];
+      return r52;
     }
     let r13 = list_concat(lead_if, [
       ["The condition is ", ...said_of("")],

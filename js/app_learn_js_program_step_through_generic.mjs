@@ -111,11 +111,13 @@ import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
+import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_program_step_solve_decoys } from "./app_learn_js_program_step_solve_decoys.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
+import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
+import { app_learn_js_expression_called_wrong_words } from "./app_learn_js_expression_called_wrong_words.mjs";
 import { html_text_get } from "./html_text_get.mjs";
-import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
@@ -1295,7 +1297,13 @@ export function app_learn_js_program_step_through_generic(
         ("2026-10-17, at the human's asking: an expression with more than one operator is solved on a line of its own under the program, the line every expression lesson presses, by the same function, so the two cannot come to press differently: the learner chooses the operator that goes next and then what it comes to, and the line shortens until one value is left. That value is then written into the program's line in place of the expression, as a value asked for alone is. Not picked: pressing the operators in the program's own line, which would be a second pressable line to keep in step with the first. Not picked: saying what to press in the guide above the program, which a quiz does not have; it is said over the line, as the expression lessons' quizzes say it");
         let tree = property_get(action, "tree");
         ("2026-10-17: a name pressed on the line is offered the same wrong values a name asked for alone is, so reading it in the line and reading it on its own cannot catch different mistakes");
+        let solve_state = {
+          current: tree,
+        };
+        let solve_calls = property_get_or(action, "calls", false);
         function solve_decoys(current, node) {
+          let current_after = app_learn_js_expression_solved(current, node);
+          property_set(solve_state, "current", current_after);
           if (app_learn_js_expression_name_is(node)) {
             let value8 = property_get(node, "name");
             let value9 = property_get(node, "value");
@@ -1316,7 +1324,30 @@ export function app_learn_js_program_step_through_generic(
         guide_say([["Solve ", name, " one step at a time"]], null);
         let said_box = html_div(ask);
         let solver_box = html_div(ask);
+        let wrong_box = html_div(ask);
+        function solve_wrong(...pressed) {
+          "2026-12-03: a wrong press on a line with a call in it says why, since what a call waits for is what these lines teach; a wrong value pressed is handed no part of the line, so it says nothing more than its red does";
+          on_wrong();
+          if (
+            not(solve_calls) ||
+            list_empty_is(pressed) ||
+            not(app_learn_js_expression_node_is(list_first(pressed)))
+          ) {
+            return;
+          }
+          let current_now = property_get(solve_state, "current");
+          let wrong_words = app_learn_js_expression_called_wrong_words(
+            current_now,
+            list_first(pressed),
+          );
+          html_clear(wrong_box);
+          if (null_is(wrong_words)) {
+            return;
+          }
+          app_learn_js_div_cycle_code(wrong_box, wrong_words);
+        }
         function say(text_said) {
+          html_clear(wrong_box);
           html_clear(said_box);
           app_learn_js_div_cycle_code(said_box, [text_said]);
         }
@@ -1365,7 +1396,7 @@ export function app_learn_js_program_step_through_generic(
             say,
             finished,
             decoys_get: solve_decoys,
-            on_wrong,
+            on_wrong: solve_wrong,
             on_success: resolve,
             value_arrive,
           });
@@ -1373,6 +1404,32 @@ export function app_learn_js_program_step_through_generic(
         await promise_wrap(solver_start);
         on_step();
         html_remove(said_box);
+        html_remove(wrong_box);
+        if (solve_calls && not(null_is(property_get(action, "call")))) {
+          ("2026-12-03, at the human's asking: a call pressed ends the solving for now, so what was solved before it is written into the program's line, each piece in its own place, and the call still stands there for the value it gives back");
+          html_remove(solver_box);
+          let parts_from = list_get(starts, line_index);
+          for (let part of property_get(action, "parts")) {
+            let part_value = property_get(part, "value");
+            let parts_done = app_learn_js_line_pieces_add(
+              list_get(replaced, line_index),
+              subtract(property_get(part, "from"), parts_from),
+              subtract(property_get(part, "to"), parts_from),
+              js_value_code(part_value),
+            );
+            list_set(replaced, line_index, parts_done);
+          }
+          let parts_base = list_get(bases, line_index);
+          let parts_line = app_learn_js_line_pieces_text(
+            parts_base,
+            list_get(replaced, line_index),
+            0,
+            text_size(parts_base),
+          );
+          row_text_set(line_index, parts_line);
+          rows_pieces_draw();
+          return;
+        }
         ("the line under the program is drawn again as the one value it came to, plain, so that value has words to send up into the program's line");
         html_clear(solver_box);
         let solved_line = html_div(solver_box);
@@ -1762,11 +1819,50 @@ export function app_learn_js_program_step_through_generic(
     ("the line that ran stays highlighted while the next line is asked for, at the human's asking 2026-10-14, so the learner can see where the computer is coming from; pressing the next line moves the highlight there");
     property_set(state, "index", property_get(state, "index") + 1);
   }
+  async function actions_run_on(k) {
+    "the steps from k on that are asked straight on, without choosing Solve an expression again, and then whatever is asked after them: which line runs next where the last of them was a call pressed on the line, and otherwise what the line does next";
+    let entry2 = entry_get();
+    let line_on = property_get(entry2, "line");
+    let actions_on = property_get(entry2, "actions");
+    let next = k;
+    let kind_last = null;
+    while (
+      less_than(next, list_size(actions_on)) &&
+      property_get_or(list_get(actions_on, next), "continues", false)
+    ) {
+      let item = list_get(actions_on, next);
+      await action_do(item, line_on);
+      kind_last = property_get(item, "kind");
+      next = next + 1;
+    }
+    if (equal(kind_last, "call_function")) {
+      await action_do(
+        {
+          kind: "complete",
+        },
+        line_on,
+      );
+      next_line_ask();
+      return;
+    }
+    actions_ask(next);
+  }
   async function actions_ask(k) {
     "the learner says what the line does next, until they say it is complete";
     let entry = entry_get();
     let line_index = property_get(entry, "line");
     let actions = property_get(entry, "actions");
+    ("2026-12-03: a line gone back to from a call pressed on it is still being solved, so the rest of it is asked straight on");
+    let going_on =
+      less_than(k, list_size(actions)) &&
+      property_get_or(list_get(actions, k), "continues", false);
+    if (going_on) {
+      property_set(state, "asked", null);
+      html_clear(ask);
+      rows_pieces_draw();
+      await actions_run_on(k);
+      return;
+    }
     let b7 = list_size(actions);
     let action = less_than(k, b7)
       ? list_get(actions, k)
@@ -1905,16 +2001,7 @@ export function app_learn_js_program_step_through_generic(
       ("2026-10-17, at the human's asking: Solve an expression is chosen once for an expression, and its every step after that - each name, then its operators - is asked straight on, without choosing it again; which steps go on is ",
         fn_name("app_learn_js_program_step_actions_solve_whole"),
         "'s to say");
-      let next = k + 1;
-      while (
-        less_than(next, list_size(actions)) &&
-        property_get_or(list_get(actions, next), "continues", false)
-      ) {
-        let item = list_get(actions, next);
-        await action_do(item, line_index);
-        next = next + 1;
-      }
-      actions_ask(next);
+      await actions_run_on(k + 1);
     }
     async function on_call_does_right() {
       "2026-11-13, at the human's asking: a function called inside a line, as console.log(a.pop()) calls one, comes to a value the line goes on with, so once what it does is chosen, what it comes to is asked, as an operator solved is asked what it comes to. A function called alone on its line is not asked: nothing takes what it gives back, and push gives back the array's new length, which no lesson has taught";

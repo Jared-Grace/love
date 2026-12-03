@@ -7,13 +7,13 @@ import { app_learn_js_program_step_option_words } from "./app_learn_js_program_s
 import { list_add } from "./list_add.mjs";
 import { property_get } from "./property_get.mjs";
 import { js_value_code } from "./js_value_code.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { not } from "./not.mjs";
+import { null_is } from "./null_is.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
 import { text_trim } from "./text_trim.mjs";
-import { property_get_or } from "./property_get_or.mjs";
-import { null_is } from "./null_is.mjs";
-import { not } from "./not.mjs";
 import { less_than } from "./less_than.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { subtract } from "./subtract.mjs";
@@ -22,6 +22,7 @@ import { app_learn_js_program_step_call_words } from "./app_learn_js_program_ste
 import { app_learn_js_program_step_call_type } from "./app_learn_js_program_step_call_type.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
+import { equal_not } from "./equal_not.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
@@ -65,6 +66,20 @@ export function app_learn_js_program_step_clicks(code) {
   function value_add(action) {
     let value = property_get(action, "value");
     let said = js_value_code(value);
+    let call = property_get_or(action, "call", null);
+    let b2 = null_is(call);
+    if (not(b2)) {
+      ("2026-12-03: a line with calls in it is solved until the next call, which is pressed where it stands and called");
+      let v20 = words("Solve ");
+      let value4 = property_get(action, "whole");
+      let v21 = code_piece(value4);
+      let v22 = words(" one step at a time, until you press ");
+      let value5 = property_get(action, "call_code");
+      let v23 = code_piece(value5);
+      let v24 = words(" to call it");
+      list_add(clicks, [v20, v21, v22, v23, v24]);
+      return;
+    }
     if (property_exists(action, "tree")) {
       let whole = property_get(action, "whole");
       let v3 = words("Solve ");
@@ -146,8 +161,13 @@ export function app_learn_js_program_step_clicks(code) {
         let r4 = app_learn_js_program_step_return_words(action);
         choose_add(r4);
       } else {
-        let value2 = property_get(options, kind);
-        choose_add(value2);
+        ("2026-12-03: a line gone back to from a call pressed on it goes straight on being solved, so nothing is chosen");
+        let going_on =
+          equal(k, 0) && property_get_or(action, "continues", false);
+        if (not(going_on)) {
+          let value2 = property_get(options, kind);
+          choose_add(value2);
+        }
       }
       k = k + 1;
       if (equal(kind, "evaluate")) {
@@ -158,7 +178,10 @@ export function app_learn_js_program_step_clicks(code) {
         property_get_or(list_get(actions, k), "continues", false)
       ) {
         let item = list_get(actions, k);
-        value_add(item);
+        let left = property_get(item, "kind");
+        if (equal_not(left, "call_function")) {
+          value_add(item);
+        }
         k = k + 1;
       }
     }

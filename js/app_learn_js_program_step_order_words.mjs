@@ -6,6 +6,7 @@ import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { not } from "./not.mjs";
+import { property_get_or } from "./property_get_or.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
@@ -59,6 +60,7 @@ export function app_learn_js_program_step_order_words(
   ("2026-12-02, for the return lessons: a line calling a function solves what is inside the call's ( ) before the call, and the rest of the line after it, so which evaluate is meant depends on where the call stands");
   let call_at = -1;
   let call_code = null;
+  let calls_at = -1;
   let define_name = null;
   let returns = false;
   for (let item of actions) {
@@ -75,6 +77,9 @@ export function app_learn_js_program_step_order_words(
       call_at = index;
       call_code = property_get(item, "name") + "( )";
       solved = null;
+    }
+    if (property_get_or(item, "calls", false)) {
+      calls_at = index;
     }
     if (equal(left, "define")) {
       define_name = property_get(item, "name");
@@ -460,6 +465,23 @@ export function app_learn_js_program_step_order_words(
       ],
     };
     return r24;
+  }
+  if (
+    equal(at, -1) &&
+    equal(option_kind, "call_function") &&
+    not(equal(calls_at, -1))
+  ) {
+    ("2026-12-03, at the human's asking: a line with a call and more to solve is solved, and its calls are pressed as it is");
+    let solved_is = less_than(calls_at, k);
+    let r45 = {
+      reason: "call_while_solving",
+      words: [
+        solved_is
+          ? "The function was already called while the expression was solved"
+          : "There is more to solve here than one call. The function is called while the expression is solved",
+      ],
+    };
+    return r45;
   }
   if (equal(at, -1)) {
     return null;
