@@ -16,6 +16,7 @@ export function app_shared_gear_settings_text() {
     swh: " Mipangilio",
     ukr: " Налаштування",
     pol: " Ustawienia",
+    ron: " Setări",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -28,6 +29,7 @@ export function app_shared_gear_settings_text() {
       swh: " Settings",
       ukr: " Settings",
       pol: " Settings",
+      ron: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
