@@ -1,0 +1,50 @@
+import { arguments_assert } from "./arguments_assert.mjs";
+import { app_shared_text_reader_language_filled } from "./app_shared_text_reader_language_filled.mjs";
+export function app_shared_bible_phrase_google_question_text_get(
+  word,
+  reference,
+  verse,
+) {
+  "$plain word";
+  "$plain reference";
+  "$plain verse";
+  "the word is several Bible words in a row as the reader picked them, the reference names their verse or verses and the verse is the words of those verses; all three are only asked about.";
+  "The question handed to Google and the AIs about a phrase in its place, in the language the reader of this app reads.";
+  "IT SAYS HERE RATHER THAN IN THIS VERSE because a phrase may run over the end of one verse into the next.";
+  arguments_assert(arguments, 3);
+  let texts = {
+    eng: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+    urd: 'یہاں فقرے "{word}" کا مطلب سمجھائیں: {reference} "{verse}"',
+    tgl: 'Ipaliwanag kung ano ang ibig sabihin ng pariralang "{word}" dito: {reference} "{verse}"',
+    spa: 'Explica qué significa la frase "{word}" aquí: {reference} "{verse}"',
+    por: 'Explique o que a frase "{word}" significa aqui: {reference} "{verse}"',
+    ind: 'Jelaskan arti frasa "{word}" di sini: {reference} "{verse}"',
+    fra: "Explique ce que veut dire l'expression « {word} » ici : {reference} « {verse} »",
+    jpn: "ここで「{word}」という語句が何を意味するか説明してください：{reference}「{verse}」",
+    vie: 'Hãy giải thích cụm từ "{word}" có nghĩa gì ở đây: {reference} "{verse}"',
+    swh: 'Eleza maana ya maneno "{word}" hapa: {reference} "{verse}"',
+    ukr: 'Поясни, що означає фраза "{word}" тут: {reference} "{verse}"',
+    pol: 'Wyjaśnij, co znaczy tutaj zwrot "{word}": {reference} "{verse}"',
+    ron: 'Explicați ce înseamnă expresia "{word}" aici: {reference} "{verse}"',
+    translated_from: {
+      urd: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      tgl: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      spa: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      por: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      ind: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      fra: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      jpn: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      vie: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      swh: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      ukr: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      pol: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      ron: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+    },
+  };
+  let v = app_shared_text_reader_language_filled(texts, {
+    word,
+    reference,
+    verse,
+  });
+  return v;
+}
