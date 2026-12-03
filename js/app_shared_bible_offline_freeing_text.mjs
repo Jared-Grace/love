@@ -52,6 +52,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "Zwalnianie miejsca zajmowanego przez: ",
       after: "",
     },
+    ron: {
+      before: "Se eliberează spațiul ocupat de: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -94,6 +98,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       pol: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      ron: {
         before: "Freeing the space ",
         after: " uses",
       },
