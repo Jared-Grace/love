@@ -99,6 +99,14 @@ export function app_shared_money_section_why_receive() {
         "Dary dawane dobrowolnie, nigdy wymuszane, mogą utrzymywać sługi Boże.",
       ],
     },
+    ron: {
+      title: "Atunci de ce să primim ceva?",
+      lines: [
+        "Să nu legi gura boului când treieră grâul (Deuteronom 25:4; Pavel o spune din nou despre lucrători în 1 Timotei 5:18).",
+        "Boul este hrănit ca să poată continua să lucreze pentru alții.",
+        "Darurile date de bunăvoie, niciodată cele cerute cu forța, pot întreține pe slujitorii lui Dumnezeu.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -181,6 +189,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       pol: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      ron: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
