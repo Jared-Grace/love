@@ -17,6 +17,7 @@ export function app_shared_font_size_smaller_text() {
     swh: " Herufi ndogo zaidi",
     ukr: " Менший шрифт",
     pol: " Mniejsza czcionka",
+    ron: " Text mai mic",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -29,6 +30,7 @@ export function app_shared_font_size_smaller_text() {
       swh: " Font size smaller",
       ukr: " Font size smaller",
       pol: " Font size smaller",
+      ron: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
