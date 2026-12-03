@@ -1336,9 +1336,10 @@ export function app_learn_js_program_step_through_generic(
             return;
           }
           let current_now = property_get(solve_state, "current");
+          let pressed2 = list_first(pressed);
           let wrong_words = app_learn_js_expression_called_wrong_words(
             current_now,
-            list_first(pressed),
+            pressed2,
           );
           html_clear(wrong_box);
           if (null_is(wrong_words)) {
@@ -1347,8 +1348,7 @@ export function app_learn_js_program_step_through_generic(
           app_learn_js_div_cycle_code(wrong_box, wrong_words);
         }
         function say(text_said) {
-          html_clear(wrong_box);
-          html_clear(said_box);
+          each([wrong_box, said_box], html_clear);
           app_learn_js_div_cycle_code(said_box, [text_said]);
         }
         function finished() {
@@ -1403,28 +1403,35 @@ export function app_learn_js_program_step_through_generic(
         }
         await promise_wrap(solver_start);
         on_step();
-        html_remove(said_box);
-        html_remove(wrong_box);
+        each([said_box, wrong_box], html_remove);
         if (solve_calls && not(null_is(property_get(action, "call")))) {
           ("2026-12-03, at the human's asking: a call pressed ends the solving for now, so what was solved before it is written into the program's line, each piece in its own place, and the call still stands there for the value it gives back");
           html_remove(solver_box);
           let parts_from = list_get(starts, line_index);
           for (let part of property_get(action, "parts")) {
             let part_value = property_get(part, "value");
+            let pieces2 = list_get(replaced, line_index);
+            let left25 = property_get(part, "from");
+            let from4 = subtract(left25, parts_from);
+            let left26 = property_get(part, "to");
+            let to6 = subtract(left26, parts_from);
+            let written2 = js_value_code(part_value);
             let parts_done = app_learn_js_line_pieces_add(
-              list_get(replaced, line_index),
-              subtract(property_get(part, "from"), parts_from),
-              subtract(property_get(part, "to"), parts_from),
-              js_value_code(part_value),
+              pieces2,
+              from4,
+              to6,
+              written2,
             );
             list_set(replaced, line_index, parts_done);
           }
           let parts_base = list_get(bases, line_index);
+          let pieces3 = list_get(replaced, line_index);
+          let to8 = text_size(parts_base);
           let parts_line = app_learn_js_line_pieces_text(
             parts_base,
-            list_get(replaced, line_index),
+            pieces3,
             0,
-            text_size(parts_base),
+            to8,
           );
           row_text_set(line_index, parts_line);
           rows_pieces_draw();
@@ -1853,8 +1860,9 @@ export function app_learn_js_program_step_through_generic(
     let line_index = property_get(entry, "line");
     let actions = property_get(entry, "actions");
     ("2026-12-03: a line gone back to from a call pressed on it is still being solved, so the rest of it is asked straight on");
+    let b28 = list_size(actions);
     let going_on =
-      less_than(k, list_size(actions)) &&
+      less_than(k, b28) &&
       property_get_or(list_get(actions, k), "continues", false);
     if (going_on) {
       property_set(state, "asked", null);
