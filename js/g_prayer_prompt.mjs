@@ -15,6 +15,7 @@ export function g_prayer_prompt() {
     swh: "Ungependa kumwomba Mungu nini?",
     ukr: "Про що ви хочете помолитися Богу?",
     pol: "O co chcesz modlić się do Boga?",
+    ron: "Ce doriți să-I spuneți lui Dumnezeu în rugăciune?",
     translated_from: {
       urd: "What would you like to pray to God?",
       tgl: "What would you like to pray to God?",
@@ -27,6 +28,7 @@ export function g_prayer_prompt() {
       swh: "What would you like to pray to God?",
       ukr: "What would you like to pray to God?",
       pol: "What would you like to pray to God?",
+      ron: "What would you like to pray to God?",
     },
   };
   let v = app_shared_text_reader_language(texts);
