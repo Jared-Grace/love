@@ -5,8 +5,8 @@ import { app_learn_js_program_step_actions_solve_whole } from "./app_learn_js_pr
 import { property_get_or } from "./property_get_or.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { less_than } from "./less_than.mjs";
-import { list_unique } from "./list_unique.mjs";
 import { list_filter } from "./list_filter.mjs";
+import { list_unique } from "./list_unique.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_difference } from "./list_difference.mjs";
 import { property_exists } from "./property_exists.mjs";
@@ -61,7 +61,9 @@ export function app_learn_js_program_step_trace(code) {
     let update_is =
       property_exists(traced_entry, "piece") &&
       not(property_exists(traced_entry, "alternate"));
-    if (list_includes(changed, line) && not(update_is)) {
+    ("2026-12-02, for the return lessons: a line going on after a call in it returned is the same run of the line, so it is not put back and not counted as run again; the line the call stands in is changed by the value returned into it");
+    let resumed = property_get_or(traced_entry, "resumed", false);
+    if (list_includes(changed, line) && not(update_is) && not(resumed)) {
       let lines = [line];
       let alternate = property_get_or_null(traced_entry, "alternate");
       if (equal(alternate, "loop")) {
@@ -83,7 +85,7 @@ export function app_learn_js_program_step_trace(code) {
         ...grouped,
       ];
     }
-    if (not(update_is)) {
+    if (not(update_is) && not(resumed)) {
       list_add(ran, line);
     }
     ("2026-11-12: what a for's start solves, as a.length - 1 in let i = a.length - 1, does not count as changing the line. The start never runs again and is not kept as a run of the line, so a line it changed sent the condition coming round looking back for a run that was never kept, and the step-by-step guide stopped with an error. Starts that solve nothing, as let i = 0, were never touched by this. The line is still put back whole when the condition comes round after it has solved something itself.");
@@ -93,6 +95,10 @@ export function app_learn_js_program_step_trace(code) {
     ("2026-11-14, at the human's asking: a call solved into its line, as x.pop() in e.push(x.pop()), changes the line too, so a while run again puts it back with the rest of its block");
     for (let action of grouped) {
       let kind = property_get(action, "kind");
+      if (equal(kind, "return")) {
+        let item = property_get(action, "call_line");
+        list_add(changed, item);
+      }
       if (
         (equal(kind, "evaluate") ||
           equal(kind, "expand") ||

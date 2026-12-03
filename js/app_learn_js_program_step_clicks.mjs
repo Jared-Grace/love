@@ -13,14 +13,15 @@ import { list_get } from "./list_get.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
+import { not } from "./not.mjs";
 import { less_than } from "./less_than.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { subtract } from "./subtract.mjs";
-import { not } from "./not.mjs";
 import { app_learn_js_program_step_call_code } from "./app_learn_js_program_step_call_code.mjs";
 import { app_learn_js_program_step_call_words } from "./app_learn_js_program_step_call_words.mjs";
 import { app_learn_js_program_step_call_type } from "./app_learn_js_program_step_call_type.mjs";
 import { equal } from "./equal.mjs";
+import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
@@ -93,7 +94,10 @@ export function app_learn_js_program_step_clicks(code) {
     let v12 = code_piece(
       null_is(piece) ? trimmed : property_get(piece, "text"),
     );
-    list_add(clicks, [v11, v12]);
+    ("2026-12-02, for the return lessons: a line going on after its call returned is gone back to by the return, so it is not pressed");
+    if (not(property_get_or(traced_entry, "resumed", false))) {
+      list_add(clicks, [v11, v12]);
+    }
     let actions = property_get(traced_entry, "actions");
     let k = 0;
     while (less_than(k, list_size(actions))) {
@@ -137,6 +141,8 @@ export function app_learn_js_program_step_clicks(code) {
           let v19 = code_piece(call_code);
           list_add(clicks, [v16, v17, v18, v19]);
         }
+      } else if (equal(kind, "return")) {
+        choose_add(app_learn_js_program_step_return_words(action));
       } else {
         let value2 = property_get(options, kind);
         choose_add(value2);
@@ -161,7 +167,8 @@ export function app_learn_js_program_step_clicks(code) {
     let calls_here = list_includes(kinds_here, "call_function");
     let enter_empty =
       property_exists(traced_entry, "enter") && list_empty_is(actions);
-    if (calls_here || enter_empty) {
+    let returns_here = list_includes(kinds_here, "return");
+    if (calls_here || enter_empty || returns_here) {
       continue;
     }
     if (equal(entries_left, 0)) {

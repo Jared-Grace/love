@@ -1,5 +1,15 @@
 import { function_duplicate_kind_parallel } from "./function_duplicate_kind_parallel.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { app_learn_js_lesson_function_input_outside } from "./app_learn_js_lesson_function_input_outside.mjs";
+import { app_learn_js_lesson_function_input_else } from "./app_learn_js_lesson_function_input_else.mjs";
+import { app_learn_js_lesson_function_input_in_loop } from "./app_learn_js_lesson_function_input_in_loop.mjs";
+import { app_learn_js_lesson_function_input_array_if } from "./app_learn_js_lesson_function_input_array_if.mjs";
+import { app_learn_js_lesson_function_return } from "./app_learn_js_lesson_function_return.mjs";
+import { app_learn_js_lesson_function_return_variable } from "./app_learn_js_lesson_function_return_variable.mjs";
+import { app_learn_js_lesson_function_return_add } from "./app_learn_js_lesson_function_return_add.mjs";
+import { app_learn_js_lesson_function_return_two } from "./app_learn_js_lesson_function_return_two.mjs";
+import { app_learn_js_lesson_function_return_else } from "./app_learn_js_lesson_function_return_else.mjs";
+import { app_learn_js_lesson_function_return_ends } from "./app_learn_js_lesson_function_return_ends.mjs";
 export function app_learn_js_lessons_latest_held_fns() {
   function_duplicate_kind_parallel();
   ("the lessons kept off latest while every other lesson is shown there, asked for by the human 2026-09-30: deploy through lesson 204 and skip 205, the 24-hour clock, which is not ready to hand over yet");
@@ -121,6 +131,18 @@ export function app_learn_js_lessons_latest_held_fns() {
   ("2026-11-02: latest runs through Inside and outside and stops there, at the human's asking: While asking !== and A running product released, and Two names held along with everything after it");
   ("2026-11-04: latest runs through the for lessons and stops there, at the human's asking: For and its next lesson released, and Two names held along with everything after it");
   ("2026-12-02: the eighteen object lessons released by the human, to latest and to the public site: nothing held");
-  let fns = [];
+  ("2026-12-03: hold the four function practice lessons and the six return lessons, new at the human's asking at the end of the run, until the human has read their first drafts");
+  let fns = [
+    app_learn_js_lesson_function_input_outside,
+    app_learn_js_lesson_function_input_else,
+    app_learn_js_lesson_function_input_in_loop,
+    app_learn_js_lesson_function_input_array_if,
+    app_learn_js_lesson_function_return,
+    app_learn_js_lesson_function_return_variable,
+    app_learn_js_lesson_function_return_add,
+    app_learn_js_lesson_function_return_two,
+    app_learn_js_lesson_function_return_else,
+    app_learn_js_lesson_function_return_ends,
+  ];
   return fns;
 }

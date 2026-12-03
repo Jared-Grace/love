@@ -1,4 +1,5 @@
 import { app_shared_dev_build } from "./app_shared_dev_build.mjs";
+import { app_shared_url_dev_local_named } from "./app_shared_url_dev_local_named.mjs";
 import { list_join_comma } from "./list_join_comma.mjs";
 import { playwright_url_buttons_press_copied } from "./playwright_url_buttons_press_copied.mjs";
 import { property_get } from "./property_get.mjs";
@@ -18,7 +19,9 @@ export async function app_bible_sermons_copy_check() {
   "Romans 1 is the chapter because it is written and approved, and its first passage runs 1-4, so a link to verse 4 is one verse inside a passage that does not start there.";
   "THE PAGE IS BUILT FIRST, because the dev server serves whatever was last built, and nobody builds it on every commit. Unbuilt, this would judge the code as it stood at the last build, and could pass while the code under it was broken.";
   await app_shared_dev_build("bible_sermons");
-  let url = "http://omnibook5ml.local:8080/dev/bible_sermons.html#c=ROM01,v=4";
+  ("The page is asked for on this machine's own address, because the machine's name on the network is sent on to https, and this browser refuses the home-made certificate.");
+  let page_url = app_shared_url_dev_local_named("bible_sermons");
+  let url = page_url + "#c=ROM01,v=4";
   let labels = [
     "📋 Copy verses",
     "📋 Copy Bible and sermon",
@@ -27,11 +30,7 @@ export async function app_bible_sermons_copy_check() {
   ];
   let buttons = list_join_comma(labels);
   let opener = "🔗 Share";
-  let r = await playwright_url_buttons_press_copied({
-    url,
-    opener,
-    buttons,
-  });
+  let r = await playwright_url_buttons_press_copied(url, opener, buttons);
   let hash = property_get(r, "hash");
   let copied = property_get(r, "copied");
   let [bible, both, sermon, shared] = copied;

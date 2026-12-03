@@ -6,6 +6,8 @@ import { not } from "./not.mjs";
 import { js_value_name_built_in_is } from "./js_value_name_built_in_is.mjs";
 import { property_list_map } from "./property_list_map.mjs";
 import { js_value_names } from "./js_value_names.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
 import { subtract } from "./subtract.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
@@ -18,7 +20,6 @@ import { app_learn_js_program_trace_method_is } from "./app_learn_js_program_tra
 import { app_learn_js_program_trace_pop } from "./app_learn_js_program_trace_pop.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_set } from "./property_set.mjs";
-import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
 import { app_learn_js_program_trace_reverse } from "./app_learn_js_program_trace_reverse.mjs";
 import { app_learn_js_program_trace_case } from "./app_learn_js_program_trace_case.mjs";
 import { app_learn_js_operators_called } from "./app_learn_js_operators_called.mjs";
@@ -59,6 +60,13 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       let all_written = list_all(elements, written_is);
       return all_written;
     }
+    if (equal(part_type, "UnaryExpression")) {
+      ("a minus straight before a value written out is that value's sign, so -1 is a value written out as 5 is, with nothing to evaluate - the minus lesson teaches it as the negative sign; -Infinity reads the same way. Added 2026-10-17 so the programs of Square inside the grid, whose squares one past an edge sit at -1, can be stepped through. Not picked: evaluating it as an operator before its number, as ! is, which would ask the learner to solve a number they can already read. 2026-12-02: read here, so an item of an array can be negative too");
+      let left3 = property_get(part, "operator");
+      let negative_is =
+        equal(left3, "-") && written_is(property_get(part, "argument"));
+      return negative_is;
+    }
     let b = equal(part_type, "Identifier");
     if (not(b)) {
       return false;
@@ -77,6 +85,11 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       let items = property_list_map(part, "elements", written_value);
       return items;
     }
+    if (equal(part_type, "UnaryExpression")) {
+      let object = property_get(part, "argument");
+      let value_negative = -written_value(object);
+      return value_negative;
+    }
     let built_in = js_value_names();
     let name_read2 = property_get(part, "name");
     let value_built_in = property_get(built_in, name_read2);
@@ -84,17 +97,13 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   }
   if (written_is(piece)) {
     let value_written = written_value(piece);
+    if (property_get_or(piece, "returned", false)) {
+      ("2026-12-02, for return: what a call returned stands in the line where the call was written, so the line is read with it there from then on");
+      let from6 = property_get(piece, "start");
+      let to6 = property_get(piece, "end");
+      app_learn_js_program_trace_record(state, from6, to6, value_written);
+    }
     return value_written;
-  }
-  ("a minus straight before a value written out is that value's sign, so -1 is a value written out as 5 is, with nothing to evaluate - the minus lesson teaches it as the negative sign; -Infinity reads the same way. Added 2026-10-17 so the programs of Square inside the grid, whose squares one past an edge sit at -1, can be stepped through. Not picked: evaluating it as an operator before its number, as ! is, which would ask the learner to solve a number they can already read");
-  let below_zero_is =
-    equal(type, "UnaryExpression") &&
-    equal(property_get(piece, "operator"), "-") &&
-    written_is(property_get(piece, "argument"));
-  if (below_zero_is) {
-    let object = property_get(piece, "argument");
-    let value_negative = -written_value(object);
-    return value_negative;
   }
   let code = property_get(state, "code");
   let from = side
