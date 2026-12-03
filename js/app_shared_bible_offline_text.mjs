@@ -15,6 +15,7 @@ export function app_shared_bible_offline_text() {
     swh: " Pakua kwa matumizi bila intaneti",
     ukr: " Завантажити для роботи без інтернету",
     pol: " Pobierz do użytku bez internetu",
+    ron: " Descărcați pentru folosire fără internet",
     translated_from: {
       urd: " Download for offline",
       tgl: " Download for offline",
@@ -27,6 +28,7 @@ export function app_shared_bible_offline_text() {
       swh: " Download for offline",
       ukr: " Download for offline",
       pol: " Download for offline",
+      ron: " Download for offline",
     },
   };
   let label = app_shared_text_reader_language(texts);
