@@ -53,6 +53,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Zapisz: ",
       after: "",
     },
+    ron: {
+      before: " Salvați: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -95,6 +99,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       pol: {
+        before: " Save ",
+        after: "",
+      },
+      ron: {
         before: " Save ",
         after: "",
       },
