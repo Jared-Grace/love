@@ -14,6 +14,7 @@ export function app_shared_bible_licences_intro_text() {
     swh: "Kila Biblia hapa ilitolewa bure na watu walioitengeneza. Baadhi waliomba watajwe kwa jina. Hawa hapa, pamoja na masharti ambayo kila moja ilitolewa kwayo",
     ukr: "Кожну Біблію тут безкоштовно дали люди, які її створили. Деякі попросили, щоб їх за це назвали. Ось вони, разом з умовами, на яких дано кожну",
     pol: "Każdą Biblię tutaj udostępnili za darmo ludzie, którzy ją przygotowali. Niektórzy prosili, aby w zamian ich wymienić. Oto oni, razem z warunkami, na jakich każda została udostępniona",
+    ron: "Fiecare Biblie de aici a fost dăruită de oamenii care au făcut-o. Unii au cerut să fie numiți în schimb. Iată-i, împreună cu condițiile în care a fost dăruită fiecare",
     translated_from: {
       urd: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       tgl: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
@@ -26,6 +27,7 @@ export function app_shared_bible_licences_intro_text() {
       swh: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       ukr: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       pol: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
+      ron: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
     },
   };
   let text = app_shared_text_reader_language(texts);
