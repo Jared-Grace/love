@@ -15,6 +15,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     swh: "Kiungo hiki kinaomba vitu ambavyo hatuna",
     ukr: "Це посилання просить те, чого в нас немає",
     pol: "Ten link prosi o rzeczy, których nie mamy",
+    ron: "Acest link cere lucruri pe care nu le avem",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -27,6 +28,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       swh: "This link asks for things we do not have",
       ukr: "This link asks for things we do not have",
       pol: "This link asks for things we do not have",
+      ron: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
