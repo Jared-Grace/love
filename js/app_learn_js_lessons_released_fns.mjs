@@ -653,6 +653,14 @@ import { app_learn_js_lesson_object_list_find } from "./app_learn_js_lesson_obje
 import { app_learn_js_lesson_object_list_total } from "./app_learn_js_lesson_object_list_total.mjs";
 import { app_learn_js_lesson_object_list_cheapest } from "./app_learn_js_lesson_object_list_cheapest.mjs";
 import { app_learn_js_lesson_object_list_most_for_price } from "./app_learn_js_lesson_object_list_most_for_price.mjs";
+import { app_learn_js_lesson_function_input_sum } from "./app_learn_js_lesson_function_input_sum.mjs";
+import { app_learn_js_lesson_function_input_if } from "./app_learn_js_lesson_function_input_if.mjs";
+import { app_learn_js_lesson_function_input_loop } from "./app_learn_js_lesson_function_input_loop.mjs";
+import { app_learn_js_lesson_function_input_array } from "./app_learn_js_lesson_function_input_array.mjs";
+import { app_learn_js_lesson_function_input_two_sum } from "./app_learn_js_lesson_function_input_two_sum.mjs";
+import { app_learn_js_lesson_function_input_two_variables } from "./app_learn_js_lesson_function_input_two_variables.mjs";
+import { app_learn_js_lesson_function_input_two_if } from "./app_learn_js_lesson_function_input_two_if.mjs";
+import { app_learn_js_lesson_function_input_loop_to } from "./app_learn_js_lesson_function_input_loop_to.mjs";
 export function app_learn_js_lessons_released_fns() {
   "the lessons handed to a learner on either page they are ever sent to - the built site, and latest; every other lesson is still built and still opens on the working copies";
   "A LIST, NOT A CUT. The release used to be every lesson up to one named lesson. That holds only while lessons are added after it, and on 2026-09-17 twenty-six had been put in between released ones - so a rebuild of latest would have handed the learner twenty-six lessons nobody had read through, spread all through a run they were already part way along. A list names each lesson, so a lesson put in anywhere stays out until it is named here.";
@@ -668,6 +676,7 @@ export function app_learn_js_lessons_released_fns() {
   "2026-11-21, asked next by the human: deploy all array lessons to latest. Every lesson of the Arrays group, 353 array_first through 473 while_collatz, 121 lessons, so the ten held back above go out with the lessons they stand on. Objects, from 474, stay out.";
   "2026-12-01, at the human's asking - release all lessons, over 600: every lesson latest shows that prod did not, 153 of them - the array and string lessons still out, both where are lessons, and the twelve function lessons - except the Objects group. Eighteen object lessons are still held back from latest for the human's first read, and eleven others on latest stand on them, so all twenty-nine wait together, the way the ten array lessons waited on 2026-11-21. Not picked: releasing exactly what latest shows, which would hand a learner the second half of Objects without its first. The function lessons come after Objects in the course but use no object, so they go out.";
   "2026-12-02, at the human's asking - the object lessons should be released, they come before functions: all twenty-nine Objects lessons, so every lesson of the course is released.";
+  "2026-12-03, at the human's asking - the goal is that all the lessons are released: the eight function practice lessons added since, so once more every lesson of the course is released.";
   let fns = [
     app_learn_js_lesson_symbols_digits_numbered,
     app_learn_js_lesson_symbols_digit_number,
@@ -1324,6 +1333,14 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_object_list_total,
     app_learn_js_lesson_object_list_cheapest,
     app_learn_js_lesson_object_list_most_for_price,
+    app_learn_js_lesson_function_input_sum,
+    app_learn_js_lesson_function_input_if,
+    app_learn_js_lesson_function_input_loop,
+    app_learn_js_lesson_function_input_array,
+    app_learn_js_lesson_function_input_two_sum,
+    app_learn_js_lesson_function_input_two_variables,
+    app_learn_js_lesson_function_input_two_if,
+    app_learn_js_lesson_function_input_loop_to,
   ];
   return fns;
 }
