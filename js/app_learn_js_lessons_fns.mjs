@@ -661,6 +661,16 @@ import { app_learn_js_lesson_function_input_two_sum } from "./app_learn_js_lesso
 import { app_learn_js_lesson_function_input_two_variables } from "./app_learn_js_lesson_function_input_two_variables.mjs";
 import { app_learn_js_lesson_function_input_two_if } from "./app_learn_js_lesson_function_input_two_if.mjs";
 import { app_learn_js_lesson_function_input_loop_to } from "./app_learn_js_lesson_function_input_loop_to.mjs";
+import { app_learn_js_lesson_function_input_outside } from "./app_learn_js_lesson_function_input_outside.mjs";
+import { app_learn_js_lesson_function_input_else } from "./app_learn_js_lesson_function_input_else.mjs";
+import { app_learn_js_lesson_function_input_in_loop } from "./app_learn_js_lesson_function_input_in_loop.mjs";
+import { app_learn_js_lesson_function_input_array_if } from "./app_learn_js_lesson_function_input_array_if.mjs";
+import { app_learn_js_lesson_function_return } from "./app_learn_js_lesson_function_return.mjs";
+import { app_learn_js_lesson_function_return_variable } from "./app_learn_js_lesson_function_return_variable.mjs";
+import { app_learn_js_lesson_function_return_add } from "./app_learn_js_lesson_function_return_add.mjs";
+import { app_learn_js_lesson_function_return_two } from "./app_learn_js_lesson_function_return_two.mjs";
+import { app_learn_js_lesson_function_return_else } from "./app_learn_js_lesson_function_return_else.mjs";
+import { app_learn_js_lesson_function_return_ends } from "./app_learn_js_lesson_function_return_ends.mjs";
 export function app_learn_js_lessons_fns() {
   "Every lesson of the code app, as the functions that build them, in the order a learner meets them.";
   "2026-10-15: the step lesson after logging a string taken out, asked for by the human: each of its programs is one line, so there is no next line to choose. Its function and its id step_log_string are kept, so the id is never handed to another lesson.";
@@ -1334,6 +1344,16 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_input_two_variables,
     app_learn_js_lesson_function_input_two_if,
     app_learn_js_lesson_function_input_loop_to,
+    app_learn_js_lesson_function_input_outside,
+    app_learn_js_lesson_function_input_else,
+    app_learn_js_lesson_function_input_in_loop,
+    app_learn_js_lesson_function_input_array_if,
+    app_learn_js_lesson_function_return,
+    app_learn_js_lesson_function_return_variable,
+    app_learn_js_lesson_function_return_add,
+    app_learn_js_lesson_function_return_two,
+    app_learn_js_lesson_function_return_else,
+    app_learn_js_lesson_function_return_ends,
   ];
   return fns;
 }

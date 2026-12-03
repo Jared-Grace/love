@@ -30,7 +30,11 @@ export async function app_bible_sermons_copy_check() {
   ];
   let buttons = list_join_comma(labels);
   let opener = "🔗 Share";
-  let r = await playwright_url_buttons_press_copied(url, opener, buttons);
+  let r = await playwright_url_buttons_press_copied({
+    url,
+    opener,
+    buttons,
+  });
   let hash = property_get(r, "hash");
   let copied = property_get(r, "copied");
   let [bible, both, sermon, shared] = copied;

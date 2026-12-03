@@ -853,7 +853,8 @@ export function app_learn_js_program_step_through_generic(
   }
   function call_lines_mark() {
     "2026-12-02, at the human's asking, for the return lessons: the line a call stands in stays marked while the function's lines run, since the value returned goes back to it";
-    let call_lines = property_get_or(entry_get(), "call_lines", []);
+    let obj3 = entry_get();
+    let call_lines = property_get_or(obj3, "call_lines", []);
     for (let call_line of call_lines) {
       let row_called = list_get(rows, call_line);
       html_style_background_color_set(row_called, highlight);
@@ -865,8 +866,10 @@ export function app_learn_js_program_step_through_generic(
     let value = property_get(action, "value");
     let written = js_value_code(value);
     let line_from = list_get(starts, line_index);
-    let from = subtract(property_get(action, "from"), line_from);
-    let to = subtract(property_get(action, "to"), line_from);
+    let left9 = property_get(action, "from");
+    let from = subtract(left9, line_from);
+    let left10 = property_get(action, "to");
+    let to = subtract(left10, line_from);
     let from_now = position_now(line_index, from);
     let to_now = position_now(line_index, to);
     let source = row_piece(line_index, from_now, to_now);
@@ -933,7 +936,8 @@ export function app_learn_js_program_step_through_generic(
     async function on_return() {
       property_set(state, "asked", null);
       on_step();
-      app_shared_glow_clear(property_get(holder, "button"));
+      let element6 = property_get(holder, "button");
+      app_shared_glow_clear(element6);
       await return_do(action, line_index);
     }
     for (let offer of offered) {
@@ -1007,11 +1011,8 @@ export function app_learn_js_program_step_through_generic(
     let message5 = list_get(lines, line_end);
     let text_end = text_trim(message5);
     ("2026-12-02, for the return lessons: the last line may have run in part, up to its call");
-    let resumed_end = property_get_or(
-      list_get(trace, index4),
-      "resumed",
-      false,
-    );
+    let obj4 = list_get(trace, index4);
+    let resumed_end = property_get_or(obj4, "resumed", false);
     let left_words = resumed_end
       ? " is not complete yet, so the program is not complete yet"
       : " still has to run, so the program is not complete yet";
@@ -2195,12 +2196,11 @@ export function app_learn_js_program_step_through_generic(
       app_learn_js_cycle_code(reason_box, reason_words);
     }
     ("2026-12-02, for the return lessons: why a choice is not the step now is read off the whole line, a line calling a function being run in parts");
-    let group = app_learn_js_program_step_group(
-      trace,
-      property_get(state, "index"),
-    );
+    let index6 = property_get(state, "index");
+    let group = app_learn_js_program_step_group(trace, index6);
     let group_actions = property_get(group, "actions");
-    let group_k = add(property_get(group, "before"), k);
+    let left24 = property_get(group, "before");
+    let group_k = add(left24, k);
     for (let option of options) {
       let option_kind = list_get(option, 0);
       let words = list_get(option, 1);
