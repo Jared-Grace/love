@@ -17,6 +17,7 @@ export function app_shared_device_report_text() {
     swh: " Tuma taarifa za kifaa",
     ukr: " Надіслати дані про пристрій",
     pol: " Wyślij informacje o urządzeniu",
+    ron: " Trimiteți informații despre dispozitiv",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -29,6 +30,7 @@ export function app_shared_device_report_text() {
       swh: " Upload device info",
       ukr: " Upload device info",
       pol: " Upload device info",
+      ron: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
