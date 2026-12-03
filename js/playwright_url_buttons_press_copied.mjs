@@ -1,11 +1,11 @@
 import { url_opened_unasked_assert } from "./url_opened_unasked_assert.mjs";
 import { text_split_comma } from "./text_split_comma.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
-export async function playwright_url_buttons_press_copied(
+export async function playwright_url_buttons_press_copied({
   url,
   opener,
   buttons,
-) {
+}) {
   "open a page, press the opener, which opens a card of buttons and copies nothing itself, then press each named button in turn, and hand back what each press put on the clipboard, with the address the page settled on once it had loaded";
   "the clipboard itself is never read. a page reached over plain http has no clipboard to ask, and copies by the older command, so the writing is caught on its way out instead: the modern call is wrapped, the copy the older command raises is listened for, and a share is wrapped too, because a share hands its link over the same way a copy does. this catches what the page MEANT to copy on either road, which is the part that can break; whether the phone then keeps it is the phone's business.";
   "each button is matched by its whole label, so a short label like Copy never presses a longer one that merely contains it.";

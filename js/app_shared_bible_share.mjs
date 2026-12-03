@@ -66,5 +66,10 @@ export async function app_shared_bible_share({
     chapter_code,
     lines_extra,
   );
-  app_shared_bible_share_card(url, text, single, share_choices_extra);
+  app_shared_bible_share_card({
+    url,
+    text,
+    single,
+    extras: share_choices_extra,
+  });
 }
