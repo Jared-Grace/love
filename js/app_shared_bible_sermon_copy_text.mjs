@@ -14,6 +14,7 @@ export function app_shared_bible_sermon_copy_text() {
     swh: " Nakili mahubiri",
     ukr: " Копіювати проповідь",
     pol: " Kopiuj kazanie",
+    ron: " Copiați predica",
     translated_from: {
       urd: " Copy sermon",
       tgl: " Copy sermon",
@@ -26,6 +27,7 @@ export function app_shared_bible_sermon_copy_text() {
       swh: " Copy sermon",
       ukr: " Copy sermon",
       pol: " Copy sermon",
+      ron: " Copy sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
