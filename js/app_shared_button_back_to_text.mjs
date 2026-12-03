@@ -56,6 +56,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Wróć do: ",
       after: "",
     },
+    ron: {
+      before: " Înapoi la: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -98,6 +102,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       pol: {
+        before: " Back to ",
+        after: "",
+      },
+      ron: {
         before: " Back to ",
         after: "",
       },
