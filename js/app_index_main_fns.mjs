@@ -35,13 +35,18 @@ export function app_index_main_fns(about_opened) {
       category: reading,
     },
     {
+      app_fn: fn_name("app_bible_search"),
+      text: "Allows search across multiple versions of the Bible in English and copying results in multiple languages",
+      category: reading,
+    },
+    {
       app_fn: fn_name("app_bible_emoji"),
       text: "Shows the Bible drawn in pictures instead of words, so a chapter can be read without knowing the language it is written in",
       category: reading,
     },
     {
-      app_fn: fn_name("app_bible_search"),
-      text: "Allows search across multiple versions of the Bible in English and copying results in multiple languages",
+      app_fn: fn_name("app_bible_sermons"),
+      text: "Allows reading books of the New Testament a passage at a time, each with a short sermon beneath it in plain words",
       category: reading,
     },
     {
@@ -56,7 +61,7 @@ export function app_index_main_fns(about_opened) {
     },
     {
       app_fn: fn_name("app_learn_eng"),
-      text: "Allows learning English by reading the Bible, with every word explained in Urdu or Tagalog",
+      text: "Allows learning English by reading the Bible, with every word explained in the language you speak: French, Indonesian, Japanese, Polish, Portuguese, Spanish, Swahili, Tagalog, Ukrainian, Urdu or Vietnamese",
       category: languages,
     },
     {

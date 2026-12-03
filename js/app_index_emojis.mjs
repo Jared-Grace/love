@@ -3,6 +3,7 @@ import { emoji_wine } from "./emoji_wine.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { emoji_book_open } from "./emoji_book_open.mjs";
 import { emoji_search } from "./emoji_search.mjs";
+import { emoji_church } from "./emoji_church.mjs";
 import { emoji_heart } from "./emoji_heart.mjs";
 import { emoji_cross } from "./emoji_cross.mjs";
 import { emoji_fire } from "./emoji_fire.mjs";
@@ -47,6 +48,10 @@ export function app_index_emojis() {
     {
       app_fn: fn_name("app_bible_search"),
       emoji: emoji_search(),
+    },
+    {
+      app_fn: fn_name("app_bible_sermons"),
+      emoji: emoji_church(),
     },
     {
       app_fn: fn_name("app_verses"),
