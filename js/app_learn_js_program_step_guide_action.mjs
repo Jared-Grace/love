@@ -15,9 +15,12 @@ import { list_last_property } from "./list_last_property.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
+import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
+import { text_starts_with } from "./text_starts_with.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { null_is } from "./null_is.mjs";
+import { app_learn_js_expression_operators_count } from "./app_learn_js_expression_operators_count.mjs";
 export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   arguments_assert(arguments, 4);
   ("2026-11-01: lines, the program's lines, is handed in so a loop line is called by the word it starts with, while or for");
@@ -98,7 +101,13 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   }
   if (equal(kind, "call_function")) {
     let called = property_get(action, "name");
-    if (greater_than(k, start)) {
+    let input_solved =
+      greater_than(k, start) &&
+      equal(
+        property_get(list_get(actions, subtract(k, 1)), "kind"),
+        "evaluate",
+      );
+    if (input_solved) {
       ("2026-11-27, at the human's asking, for a variable as the input: once the input in the call is solved, the function is called with the value it was solved to");
       let r42 = [
         ["The input is solved, so the function named ", called, " is called"],
@@ -125,7 +134,9 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   let assigns_only =
     list_includes(kinds, "assign") && not(list_includes(kinds, "declare"));
   let intro = [];
-  if (assigns_only && equal(k, start)) {
+  ("2026-12-02, for the return lessons: a line going on after its call returned was said to be what it is before the call");
+  let resumed = property_get_or(entry, "resumed", false);
+  if (assigns_only && equal(k, start) && not(resumed)) {
     let name3 = list_last_property(actions, "name");
     let assigned = list_last(actions);
     intro = [
@@ -154,10 +165,33 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ];
     }
   }
+  if (equal(kind, "return")) {
+    ("2026-12-02, at the human's asking, for the return lessons: once what is after return is one value, the value goes back to the call");
+    let return_value = property_get(action, "value");
+    let return_code = js_value_code(return_value);
+    let r44 = [
+      [
+        "The ",
+        "return",
+        " gives ",
+        return_code,
+        " back to the call, so ",
+        return_code,
+        " takes the place of the call",
+      ],
+      ["So choose: " + app_learn_js_program_step_return_words(action)],
+    ];
+    return r44;
+  }
   if (equal(kind, "reset")) {
     ("2026-10-28, at the human's asking: a line run again still shows the values solved into it the last time it ran, and those values may no longer be true, so it is put back the way it is written first");
     let line2 = property_get(entry, "line");
     let keyword2 = app_learn_js_program_step_loop_keyword(lines, line2);
+    ("2026-12-02: a function called again was said to be a for");
+    let t = list_get(lines, line2);
+    if (text_starts_with(t, "function ")) {
+      keyword2 = "function";
+    }
     let r23 = [
       [
         "This ",
@@ -396,6 +430,18 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   let lead_if = first ? [if_is, if_solves] : [];
   let lead_push = first ? [pushes_to] : [];
   let push_is = list_includes(kinds, "push");
+  let return_is = list_includes(kinds, "return");
+  let return_lead = [
+    ["This is a ", "return", " statement"],
+    ["It gives the value after ", "return", " back to the call"],
+  ];
+  let lead_return = first ? return_lead : [];
+  let calls_is = list_includes(kinds, "call_function");
+  let call_lead = [];
+  if (calls_is && first) {
+    let value6 = list_last_property(actions, "text");
+    call_lead = [["This line calls a function: ", value6]];
+  }
   let name = property_get(action, "name");
   let expression = property_get(action, "expression");
   let b = null_is(expression);
@@ -407,6 +453,13 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     function said_of(ending) {
       "2026-10-17: an expression solved whole, its operators pressed in the order they go, is said to have more than one operator and to be solved one at a time, since the learner is about to choose which goes first";
       if (property_exists(action, "tree")) {
+        ("2026-12-02, at the human's asking: n * 2 is solved whole too, since n is solved before the *, but it holds one operator, so it is not said to have more than one");
+        let tree = property_get(action, "tree");
+        let operators_count = app_learn_js_expression_operators_count(tree);
+        if (equal(operators_count, 1)) {
+          let r47 = [whole, ", so it is solved one step at a time"];
+          return r47;
+        }
         let r21 = [
           whole,
           ", which has more than one operator, so it is solved one operator at a time",
@@ -423,6 +476,20 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
         name,
       ];
       return r20;
+    }
+    if (return_is) {
+      let r45 = list_concat(lead_return, [
+        ["The value is ", ...said_of(" first")],
+        solve,
+      ]);
+      return r45;
+    }
+    if (calls_is) {
+      let r46 = list_concat(call_lead, [
+        ["The input is ", ...said_of(" first")],
+        solve,
+      ]);
+      return r46;
     }
     if (list_includes(kinds, "assign")) {
       let r12 = [["The expression on the right is ", ...said_of("")], solve];
@@ -460,6 +527,20 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       name,
       " needs solving first",
     ];
+    if (return_is) {
+      let r47 = list_concat(lead_return, [
+        ["The value is ", within, ...inside],
+        solve,
+      ]);
+      return r47;
+    }
+    if (calls_is) {
+      let r48 = list_concat(call_lead, [
+        ["The input is ", within, ...inside],
+        solve,
+      ]);
+      return r48;
+    }
     if (list_includes(kinds, "assign")) {
       let r14 = [["The expression on the right is ", within, ...inside], solve];
       let concated4 = list_concat(intro, r14);
@@ -485,7 +566,14 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     ]);
     return r16;
   }
-  if (list_includes(kinds, "call_function")) {
+  if (return_is) {
+    let r49 = list_concat(lead_return, [
+      ["The value is the name ", name, ", so it needs solving first"],
+      solve,
+    ]);
+    return r49;
+  }
+  if (calls_is) {
     ("2026-11-27, at the human's asking, for a variable as the input: a name written as the input in a call is solved before the function is called, so the function gets its value");
     let call_text = list_last_property(actions, "text");
     let r43 = [

@@ -1,4 +1,3 @@
-import { list_get_property } from "./list_get_property.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
@@ -6,11 +5,14 @@ import { list_get } from "./list_get.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
+import { not } from "./not.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { null_is } from "./null_is.mjs";
 import { app_learn_js_program_step_assign_none_words } from "./app_learn_js_program_step_assign_none_words.mjs";
+import { list_get_property } from "./list_get_property.mjs";
 export function app_learn_js_program_step_order_words(
   actions,
   k,
@@ -54,10 +56,31 @@ export function app_learn_js_program_step_order_words(
   let end_word = "end";
   let cased_code = null;
   let cased_value = null;
+  ("2026-12-02, for the return lessons: a line calling a function solves what is inside the call's ( ) before the call, and the rest of the line after it, so which evaluate is meant depends on where the call stands");
+  let call_at = -1;
+  let call_code = null;
+  let define_name = null;
+  let returns = false;
   for (let item of actions) {
     let left = property_get(item, "kind");
-    if (option_matches(left) && equal(at, -1)) {
+    let solve_left = equal(option_kind, "evaluate") && equal(left, "evaluate");
+    if (
+      option_matches(left) &&
+      (equal(at, -1) ||
+        (solve_left && not(equal(call_at, -1)) && less_than(at, call_at)))
+    ) {
       at = index;
+    }
+    if (equal(left, "call_function")) {
+      call_at = index;
+      call_code = property_get(item, "name") + "( )";
+      solved = null;
+    }
+    if (equal(left, "define")) {
+      define_name = property_get(item, "name");
+    }
+    if (equal(left, "return")) {
+      returns = true;
     }
     if (equal(left, "declare")) {
       declared = true;
@@ -120,6 +143,15 @@ export function app_learn_js_program_step_order_words(
   if (pushed) {
     solved_in = ["What is inside ", ".push( )", " is"];
   }
+  if (returns) {
+    solved_in = ["What is after ", "return", " is"];
+  }
+  ("whether the call has not been made yet, so that what is solved now is inside its ( )");
+  let b = equal(call_at, -1);
+  let before_call = not(b) && less_than_equal(k, call_at);
+  if (before_call) {
+    solved_in = ["What is inside ", call_code, " is"];
+  }
   function words_then(words, more) {
     "words followed by more, the last text of words and the first of more joined, so words and code still take turns";
     let joined = [];
@@ -148,6 +180,18 @@ export function app_learn_js_program_step_order_words(
   }
   function sign_not_yet(step_kind) {
     "what on the screen shows a step has not happened yet";
+    if (equal(step_kind, "call_function")) {
+      let r37 = ["", call_code, " has not been called yet"];
+      return r37;
+    }
+    if (equal(step_kind, "define")) {
+      let r38 = [
+        "The function named ",
+        define_name,
+        " has not been declared yet",
+      ];
+      return r38;
+    }
     if (equal(step_kind, "declare")) {
       let r7 = [
         "",
@@ -221,6 +265,31 @@ export function app_learn_js_program_step_order_words(
   }
   function sign_done(step_kind) {
     "what on the screen shows a step has happened already";
+    if (equal(step_kind, "call_function")) {
+      let r39 = ["", call_code, " has already been called"];
+      return r39;
+    }
+    if (equal(step_kind, "define")) {
+      let r40 = [
+        "The function named ",
+        define_name,
+        " has already been declared",
+      ];
+      return r40;
+    }
+    if (equal(step_kind, "evaluate") && before_call) {
+      let r41 = words_then(solved_in, [
+        " already one value, so it has already been solved",
+      ]);
+      return r41;
+    }
+    if (equal(step_kind, "evaluate") && null_is(solved)) {
+      ("nothing was solved after the call returned, so what the line comes to is the value returned into it");
+      let r42 = words_then(solved_in, [
+        " already one value, so there is nothing more to solve",
+      ]);
+      return r42;
+    }
     if (equal(step_kind, "declare")) {
       let r13 = [
         "",
@@ -300,6 +369,34 @@ export function app_learn_js_program_step_order_words(
       words: words_then(v, [". So this " + noun + " is not complete yet"]),
     };
     return r;
+  }
+  if (
+    equal(option_kind, "evaluate") &&
+    before_call &&
+    equal(kind, "call_function")
+  ) {
+    ("2026-12-02, for the return lessons: the call is next, whether or not something on the line is solved after it");
+    let solved_before = less_than(at, k);
+    let b2 = equal(at, -1);
+    let r43 = {
+      reason: "call_first",
+      words:
+        not(b2) && solved_before
+          ? sign_done("evaluate")
+          : [
+              "",
+              call_code,
+              " has not been called yet, and what it gives back is not known until it is called",
+            ],
+    };
+    return r43;
+  }
+  if (equal(at, -1) && equal(option_kind, "evaluate") && before_call) {
+    let r44 = {
+      reason: "call_first",
+      words: sign_not_yet("call_function"),
+    };
+    return r44;
   }
   if (equal(at, -1) && equal(option_kind, "expand")) {
     ("2026-10-23, at the human's asking: writing it the long way, chosen on a line with no shorter way in it, says what a shorter way looks like, so the learner can see this line has none; shown with the line's own name where it has one");

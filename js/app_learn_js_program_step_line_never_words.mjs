@@ -32,6 +32,29 @@ export function app_learn_js_program_step_line_never_words(
   let candidates = else_if_head
     ? [pressed]
     : app_learn_js_program_line_enclosing(lines, pressed);
+  ("2026-12-02, for the return lessons: a line standing after a return in the same { } never runs, since the return ends the function; said only when that return runs, since otherwise something else is the cause. The words are a first draft by Claude");
+  if (not(else_if_head) && candidates.length > 0) {
+    let head = candidates[0];
+    for (let above = head + 1; above < pressed; above++) {
+      let above_text = list_get(lines, above).trim();
+      let above_head = app_learn_js_program_line_enclosing(lines, above)[0];
+      if (
+        /^return\b/.test(above_text) &&
+        equal(above_head, head) &&
+        runs.includes(above)
+      ) {
+        let r_return = {
+          reason: "never_runs_return",
+          words: [
+            "That line never runs, because the ",
+            "return",
+            " before it ends the function",
+          ],
+        };
+        return r_return;
+      }
+    }
+  }
   for (let j of candidates) {
     let text = list_get(lines, j).trim();
     let entered = runs.includes(j + 1);

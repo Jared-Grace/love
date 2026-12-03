@@ -37,9 +37,10 @@ export function app_learn_js_program_step_line_ran_words(
     };
     return r;
   }
+  ("2026-12-02, for the return lessons: a return no longer keeps runs later from being said. Whether the line runs later is read from the run itself, so it is so with a return too; without this a line pressed too early in a program with a return was given no reason");
   function lambda3(line) {
     let v = line.trim();
-    let r5 = /^(return|continue)\b/.test(v);
+    let r5 = /^continue\b/.test(v);
     return r5;
   }
   let jumps = lines.some(lambda3);

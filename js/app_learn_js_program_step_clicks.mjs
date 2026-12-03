@@ -95,7 +95,8 @@ export function app_learn_js_program_step_clicks(code) {
       null_is(piece) ? trimmed : property_get(piece, "text"),
     );
     ("2026-12-02, for the return lessons: a line going on after its call returned is gone back to by the return, so it is not pressed");
-    if (not(property_get_or(traced_entry, "resumed", false))) {
+    let b = property_get_or(traced_entry, "resumed", false);
+    if (not(b)) {
       list_add(clicks, [v11, v12]);
     }
     let actions = property_get(traced_entry, "actions");
@@ -142,7 +143,8 @@ export function app_learn_js_program_step_clicks(code) {
           list_add(clicks, [v16, v17, v18, v19]);
         }
       } else if (equal(kind, "return")) {
-        choose_add(app_learn_js_program_step_return_words(action));
+        let r4 = app_learn_js_program_step_return_words(action);
+        choose_add(r4);
       } else {
         let value2 = property_get(options, kind);
         choose_add(value2);
