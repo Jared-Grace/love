@@ -116,8 +116,14 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ];
       return r42;
     }
+    ("2026-12-03, at the human's asking: the call is said with its inputs, double(3), as it stands in the line; a call whose line goes on after another call may hold that call's value by now, so it is said by its name alone");
+    let resumed_here = property_get_or(entry, "resumed", false);
+    let object2 = list_get(actions, k);
+    let called_code = resumed_here
+      ? called + "()"
+      : property_get(object2, "text");
     let r41 = [
-      ["", called + "()", " calls the function named ", called],
+      ["", called_code, " calls the function named ", called],
       ["So choose: Call a function"],
     ];
     return r41;

@@ -11,6 +11,7 @@ import { app_learn_js_program_step_entry_start_is } from "./app_learn_js_program
 import { equal } from "./equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { property_exists } from "./property_exists.mjs";
+import { app_learn_js_program_step_entered_call_code } from "./app_learn_js_program_step_entered_call_code.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { text_to } from "./text_to.mjs";
@@ -60,10 +61,11 @@ export function app_learn_js_program_step_guide_line_next(lines, trace, index) {
   ("2026-11-26, for the function lessons: a call goes to the function's own line, a function's body done goes back to after the call, and a function declared is gone past, its body not run");
   if (property_exists(entry_due, "enter")) {
     let entered = property_get(entry_due, "enter");
+    let call = app_learn_js_program_step_entered_call_code(entry_due);
     let r40 = [
       [
         "",
-        entered + "()",
+        call,
         " calls ",
         entered,
         ", so the computer goes to the line declaring ",
