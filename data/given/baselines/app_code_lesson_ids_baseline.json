@@ -662,6 +662,16 @@
   "fn_two_sum",
   "fn_two_vars",
   "fn_two_if",
-  "fn_loop_to"
+  "fn_loop_to",
+  "fn_in_outside",
+  "fn_input_else",
+  "fn_in_loop",
+  "fn_array_if",
+  "fn_return",
+  "fn_return_var",
+  "fn_return_add",
+  "fn_return_two",
+  "fn_return_else",
+  "fn_return_ends"
  ]
 }
