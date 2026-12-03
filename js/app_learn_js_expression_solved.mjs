@@ -3,13 +3,15 @@ import { equal } from "./equal.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { and } from "./and.mjs";
 import { property_get } from "./property_get.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { object_copy_assign } from "./object_copy_assign.mjs";
+import { list_map } from "./list_map.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_solve_before } from "./app_learn_js_operator_solve_before.mjs";
 import { app_learn_js_operator_solve } from "./app_learn_js_operator_solve.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_expression_node_before } from "./app_learn_js_expression_node_before.mjs";
-import { object_copy_assign } from "./object_copy_assign.mjs";
 export function app_learn_js_expression_solved(item, node) {
   arguments_assert(arguments, 2);
   ("the same expression with one of its operators worked out and standing there as its value - the step a learner sees after picking that operator: picking the * in 1 + 2 * 3 gives back 1 + 6");
@@ -23,6 +25,22 @@ export function app_learn_js_expression_solved(item, node) {
   }
   if (name_is) {
     return item;
+  }
+  if (app_learn_js_expression_called_is(item)) {
+    ("2026-12-03: a call of a program's own function solves to what the call gives back, and one not picked keeps every mark and has its inputs looked in");
+    if (same) {
+      let given_back = property_get(item, "value");
+      return given_back;
+    }
+    function input_solved(input) {
+      let r = app_learn_js_expression_solved(input, node);
+      return r;
+    }
+    let inputs = property_get(item, "inputs");
+    let called = object_copy_assign(item, {
+      inputs: list_map(inputs, input_solved),
+    });
+    return called;
   }
   let node_before_is = app_learn_js_expression_node_before_is(node);
   if (and(same, node_before_is)) {

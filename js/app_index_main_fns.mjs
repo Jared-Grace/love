@@ -55,13 +55,13 @@ export function app_index_main_fns(about_opened) {
       category: languages,
     },
     {
-      app_fn: fn_name("app_learn_ceb"),
-      text: "Allows learning the language Cebuano by reading the Bible in Cebuano (with word definitions and explanations)",
+      app_fn: fn_name("app_learn_eng"),
+      text: "Allows learning English by reading the Bible, with every word explained in the language you speak: French, Indonesian, Japanese, Polish, Portuguese, Spanish, Swahili, Tagalog, Ukrainian, Urdu or Vietnamese",
       category: languages,
     },
     {
-      app_fn: fn_name("app_learn_eng"),
-      text: "Allows learning English by reading the Bible, with every word explained in the language you speak: French, Indonesian, Japanese, Polish, Portuguese, Spanish, Swahili, Tagalog, Ukrainian, Urdu or Vietnamese",
+      app_fn: fn_name("app_learn_ceb"),
+      text: "Allows learning the language Cebuano by reading the Bible in Cebuano (with word definitions and explanations)",
       category: languages,
     },
     {

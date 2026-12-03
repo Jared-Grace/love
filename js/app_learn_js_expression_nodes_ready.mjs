@@ -3,8 +3,11 @@ import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
-import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { property_get } from "./property_get.mjs";
+import { list_add_multiple } from "./list_add_multiple.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
+import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_expression_node_stops_early_is } from "./app_learn_js_expression_node_stops_early_is.mjs";
 import { app_learn_js_expression_node_settled_is } from "./app_learn_js_expression_node_settled_is.mjs";
 import { or } from "./or.mjs";
@@ -28,6 +31,19 @@ export function app_learn_js_expression_nodes_ready(item) {
   if (app_learn_js_expression_name_is(item)) {
     let named = [item];
     return named;
+  }
+  if (app_learn_js_expression_called_is(item)) {
+    ("2026-12-03: a call of a program's own function waits on every one of its inputs, left to right");
+    let ready_inputs = [];
+    for (let input of property_get(item, "inputs")) {
+      let ready_input = app_learn_js_expression_nodes_ready(input);
+      list_add_multiple(ready_inputs, ready_input);
+    }
+    if (list_empty_is(ready_inputs)) {
+      let called = [item];
+      return called;
+    }
+    return ready_inputs;
   }
   let before_is = app_learn_js_expression_node_before_is(item);
   if (before_is) {

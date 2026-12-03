@@ -5,8 +5,10 @@ import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
-import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { list_map } from "./list_map.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
+import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 export function app_learn_js_expression_names_apart(item) {
   arguments_assert(arguments, 1);
   ("the same expression shape with every name in it standing as a piece of its own: x * x holds two names, and reading the first must leave the second still to be read");
@@ -24,6 +26,14 @@ export function app_learn_js_expression_names_apart(item) {
   let node_is = app_learn_js_expression_node_is(item);
   if (not(node_is)) {
     return item;
+  }
+  if (app_learn_js_expression_called_is(item)) {
+    let inputs = property_get(item, "inputs");
+    let inputs_apart = list_map(inputs, app_learn_js_expression_names_apart);
+    let called = object_copy_assign(item, {
+      inputs: inputs_apart,
+    });
+    return called;
   }
   let right = property_get(item, "right");
   let right_apart = app_learn_js_expression_names_apart(right);

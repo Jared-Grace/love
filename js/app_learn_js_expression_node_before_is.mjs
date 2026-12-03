@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { property_exists_not } from "./property_exists_not.mjs";
 export function app_learn_js_expression_node_before_is(item) {
   arguments_assert(arguments, 1);
@@ -13,6 +14,10 @@ export function app_learn_js_expression_node_before_is(item) {
   }
   ("a name has no left side either, and is no operator at all");
   if (app_learn_js_expression_name_is(item)) {
+    return false;
+  }
+  ("a call of a program's own function has inputs rather than sides");
+  if (app_learn_js_expression_called_is(item)) {
     return false;
   }
   let before = property_exists_not(item, "left");

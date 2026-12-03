@@ -4,11 +4,14 @@ import { not } from "./not.mjs";
 import { app_learn_js_expression_value_code } from "./app_learn_js_expression_value_code.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { property_get } from "./property_get.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
+import { js_code_called } from "./js_code_called.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
 import { js_code_index } from "./js_code_index.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
-import { js_code_called } from "./js_code_called.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
 import { app_learn_js_expression_side_code } from "./app_learn_js_expression_side_code.mjs";
 import { app_learn_js_operator_code_before } from "./app_learn_js_operator_code_before.mjs";
@@ -31,6 +34,14 @@ export function app_learn_js_expression_code(item) {
   if (app_learn_js_expression_name_is(item)) {
     let name = property_get(item, "name");
     return name;
+  }
+  if (app_learn_js_expression_called_is(item)) {
+    let function_name = property_get(item, "operator");
+    let inputs = property_get(item, "inputs");
+    let input_codes = list_map(inputs, app_learn_js_expression_code);
+    let inputs_code = list_join_comma_space(input_codes);
+    let called_code = js_code_called(function_name, inputs_code);
+    return called_code;
   }
   if (app_learn_js_expression_node_index_is(item)) {
     ("2026-11-09: an item read by its index is written with the array's name and the index inside its brackets, which gather the index whatever it holds");
