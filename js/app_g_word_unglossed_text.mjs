@@ -17,6 +17,7 @@ export function app_g_word_unglossed_text() {
     swh: "Bado hakuna maelezo yaliyoandikwa kwa neno hili.",
     ukr: "Для цього слова ще нічого не написано.",
     pol: "Dla tego słowa nic jeszcze nie napisano.",
+    ron: "Pentru acest cuvânt nu s-a scris încă nimic.",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -29,6 +30,7 @@ export function app_g_word_unglossed_text() {
       swh: "There is nothing written for this word yet.",
       ukr: "There is nothing written for this word yet.",
       pol: "There is nothing written for this word yet.",
+      ron: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
