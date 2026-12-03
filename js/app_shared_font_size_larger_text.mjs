@@ -17,6 +17,7 @@ export function app_shared_font_size_larger_text() {
     swh: " Herufi kubwa zaidi",
     ukr: " Більший шрифт",
     pol: " Większa czcionka",
+    ron: " Text mai mare",
     translated_from: {
       urd: " Font size larger",
       tgl: " Font size larger",
@@ -29,6 +30,7 @@ export function app_shared_font_size_larger_text() {
       swh: " Font size larger",
       ukr: " Font size larger",
       pol: " Font size larger",
+      ron: " Font size larger",
     },
   };
   let label = app_shared_text_reader_language(texts);
