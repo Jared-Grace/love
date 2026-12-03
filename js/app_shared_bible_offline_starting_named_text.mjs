@@ -53,6 +53,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "Rozpoczynanie pobierania: ",
       after: "",
     },
+    ron: {
+      before: "Începe descărcarea: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -95,6 +99,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       pol: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      ron: {
         before: "Starting the download of ",
         after: "",
       },
