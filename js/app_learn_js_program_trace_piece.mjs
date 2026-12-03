@@ -63,9 +63,9 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     if (equal(part_type, "UnaryExpression")) {
       ("a minus straight before a value written out is that value's sign, so -1 is a value written out as 5 is, with nothing to evaluate - the minus lesson teaches it as the negative sign; -Infinity reads the same way. Added 2026-10-17 so the programs of Square inside the grid, whose squares one past an edge sit at -1, can be stepped through. Not picked: evaluating it as an operator before its number, as ! is, which would ask the learner to solve a number they can already read. 2026-12-02: read here, so an item of an array can be negative too");
       let left3 = property_get(part, "operator");
-      let negative_is =
+      let minus_written =
         equal(left3, "-") && written_is(property_get(part, "argument"));
-      return negative_is;
+      return minus_written;
     }
     let b = equal(part_type, "Identifier");
     if (not(b)) {
