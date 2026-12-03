@@ -16,6 +16,7 @@ export function app_g_prayer_waiting_text() {
     swh: "Tunamngoja Bwana...",
     ukr: "Чекаємо на Господа...",
     pol: "Czekam na Pana...",
+    ron: "Așteptând pe Domnul...",
     translated_from: {
       urd: "Waiting on the Lord...",
       tgl: "Waiting on the Lord...",
@@ -28,6 +29,7 @@ export function app_g_prayer_waiting_text() {
       swh: "Waiting on the Lord...",
       ukr: "Waiting on the Lord...",
       pol: "Waiting on the Lord...",
+      ron: "Waiting on the Lord...",
     },
   };
   let text = app_shared_text_reader_language(texts);
