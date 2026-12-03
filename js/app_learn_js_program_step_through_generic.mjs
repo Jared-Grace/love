@@ -92,15 +92,18 @@ import { app_shared_button_background } from "./app_shared_button_background.mjs
 import { html_font_color_set_white } from "./html_font_color_set_white.mjs";
 import { sleep_success_color } from "./sleep_success_color.mjs";
 import { promise_later_catch_ignore } from "./promise_later_catch_ignore.mjs";
-import { app_shared_color_green_deep } from "./app_shared_color_green_deep.mjs";
+import { js_value_code } from "./js_value_code.mjs";
+import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
+import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
+import { app_learn_js_quiz_choice_button_answer_generic } from "./app_learn_js_quiz_choice_button_answer_generic.mjs";
+import { app_shared_color_green_deep } from "./app_shared_color_green_deep.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { app_learn_js_program_step_guide_line_next } from "./app_learn_js_program_step_guide_line_next.mjs";
 import { html_data_set_test_happy } from "./html_data_set_test_happy.mjs";
 import { property_in_list } from "./property_in_list.mjs";
-import { app_learn_js_quiz_choice_button_answer_generic } from "./app_learn_js_quiz_choice_button_answer_generic.mjs";
 import { html_opacity_animate } from "./html_opacity_animate.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { each } from "./each.mjs";
@@ -108,7 +111,6 @@ import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
-import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_program_step_solve_decoys } from "./app_learn_js_program_step_solve_decoys.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
@@ -149,6 +151,7 @@ import { app_learn_js_call_order_line } from "./app_learn_js_call_order_line.mjs
 import { app_learn_js_program_step_call_types } from "./app_learn_js_program_step_call_types.mjs";
 import { app_learn_js_program_step_call_type } from "./app_learn_js_program_step_call_type.mjs";
 import { app_learn_js_program_step_call_words } from "./app_learn_js_program_step_call_words.mjs";
+import { app_learn_js_program_step_group } from "./app_learn_js_program_step_group.mjs";
 import { app_learn_js_program_step_order_words } from "./app_learn_js_program_step_order_words.mjs";
 import { app_learn_js_program_step_solved_already_words } from "./app_learn_js_program_step_solved_already_words.mjs";
 import { html_scroll_center } from "./html_scroll_center.mjs";
@@ -816,6 +819,7 @@ export function app_learn_js_program_step_through_generic(
       html_data_set_test_happy_remove(lit_target);
       on_step();
       rows_plain();
+      call_lines_mark();
       ("2026-10-14, at the human's asking: the right line goes green first, for as long as any right answer in this app is, and only then blue - green says it was right, as a right choice does, and blue then says where the computer is. Not picked: blue at once, which was the one right answer here that did not say so");
       ("2026-10-14, at the human's asking again: the next question is asked at once, while the line is still green, so being right costs the learner no wait. Not picked: holding everything until the green is over, which was the first version. The turn to blue is skipped when the learner has already moved on to another line, since the line pressed then is no longer where the computer is");
       let green = app_shared_button_background();
@@ -846,6 +850,114 @@ export function app_learn_js_program_step_through_generic(
       actions_ask(0);
     }
     html_on_click(row, on_row);
+  }
+  function call_lines_mark() {
+    "2026-12-02, at the human's asking, for the return lessons: the line a call stands in stays marked while the function's lines run, since the value returned goes back to it";
+    let call_lines = property_get_or(entry_get(), "call_lines", []);
+    for (let call_line of call_lines) {
+      let row_called = list_get(rows, call_line);
+      html_style_background_color_set(row_called, highlight);
+      html_font_color_set_white(row_called);
+    }
+  }
+  async function return_do(action, line_index) {
+    "2026-12-02, at the human's asking, for the return lessons: the value returned flies from the return line to the call and takes its place there, the function's own names go, and the computer is back on the line with the call, which goes on from there";
+    let value = property_get(action, "value");
+    let written = js_value_code(value);
+    let line_from = list_get(starts, line_index);
+    let from = subtract(property_get(action, "from"), line_from);
+    let to = subtract(property_get(action, "to"), line_from);
+    let from_now = position_now(line_index, from);
+    let to_now = position_now(line_index, to);
+    let source = row_piece(line_index, from_now, to_now);
+    let call_line = property_get(action, "call_line");
+    let called = {
+      from: property_get(action, "call_from"),
+      to: property_get(action, "call_to"),
+    };
+    await call_value_into(called, call_line, written, source);
+    await action_do(
+      {
+        kind: "complete",
+      },
+      line_index,
+    );
+    rows_plain();
+    call_lines_mark();
+    let row = list_get(rows, call_line);
+    html_style_background_color_set(row, highlight);
+    actions_ask(0);
+  }
+  function return_ask(action, line_index, guide_words) {
+    "2026-12-02, at the human's asking, for the return lessons: once what is after return is one value, where the computer goes is asked: back to the call with the value, which is right, or on to the next line, or back to the first line, the two mistakes most likely";
+    let right_words = app_learn_js_program_step_return_words(action);
+    let holder = {
+      button: null,
+    };
+    function button_get() {
+      let button = property_get(holder, "button");
+      return button;
+    }
+    guide_say(guide_words, {
+      words: right_words,
+      button: true,
+      target_get: button_get,
+    });
+    app_learn_js_div_cycle_code(ask, ["What does ", "return", " do now?"]);
+    let choices = html_div(ask);
+    let reason_box = html_div(ask);
+    let answered = {
+      answered: false,
+    };
+    let offered = [
+      [right_words, null],
+      [
+        "Go to the next line",
+        [
+          "",
+          "return",
+          " ends the function, so no line after it in the function runs",
+        ],
+      ],
+      [
+        "Go back to the first line of the program",
+        [
+          "",
+          "return",
+          " goes back to where the function was called, not to the top",
+        ],
+      ],
+    ];
+    ("in any order, so the right one is not always in the same place");
+    list_shuffle(offered);
+    async function on_return() {
+      property_set(state, "asked", null);
+      on_step();
+      app_shared_glow_clear(property_get(holder, "button"));
+      await return_do(action, line_index);
+    }
+    for (let offer of offered) {
+      let words = list_get(offer, 0);
+      let reason_words = list_get(offer, 1);
+      function soft_take() {
+        html_clear(reason_box);
+        app_learn_js_cycle_code(reason_box, reason_words);
+        return false;
+      }
+      let right = null_is(reason_words);
+      let button = app_learn_js_quiz_choice_button_answer_generic({
+        parent: choices,
+        text: words,
+        right,
+        state: answered,
+        on_success: on_return,
+        on_wrong,
+        soft_take,
+      });
+      if (right) {
+        property_set(holder, "button", button);
+      }
+    }
   }
   async function program_finish() {
     "every line goes back to how it is written and the program turns green, once the learner has said it is complete, by either way of saying so";
@@ -894,11 +1006,16 @@ export function app_learn_js_program_step_through_generic(
     let line_end = list_get_property(trace, index4, "line");
     let message5 = list_get(lines, line_end);
     let text_end = text_trim(message5);
-    let r12 = [
-      "The line ",
-      text_end,
-      " still has to run, so the program is not complete yet",
-    ];
+    ("2026-12-02, for the return lessons: the last line may have run in part, up to its call");
+    let resumed_end = property_get_or(
+      list_get(trace, index4),
+      "resumed",
+      false,
+    );
+    let left_words = resumed_end
+      ? " is not complete yet, so the program is not complete yet"
+      : " still has to run, so the program is not complete yet";
+    let r12 = ["The line ", text_end, left_words];
     return r12;
   }
   function trace_piece_named_now(index) {
@@ -1734,6 +1851,10 @@ export function app_learn_js_program_step_through_generic(
       return;
     }
     let r10 = app_learn_js_program_step_guide_action(lines, entry, k, noun);
+    if (equal(kind, "return")) {
+      return_ask(action, line_index, r10);
+      return;
+    }
     function action_get() {
       let button = property_get(holder, "button");
       return button;
@@ -1743,9 +1864,11 @@ export function app_learn_js_program_step_through_generic(
       button: true,
       target_get: action_get,
     });
-    let question = equal(k, 0)
-      ? "What does this " + noun + " do?"
-      : "What else does this " + noun + " do?";
+    let resumed = property_get_or(entry, "resumed", false);
+    let question =
+      equal(k, 0) && not(resumed)
+        ? "What does this " + noun + " do?"
+        : "What else does this " + noun + " do?";
     app_learn_js_div_cycle_code(ask, [question]);
     let choices = html_div(ask);
     let answered = {
@@ -2071,6 +2194,13 @@ export function app_learn_js_program_step_through_generic(
       }
       app_learn_js_cycle_code(reason_box, reason_words);
     }
+    ("2026-12-02, for the return lessons: why a choice is not the step now is read off the whole line, a line calling a function being run in parts");
+    let group = app_learn_js_program_step_group(
+      trace,
+      property_get(state, "index"),
+    );
+    let group_actions = property_get(group, "actions");
+    let group_k = add(property_get(group, "before"), k);
     for (let option of options) {
       let option_kind = list_get(option, 0);
       let words = list_get(option, 1);
@@ -2079,8 +2209,8 @@ export function app_learn_js_program_step_through_generic(
       let reason_words = null;
       ("a step this line does at another time - later, or already - is said first, since it is the truer reason; only a step the line never does falls to the reasons below");
       let order = app_learn_js_program_step_order_words(
-        actions,
-        k,
+        group_actions,
+        group_k,
         option_kind,
         said_text,
         noun,
@@ -2186,8 +2316,8 @@ export function app_learn_js_program_step_through_generic(
       "2026-10-23, at the human's asking: said too soon, the program's being complete is answered with a sign - this line's step still to do, or else the last line still to run";
       let program_reason = program_left_words();
       let complete_order = app_learn_js_program_step_order_words(
-        actions,
-        k,
+        group_actions,
+        group_k,
         "complete",
         said_text,
         noun,

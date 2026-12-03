@@ -1,6 +1,5 @@
-import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { property_get } from "./property_get.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_correction } from "./app_learn_js_program_step_correction.mjs";
@@ -13,6 +12,7 @@ import { less_than_equal } from "./less_than_equal.mjs";
 import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
+import { property_get } from "./property_get.mjs";
 import { app_learn_js_program_step_line_press_words } from "./app_learn_js_program_step_line_press_words.mjs";
 import { null_is } from "./null_is.mjs";
 import { app_learn_js_lessons_exercises_each } from "./app_learn_js_lessons_exercises_each.mjs";
@@ -43,8 +43,12 @@ export function app_learn_js_program_step_presses_unexplained() {
       let due = -1;
       let b2 = list_size(trace);
       if (less_than(index, b2)) {
-        let object2 = list_get(trace, index);
-        due = property_get(object2, "line");
+        let object = list_get(trace, index);
+        ("2026-12-02, for the return lessons: a line going on after its call returned is not pressed");
+        if (property_get_or(object, "resumed", false)) {
+          continue;
+        }
+        due = property_get(object, "line");
       }
       for (let i = 0; less_than(i, list_size(lines)); i++) {
         if (equal(i, due)) {

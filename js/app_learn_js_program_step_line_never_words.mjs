@@ -1,3 +1,5 @@
+import { greater_than } from "./greater_than.mjs";
+import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_get } from "./list_get.mjs";
 import { not } from "./not.mjs";
@@ -33,9 +35,9 @@ export function app_learn_js_program_step_line_never_words(
     ? [pressed]
     : app_learn_js_program_line_enclosing(lines, pressed);
   ("2026-12-02, for the return lessons: a line standing after a return in the same { } never runs, since the return ends the function; said only when that return runs, since otherwise something else is the cause. The words are a first draft by Claude");
-  if (not(else_if_head) && candidates.length > 0) {
+  if (not(else_if_head) && greater_than(candidates.length, 0)) {
     let head = candidates[0];
-    for (let above = head + 1; above < pressed; above++) {
+    for (let above = head + 1; less_than(above, pressed); above++) {
       let above_text = list_get(lines, above).trim();
       let above_head = app_learn_js_program_line_enclosing(lines, above)[0];
       if (
