@@ -125,6 +125,7 @@ export function app_shared_bible_book_section_name_reading(name) {
       swh: "Bila kundi",
       ukr: "Без категорії",
       pol: "Bez kategorii",
+      ron: "Fără categorie",
       translated_from: {
         urd: "Uncategorized",
         tgl: "Uncategorized",
@@ -137,6 +138,7 @@ export function app_shared_bible_book_section_name_reading(name) {
         swh: "Uncategorized",
         ukr: "Uncategorized",
         pol: "Uncategorized",
+        ron: "Uncategorized",
       },
     };
     let r11 = app_shared_text_reader_language(texts);
