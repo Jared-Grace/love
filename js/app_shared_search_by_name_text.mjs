@@ -15,6 +15,7 @@ export function app_shared_search_by_name_text() {
     swh: "Tafuta kwa jina",
     ukr: "Шукати за назвою",
     pol: "Szukaj po nazwie",
+    ron: "Căutați după nume",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -27,6 +28,7 @@ export function app_shared_search_by_name_text() {
       swh: "Search by name",
       ukr: "Search by name",
       pol: "Search by name",
+      ron: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
