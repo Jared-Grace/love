@@ -1,5 +1,5 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { apps_names_dev } from "./apps_names_dev.mjs";
+import { apps_names_dev_live } from "./apps_names_dev_live.mjs";
 import { folder_web_dev } from "./folder_web_dev.mjs";
 import { file_name_js } from "./file_name_js.mjs";
 import { path_join } from "./path_join.mjs";
@@ -18,7 +18,7 @@ export async function app_shared_dev_stale_found() {
   ("THE BUNDLE IS LOOKED FOR FROM WHERE THE READER IS STANDING, not spelled the whole way down from the top of the disk. The check that asks this runs inside a fresh copy of the repository, and a whole-disk address reaches straight past that copy into the working folder - so the bundle would be read from one place and the sources it is compared against from another, and a bundle a neighbour had just built and not yet committed would be held against a commit that has never seen it. Read from where the reader stands, both halves come from the same copy and the answer is about one moment.");
   ("The cost of that is apps kept in a neighbouring repository, whose bundles are not under this folder and so are passed over. That is the same silence the comparison itself would have to keep anyway: their sources are not under this folder either, so there is nothing here to compare a bundle of theirs against.");
   ("THE OPENED ONES COME BACK AS A LIST AND NOT AS A NUMBER. Both fault lists being empty is what a clean sweep says and also what a sweep that has stopped visiting anything says, and a reader has to be able to tell those apart without running it again.");
-  let names = await apps_names_dev();
+  let names = await apps_names_dev_live();
   let opened = [];
   let stale = [];
   let unrecorded = [];
