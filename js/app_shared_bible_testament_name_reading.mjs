@@ -32,6 +32,7 @@ export function app_shared_bible_testament_name_reading(name) {
       swh: "Agano Jipya",
       ukr: "Новий Завіт",
       pol: "Nowy Testament",
+      ron: "Noul Testament",
       translated_from: {
         urd: "New Testament",
         tgl: "New Testament",
@@ -44,6 +45,7 @@ export function app_shared_bible_testament_name_reading(name) {
         swh: "New Testament",
         ukr: "New Testament",
         pol: "New Testament",
+        ron: "New Testament",
       },
     };
     let r2 = app_shared_text_reader_language(texts);
