@@ -49,6 +49,7 @@ export function app_shared_bible_share_card(url, text, single) {
     swh: "Nakili mistari",
     ukr: "Копіювати вірші",
     pol: "Kopiuj wersety",
+    ron: "Copiați versetele",
     translated_from: {
       urd: "Copy verses",
       tgl: "Copy verses",
@@ -61,6 +62,7 @@ export function app_shared_bible_share_card(url, text, single) {
       swh: "Copy verses",
       ukr: "Copy verses",
       pol: "Copy verses",
+      ron: "Copy verses",
     },
   };
   let link_texts = {
@@ -76,6 +78,7 @@ export function app_shared_bible_share_card(url, text, single) {
     swh: "Nakili mistari pamoja na kiungo",
     ukr: "Копіювати вірші з посиланням",
     pol: "Kopiuj wersety z linkiem",
+    ron: "Copiați versetele cu link",
     translated_from: {
       urd: "Copy verses with link",
       tgl: "Copy verses with link",
@@ -88,6 +91,7 @@ export function app_shared_bible_share_card(url, text, single) {
       swh: "Copy verses with link",
       ukr: "Copy verses with link",
       pol: "Copy verses with link",
+      ron: "Copy verses with link",
     },
   };
   if (single) {
@@ -143,6 +147,7 @@ export function app_shared_bible_share_card(url, text, single) {
     swh: "Programu zaidi",
     ukr: "Більше застосунків",
     pol: "Więcej aplikacji",
+    ron: "Mai multe aplicații",
     translated_from: {
       urd: "More apps",
       tgl: "More apps",
@@ -155,6 +160,7 @@ export function app_shared_bible_share_card(url, text, single) {
       swh: "More apps",
       ukr: "More apps",
       pol: "More apps",
+      ron: "More apps",
     },
   };
   async function more() {
