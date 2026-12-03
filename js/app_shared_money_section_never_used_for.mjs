@@ -112,6 +112,15 @@ export function app_shared_money_section_never_used_for() {
         "Jeśli wpływa więcej, niż potrzebuje praca, przestajemy przyjmować dary albo poszerzamy grono opłacanych osób spośród tych, którzy w niej pomagają. Nie zatrzymujemy różnicy i nie wysyłamy twoich pieniędzy tam, gdzie tego nie wybrałeś.",
       ],
     },
+    ron: {
+      title: "Pentru ce nu este folosit niciodată un dar",
+      lines: [
+        "Niciodată pentru profit.",
+        "Scriptura spune să nu fim lacomi de bani (1 Timotei 3:3), deci scopul nostru nu este să ne îmbogățim. Astăzi sunt prea mulți oameni flămânzi și în nevoie urgentă ca să strângem profit pentru noi.",
+        "Nu este nici scopul nostru să primim darul vostru și să-l dăm în numele vostru pentru alt scop.",
+        "Dacă vine mai mult decât are nevoie lucrarea, încetăm să primim daruri sau lărgim cercul celor plătiți dintre cei care contribuie. Nu păstrăm diferența și nu trimitem banii voștri undeva unde nu ați ales.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -204,6 +213,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       pol: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      ron: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
