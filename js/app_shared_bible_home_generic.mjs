@@ -72,6 +72,7 @@ export async function app_shared_bible_home_generic(
   let verse_current = property_get(r2, "verse_current");
   let pictures_place = property_get(r2, "pictures_place");
   let verse_number = property_get(r2, "verse_number");
+  let share_choices_extra = property_get(r2, "share_choices_extra");
   if (null_is(passage)) {
     app_shared_bible_verse_arrows(context, chapter_code, verse_current, foot);
   } else {
@@ -88,6 +89,7 @@ export async function app_shared_bible_home_generic(
   let v = {
     bar,
     lines_copy_extra,
+    share_choices_extra,
     bottom,
     chapter_code,
     verse_number,

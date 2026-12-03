@@ -12,6 +12,7 @@ export function app_shared_bible_home_share_button({
   languages_verses,
   chapter_code,
   lines_copy_extra,
+  share_choices_extra,
 }) {
   "the verses shared are the ones on the screen - one verse, or a whole passage, which the link then names as its run.";
   arguments_assert(arguments, 1);
@@ -27,6 +28,7 @@ export function app_shared_bible_home_share_button({
       languages_verses,
       chapter_code,
       lines_extra: lines_copy_extra,
+      share_choices_extra,
     });
   }
   let share_text = html_button_share_text();

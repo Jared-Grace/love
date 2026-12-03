@@ -1,9 +1,12 @@
 import { url_opened_unasked_assert } from "./url_opened_unasked_assert.mjs";
 import { text_split_comma } from "./text_split_comma.mjs";
-import { list_first } from "./list_first.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
-export async function playwright_url_buttons_press_copied(url, buttons) {
-  "open a page, press each named button in turn, and hand back what each press put on the clipboard, with the address the page settled on once it had loaded";
+export async function playwright_url_buttons_press_copied(
+  url,
+  opener,
+  buttons,
+) {
+  "open a page, press the opener, which opens a card of buttons and copies nothing itself, then press each named button in turn, and hand back what each press put on the clipboard, with the address the page settled on once it had loaded";
   "the clipboard itself is never read. a page reached over plain http has no clipboard to ask, and copies by the older command, so the writing is caught on its way out instead: the modern call is wrapped, the copy the older command raises is listened for, and a share is wrapped too, because a share hands its link over the same way a copy does. this catches what the page MEANT to copy on either road, which is the part that can break; whether the phone then keeps it is the phone's business.";
   "each button is matched by its whole label, so a short label like Copy never presses a longer one that merely contains it.";
   url_opened_unasked_assert(url);
@@ -42,14 +45,13 @@ export async function playwright_url_buttons_press_copied(url, buttons) {
     await page.goto(url);
     await page.waitForLoadState("load");
     let list = text_split_comma(buttons);
-    let first = list_first(list);
-    let first_button = page
+    let opener_button = page
       .getByRole("button", {
-        name: first,
+        name: opener,
         exact: true,
       })
       .first();
-    await first_button.waitFor({
+    await opener_button.waitFor({
       timeout: wait_ms,
     });
     function lambda5() {
@@ -57,6 +59,9 @@ export async function playwright_url_buttons_press_copied(url, buttons) {
       return r3;
     }
     result.hash = await page.evaluate(lambda5);
+    ("the opener is pressed only once the page has gone quiet, because a button can be drawn before the screen has finished filling what its card will show");
+    await page.waitForLoadState("networkidle");
+    await opener_button.click();
     for (let name of list) {
       function lambda6() {
         let r4 = window.__copied.length;

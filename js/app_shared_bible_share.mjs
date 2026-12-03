@@ -22,6 +22,7 @@ export async function app_shared_bible_share({
   languages_verses,
   chapter_code,
   lines_extra,
+  share_choices_extra,
 }) {
   arguments_assert(arguments, 1);
   ("the verses on screen are handed in as well as the link's parts, because when the phone refuses its own share sheet the card offers the verses themselves to copy or send");
@@ -65,5 +66,5 @@ export async function app_shared_bible_share({
     chapter_code,
     lines_extra,
   );
-  app_shared_bible_share_card(url, text, single);
+  app_shared_bible_share_card(url, text, single, share_choices_extra);
 }

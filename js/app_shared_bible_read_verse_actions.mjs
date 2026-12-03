@@ -33,6 +33,7 @@ export function app_shared_bible_read_verse_actions({
       languages_verses,
       chapter_code: verse_chapter_code,
       lines_extra: [],
+      share_choices_extra: [],
     });
   }
   let text = html_button_share_text();

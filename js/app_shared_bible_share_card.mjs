@@ -16,13 +16,14 @@ import { app_shared_text_reader_language } from "./app_shared_text_reader_langua
 import { emoji_copy } from "./emoji_copy.mjs";
 import { app_shared_button } from "./app_shared_button.mjs";
 import { emoji_link } from "./emoji_link.mjs";
+import { app_shared_bible_share_card_extras } from "./app_shared_bible_share_card_extras.mjs";
 import { app_shared_bible_share_card_apps } from "./app_shared_bible_share_card_apps.mjs";
-export function app_shared_bible_share_card(url, text, single) {
+export function app_shared_bible_share_card(url, text, single, extras) {
   "the card every press of Share opens: two copies - the verse alone, and the verse with its link - then Facebook, Messenger and WhatsApp, each opening with the verse link ready, then the phone's own share sheet. single says whether one verse or several are being shared, which is all the copy buttons' words depend on.";
   '2026-11-29, asked for by the human after the phone refused every share but the first in a page ("InvalidStateError") until a refresh: the card works however many times it is opened. The human asked for the two copies by name: "copy passage/verse only" and "copy passage/verse with link".';
   "Facebook opens a new post with the link and its preview in it - the human asked whether it would be a status, and it is.";
   'Read and rejected: "passage" in the copy buttons\' words - "verses" says the same thing in plain words and is one word in every language below, where "passage" has no common translation in several.';
-  arguments_assert(arguments, 3);
+  arguments_assert(arguments, 4);
   let overlay = app_shared_overlay_card_closable();
   let title = property_get(overlay, "title");
   let share_text = html_button_share_text();
@@ -189,6 +190,7 @@ export function app_shared_bible_share_card(url, text, single) {
   let link_label = app_shared_text_reader_language(link_texts);
   let link_emoji = emoji_link();
   app_shared_button(choices, link_emoji + " " + link_label, copy_with_link);
+  app_shared_bible_share_card_extras(choices, extras);
   app_shared_bible_share_card_apps(choices, url, with_link);
   let more_label = app_shared_text_reader_language(more_texts);
   app_shared_button(choices, "📱 " + more_label, more);

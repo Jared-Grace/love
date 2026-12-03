@@ -38,6 +38,8 @@ export async function app_shared_bible_home_generic_lambda$a(
   let chapter_code = property_get(r, "chapter_code");
   ("The row under the verse reads: share, in pictures, the three ways out to biblehub, whole chapter - the order the human asked for. What is done with this verse comes first, then where else it can be seen, then leaving it for the chapter.");
   ("2026-11-29: the Copy button that stood first here is gone, at the human's choosing - Share's card now copies the verse, alone or with its link, so one button sends it anywhere and the row is shorter. Copying takes two taps instead of one; the human weighed that and chose one button.");
+  ("an empty list is opened here for further copies on Share's card: the button holds on to it and reads it when it is pressed, and it is handed back so the app can put its own copies in after the screen is drawn.");
+  let share_choices_extra = [];
   app_shared_bible_home_share_button({
     hash,
     book_name,
@@ -47,6 +49,7 @@ export async function app_shared_bible_home_generic_lambda$a(
     languages_verses,
     chapter_code,
     lines_copy_extra,
+    share_choices_extra,
   });
   ("The picture Bible is only known once the screen has answered, so its place is held here, between share and the biblehub buttons, and handed back for the app that has one to fill. An app without it leaves the place empty, which draws nothing.");
   let pictures_place = html_span(bottom);
@@ -101,6 +104,7 @@ export async function app_shared_bible_home_generic_lambda$a(
     languages_verses,
     chapter_code,
     pictures_place,
+    share_choices_extra,
   };
   return r2;
 }
