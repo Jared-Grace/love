@@ -8,6 +8,9 @@ import { app_learn_js_expression_node_before } from "./app_learn_js_expression_n
 import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
 import { js_unparse } from "./js_unparse.mjs";
+import { property_exists } from "./property_exists.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { list_map } from "./list_map.mjs";
 import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
 import { list_get } from "./list_get.mjs";
@@ -66,6 +69,25 @@ export function app_learn_js_expression_from_js(node, values) {
     let handed = property_get(node, "arguments");
     let ast = property_get(node, "callee");
     let name_called = js_unparse(ast);
+    let callee_type = js_node_type(ast);
+    let declared_call =
+      equal(callee_type, "Identifier") &&
+      property_exists(values, name_called) &&
+      app_learn_js_expression_called_is(property_get(values, name_called));
+    if (declared_call) {
+      ("2026-12-03: a call of a function the program declares, which values holds under the function's name as a call with no inputs; where it starts is kept, so whoever asked can say what that one call gave back");
+      function input_shape(input) {
+        let shape = app_learn_js_expression_from_js(input, values);
+        return shape;
+      }
+      let called_shape = {
+        operator: name_called,
+        inputs: list_map(handed, input_shape),
+        value: null,
+        start: property_get(node, "start"),
+      };
+      return called_shape;
+    }
     let called = app_learn_js_operator_called_is(name_called);
     if (called && list_size_equal(handed, 1)) {
       let node4 = list_get(handed, 0);

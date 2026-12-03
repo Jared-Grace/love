@@ -6,10 +6,11 @@ import { not } from "./not.mjs";
 import { js_value_name_built_in_is } from "./js_value_name_built_in_is.mjs";
 import { property_list_map } from "./property_list_map.mjs";
 import { js_value_names } from "./js_value_names.mjs";
-import { property_get_or } from "./property_get_or.mjs";
-import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
 import { subtract } from "./subtract.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { null_not_is } from "./null_not_is.mjs";
+import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
 import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { js_code_length } from "./js_code_length.mjs";
@@ -97,12 +98,6 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   }
   if (written_is(piece)) {
     let value_written = written_value(piece);
-    if (property_get_or(piece, "returned", false)) {
-      ("2026-12-02, for return: what a call returned stands in the line where the call was written, so the line is read with it there from then on");
-      let from6 = property_get(piece, "start");
-      let to6 = property_get(piece, "end");
-      app_learn_js_program_trace_record(state, from6, to6, value_written);
-    }
     return value_written;
   }
   let code = property_get(state, "code");
@@ -127,6 +122,13 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   ) {
     from = subtract(from, 1);
     to = to + 1;
+  }
+  let called_run = property_get_or(piece, "called_run", null);
+  if (null_not_is(called_run)) {
+    ("2026-12-03, for return: a call runs when the line reaches it, and what it returned stands in the line from then on, where the call was written");
+    let value_called = called_run();
+    app_learn_js_program_trace_record(state, from, to, value_called);
+    return value_called;
   }
   if (equal(type, "Identifier")) {
     let name_looked = property_get(piece, "name");

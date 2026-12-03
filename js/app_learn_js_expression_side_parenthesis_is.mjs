@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
@@ -19,6 +20,10 @@ export function app_learn_js_expression_side_parenthesis_is(side, rank_least) {
   }
   ("a name is one word, so it never parentheses either");
   if (app_learn_js_expression_name_is(side)) {
+    return false;
+  }
+  ("a call of a program's own function ends in its own ( ), so it needs no other");
+  if (app_learn_js_expression_called_is(side)) {
     return false;
   }
   let written = property_get_or(side, "parenthesised", false);

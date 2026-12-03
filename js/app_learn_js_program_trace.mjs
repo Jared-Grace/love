@@ -17,22 +17,19 @@ import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { list_add } from "./list_add.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
-import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
-import { list_empty_not_is } from "./list_empty_not_is.mjs";
-import { app_learn_js_program_trace_calls_replaced } from "./app_learn_js_program_trace_calls_replaced.mjs";
+import { app_learn_js_program_trace_statement } from "./app_learn_js_program_trace_statement.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { list_copy } from "./list_copy.mjs";
+import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_pop } from "./list_pop.mjs";
 import { list_map_property } from "./list_map_property.mjs";
+import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_delete } from "./property_delete.mjs";
-import { app_learn_js_program_trace_statement } from "./app_learn_js_program_trace_statement.mjs";
-import { property_equals } from "./property_equals.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { list_difference } from "./list_difference.mjs";
-import { list_concat } from "./list_concat.mjs";
+import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
 import { app_learn_js_program_trace_statement_piece } from "./app_learn_js_program_trace_statement_piece.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
@@ -138,7 +135,12 @@ export function app_learn_js_program_trace(code) {
       return false;
     }
     let expression_called = property_get(node, "expression");
-    let entry_called = call_run(called, expression_called, line);
+    let running_alone = {
+      actions: [],
+      group: null,
+      called: false,
+    };
+    let entry_called = call_run(called, expression_called, line, running_alone);
     let returned_alone = property_get(entry_called, "returned");
     if (null_not_is(returned_alone)) {
       error({
@@ -149,63 +151,64 @@ export function app_learn_js_program_trace(code) {
     }
     return true;
   }
-  function statement_calls_run(node) {
-    "2026-12-02, at the human's asking, for return: a line holding calls, as console.log(double(5) + 1); does, runs each call first - the line, the function's own line, its body up to its return - and then the line goes on, resumed, with what each call returned standing in place of the call. Handed back is the line with the values in it, and the first of the entries it made; null for a line holding no call. The entries the line itself makes share a group, so what the line does in all can be read off any of them";
-    let calls = app_learn_js_program_trace_calls_inside(node, functions);
-    let b3 = list_empty_not_is(calls);
-    if (not(b3)) {
-      return null;
-    }
+  function line_calls_run(node, calls) {
+    "2026-12-02, at the human's asking, for return: a line holding calls, as console.log(double(5) + 1); does, runs in parts: the line up to a call, the function's own line, its body up to its return, and then the line goes on, resumed, with what the call returned standing in place of the call. The entries the line itself makes share a group, so what the line does in all can be read off any of them";
+    "2026-12-03, at the human's asking: each call runs when JavaScript reaches it, so in 2 * 3 + f() the * is solved before f is called, and in false && f() it is never called. Not picked: every call first, as before, which ran a call JavaScript skips";
     let line = app_learn_js_program_trace_line(node, code);
-    let group = list_size(trace);
-    let entry_first = null;
-    let values_returned = [];
+    let running = {
+      actions: [],
+      group: list_size(trace),
+      called: false,
+    };
     for (let call of calls) {
       let callee_called = property_get(call, "callee");
       let name_called = property_get(callee_called, "name");
       let called = property_get(functions, name_called);
-      let ran = call_run(called, call, line);
-      let returned = property_get(ran, "returned");
-      if (null_is(returned)) {
-        error({
-          message:
-            "a call inside a line of a function that does not return is not followed so far",
-          code,
-        });
+      function called_run() {
+        let ran = call_run(called, call, line, running);
+        let returned = property_get(ran, "returned");
+        if (null_is(returned)) {
+          error({
+            message:
+              "a call inside a line of a function that does not return is not followed so far",
+            code,
+          });
+        }
+        let returned_value = property_get(returned, "value");
+        return returned_value;
       }
-      let entry_call = property_get(ran, "entry");
-      property_set(entry_call, "group", group);
-      if (null_is(entry_first)) {
-        entry_first = entry_call;
-      } else {
-        property_set(entry_call, "resumed", true);
-      }
-      list_add(values_returned, {
-        call,
-        value: property_get(returned, "value"),
-      });
+      property_set(call, "called_run", called_run);
     }
-    let replaced = app_learn_js_program_trace_calls_replaced(
-      node,
-      values_returned,
-    );
-    let r = {
-      node: replaced,
-      entry_first,
-      group,
+    let running_actions = property_get(running, "actions");
+    app_learn_js_program_trace_statement(node, running_actions, code, values);
+    let entry_last = {
+      line,
+      actions: running_actions,
     };
-    return r;
+    entry_group_set(entry_last, running);
+    list_add(trace, entry_last);
   }
-  function call_run(called, call_expression, line) {
-    "a function called, on the given line, and its body run; entry is the entry of the line calling it, and returned is what it returned, or null";
+  function entry_group_set(entry_part, running) {
+    "a part of a line holding calls joined to the parts before it: resumed when the line has already called a function. A line whose calls never ran is one part, and stands alone";
+    let called_before = property_get(running, "called");
+    if (called_before) {
+      property_set(entry_part, "resumed", true);
+      let group = property_get(running, "group");
+      property_set(entry_part, "group", group);
+    }
+  }
+  function call_run(called, call_expression, line, running) {
+    "a function called, on the given line, and its body run; entry is the entry of the line calling it, and returned is what it returned, or null. running holds the actions of the line since its last call, its group, and whether it has called a function yet";
     let called_name = property_path_get_2(called, "id", "name");
     ("2026-11-27, at the human's asking, for a variable as the input: each input in the call is solved first, as anything solved in a line is, and then the function is called. text is the call as written, so the guide can name it");
-    let call_actions = [];
+    let call_actions = property_get(running, "actions");
     let call_args = property_get(call_expression, "arguments");
     let arg_values = [];
     for (let arg2 of call_args) {
       let arg2_type = property_get(arg2, "type");
+      let b3 = property_exists(arg2, "called_run");
       if (
+        not(b3) &&
         not_equal(arg2_type, "Literal") &&
         not_equal(arg2_type, "Identifier") &&
         not_equal(arg2_type, "BinaryExpression") &&
@@ -235,11 +238,21 @@ export function app_learn_js_program_trace(code) {
       kind: "call_function",
       name: called_name,
       text: call_text,
+      from: from2,
+      to: to2,
     });
     let entry_call = {
       line,
-      actions: call_actions,
+      actions: list_copy(call_actions),
     };
+    ("what the line does after the call is the next part's, so it starts again with nothing");
+    list_clear(call_actions);
+    entry_group_set(entry_call, running);
+    let group_running = property_get(running, "group");
+    if (null_not_is(group_running)) {
+      property_set(entry_call, "group", group_running);
+    }
+    property_set(running, "called", true);
     list_add(trace, entry_call);
     let inside_from = list_size(trace);
     let function_line = app_learn_js_program_trace_line(called, code);
@@ -302,11 +315,11 @@ export function app_learn_js_program_trace(code) {
         property_initialize_list_add(entry_inside, "call_lines", line);
       }
     }
-    let r2 = {
+    let r = {
       entry: entry_call,
       returned: returned_now,
     };
-    return r2;
+    return r;
   }
   ("2026-12-02, for return: calls_running holds the calls whose bodies are running, innermost last; returning holds what a return gives back while it is on its way out of the body, and stops the rest of the body");
   let calls_running = [];
@@ -377,34 +390,9 @@ export function app_learn_js_program_trace(code) {
       return_run(node);
       return;
     }
-    let resumed = statement_calls_run(node);
-    if (null_not_is(resumed)) {
-      let node_resumed = property_get(resumed, "node");
-      let entry_first = property_get(resumed, "entry_first");
-      let group = property_get(resumed, "group");
-      let actions_resumed = [];
-      app_learn_js_program_trace_statement(
-        node_resumed,
-        actions_resumed,
-        code,
-        values,
-      );
-      ("a let line declares its name before the call runs, as a let line declares before anything on its right is solved");
-      function declare_is(action) {
-        let is = property_equals(action, "kind", "declare");
-        return is;
-      }
-      let declares = list_filter(actions_resumed, declare_is);
-      let actions_after = list_difference(actions_resumed, declares);
-      let actions_before = property_get(entry_first, "actions");
-      let value3 = list_concat(declares, actions_before);
-      property_set(entry_first, "actions", value3);
-      list_add(trace, {
-        line: app_learn_js_program_trace_line(node, code),
-        actions: actions_after,
-        resumed: true,
-        group,
-      });
+    let calls_held = app_learn_js_program_trace_calls_inside(node, functions);
+    if (list_empty_not_is(calls_held)) {
+      line_calls_run(node, calls_held);
       return;
     }
     let split = app_learn_js_program_trace_for_start_split_or_null(node);
