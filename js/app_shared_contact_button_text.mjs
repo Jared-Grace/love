@@ -14,6 +14,7 @@ export function app_shared_contact_button_text() {
     swh: " Wasiliana na msanidi",
     ukr: " Написати розробнику",
     pol: " Napisz do twórcy",
+    ron: " Scrieți-i dezvoltatorului",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -26,6 +27,7 @@ export function app_shared_contact_button_text() {
       swh: " Contact the developer",
       ukr: " Contact the developer",
       pol: " Contact the developer",
+      ron: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
