@@ -55,6 +55,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "Który rozdział z księgi ",
       after: " chcesz wybrać?",
     },
+    ron: {
+      before: "Ce capitol din cartea ",
+      after: " doriți să alegeți?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -97,6 +101,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       pol: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      ron: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
