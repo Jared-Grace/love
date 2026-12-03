@@ -15,6 +15,7 @@ export function app_shared_close_texts() {
     swh: "Funga",
     ukr: "Закрити",
     pol: "Zamknij",
+    ron: "Închideți",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -27,6 +28,7 @@ export function app_shared_close_texts() {
       swh: "Close",
       ukr: "Close",
       pol: "Close",
+      ron: "Close",
     },
   };
   return r;
