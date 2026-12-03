@@ -11,9 +11,11 @@ import { calendar_worker_routes } from "./calendar_worker_routes.mjs";
 import { calendar_worker_stage } from "./calendar_worker_stage.mjs";
 import { npx_run } from "./npx_run.mjs";
 import { calendar_api_shapes_remember } from "./calendar_api_shapes_remember.mjs";
+import { sleep_seconds } from "./sleep_seconds.mjs";
+import { calendar_e2e_live_walk } from "./calendar_e2e_live_walk.mjs";
 export async function calendar_worker_deploy_live() {
   arguments_assert(arguments, 0);
-  ("Sends the live calendar Worker to its routes on christarose.org. Run it only once the human has entered the real TURNSTILE_SECRET and FACEBOOK_APP_SECRET on it; until then every booking on the live page is refused.");
+  ("Sends the live calendar Worker to its routes on christarose.org. Run it only once the human has entered the real TURNSTILE_SECRET on it; until then every booking on the live page is refused.");
   ('★ THE SAME CODE GOES TO THE TEST SERVER FIRST AND MUST WALK A WHOLE LIFE THERE (human, 2026-11-29: "calendar needs to have a lot of testing to make sure it works so that any future deploys won\'t break existing users"). ',
     fn_name("calendar_e2e_life_walk"),
     " asks for a code, confirms it as the host, books once and every week, cancels and deletes, the way the pages ask; if any step fails this throws naming it, and the live server is never touched.");
@@ -45,5 +47,17 @@ export async function calendar_worker_deploy_live() {
     180000,
   );
   await calendar_api_shapes_remember(life.shapes);
-  return printed;
+  ("★ THEN THE LIVE PAGE ITSELF IS WALKED (human, 2026-12-03, chose to run the live walk after every live deploy). A new version takes some seconds to reach every Cloudflare server, and a walk begun at once met the old one and failed with nothing wrong, so this waits a minute first. ",
+    fn_name("calendar_e2e_live_walk"),
+    " books as new guests do against a throwaway host and sweeps it after. The new server is ALREADY LIVE by then: a throw here says booking may be broken for real people now, and what went wrong.");
+  await sleep_seconds(60);
+  let walked = await calendar_e2e_live_walk();
+  true_is_assert_json(walked.ok, {
+    live_walk_failed_after_deploy: walked,
+  });
+  let r = {
+    printed,
+    walked,
+  };
+  return r;
 }
