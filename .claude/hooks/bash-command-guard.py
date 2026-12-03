@@ -1839,6 +1839,13 @@ def is_safe_wrangler_whoami(words):
     return words == ["npx", "wrangler", "whoami"]
 
 
+def is_safe_node_version(words):
+    """True iff `words` is exactly `node -v` or `node --version`: it prints
+    the version and runs no script. Only these two spellings are matched;
+    any other node line is judged elsewhere, raw `node -e` most of all."""
+    return words in (["node", "-v"], ["node", "--version"])
+
+
 def is_safe_lslocks(words):
     """True iff `words` is `lslocks` with only display flags, or `-p PID`.
     It prints the table of file locks the kernel keeps (what `cat
@@ -3262,6 +3269,7 @@ def check_simple_commands(tokens, safe_verbs, safe_exact_commands):
             and not is_safe_zcat(words)
             and not is_safe_bc_stdin(words)
             and not is_safe_wrangler_whoami(words)
+            and not is_safe_node_version(words)
             and not is_safe_colon_noop(words)
             and not is_safe_fuser_list(words)
             # `unwrapped`, like the sandboxed-node templates and unlike the
