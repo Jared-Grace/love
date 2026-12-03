@@ -15,6 +15,7 @@ export function app_g_ask_what_to_say_text() {
     swh: "Ungependa kusema nini?",
     ukr: "Що ви хочете сказати?",
     pol: "Co chcesz powiedzieć?",
+    ron: "Ce doriți să spuneți?",
     translated_from: {
       urd: "What would you like to say?",
       tgl: "What would you like to say?",
@@ -27,6 +28,7 @@ export function app_g_ask_what_to_say_text() {
       swh: "What would you like to say?",
       ukr: "What would you like to say?",
       pol: "What would you like to say?",
+      ron: "What would you like to say?",
     },
   };
   let text = app_shared_text_reader_language(texts);
