@@ -7,10 +7,8 @@ import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { property_get } from "./property_get.mjs";
-import { list_empty_is } from "./list_empty_is.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
+import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
@@ -35,16 +33,9 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
   ("whatever is pressed is written inside a piece of its own, so a lesson can colour the whole of what one press is about to work out and not the pressed symbol alone; every kind below shares this one piece, so no kind can forget it");
   let node_span = html_span(parent);
   if (app_learn_js_expression_called_is(item)) {
-    ("2026-12-03, at the human's asking: a call of a program's own function is pressed whole, f(), once its inputs are values; until then only its name is, as an array's name is while its index is not a value, so that pressing it early can be answered");
+    ("2026-12-03, at the human's asking: a call of a program's own function is pressed by its name alone, before and after its inputs are values, since a button growing to f(5, 3) once it may be called would give the answer away; the whole call turns blue once pressed. Not picked: the whole call pressed once its inputs are values, as an item read by its index is");
     let inputs = property_get(item, "inputs");
     let function_name = property_get(item, "operator");
-    let list = list_filter(inputs, app_learn_js_expression_node_is);
-    if (list_empty_is(list)) {
-      let called_text = app_learn_js_expression_code(item);
-      let called_piece = html_span_text(node_span, called_text);
-      on_operator(item, called_piece, node_span);
-      return;
-    }
     let function_piece = html_span_text(node_span, function_name);
     html_span_text(node_span, "(");
     let first = true;

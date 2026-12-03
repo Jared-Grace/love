@@ -7,6 +7,7 @@ import { app_learn_js_expression_called_is } from "./app_learn_js_expression_cal
 import { property_get } from "./property_get.mjs";
 import { list_any } from "./list_any.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
+import { list_multiple_is } from "./list_multiple_is.mjs";
 import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
 import { json_equal } from "./json_equal.mjs";
 import { not } from "./not.mjs";
@@ -24,7 +25,9 @@ export function app_learn_js_expression_called_wrong_words(current, pressed) {
     let inputs = property_get(pressed, "inputs");
     if (list_any(inputs, app_learn_js_expression_node_is)) {
       let input_words = [
-        "The input is not one value yet, so it is solved before the call",
+        list_multiple_is(inputs)
+          ? "The inputs are not all values yet, so they are solved before the call"
+          : "The input is not one value yet, so it is solved before the call",
       ];
       return input_words;
     }

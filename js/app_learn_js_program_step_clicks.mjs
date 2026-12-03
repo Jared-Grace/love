@@ -8,8 +8,8 @@ import { list_add } from "./list_add.mjs";
 import { property_get } from "./property_get.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { property_get_or } from "./property_get_or.mjs";
-import { not } from "./not.mjs";
 import { null_is } from "./null_is.mjs";
+import { not } from "./not.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
@@ -75,9 +75,11 @@ export function app_learn_js_program_step_clicks(code) {
       let v21 = code_piece(value4);
       let v22 = words(" one step at a time, until you press ");
       let value5 = property_get(action, "call_code");
-      let v23 = code_piece(value5);
-      let v24 = words(" to call it");
-      list_add(clicks, [v20, v21, v22, v23, v24]);
+      let function_name = property_get(call, "name");
+      let v23 = code_piece(function_name);
+      let v24 = words(" to call ");
+      let v25 = code_piece(value5);
+      list_add(clicks, [v20, v21, v22, v23, v24, v25]);
       return;
     }
     if (property_exists(action, "tree")) {
