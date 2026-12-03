@@ -21,6 +21,7 @@ export function html_button_biblehub_open_interlinear(
     swh: "Neno kwa neno",
     ukr: "Інтерлінеар",
     pol: "Przekład interlinearny",
+    ron: "Interliniar",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -33,6 +34,7 @@ export function html_button_biblehub_open_interlinear(
       swh: "Interlinear",
       ukr: "Interlinear",
       pol: "Interlinear",
+      ron: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
