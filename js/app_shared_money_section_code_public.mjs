@@ -88,6 +88,13 @@ export function app_shared_money_section_code_public() {
         "Paweł powiedział Kościołowi, aby bracia nie pozywali się nawzajem przed świeckimi sędziami (1 Koryntian 6:1-8). Nie będziemy używać państwowych praw autorskich, aby pozwać brata za dzielenie się Biblią. Jeśli jest coś do rozstrzygnięcia, rozstrzyga się to przed Kościołem, a nie przed świeckim rządem.",
       ],
     },
+    ron: {
+      title: "Codul sursă este public",
+      lines: [
+        "Oricine poate lua codul sursă și îl poate folosi, inclusiv ca să construiască același lucru în altă parte. Codul sursă este aici: https://github.com/Jared-Grace/love",
+        "Pavel a spus bisericii să nu se ducă unii pe alții înaintea judecătorilor lumești (1 Corinteni 6:1-8). Nu vom folosi drepturile de autor ale unui stat ca să dăm în judecată un frate pentru că împărtășește Biblia. Dacă este ceva de rezolvat, se rezolvă înaintea bisericii, nu înaintea unui guvern lumesc.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -160,6 +167,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       pol: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      ron: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
