@@ -5,10 +5,9 @@ import { null_not_is } from "./null_not_is.mjs";
 import { app_shared_bible_verse_reference_reading } from "./app_shared_bible_verse_reference_reading.mjs";
 import { english_word_sound_spoken } from "./english_word_sound_spoken.mjs";
 import { app_shared_bible_word_overlay_articles_open_google } from "./app_shared_bible_word_overlay_articles_open_google.mjs";
-import { property_get } from "./property_get.mjs";
-import { app_shared_bible_word_search_google_text_get } from "./app_shared_bible_word_search_google_text_get.mjs";
-import { app_shared_button } from "./app_shared_button.mjs";
-import { app_shared_bible_word_ask_llms_draw } from "./app_shared_bible_word_ask_llms_draw.mjs";
+import { app_shared_bible_word_question_text_get } from "./app_shared_bible_word_question_text_get.mjs";
+import { app_shared_bible_word_google_question_text_get } from "./app_shared_bible_word_google_question_text_get.mjs";
+import { app_shared_bible_word_overlay_ask_draw } from "./app_shared_bible_word_overlay_ask_draw.mjs";
 export async function app_shared_bible_word_overlay_articles_open({
   word,
   strong_url_loading,
@@ -18,8 +17,10 @@ export async function app_shared_bible_word_overlay_articles_open({
   verse_number,
   language_code,
   verse_text,
+  on_select,
 }) {
   arguments_assert(arguments, 1);
+  ("SELECT PUTS THE CARD AWAY AND RUNS on_select, asked for by the human 2026-12-03, so a reader can mark this word as one end of a phrase and tap the other.");
   ("$plain language_code");
   ("★ AN ENGLISH WORD COMES FIRST WITH A WAY TO HEAR IT, said and said slowly, by ",
     fn_name("app_shared_bible_word_sound_buttons"),
@@ -86,12 +87,9 @@ export async function app_shared_bible_word_overlay_articles_open({
     reference,
     verse_text,
     spoken,
+    on_select,
+    question_get: app_shared_bible_word_question_text_get,
+    question_verse_get: app_shared_bible_word_google_question_text_get,
   });
-  let google = property_get(r, "google");
-  let recent_names = property_get(r, "recent_names");
-  let choices = property_get(r, "choices");
-  let text = app_shared_bible_word_search_google_text_get();
-  app_shared_button(choices, text, google);
-  let question = property_get(r, "question");
-  app_shared_bible_word_ask_llms_draw(choices, question, recent_names);
+  app_shared_bible_word_overlay_ask_draw(r);
 }

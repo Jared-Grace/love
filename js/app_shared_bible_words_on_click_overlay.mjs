@@ -6,9 +6,12 @@ import { text_split_dashes_kept } from "./text_split_dashes_kept.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { text_punctuation_apostrophe_kept_removed } from "./text_punctuation_apostrophe_kept_removed.mjs";
 import { text_empty_is } from "./text_empty_is.mjs";
+import { app_shared_bible_word_record_set } from "./app_shared_bible_word_record_set.mjs";
+import { app_shared_bible_word_select } from "./app_shared_bible_word_select.mjs";
 import { bible_word_strong_url_or_null } from "./bible_word_strong_url_or_null.mjs";
 import { promise_start_unawait } from "./promise_start_unawait.mjs";
 import { app_shared_bible_word_overlay_articles_open } from "./app_shared_bible_word_overlay_articles_open.mjs";
+import { app_shared_bible_word_selected_tap } from "./app_shared_bible_word_selected_tap.mjs";
 import { html_loading_immediate } from "./html_loading_immediate.mjs";
 import { html_on_click } from "./html_on_click.mjs";
 import { each } from "./each.mjs";
@@ -46,6 +49,17 @@ export function app_shared_bible_words_on_click_overlay(
       }
       let index = words.length;
       words.push(bare);
+      app_shared_bible_word_record_set(span, {
+        bare,
+        words,
+        chapter_code,
+        verse_number,
+        language_code,
+        verse_text: text,
+      });
+      function on_select() {
+        app_shared_bible_word_select(span);
+      }
       async function open() {
         "THE STRONG'S LOOKUP RUNS WHILE THE ARTICLES ARE FETCHED: the card is handed the pending answer, because awaited here first, a Hebrew or Greek tap paid for a whole chapter download before the articles were even asked for.";
         async function strong_start() {
@@ -69,10 +83,18 @@ export function app_shared_bible_words_on_click_overlay(
           verse_number,
           language_code,
           verse_text: text,
+          on_select,
         });
       }
       ("A TAP SHOWS THE LOADING COVER UNTIL THE CARD IS UP, asked about by the human 2026-11-19: the card waits on downloads that can take seconds, and with nothing on screen a reader tapped again and opened a second card. The cover fills the screen, so a tap made while waiting lands on it rather than on another word; a card served from memory hides it at once, so a quick tap shows no flash.");
       async function open_covered() {
+        ("A TAP WHILE A WORD IS SELECTED lets it go or makes a phrase, by ",
+          fn_name("app_shared_bible_word_selected_tap"),
+          "; only a tap it did not use opens the word's own card.");
+        let used = await app_shared_bible_word_selected_tap(span);
+        if (used) {
+          return;
+        }
         await html_loading_immediate(open);
       }
       html_on_click(span, open_covered);

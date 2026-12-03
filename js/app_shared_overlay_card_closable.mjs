@@ -16,7 +16,18 @@ export function app_shared_overlay_card_closable() {
   arguments_assert(arguments, 0);
   let r = html_overlay_backdrop_card();
   let card = property_get(r, "card");
-  let close = property_get(r, "close");
+  let card_close = property_get(r, "close");
+  ("WHAT IS HANDED TO on_close RUNS HOWEVER THE CARD IS CLOSED, so what the card was about can be put back - a highlighted phrase let go.");
+  let closers = [];
+  function on_close(lambda) {
+    closers.push(lambda);
+  }
+  function close() {
+    card_close();
+    for (let closer of closers) {
+      closer();
+    }
+  }
   let backdrop = property_get(r, "backdrop");
   let element = html_component_element_get(backdrop);
   function on_backdrop(event) {
@@ -59,6 +70,8 @@ export function app_shared_overlay_card_closable() {
   let r2 = {
     title,
     body,
+    close,
+    on_close,
   };
   return r2;
 }
