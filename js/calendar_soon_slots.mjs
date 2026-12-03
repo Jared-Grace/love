@@ -13,7 +13,7 @@ export function calendar_soon_slots(
   meetings,
 ) {
   arguments_assert(arguments, 5);
-  ("The test Worker's extra times, outside every opening and the notice (human, 2026-11-23: \"offer a time 2 minutes from now? goal is rapid iteration\"): soon_minutes null - the live Worker - gives none. Otherwise the page (hours_grace 0) gets the one whole minute soon_minutes from now, and a booking (hours_grace 1) every whole minute from an hour before that up to it that has not yet started, so a time shown when the page opened can still be booked a while later, the way an ordinary hour can. Each comes in the host's zone and day, like an ordinary one.");
+  ("The extra times offered to everyone on the test Worker, and on the live one only to the host's own number, outside every opening and the notice (human, 2026-11-23: \"offer a time 2 minutes from now? goal is rapid iteration\"): soon_minutes null - every other guest on the live Worker - gives none. Otherwise the page (hours_grace 0) gets the one whole minute soon_minutes from now, and a booking (hours_grace 1) every whole minute from an hour before that up to it that has not yet started, so a time shown when the page opened can still be booked a while later, the way an ordinary hour can. Each comes in the host's zone and day, like an ordinary one.");
   ("A minute a meeting already holds is left out, so the test time cannot be booked twice.");
   if (equal(soon_minutes, null)) {
     let r2 = [];

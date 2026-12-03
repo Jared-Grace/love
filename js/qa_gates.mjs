@@ -1,3 +1,4 @@
+import { calendar_host_instant_gate_run } from "./calendar_host_instant_gate_run.mjs";
 import { bible_glyph_meanings_plain_stale_gate_run } from "./bible_glyph_meanings_plain_stale_gate_run.mjs";
 import { guard_gate_run } from "./guard_gate_run.mjs";
 import { app_bible_sermons_copy_check } from "./app_bible_sermons_copy_check.mjs";
@@ -1313,6 +1314,7 @@ export function qa_gates() {
     ebible_language_codes_iso_639_3_renamed_gate_run,
     ebible_language_codes_iso_639_1_gate_run,
     bible_glyph_meanings_plain_stale_gate_run,
+    calendar_host_instant_gate_run,
   ];
   return gates;
 }

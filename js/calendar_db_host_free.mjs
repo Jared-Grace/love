@@ -14,7 +14,7 @@ export async function calendar_db_host_free(
   soon_minutes,
 ) {
   arguments_assert(arguments, 5);
-  ("soon_minutes is null, or on the test Worker how many minutes from now its extra test time starts; those times come first and skip the openings, the notice and the day limit, so a booking and its alarm can be tried in minutes.");
+  ("soon_minutes is null, or how many minutes from now an extra time starts - for everyone on the test Worker, and for the host's own number on the live one; those times come first and skip the openings, the notice and the day limit, so a booking and its alarm can be tried in minutes.");
   ("The first hour may start the host's notice_hours after now_iso, less hours_grace: 0 for the page, 1 for a booking, so an hour shown when the page opened can still be booked a while later. The last starts before the host's days_ahead.");
   ("The host whose booking link is slug, and the hours a guest may still book with them; host is null when no host has that link. The page showing the hours and the booking that takes one both ask here, so they cannot disagree about what is open.");
   ("A day already holding the host's max_per_day meetings offers no hours at all.");

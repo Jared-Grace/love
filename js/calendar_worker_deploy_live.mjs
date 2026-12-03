@@ -1,5 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { calendar_host_instant_gate_run } from "./calendar_host_instant_gate_run.mjs";
 import { calendar_worker_deploy_test } from "./calendar_worker_deploy_test.mjs";
 import { calendar_e2e_life_walk } from "./calendar_e2e_life_walk.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
@@ -19,6 +20,9 @@ export async function calendar_worker_deploy_live() {
   ('★ THE SAME CODE GOES TO THE TEST SERVER FIRST AND MUST WALK A WHOLE LIFE THERE (human, 2026-11-29: "calendar needs to have a lot of testing to make sure it works so that any future deploys won\'t break existing users"). ',
     fn_name("calendar_e2e_life_walk"),
     " asks for a code, confirms it as the host, books once and every week, cancels and deletes, the way the pages ask; if any step fails this throws naming it, and the live server is never touched.");
+  (fn_name("calendar_host_instant_gate_run"),
+    " runs first: only the host's own confirmed number may have the instant time. The test server gives everyone one, so no walk there could notice it given to a stranger.");
+  await calendar_host_instant_gate_run();
   await calendar_worker_deploy_test();
   let life = await calendar_e2e_life_walk();
   true_is_assert_json(life.ok, life);

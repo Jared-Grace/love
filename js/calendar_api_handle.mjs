@@ -5,6 +5,7 @@ import { calendar_db_session_uid } from "./calendar_db_session_uid.mjs";
 import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { calendar_db_host_alarms } from "./calendar_db_host_alarms.mjs";
+import { calendar_db_soon_minutes } from "./calendar_db_soon_minutes.mjs";
 import { calendar_db_host_free } from "./calendar_db_host_free.mjs";
 import { calendar_messenger_name_usable } from "./calendar_messenger_name_usable.mjs";
 import { calendar_host_window } from "./calendar_host_window.mjs";
@@ -115,13 +116,13 @@ export async function calendar_api_handle(
   }
   if (equal(route, "free")) {
     let slug2 = String(body.host);
-    let free = await calendar_db_host_free(
+    let soon_shown = await calendar_db_soon_minutes(
       db,
       slug2,
-      now_iso,
-      0,
+      uid,
       outside.soon_minutes,
     );
+    let free = await calendar_db_host_free(db, slug2, now_iso, 0, soon_shown);
     if (equal(free.host, null)) {
       let r4 = reply(404, {
         ok: false,
@@ -235,6 +236,12 @@ export async function calendar_api_handle(
     let start_minute2 = Number(body.start_minute);
     let weekly2 = equal(body.weekly, true);
     let id5 = outside.uid_new();
+    let soon_bookable = await calendar_db_soon_minutes(
+      db,
+      slug5,
+      uid,
+      outside.soon_minutes,
+    );
     let booked = await calendar_db_proven_book(
       db,
       uid,
@@ -245,7 +252,7 @@ export async function calendar_api_handle(
       weekly2,
       now_iso,
       id5,
-      outside.soon_minutes,
+      soon_bookable,
       list_includes(["whatsapp", "messenger"], body.via) ? body.via : null,
     );
     let r_booked = reply(booked.ok ? 200 : 409, booked);
