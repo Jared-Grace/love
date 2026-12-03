@@ -15,6 +15,7 @@ export function app_shared_search_books_text() {
     swh: "Tafuta vitabu",
     ukr: "Шукати книги",
     pol: "Szukaj ksiąg",
+    ron: "Căutați cărți",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -27,6 +28,7 @@ export function app_shared_search_books_text() {
       swh: "Search books",
       ukr: "Search books",
       pol: "Search books",
+      ron: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
