@@ -21,6 +21,7 @@ export function html_button_biblehub_open_commentary(
     swh: "Ufafanuzi",
     ukr: "Коментар",
     pol: "Komentarz",
+    ron: "Comentariu",
     translated_from: {
       urd: "Commentary",
       tgl: "Commentary",
@@ -33,6 +34,7 @@ export function html_button_biblehub_open_commentary(
       swh: "Commentary",
       ukr: "Commentary",
       pol: "Commentary",
+      ron: "Commentary",
     },
   };
   let text = app_shared_text_reader_language(texts);
