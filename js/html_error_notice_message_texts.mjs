@@ -17,10 +17,12 @@ export function html_error_notice_message_texts() {
     swh: "Samahani — ukurasa huu haujamaliza kupakia.",
     ukr: "Вибачте — сторінка не завантажилася до кінця.",
     pol: "Przepraszamy — strona nie załadowała się do końca.",
+    ron: "Ne pare rău — pagina nu s-a încărcat complet.",
     translated_from: {
       swh: "Sorry — this didn't finish loading.",
       ukr: "Sorry — this didn't finish loading.",
       pol: "Sorry — this didn't finish loading.",
+      ron: "Sorry — this didn't finish loading.",
       vie: "Sorry — this didn't finish loading.",
       ind: "Sorry — this didn't finish loading.",
       fra: "Sorry — this didn't finish loading.",

@@ -16,10 +16,12 @@ export function html_error_notice_button_texts() {
     swh: "Jaribu tena",
     ukr: "Спробувати ще раз",
     pol: "Spróbuj ponownie",
+    ron: "Încercați din nou",
     translated_from: {
       swh: "Try again",
       ukr: "Try again",
       pol: "Try again",
+      ron: "Try again",
       vie: "Try again",
       ind: "Try again",
       fra: "Try again",
