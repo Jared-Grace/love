@@ -1,21 +1,21 @@
-import { less_than } from "./less_than.mjs";
-import { subtract } from "./subtract.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { property_equals } from "./property_equals.mjs";
+import { less_than } from "./less_than.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
-import { equal } from "./equal.mjs";
 import { property_get_or } from "./property_get_or.mjs";
+import { equal } from "./equal.mjs";
 import { list_add } from "./list_add.mjs";
 import { not } from "./not.mjs";
-import { list_filter } from "./list_filter.mjs";
+import { subtract } from "./subtract.mjs";
 import { property_get } from "./property_get.mjs";
+import { list_filter } from "./list_filter.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { null_is } from "./null_is.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { text_slice } from "./text_slice.mjs";
@@ -30,16 +30,16 @@ import { app_learn_js_expression_called_is } from "./app_learn_js_expression_cal
 import { list_size_equal } from "./list_size_equal.mjs";
 import { app_learn_js_expression_values_number_boolean_is } from "./app_learn_js_expression_values_number_boolean_is.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
-import { list_first } from "./list_first.mjs";
 import { app_learn_js_expression_nodes_ready_first } from "./app_learn_js_expression_nodes_ready_first.mjs";
+import { list_first } from "./list_first.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { json_equal_not } from "./json_equal_not.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_set } from "./list_set.mjs";
-import { list_unique } from "./list_unique.mjs";
 import { list_map_property } from "./list_map_property.mjs";
+import { list_unique } from "./list_unique.mjs";
 export function app_learn_js_program_step_calls_solve_whole(code, traced) {
   arguments_assert(arguments, 2);
   ("the trace of a program with each line that has a call and something else to solve, as console.log(f() + g()) has, solved whole: its calls, its names and its operators pressed in the order JavaScript takes them, pressing a call calling it. A line run in parts, before each call and after it, has in each part one action carrying the line as it stands then, which ends at the call");
@@ -123,7 +123,8 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
             : from_least;
         to_most = null_is(to_most) || greater_than(to, to_most) ? to : to_most;
         let name = property_get(action, "name");
-        let value3 = property_get(action, "expression");
+        ("a call holds no expression, and this is read before it is known whether the press is a call");
+        let value3 = property_get_or(action, "expression", null);
         if (calls_is(action)) {
           let value2 = call_value(parts, part);
           property_set(call_values, from, value2);
