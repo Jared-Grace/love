@@ -939,6 +939,11 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_string_palindrome: text_frozen("palindrome"),
       app_learn_js_lesson_string_palindrome_half:
         text_frozen("palindrome_half"),
+      app_learn_js_lesson_function_square: text_frozen("fn_square"),
+      app_learn_js_lesson_function_average: text_frozen("fn_average"),
+      app_learn_js_lesson_function_return_compare:
+        text_frozen("fn_return_compare"),
+      app_learn_js_lesson_function_is_even: text_frozen("fn_is_even"),
     };
     return short;
   }

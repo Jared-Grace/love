@@ -1,3 +1,7 @@
+import { app_learn_js_lesson_function_is_even } from "./app_learn_js_lesson_function_is_even.mjs";
+import { app_learn_js_lesson_function_return_compare } from "./app_learn_js_lesson_function_return_compare.mjs";
+import { app_learn_js_lesson_function_average } from "./app_learn_js_lesson_function_average.mjs";
+import { app_learn_js_lesson_function_square } from "./app_learn_js_lesson_function_square.mjs";
 import { app_learn_js_lesson_symbols_digits_numbered } from "./app_learn_js_lesson_symbols_digits_numbered.mjs";
 import { app_learn_js_lesson_symbols_digit_number } from "./app_learn_js_lesson_symbols_digit_number.mjs";
 import { app_learn_js_lesson_symbols_digits } from "./app_learn_js_lesson_symbols_digits.mjs";
@@ -1354,6 +1358,10 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_return_two,
     app_learn_js_lesson_function_return_else,
     app_learn_js_lesson_function_return_ends,
+    app_learn_js_lesson_function_square,
+    app_learn_js_lesson_function_average,
+    app_learn_js_lesson_function_return_compare,
+    app_learn_js_lesson_function_is_even,
   ];
   return fns;
 }

@@ -672,6 +672,10 @@
   "fn_return_add",
   "fn_return_two",
   "fn_return_else",
-  "fn_return_ends"
+  "fn_return_ends",
+  "fn_square",
+  "fn_average",
+  "fn_return_compare",
+  "fn_is_even"
  ]
 }
