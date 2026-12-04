@@ -5401,14 +5401,23 @@ def find_ffmpeg_preview(command):
     """True when a statement of `command` is an ffmpeg writing a picture into
     a scratch place (`$S/...`, a scratchpad, /tmp) - a picture made only to be
     looked at, which the Read tool or a granted function gives unasked. An
-    ffmpeg writing anywhere else is a real render and still goes to the human."""
+    ffmpeg writing anywhere else is a real render and still goes to the human.
+
+    A bare picture name after `cd <scratch>` lands in that scratch place too,
+    so the folder a `cd` moved to is carried along to the ffmpeg behind it."""
+    folder = ""
     for words in statements_words(command):
         plain = list(words)
         while plain and ASSIGN_RE.match(plain[0]):
             plain = plain[1:]
+        if len(plain) == 2 and plain[0] == "cd":
+            folder = os.path.join(folder, plain[1])
+            continue
         if len(plain) < 3 or plain[0] != "ffmpeg":
             continue
         out = plain[-1]
+        if not out.startswith("$"):
+            out = os.path.normpath(os.path.join(folder, out))
         scratch = out.startswith("$S/") or out.startswith("/tmp/") or "scratchpad" in out
         if scratch and out.lower().endswith(PREVIEW_PICTURE_SUFFIXES):
             return True
@@ -5422,7 +5431,9 @@ def ffmpeg_preview_deny_reason():
         "picture with the Read tool (it shows images, and asks nobody); for a "
         "glance over a whole video in Downloads, `node scripts/ai.mjs "
         "downloads_video_frames_sheet_write \"<name>.mp4\"` writes a sheet of "
-        "frames and answers its path to Read. A real render goes through a "
+        "frames and answers its path to Read; for chosen moments of one, "
+        "`node scripts/ai.mjs downloads_video_frames_at_write \"<name>.mp4\" "
+        "16,18,20` (seconds, comma-joined). A real render goes through a "
         "committed ffmpeg_* function, or hand the human a `!` line."
     )
 

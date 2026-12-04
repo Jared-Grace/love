@@ -194,12 +194,11 @@ fun video_trim_join(activity: Activity, inputs: List<File>, spans: List<SpeechSp
 }
 
 /**
- * Saves one video to the phone's Downloads, named name: the inputs in order, each cut down to
- * its speaking (human 2026-11-24: a chapter's takes joined, each trimmed by its sound), and
- * hands done what to tell the person. A take with no voice to find is kept whole rather than
- * refused.
+ * Writes the inputs in order to output as one video, each cut down to its speaking, and hands
+ * done an error (or null) and what was kept of each. A take with no voice to find is kept
+ * whole rather than refused.
  */
-fun video_speech_trim_join_save(activity: Activity, inputs: List<File>, name: String, done: (String) -> Unit) {
+fun video_speech_trim_join(activity: Activity, inputs: List<File>, output: File, done: (String?, String) -> Unit) {
     thread {
         // WHAT WAS KEPT OF EACH VIDEO IS SAID WITH THE SAVE (human 2026-11-24: the first passage
         // still ran long after its last word, though these same steps run over that take on the
@@ -221,15 +220,24 @@ fun video_speech_trim_join_save(activity: Activity, inputs: List<File>, name: St
         }
         val kept = said_each.joinToString("; ")
         activity.runOnUiThread {
-            val trimmed = File(activity.cacheDir, "trimmed.mp4")
-            video_trim_join(activity, inputs, spans, trimmed) { error ->
-                if (error != null) {
-                    done("Not saved: $error")
-                } else {
-                    file_save_to_downloads(activity, trimmed, name, "video/mp4")
-                    done("Saved to Downloads: $name - kept $kept")
-                }
-            }
+            video_trim_join(activity, inputs, spans, output) { error -> done(error, kept) }
+        }
+    }
+}
+
+/**
+ * Saves one video to the phone's Downloads, named name: the inputs in order, each cut down to
+ * its speaking (human 2026-11-24: a chapter's takes joined, each trimmed by its sound), and
+ * hands done what to tell the person.
+ */
+fun video_speech_trim_join_save(activity: Activity, inputs: List<File>, name: String, done: (String) -> Unit) {
+    val trimmed = File(activity.cacheDir, "trimmed.mp4")
+    video_speech_trim_join(activity, inputs, trimmed) { error, kept ->
+        if (error != null) {
+            done("Not saved: $error")
+        } else {
+            file_save_to_downloads(activity, trimmed, name, "video/mp4")
+            done("Saved to Downloads: $name - kept $kept")
         }
     }
 }

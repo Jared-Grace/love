@@ -28,11 +28,13 @@ import com.jesusrosetolife.shared.app_update_bridge_add
 import com.jesusrosetolife.shared.web_url_remember
 import com.jesusrosetolife.shared.web_url_remembered_or_start
 import com.jesusrosetolife.shared_camera.CameraRecorder
+import com.jesusrosetolife.shared_camera.video_speech_trim_join
 import com.jesusrosetolife.shared_camera.video_speech_trim_join_save
 import android.util.Base64
 import android.widget.Toast
 import org.json.JSONObject
 import java.io.File
+import java.util.UUID
 
 // The recorder is the love bible_record page; this app adds only the camera a browser
 // could not give upright. The page chooses the passage, lays out its words, plays the take
@@ -57,10 +59,31 @@ class MainActivity : AppCompatActivity() {
     private lateinit var close_button: Button
     private lateinit var recorder: CameraRecorder
 
-    // What to do with a take once the camera has finished writing it: "save" hands it to the
-    // page, "restart" records again, "cancel" closes the camera. Stopping always finishes the
-    // file, so this is the only thing that tells a kept take from a thrown-away one.
-    private var after = "save"
+    // SEVERAL PIECES MAKE ONE PASSAGE'S VIDEO (human 2026-12-04: save and close, or just save and
+    // the camera stays open to record another segment of the same passage). Between pieces the
+    // reader may also close the camera to hear a word or look it up, then come back and add more.
+    // Each saved piece waits in a folder of its passage's own until the page has kept the joined
+    // video, so a saved piece survives the app being closed. Null with a page too old to take
+    // part, which saves one take as before.
+    private var pieces_folder: File? = null
+
+    // Whether the passage already had a video when the camera opened. New pieces go after it,
+    // unless Start over was chosen.
+    private var page_has_take = false
+    private var start_over = false
+
+    // Leaving the camera, from joining the pieces until the page has kept the joined video.
+    private var joining = false
+
+    // Left in the pieces folder once a Start over piece is saved: the older video is not joined.
+    private val replace_mark: File? get() = pieces_folder?.let { File(it, "replace") }
+    private val existing: File get() = File(cacheDir, "existing_take")
+
+    // What to do with a take once the camera has finished writing it: "save" keeps it and leaves
+    // the camera open, "save_close" keeps it and closes, "restart" records again, "cancel" throws
+    // it away and closes. Stopping always finishes the file, so this is the only thing that tells
+    // a kept take from a thrown-away one.
+    private var after = "save_close"
 
     // What the page asked to be painted: the passage's reference and the lines and sizes
     // it laid out, for a frame `width` wide. Read on the camera's thread, set on the main one.
@@ -106,17 +129,26 @@ class MainActivity : AppCompatActivity() {
         record_button = Button(this)
         record_button.text = "Record"
         record_button.setOnClickListener { record_toggle() }
-        // While recording: Stop and save, Restart, Cancel (human 2026-12-01). Restart and
+        save_button = Button(this)
+        save_button.text = "Save"
+        save_button.setOnClickListener { take_end("save") }
+        // While recording: Save, Save and close, Restart, Cancel (human 2026-12-01). Restart and
         // Cancel throw the new take away and never reach the page, so the take already saved
-        // for the passage stays as it was.
+        // for the passage stays as it was. Before recording, Restart's place holds Start over.
         restart_button = Button(this)
-        restart_button.text = "Restart"
-        restart_button.setOnClickListener { take_end("restart") }
+        restart_button.setOnClickListener {
+            if (recorder.recording_is) take_end("restart")
+            else {
+                start_over = true
+                record_start()
+            }
+        }
         close_button = Button(this)
-        close_button.setOnClickListener { if (recorder.recording_is) take_end("cancel") else camera_close() }
-        buttons.addView(record_button)
-        buttons.addView(restart_button)
-        buttons.addView(close_button)
+        close_button.setOnClickListener { if (recorder.recording_is) take_end("cancel") else camera_finish() }
+        // Equal widths, so four buttons still fit across a narrow phone.
+        for (button in listOf(save_button, record_button, restart_button, close_button)) {
+            buttons.addView(button, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
+        }
         buttons_idle()
         picture_and_buttons.addView(buttons, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         root.addView(camera_layer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
@@ -135,7 +167,9 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (camera_layer.visibility == View.VISIBLE) {
-                    if (recorder.recording_is) take_end("cancel") else camera_close()
+                    // Off while a take is starting or ending and while pieces are joined, as Close is.
+                    if (!close_button.isEnabled) return
+                    if (recorder.recording_is) take_end("cancel") else camera_finish()
                 }
                 else if (web.canGoBack()) web.goBack()
                 else finish()
@@ -154,8 +188,50 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun record_open(message: String) {
             runOnUiThread {
-                words = JSONObject(message)
+                val o = JSONObject(message)
+                words = o
+                // The passage's name may hold signs a folder cannot, so a code made from it is used.
+                pieces_folder = if (o.has("key")) {
+                    val code = UUID.nameUUIDFromBytes(o.getString("key").toByteArray()).toString()
+                    File(filesDir, "pieces/$code")
+                } else null
+                page_has_take = o.optBoolean("have")
+                start_over = false
                 camera_open()
+            }
+        }
+
+        // The page hands over the passage's older video, in base64 pieces, when asked for it.
+        @JavascriptInterface
+        fun existing_begin() {
+            existing.delete()
+        }
+
+        @JavascriptInterface
+        fun existing_piece(base64: String) {
+            existing.appendBytes(Base64.decode(base64, Base64.DEFAULT))
+        }
+
+        @JavascriptInterface
+        fun existing_end() {
+            runOnUiThread { pieces_join(if (existing.exists()) listOf(existing) else emptyList()) }
+        }
+
+        // The page could not hand over its older video or keep the joined one; the pieces wait.
+        @JavascriptInterface
+        fun record_failed(why: String) {
+            runOnUiThread { if (joining) join_failed(why) }
+        }
+
+        // The page has kept the joined video, so its pieces are done with.
+        @JavascriptInterface
+        fun record_kept() {
+            runOnUiThread {
+                if (joining) {
+                    joining = false
+                    pieces_folder?.deleteRecursively()
+                    camera_close()
+                }
             }
         }
 
@@ -219,19 +295,32 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun record_toggle() {
-        if (recorder.recording_is) take_end("save") else record_start()
+        if (recorder.recording_is) take_end("save_close")
+        else {
+            start_over = false
+            record_start()
+        }
     }
 
-    // Before a take: Record and Close.
+    // In the order they were recorded: each is named by the moment it was saved.
+    private fun pieces(): List<File> =
+        (pieces_folder?.listFiles() ?: emptyArray()).filter { it.name.endsWith(".mp4") }.sortedBy { it.name }
+
+    // Before a take: Record and Close - or, once the passage has a video or a saved piece,
+    // Record more (added after it), Start over (in place of it), and Finish for saved pieces.
     private fun buttons_idle() {
-        record_button.text = "Record"
-        record_button.isEnabled = true
-        restart_button.visibility = View.GONE
-        close_button.text = "Close"
-        close_button.isEnabled = true
+        val saved = pieces().isNotEmpty()
+        val more = pieces_folder != null && (page_has_take || saved)
+        record_button.text = if (more) "Record more" else "Record"
+        save_button.visibility = View.GONE
+        restart_button.text = "Start over"
+        restart_button.visibility = if (more) View.VISIBLE else View.GONE
+        close_button.text = if (saved) "Finish" else "Close"
+        buttons_enabled(true)
     }
 
     private fun buttons_enabled(on: Boolean) {
+        save_button.isEnabled = on
         record_button.isEnabled = on
         restart_button.isEnabled = on
         close_button.isEnabled = on
@@ -246,7 +335,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun record_start() {
         take.delete()
-        after = "save"
+        after = "save_close"
         // "Recording" only once the camera says it is (human 2026-11-30: the first word was
         // lost to the moment a phone takes to start). REJECTED: a 3-2-1 count - every take
         // would wait for it; this way the wait is only as long as the phone really needs.
@@ -254,7 +343,10 @@ class MainActivity : AppCompatActivity() {
         record_button.text = "Starting…"
         buttons_enabled(false)
         val started = {
-            record_button.text = "🔴 Stop and save"
+            val pieces_are = pieces_folder != null
+            record_button.text = if (pieces_are) "🔴 Save and close" else "🔴 Stop and save"
+            save_button.visibility = if (pieces_are) View.VISIBLE else View.GONE
+            restart_button.text = "Restart"
             restart_button.visibility = View.VISIBLE
             close_button.text = "Cancel"
             buttons_enabled(true)
@@ -268,15 +360,77 @@ class MainActivity : AppCompatActivity() {
                 }
                 "cancel" -> {
                     take.delete()
-                    camera_close()
+                    camera_finish()
                 }
                 else -> {
-                    camera_layer.visibility = View.GONE
-                    recorder.close()
-                    page_tell(if (file == null) error ?: "no recording" else "")
+                    if (pieces_folder == null) {
+                        camera_close()
+                        page_tell(if (file == null) error ?: "no recording" else "")
+                    } else if (file == null || !piece_keep(file)) {
+                        Toast.makeText(this, "Not saved: ${error ?: "the piece could not be kept"}", Toast.LENGTH_LONG).show()
+                        buttons_idle()
+                    } else if (after == "save") {
+                        Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show()
+                        buttons_idle()
+                    } else camera_finish()
                 }
             }
         }
+    }
+
+    // Puts a finished piece after the ones already saved, or, starting over, in place of them
+    // all. The older ones go only once the new one is safely in the folder.
+    private fun piece_keep(file: File): Boolean {
+        val folder = pieces_folder ?: return false
+        folder.mkdirs()
+        val before = pieces()
+        if (!file.renameTo(File(folder, "${System.currentTimeMillis()}.mp4"))) return false
+        if (start_over) {
+            replace_mark?.createNewFile()
+            before.forEach { it.delete() }
+        }
+        return true
+    }
+
+    // Leaving the camera: the saved pieces are joined into the passage's one video and handed to
+    // the page. The camera's screen stays, its buttons off, until the page has kept the video,
+    // so a second opening cannot join the same pieces twice.
+    private fun camera_finish() {
+        if (pieces().isEmpty()) {
+            camera_close()
+            return
+        }
+        joining = true
+        recorder.close()
+        record_button.text = "Saving…"
+        restart_button.visibility = View.GONE
+        buttons_enabled(false)
+        if (replace_mark?.exists() == true) pieces_join(emptyList())
+        else web.evaluateJavascript("window.love_record_native_existing()", null)
+    }
+
+    private fun pieces_join(older: List<File>) {
+        val all = older + pieces()
+        take.delete()
+        if (all.size == 1) {
+            try {
+                all[0].copyTo(take, true)
+                page_tell("")
+            } catch (e: Exception) {
+                join_failed(e.message ?: e.toString())
+            }
+            return
+        }
+        video_speech_trim_join(this, all, take) { error, _ ->
+            if (error == null) page_tell("") else join_failed(error)
+        }
+    }
+
+    // The pieces stay in their folder, so Finish can be pressed again later.
+    private fun join_failed(why: String) {
+        joining = false
+        camera_close()
+        page_tell("$why. Your saved pieces are safe: open the camera here and press Finish to try again.")
     }
 
     private fun camera_close() {
