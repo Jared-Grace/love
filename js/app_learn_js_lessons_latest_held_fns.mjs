@@ -1,6 +1,10 @@
+import { app_learn_js_lesson_function_add_up } from "./app_learn_js_lesson_function_add_up.mjs";
+import { app_learn_js_lesson_function_biggest } from "./app_learn_js_lesson_function_biggest.mjs";
+import { app_learn_js_lesson_function_find_joy } from "./app_learn_js_lesson_function_find_joy.mjs";
 import { function_duplicate_kind_parallel } from "./function_duplicate_kind_parallel.mjs";
 import { fn_name } from "./fn_name.mjs";
 export function app_learn_js_lessons_latest_held_fns() {
+  "2026-12-05: hold the three loop function lessons, Return a total, Return the biggest and Return where joy is, at the human's asking: they jump ahead of the small functions that are to follow the course, and are kept at the end of the function lessons until those come before them";
   function_duplicate_kind_parallel();
   ("the lessons kept off latest while every other lesson is shown there, asked for by the human 2026-09-30: deploy through lesson 204 and skip 205, the 24-hour clock, which is not ready to hand over yet");
   ("A list of lessons rather than a cut at a number, for the same reason the released list is one: a lesson put in above would move a number, and a list names the lesson itself. Empty it to show every lesson on latest again. Since 2026-10-24 the working copy leaves these out too, so what this holds decides both.");
@@ -123,6 +127,10 @@ export function app_learn_js_lessons_latest_held_fns() {
   ("2026-12-02: the eighteen object lessons released by the human, to latest and to the public site: nothing held");
   ("2026-12-03: hold the four function practice lessons and the six return lessons, new at the human's asking at the end of the run, until the human has read their first drafts");
   ("2026-12-03: the four function practice lessons and the six return lessons approved by the human: nothing held");
-  let fns = [];
+  let fns = [
+    app_learn_js_lesson_function_add_up,
+    app_learn_js_lesson_function_biggest,
+    app_learn_js_lesson_function_find_joy,
+  ];
   return fns;
 }
