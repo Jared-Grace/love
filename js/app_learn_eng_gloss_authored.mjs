@@ -41,7 +41,7 @@ export function app_learn_eng_gloss_authored() {
   let ukrainian = app_learn_eng_gloss_authored_ukrainian();
   let polish = app_learn_eng_gloss_authored_polish();
   let romanian = app_learn_eng_gloss_authored_romanian();
-  let r2 = app_learn_eng_gloss_authored_german();
+  let german = app_learn_eng_gloss_authored_german();
   let r = [
     tagalog,
     spanish,
@@ -54,7 +54,7 @@ export function app_learn_eng_gloss_authored() {
     ukrainian,
     polish,
     romanian,
-    r2,
+    german,
   ];
   return r;
 }
