@@ -681,6 +681,7 @@
   "fn_bigger",
   "fn_abs",
   "fn_add_up",
-  "fn_biggest"
+  "fn_biggest",
+  "fn_find_joy"
  ]
 }
