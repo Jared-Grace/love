@@ -194,6 +194,7 @@
   "name_equal",
   "name_not_equal",
   "name_not",
+  "name_negative",
   "name_not_itself",
   "name_or",
   "name_and",
