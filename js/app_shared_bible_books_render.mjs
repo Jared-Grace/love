@@ -1,3 +1,4 @@
+import { property_in_list } from "./property_in_list.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_shared_bible_books_matches } from "./app_shared_bible_books_matches.mjs";
 import { property_get } from "./property_get.mjs";
@@ -8,7 +9,6 @@ import { app_shared_container_blue_medium_titled } from "./app_shared_container_
 import { app_shared_button } from "./app_shared_button.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { app_shared_button_toggle_style } from "./app_shared_button_toggle_style.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { app_shared_button_done_style_if } from "./app_shared_button_done_style_if.mjs";
 import { list_add } from "./list_add.mjs";
 import { each } from "./each.mjs";
@@ -54,8 +54,7 @@ export function app_shared_bible_books_render(
         ("mark the book you are currently reading so the picker shows your place");
         let is_current = property_equals(book, "book_code", current_book_code);
         app_shared_button_toggle_style(is_current, button);
-        let book_code = property_get(book, "book_code");
-        let is_done = list_includes(done_book_codes, book_code);
+        let is_done = property_in_list(book, "book_code", done_book_codes);
         app_shared_button_done_style_if(is_done, is_current, button);
         list_add(all_buttons, button);
       }
