@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_biggest } from "./app_learn_js_lesson_function_biggest.mjs";
 import { app_learn_js_lesson_function_add_up } from "./app_learn_js_lesson_function_add_up.mjs";
 import { app_learn_js_lesson_statement_name_negative } from "./app_learn_js_lesson_statement_name_negative.mjs";
 import { app_learn_js_lesson_function_abs } from "./app_learn_js_lesson_function_abs.mjs";
@@ -1370,6 +1371,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_bigger,
     app_learn_js_lesson_function_abs,
     app_learn_js_lesson_function_add_up,
+    app_learn_js_lesson_function_biggest,
   ];
   return fns;
 }

@@ -680,6 +680,7 @@
   "fn_is_even",
   "fn_bigger",
   "fn_abs",
-  "fn_add_up"
+  "fn_add_up",
+  "fn_biggest"
  ]
 }

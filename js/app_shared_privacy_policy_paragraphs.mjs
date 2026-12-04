@@ -53,7 +53,7 @@ export function app_shared_privacy_policy_paragraphs() {
       "Before a guest can get a code, Cloudflare checks that a person, not a program, is using the page. The address your connection comes from is used to limit how often it can ask, and is not kept.",
     ],
     [
-      "A guest can delete everything the calendar keeps about them with the Delete your details button on the calendar page. It asks first, then deletes at once, and it cannot be undone.",
+      "A guest can delete everything the calendar keeps about them with the Delete your details button on the calendar page. It asks first, then deletes at once, and it cannot be undone. The same button also asks for everything else your device has sent to be deleted.",
     ],
     [
       "There is no advertising and no other tracking. This website sets no cookies.",
@@ -73,7 +73,7 @@ export function app_shared_privacy_policy_paragraphs() {
       ".",
     ],
     [
-      "To have everything your device has sent deleted, press Request data deletion in a Bible app's settings. To ask anything about this, send a message from the ",
+      "To have everything your device has sent deleted, press Request data deletion in a Bible app's settings, or Delete your details on the calendar page.To ask anything about this, send a message from the ",
       {
         text: "message page",
         url: cloudflare_site_url() + "/message",
