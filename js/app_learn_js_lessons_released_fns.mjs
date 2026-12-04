@@ -661,6 +661,16 @@ import { app_learn_js_lesson_function_input_two_sum } from "./app_learn_js_lesso
 import { app_learn_js_lesson_function_input_two_variables } from "./app_learn_js_lesson_function_input_two_variables.mjs";
 import { app_learn_js_lesson_function_input_two_if } from "./app_learn_js_lesson_function_input_two_if.mjs";
 import { app_learn_js_lesson_function_input_loop_to } from "./app_learn_js_lesson_function_input_loop_to.mjs";
+import { app_learn_js_lesson_function_input_outside } from "./app_learn_js_lesson_function_input_outside.mjs";
+import { app_learn_js_lesson_function_input_else } from "./app_learn_js_lesson_function_input_else.mjs";
+import { app_learn_js_lesson_function_input_in_loop } from "./app_learn_js_lesson_function_input_in_loop.mjs";
+import { app_learn_js_lesson_function_input_array_if } from "./app_learn_js_lesson_function_input_array_if.mjs";
+import { app_learn_js_lesson_function_return } from "./app_learn_js_lesson_function_return.mjs";
+import { app_learn_js_lesson_function_return_variable } from "./app_learn_js_lesson_function_return_variable.mjs";
+import { app_learn_js_lesson_function_return_add } from "./app_learn_js_lesson_function_return_add.mjs";
+import { app_learn_js_lesson_function_return_two } from "./app_learn_js_lesson_function_return_two.mjs";
+import { app_learn_js_lesson_function_return_else } from "./app_learn_js_lesson_function_return_else.mjs";
+import { app_learn_js_lesson_function_return_ends } from "./app_learn_js_lesson_function_return_ends.mjs";
 export function app_learn_js_lessons_released_fns() {
   "the lessons handed to a learner on either page they are ever sent to - the built site, and latest; every other lesson is still built and still opens on the working copies";
   "A LIST, NOT A CUT. The release used to be every lesson up to one named lesson. That holds only while lessons are added after it, and on 2026-09-17 twenty-six had been put in between released ones - so a rebuild of latest would have handed the learner twenty-six lessons nobody had read through, spread all through a run they were already part way along. A list names each lesson, so a lesson put in anywhere stays out until it is named here.";
@@ -1341,6 +1351,16 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_function_input_two_variables,
     app_learn_js_lesson_function_input_two_if,
     app_learn_js_lesson_function_input_loop_to,
+    app_learn_js_lesson_function_input_outside,
+    app_learn_js_lesson_function_input_else,
+    app_learn_js_lesson_function_input_in_loop,
+    app_learn_js_lesson_function_input_array_if,
+    app_learn_js_lesson_function_return,
+    app_learn_js_lesson_function_return_variable,
+    app_learn_js_lesson_function_return_add,
+    app_learn_js_lesson_function_return_two,
+    app_learn_js_lesson_function_return_else,
+    app_learn_js_lesson_function_return_ends,
   ];
   return fns;
 }
