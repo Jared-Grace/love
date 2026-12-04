@@ -1,13 +1,11 @@
-import { list_slice_include } from "./list_slice_include.mjs";
-import { subtract } from "./subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
 import { app_learn_js_expression_value_decoys_rounding } from "./app_learn_js_expression_value_decoys_rounding.mjs";
+import { equal } from "./equal.mjs";
 import { app_learn_js_operator_solve } from "./app_learn_js_operator_solve.mjs";
 import { app_learn_js_operator_slice_symbol } from "./app_learn_js_operator_slice_symbol.mjs";
-import { equal } from "./equal.mjs";
 import { list_take } from "./list_take.mjs";
 import { add } from "./add.mjs";
 import { list_or_text_skip } from "./list_or_text_skip.mjs";
@@ -15,6 +13,7 @@ import { json_equal_not } from "./json_equal_not.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_operator_at_symbol } from "./app_learn_js_operator_at_symbol.mjs";
 import { list_or_text_at } from "./list_or_text_at.mjs";
+import { subtract } from "./subtract.mjs";
 import { list_unique } from "./list_unique.mjs";
 import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
 import { list_first } from "./list_first.mjs";
@@ -26,6 +25,7 @@ import { not } from "./not.mjs";
 import { app_learn_js_operator_slice_range_symbol } from "./app_learn_js_operator_slice_range_symbol.mjs";
 import { list_second } from "./list_second.mjs";
 import { list_slice } from "./list_slice.mjs";
+import { list_slice_include } from "./list_slice_include.mjs";
 import { app_learn_js_operator_concat_symbol } from "./app_learn_js_operator_concat_symbol.mjs";
 import { app_learn_js_operator_join_symbol } from "./app_learn_js_operator_join_symbol.mjs";
 import { app_learn_js_operator_index_of_symbol } from "./app_learn_js_operator_index_of_symbol.mjs";
@@ -58,6 +58,14 @@ export function app_learn_js_expression_value_decoys(current, node) {
       node,
     );
     return rounded_wrong;
+  }
+  let minus_before =
+    app_learn_js_expression_node_before_is(node) && equal(symbol, "-");
+  if (minus_before) {
+    ("2026-12-04, for Minus before a name: -a is offered a itself, the slip of reading past the minus. It has no left side to slip an operator on, and no other operator's value fits");
+    let unchanged = property_get(node, "right");
+    let unchanged_list = [unchanged];
+    return unchanged_list;
   }
   let left = property_get(node, "left");
   let right = property_get(node, "right");
