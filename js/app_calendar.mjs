@@ -12,6 +12,7 @@ import { not } from "./not.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
 import { app_shared_toast } from "./app_shared_toast.mjs";
 import { html_hash_set_object } from "./html_hash_set_object.mjs";
+import { app_shared_data_delete_request_send } from "./app_shared_data_delete_request_send.mjs";
 import { each } from "./each.mjs";
 import { app_shared_confirm_over_red } from "./app_shared_confirm_over_red.mjs";
 import { app_shared_button_red } from "./app_shared_button_red.mjs";
@@ -90,6 +91,8 @@ export async function app_calendar(context) {
             : {},
         );
       }
+      ("Deleting your details also asks for everything else this device has sent to be deleted - its messages, its daily opens, its device reports - so one button covers it all, and a person who pressed it is not left with some of themselves still kept.");
+      await app_shared_data_delete_request_send();
       each([booked_area, meetings_area, forget_area], html_clear);
       await guest_show();
       app_shared_toast("Your details are deleted.");
@@ -97,7 +100,7 @@ export async function app_calendar(context) {
     ("Asks first, in a box over the page, as cancelling a meeting does: nothing can bring the details back.");
     function forget_ask() {
       app_shared_confirm_over_red(
-        "Delete your number or profile link, and every meeting you booked? This cannot be undone.",
+        "Delete your number or profile link, every meeting you booked, and everything else this device has sent? This cannot be undone.",
         "Yes, delete your details",
         "Keep your details",
         forget_run,
