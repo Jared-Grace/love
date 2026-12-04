@@ -33,7 +33,9 @@ export function app_shared_bible_biblehub_buttons_verses(
     return;
   }
   ("THE LINES SHARE TWO COLUMNS, names on the left and verse buttons on the right (human 2026-12-04: Interlinear4 had no gap, and centred lines put each line's numbers somewhere else): a grid sizes the name column to its longest name, in whatever language, so every line's first verse sits under the one above.");
-  let grid = html_div(parent);
+  ("The grid sits in a line of its own, below the row it follows: a grid that lines up its insides is set inline, and set straight in that row it sat beside Share.");
+  let below = html_div(parent);
+  let grid = html_div(below);
   html_style_grid(grid, 2);
   html_style_gap_em(grid, 0.4);
   let kinds = html_button_biblehub_kinds();
