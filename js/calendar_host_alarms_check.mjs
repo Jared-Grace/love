@@ -1,3 +1,9 @@
+import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
+import { subtract } from "./subtract.mjs";
+import { multiply } from "./multiply.mjs";
+import { less_than } from "./less_than.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_db_named } from "./calendar_db_named.mjs";
 import { calendar_db_host_alarms } from "./calendar_db_host_alarms.mjs";
@@ -7,7 +13,13 @@ export async function calendar_host_alarms_check(database_name) {
   ("★ NAMES NOTHING ABOUT ANYONE. No uid, slug, name or number leaves here, only counts and times. Only reads: every statement is a SELECT.");
   let db = calendar_db_named(database_name);
   let now_iso = new Date().toISOString();
-  let since_iso = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+  let left = date_now_milliseconds();
+  let left2 = multiply(2, 24);
+  let left3 = multiply(left2, 60);
+  let left4 = multiply(left3, 60);
+  let right = multiply(left4, 1000);
+  let difference = subtract(left, right);
+  let since_iso = new Date(difference).toISOString();
   let hosts = await db
     .prepare(
       "SELECT uid, slug FROM hosts WHERE uid LIKE 'firebase_%' OR uid LIKE 'fb_%'",
@@ -27,13 +39,13 @@ export async function calendar_host_alarms_check(database_name) {
     let confirmed = 0;
     let cancelled = 0;
     for (let row of rows.results) {
-      if (row.created_at < since_iso) {
+      if (less_than(row.created_at, since_iso)) {
         continue;
       }
       recent = recent + 1;
-      if (row.cancelled_at !== null) {
+      if (not_equal(row.cancelled_at, null)) {
         cancelled = cancelled + 1;
-      } else if (row.confirmed_at !== null) {
+      } else if (not_equal(row.confirmed_at, null)) {
         confirmed = confirmed + 1;
       } else {
         waiting = waiting + 1;
@@ -47,8 +59,9 @@ export async function calendar_host_alarms_check(database_name) {
       confirmed,
       cancelled,
       alarm_entries: alarms.meetings.length,
-      soonest_alarm_start_utc:
-        alarms.meetings.length > 0 ? alarms.meetings[0].start_utc : null,
+      soonest_alarm_start_utc: greater_than(alarms.meetings.length, 0)
+        ? alarms.meetings[0].start_utc
+        : null,
     });
   }
   let r = {
