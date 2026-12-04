@@ -3,6 +3,7 @@ import { app_bible_record_take_kept_key } from "./app_bible_record_take_kept_key
 import { app_bible_record_takes_indexeddb_name } from "./app_bible_record_takes_indexeddb_name.mjs";
 import { app_bible_record_takes_indexeddb_store } from "./app_bible_record_takes_indexeddb_store.mjs";
 import { indexeddb_key_put } from "./indexeddb_key_put.mjs";
+import { app_bible_record_native_kept } from "./app_bible_record_native_kept.mjs";
 import { app_bible_record_local_is } from "./app_bible_record_local_is.mjs";
 import { app_bible_record_draft_upload } from "./app_bible_record_draft_upload.mjs";
 export async function app_bible_record_take_keep(
@@ -17,6 +18,8 @@ export async function app_bible_record_take_keep(
   let name = app_bible_record_takes_indexeddb_name();
   let store = app_bible_record_takes_indexeddb_store();
   await indexeddb_key_put(name, store, key, taken);
+  ("The app is told the moment the phone holds it, before the backup, which can take minutes.");
+  app_bible_record_native_kept();
   ("IT IS BACKED UP TO STORAGE TOO, as a draft, when the owner is signed in (human 2026-11-25: syncing, so every video reaches storage) - the phone's copy alone is lost with the phone.");
   ("NOT IN THE STORE BUILD, which keeps every take on the phone alone (human 2026-11-25: no send or sync).");
   if (app_bible_record_local_is()) {

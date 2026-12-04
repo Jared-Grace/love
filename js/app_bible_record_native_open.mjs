@@ -5,12 +5,20 @@ import { multiply } from "./multiply.mjs";
 import { app_bible_record_text_layout_band } from "./app_bible_record_text_layout_band.mjs";
 import { text_empty_not_is } from "./text_empty_not_is.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
+import { app_bible_record_native_existing_send } from "./app_bible_record_native_existing_send.mjs";
 import { json_to } from "./json_to.mjs";
-export function app_bible_record_native_open(reference, text, done) {
-  "$plain reference text done";
+export function app_bible_record_native_open({
+  reference,
+  text,
+  key,
+  have,
+  existing_get,
+  done,
+}) {
+  "SEVERAL PIECES CAN MAKE ONE PASSAGE'S VIDEO (human 2026-12-04: save and close, or just save and the camera stays open to record another segment of the same passage). The app keeps the pieces under key and joins them when its camera closes, after the video existing_get answers; have is whether the passage already shows one, so the app can offer Record more and Start over.";
   "Hands the recording to the Android app this page is running inside (android/record), which opens the camera upright and whole - something a phone's browser would not do (human 2026-11-23: no way to make the phone camera vertical and large?). The page still lays out the words, with the same layout the canvas uses, and the app only paints the lines it is given, so there is one layout, written once, here.";
   "When the take is done the app calls back; the recording is then fetched from the app at its own path on this page's address, and done is handed the recording and an empty message, or nothing and why.";
-  arguments_assert(arguments, 3);
+  arguments_assert(arguments, 1);
   let native = window.love_record_native;
   let canvas = document.createElement("canvas");
   let ctx = canvas.getContext("2d");
@@ -21,6 +29,8 @@ export function app_bible_record_native_open(reference, text, done) {
   let band = multiply(height, 0.4);
   let layout = app_bible_record_text_layout_band(ctx, width, text, band);
   let message = {
+    key,
+    have,
     reference,
     width,
     margin: property_get(layout, "margin"),
@@ -35,12 +45,24 @@ export function app_bible_record_native_open(reference, text, done) {
       done(null, why);
       return;
     }
-    let response = await fetch(
-      "/__native/take.mp4?t=" + date_now_milliseconds(),
-    );
-    let blob = await response.blob();
-    done(blob, "");
+    ("A VIDEO THAT COULD NOT BE KEPT IS SAID TO THE APP, which then keeps its pieces to try again. Once the video is kept the app no longer listens, so a failed backup after that loses nothing.");
+    try {
+      let response = await fetch(
+        "/__native/take.mp4?t=" + date_now_milliseconds(),
+      );
+      let blob = await response.blob();
+      await done(blob, "");
+    } catch (e) {
+      if ("record_failed" in native) {
+        native.record_failed(e.message);
+      }
+      throw e;
+    }
   }
+  async function existing_send() {
+    await app_bible_record_native_existing_send(existing_get);
+  }
+  window.love_record_native_existing = existing_send;
   window.love_record_native_done = finished;
   let json = json_to(message);
   native.record_open(json);

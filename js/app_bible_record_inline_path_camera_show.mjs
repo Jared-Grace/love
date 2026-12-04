@@ -5,6 +5,9 @@ import { app_bible_record_native_is } from "./app_bible_record_native_is.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_bible_record_inline_path_changed } from "./app_bible_record_inline_path_changed.mjs";
 import { app_bible_record_inline_path_camera_show_native_done } from "./app_bible_record_inline_path_camera_show_native_done.mjs";
+import { app_bible_record_inline_path_existing_get } from "./app_bible_record_inline_path_existing_get.mjs";
+import { app_bible_record_take_kept_key } from "./app_bible_record_take_kept_key.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { app_bible_record_native_open } from "./app_bible_record_native_open.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { html_camera_microphone_stream } from "./html_camera_microphone_stream.mjs";
@@ -61,8 +64,27 @@ export async function app_bible_record_inline_path_camera_show({
       });
       return r;
     }
+    async function existing_get() {
+      let found = await app_bible_record_inline_path_existing_get(
+        held,
+        chapter_code,
+        verse_numbers,
+      );
+      return found;
+    }
+    ("The key is asked for only once a project is chosen, since it names the project.");
     function native_open() {
-      app_bible_record_native_open(reference, text, native_done);
+      let key = app_bible_record_take_kept_key(chapter_code, verse_numbers);
+      let blob_now = property_get(held, "blob");
+      let have = null_not_is(blob_now);
+      app_bible_record_native_open({
+        reference,
+        text,
+        key,
+        have,
+        existing_get,
+        done: native_done,
+      });
     }
     project_ensure(native_open);
     return;
