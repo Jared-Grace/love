@@ -1,8 +1,8 @@
-import { fn_name } from "./fn_name.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { calendar_weekly_closed_utc } from "./calendar_weekly_closed_utc.mjs";
+import { not } from "./not.mjs";
 import { calendar_meeting_next_utcs } from "./calendar_meeting_next_utcs.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -14,6 +14,7 @@ export async function calendar_db_host_alarms(db, slug, now_iso) {
   ("★ ONLY CONFIRMED MEETINGS RING. One still waiting for its code is not a meeting yet - unconfirmed ones are cancelled a day after booking - and an alarm for it would ring for nobody.");
   ("The time is given in UTC and the phone writes it in its own zone, so the alarm and its label stay right when the host travels or the clocks change.");
   ('ahead_minutes is the same for every meeting for now (human, 2026-11-21: "ring ahead like 5 min - meetings could have multiple advance alarms to be safer"); a host or meeting setting can replace the list without changing the shape.');
+  ('★ THE LAST ALARM RINGS AT THE START (0). The phone drops a warning whose time has passed, and the host\'s own instant time starts 7 minutes after booking, so 15 had passed before booking and 5 left under a minute to sync (human, 2026-12-04: "i synced right after schedule but no alarm" - made and confirmed 10:51:04, 5-minute warning due 10:52:00). A ring at the start is set by any sync before the meeting, and the phone needs no new app: it already sets one alarm per entry and labels it "in 0 min".');
   let host = await db
     .prepare("SELECT uid FROM hosts WHERE slug = ?1")
     .bind(slug)
@@ -61,7 +62,7 @@ WHERE meetings.host_uid = ?1 AND meetings.cancelled_at IS NULL AND meetings.conf
       meetings.push({
         start_utc,
         duration_minutes: meeting.meeting_minutes,
-        ahead_minutes: [15, 5],
+        ahead_minutes: [15, 5, 0],
       });
     }
   }
