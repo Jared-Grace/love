@@ -1,4 +1,3 @@
-import { dev_trace_report_prefix } from "./dev_trace_report_prefix.mjs";
 import { firebase_bucket } from "./firebase_bucket.mjs";
 import { messages_firebase_path } from "./messages_firebase_path.mjs";
 import { app_shared_error_report_prefix } from "./app_shared_error_report_prefix.mjs";
@@ -6,6 +5,8 @@ import { app_shared_open_prefix } from "./app_shared_open_prefix.mjs";
 import { phone_photos_prefix } from "./phone_photos_prefix.mjs";
 import { property_get } from "./property_get.mjs";
 import { text_starts_with_not } from "./text_starts_with_not.mjs";
+import { dev_trace_report_prefix } from "./dev_trace_report_prefix.mjs";
+import { app_shared_data_delete_request_prefix } from "./app_shared_data_delete_request_prefix.mjs";
 import { list_filter } from "./list_filter.mjs";
 export async function app_message_files() {
   "Every file in storage holding something a person wrote, as the signed-in handles they were listed through rather than as what is inside them.";
@@ -25,8 +26,14 @@ export async function app_message_files() {
     let outside_photos = text_starts_with_not(name, photos_prefix);
     let prefix2 = dev_trace_report_prefix();
     let outside_traces = text_starts_with_not(name, prefix2);
+    let prefix3 = app_shared_data_delete_request_prefix();
+    let outside_deletes = text_starts_with_not(name, prefix3);
     let outside =
-      outside_errors && outside_opens && outside_photos && outside_traces;
+      outside_errors &&
+      outside_opens &&
+      outside_photos &&
+      outside_traces &&
+      outside_deletes;
     return outside;
   }
   let files = list_filter(all, written_by_a_person);
