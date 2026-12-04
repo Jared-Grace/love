@@ -8,6 +8,7 @@ import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_expression_absolute_value } from "./app_learn_js_lesson_expression_absolute_value.mjs";
+import { app_learn_js_lesson_statement_name_negative } from "./app_learn_js_lesson_statement_name_negative.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
@@ -15,9 +16,9 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_abs() {
   arguments_assert(arguments, 0);
-  ("a function with an if: abs(n) returns 0 - n when n is below 0 and n otherwise, Math.abs written again by hand");
+  ("a function with an if: abs(n) returns -n when n is below 0 and n otherwise, Math.abs written again by hand");
   ("2026-12-04, at the human's asking: functions with an if, easiest first, after bigger");
-  ("0 - n rather than -n, because the minus lessons teach minus between two numbers and no lesson yet teaches a minus in front of a name. A set is four questions, each pair once, shuffled, each pair one negative number and one positive. Reading backwards, the wrong program checks n > 0, so it is the positive number that has its sign turned. The wrong outputs are what that wrong program writes out, and both numbers as they were.");
+  ("-n, taught by Minus before a name, which the human asked for 2026-12-04 so that this lesson need not show 0 - -5; a first draft here used 0 - n. A set is four questions, each pair once, shuffled, each pair one negative number and one positive. Reading backwards, the wrong program checks n > 0, so it is the positive number that has its sign turned. The wrong outputs are what that wrong program writes out, and both numbers as they were.");
   ("The writing is a first draft by Claude 2026-12-04.");
   let pairs = [
     [-6, 3],
@@ -26,11 +27,11 @@ export function app_learn_js_lesson_function_abs() {
     [8, -5],
   ];
   function program_with(pair, condition) {
-    "abs declared, returning 0 - n in its if and n in its else, then called twice";
+    "abs declared, returning -n in its if and n in its else, then called twice";
     let lines = [
       "function abs(n) {",
       "  if (" + condition + ") {",
-      "    return 0 - n;",
+      "    return -n;",
       "  } else {",
       "    return n;",
       "  }",
@@ -79,11 +80,23 @@ export function app_learn_js_lesson_function_abs() {
       app_learn_js_lesson_expression_absolute_value,
       ["", "Math.abs(-5)", " is ", "5", " and ", "Math.abs(5)", " is ", "5"],
     );
+    let box_negative = app_learn_js_container_light_blue(root);
+    app_learn_js_remember_from_lesson(
+      box_negative,
+      context,
+      app_learn_js_lesson_statement_name_negative,
+      [
+        "when ",
+        "n",
+        " holds a negative number, ",
+        "-n",
+        " is a positive number",
+      ],
+    );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
-      "A function with an if can do the same: ",
-      "0 - n",
-      " removes the minus sign",
+      "So a function with an if can do the same as ",
+      "Math.abs",
     ]);
     app_learn_js_div_cycle_code(box, [
       "In ",
@@ -93,7 +106,7 @@ export function app_learn_js_lesson_function_abs() {
       " is ",
       "true",
       ", so ",
-      "0 - -5",
+      "-n",
       " is returned, which is ",
       "5",
     ]);
@@ -117,7 +130,7 @@ export function app_learn_js_lesson_function_abs() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Remove a minus sign",
-    "return 0 - n;",
+    "return -n;",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {

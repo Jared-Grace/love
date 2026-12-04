@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_statement_name_negative } from "./app_learn_js_lesson_statement_name_negative.mjs";
 import { app_learn_js_lesson_function_abs } from "./app_learn_js_lesson_function_abs.mjs";
 import { app_learn_js_lesson_function_bigger } from "./app_learn_js_lesson_function_bigger.mjs";
 import { app_learn_js_lesson_function_is_even } from "./app_learn_js_lesson_function_is_even.mjs";
@@ -881,6 +882,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_statement_name_equal,
     app_learn_js_lesson_statement_name_not_equal,
     app_learn_js_lesson_statement_name_not,
+    app_learn_js_lesson_statement_name_negative,
     app_learn_js_lesson_statement_name_not_itself,
     app_learn_js_lesson_statement_name_or,
     app_learn_js_lesson_statement_name_and,
