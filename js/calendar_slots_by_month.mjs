@@ -1,4 +1,3 @@
-import { math_min } from "./math_min.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
@@ -63,8 +62,14 @@ export function calendar_slots_by_month(
     let ms = new Date(s.start_utc).getTime();
     return ms;
   }
-  let m2 = math_min(notice_ms, ...slots.map(slot_ms));
-  let first = new Date(m2);
+  let first_ms = notice_ms;
+  for (let s of slots) {
+    let ms2 = slot_ms(s);
+    if (less_than(ms2, first_ms)) {
+      first_ms = ms2;
+    }
+  }
+  let first = new Date(first_ms);
   let left3 = multiply(days_ahead, 24);
   let left4 = multiply(left3, 60);
   let left5 = multiply(left4, 60);
