@@ -52,6 +52,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private lateinit var camera_layer: FrameLayout
     private lateinit var record_button: Button
+    private lateinit var save_button: Button
     private lateinit var restart_button: Button
     private lateinit var close_button: Button
     private lateinit var recorder: CameraRecorder
