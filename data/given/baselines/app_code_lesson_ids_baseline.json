@@ -676,6 +676,8 @@
   "fn_square",
   "fn_average",
   "fn_return_compare",
-  "fn_is_even"
+  "fn_is_even",
+  "fn_bigger",
+  "fn_abs"
  ]
 }

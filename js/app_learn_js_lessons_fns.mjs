@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_abs } from "./app_learn_js_lesson_function_abs.mjs";
+import { app_learn_js_lesson_function_bigger } from "./app_learn_js_lesson_function_bigger.mjs";
 import { app_learn_js_lesson_function_is_even } from "./app_learn_js_lesson_function_is_even.mjs";
 import { app_learn_js_lesson_function_return_compare } from "./app_learn_js_lesson_function_return_compare.mjs";
 import { app_learn_js_lesson_function_average } from "./app_learn_js_lesson_function_average.mjs";
@@ -1362,6 +1364,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_average,
     app_learn_js_lesson_function_return_compare,
     app_learn_js_lesson_function_is_even,
+    app_learn_js_lesson_function_bigger,
+    app_learn_js_lesson_function_abs,
   ];
   return fns;
 }
