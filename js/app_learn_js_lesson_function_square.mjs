@@ -4,6 +4,8 @@ import { multiply } from "./multiply.mjs";
 import { text_to } from "./text_to.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
+import { app_learn_js_lesson_while_total_squares } from "./app_learn_js_lesson_while_total_squares.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -54,6 +56,13 @@ export function app_learn_js_lesson_function_square() {
   }
   function above(root, context) {
     "the input can be used more than once in what is returned";
+    let box_remember = app_learn_js_container_light_blue(root);
+    app_learn_js_remember_from_lesson(
+      box_remember,
+      context,
+      app_learn_js_lesson_while_total_squares,
+      ["", "n * n", " multiplies ", "n", " by itself"],
+    );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "An input can be used more than once, as in ",

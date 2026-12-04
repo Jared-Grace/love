@@ -5,6 +5,8 @@ import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
+import { app_learn_js_lesson_statement_name_even } from "./app_learn_js_lesson_statement_name_even.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
@@ -66,6 +68,21 @@ export function app_learn_js_lesson_function_is_even() {
   }
   function above(root, context) {
     "an even number leaves remainder 0 by 2, so the test is returned";
+    let box_remember = app_learn_js_container_light_blue(root);
+    app_learn_js_remember_from_lesson(
+      box_remember,
+      context,
+      app_learn_js_lesson_statement_name_even,
+      [
+        "",
+        "let even = n % 2 === 0;",
+        " is ",
+        "true",
+        " when ",
+        "n",
+        " is even",
+      ],
+    );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "An even number has a remainder of ",

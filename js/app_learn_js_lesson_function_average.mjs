@@ -6,6 +6,8 @@ import { text_to } from "./text_to.mjs";
 import { divide } from "./divide.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
+import { app_learn_js_lesson_statement_name_average_two } from "./app_learn_js_lesson_statement_name_average_two.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -69,6 +71,22 @@ export function app_learn_js_lesson_function_average() {
   }
   function above(root, context) {
     "the average of two, returned by a function with two inputs";
+    let box_remember = app_learn_js_container_light_blue(root);
+    app_learn_js_remember_from_lesson(
+      box_remember,
+      context,
+      app_learn_js_lesson_statement_name_average_two,
+      [
+        "the average of ",
+        "a",
+        " and ",
+        "b",
+        " is ",
+        "a + b",
+        " divided by ",
+        "2",
+      ],
+    );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "A function can return the average of its two inputs: ",
