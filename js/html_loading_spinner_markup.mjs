@@ -8,11 +8,7 @@ export function html_loading_spinner_markup() {
   let breath = html_loading_spinner_breath_animation();
   ("every length inside is counted in this one, so on a short screen the whole spinner shrinks together and leaves the words room.");
   let unit = html_loading_unit();
-  let spinner_open = text_combine_multiple([
-    '<div style="position:fixed;top:50%;left:50%;font-size:',
-    unit,
-    ';width:16em;height:16em;transform:translate(-50%,-50%)">',
-  ]);
+  let spinner_open = `<div style="position:fixed;top:50%;left:50%;font-size:${unit};width:16em;height:16em;transform:translate(-50%,-50%)">`;
   let pulse_open = text_combine_multiple([
     '<div style="position:absolute;inset:0;animation:',
     breath,
