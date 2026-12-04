@@ -1,10 +1,9 @@
+import { lists_sizes_equal_pair } from "./lists_sizes_equal_pair.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { equal } from "./equal.mjs";
 import { js_identifier_nodes_bound_by } from "./js_identifier_nodes_bound_by.mjs";
 import { js_identifiers_referenced_named_nodes } from "./js_identifiers_referenced_named_nodes.mjs";
 import { js_scopes_binding } from "./js_scopes_binding.mjs";
 import { list_first } from "./list_first.mjs";
-import { list_size } from "./list_size.mjs";
 import { list_size_1 } from "./list_size_1.mjs";
 import { not } from "./not.mjs";
 export function js_name_single_binding_is(ast, name) {
@@ -20,8 +19,6 @@ export function js_name_single_binding_is(ast, name) {
   let binder = list_first(scopes);
   let mine = js_identifier_nodes_bound_by(ast, name, binder);
   let mentions = js_identifiers_referenced_named_nodes(ast, name);
-  let left = list_size(mine);
-  let right = list_size(mentions);
-  let same_is = equal(left, right);
+  let same_is = lists_sizes_equal_pair(mine, mentions);
   return same_is;
 }
