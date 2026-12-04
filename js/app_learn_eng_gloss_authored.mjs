@@ -1,3 +1,4 @@
+import { app_learn_eng_gloss_authored_german } from "./app_learn_eng_gloss_authored_german.mjs";
 import { ebible_language_tagalog } from "./ebible_language_tagalog.mjs";
 import { app_learn_eng_gloss_tagalog_generate } from "./app_learn_eng_gloss_tagalog_generate.mjs";
 import { app_learn_eng_gloss_tagalog_generate_upload_path } from "./app_learn_eng_gloss_tagalog_generate_upload_path.mjs";
@@ -40,6 +41,7 @@ export function app_learn_eng_gloss_authored() {
   let ukrainian = app_learn_eng_gloss_authored_ukrainian();
   let polish = app_learn_eng_gloss_authored_polish();
   let romanian = app_learn_eng_gloss_authored_romanian();
+  let r2 = app_learn_eng_gloss_authored_german();
   let r = [
     tagalog,
     spanish,
@@ -52,6 +54,7 @@ export function app_learn_eng_gloss_authored() {
     ukrainian,
     polish,
     romanian,
+    r2,
   ];
   return r;
 }
