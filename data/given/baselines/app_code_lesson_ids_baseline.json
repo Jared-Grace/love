@@ -679,6 +679,7 @@
   "fn_return_compare",
   "fn_is_even",
   "fn_bigger",
-  "fn_abs"
+  "fn_abs",
+  "fn_add_up"
  ]
 }
