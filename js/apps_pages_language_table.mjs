@@ -56,6 +56,11 @@ export function apps_pages_language_table() {
    "code": "pol",
    "title": "Ucz się angielskiego",
    "description": "Najpierw przeczytaj werset Biblii po polsku, potem po angielsku. Każde angielskie słowo jest wyjaśnione po polsku."
+  },
+  {
+   "code": "ron",
+   "title": "Învățați engleza",
+   "description": "Mai întâi citiți versetul din Biblie în română, apoi în engleză. Fiecare cuvânt englezesc este explicat în română."
   }
  ]
 };
