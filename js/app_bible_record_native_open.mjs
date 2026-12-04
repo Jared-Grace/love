@@ -20,6 +20,11 @@ export function app_bible_record_native_open({
   "When the take is done the app calls back; the recording is then fetched from the app at its own path on this page's address, and done is handed the recording and an empty message, or nothing and why.";
   arguments_assert(arguments, 1);
   let native = window.love_record_native;
+  ("WHILE THE LAST VIDEO IS STILL SAVING THE CAMERA DOES NOT OPEN (human 2026-12-04: one piece seemed slower to save, so the app closes its camera at once and saves behind it). Asked before anything is handed over, because opening repoints the callbacks below at this passage, and the saving one still needs them.");
+  if ("saving_is" in native && native.saving_is()) {
+    done(null, "Still saving the last video. Try again in a moment.");
+    return;
+  }
   let canvas = document.createElement("canvas");
   let ctx = canvas.getContext("2d");
   let size = app_bible_record_frame_size();
