@@ -9,9 +9,9 @@ export function app_shared_bible_share_card_extras(choices, extras) {
   arguments_assert(arguments, 2);
   for (let extra of extras) {
     let label = property_get(extra, "label");
-    let text_get = property_get(extra, "text_get");
+    let copy_text_get = property_get(extra, "text_get");
     async function copy_extra() {
-      let text = text_get();
+      let text = copy_text_get();
       await clipboard_copy(text);
       let check = emoji_check();
       app_shared_toast(check);
