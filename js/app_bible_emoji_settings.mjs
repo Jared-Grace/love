@@ -7,6 +7,7 @@ import { app_shared_font_size_buttons } from "./app_shared_font_size_buttons.mjs
 import { app_bible_emoji_settings_choices } from "./app_bible_emoji_settings_choices.mjs";
 import { app_bible_emoji_tradition_picker } from "./app_bible_emoji_tradition_picker.mjs";
 import { app_bible_emoji_offline_row } from "./app_bible_emoji_offline_row.mjs";
+import { app_shared_data_delete_request_button } from "./app_shared_data_delete_request_button.mjs";
 export function app_bible_emoji_settings(context) {
   "the gear on the picture Bible's bar opens this: the way back to what was being read, the one pair of buttons that grows and shrinks the text, which cross is drawn, and keeping the whole picture Bible on this device.";
   "IT IS THE SAME SCREEN AND THE SAME PAIR OF BUTTONS THE BIBLE READER OFFERS, asked for by name rather than drawn again here, so a reader who has changed the size in one app already knows where it is in the other and the step they move by is the same step.";
@@ -33,4 +34,7 @@ export function app_bible_emoji_settings(context) {
   ("KEEPING THE PICTURE BIBLE ON THIS DEVICE IS HERE, asked for by the human, in the same blue card and the same row the bible reader keeps a language with, so a reader who saved one already knows the other.");
   let card = app_shared_container_blue(content);
   app_bible_emoji_offline_row(card, redraw);
+  ("ASKING FOR WHAT THIS PHONE HAS SENT TO BE DELETED COMES LAST, in a card of its own, where the bible reader keeps it too - at the bottom of settings, after every choice about reading.");
+  let card_delete = app_shared_container_blue(content);
+  app_shared_data_delete_request_button(card_delete);
 }
