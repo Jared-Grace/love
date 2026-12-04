@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { js_operators_unary } from "./js_operators_unary.mjs";
 import { ceil } from "./ceil.mjs";
 import { abs } from "./abs.mjs";
+import { negative } from "./negative.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { list_find_property } from "./list_find_property.mjs";
 import { null_not_is_assert_json } from "./null_not_is_assert_json.mjs";
@@ -20,7 +21,12 @@ export function app_learn_js_operator_solve_before(symbol, right) {
     operator: "Math.abs",
     fn: abs,
   };
-  let operators = list_concat(shared, [ceiling, absolute]);
+  ("2026-12-04, for Minus before a name: - before a name is solved here too, added beside the Math ones for the same reason - the shared list is read by the repo's own rewriting of code, where every minus is a subtraction");
+  let minus = {
+    operator: "-",
+    fn: negative,
+  };
+  let operators = list_concat(shared, [ceiling, absolute, minus]);
   let operator = list_find_property(operators, "operator", symbol);
   null_not_is_assert_json(operator, {
     symbol,

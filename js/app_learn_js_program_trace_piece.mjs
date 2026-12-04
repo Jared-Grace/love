@@ -23,9 +23,9 @@ import { list_last } from "./list_last.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_trace_reverse } from "./app_learn_js_program_trace_reverse.mjs";
 import { app_learn_js_program_trace_case } from "./app_learn_js_program_trace_case.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_operators_called } from "./app_learn_js_operators_called.mjs";
 import { property_list_size } from "./property_list_size.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_operators_called_two } from "./app_learn_js_operators_called_two.mjs";
 import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
 import { app_learn_js_operators_method_two } from "./app_learn_js_operators_method_two.mjs";
@@ -224,7 +224,8 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   let expression = null;
   let unary_is =
     equal(type, "UnaryExpression") &&
-    equal(property_get(piece, "operator"), "!");
+    list_includes(["!", "-"], property_get(piece, "operator"));
+  ("2026-12-04, for Minus before a name: a minus before something that is not written out, such as -n, is an operator before its one side, solved in one evaluate as ! is. A minus before a number written out never reaches here - it is that number's sign, read above");
   let called_is = false;
   if (equal(type, "CallExpression")) {
     let callee = property_get(piece, "callee");
@@ -346,7 +347,8 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   } else if (unary_is) {
     let piece4 = property_get(piece, "argument");
     let argument = app_learn_js_program_trace_piece(state, piece4, true);
-    expression = app_learn_js_expression_node_before("!", argument);
+    let symbol_before = property_get(piece, "operator");
+    expression = app_learn_js_expression_node_before(symbol_before, argument);
   } else if (includes_is) {
     ('2026-11-13, at the human\'s asking, so the string lessons can be stepped through: s.includes("e") reads the string first - a name looked up as any name is - then the piece in its brackets, then asks in one evaluate, as an operator between two things is. Not picked: reading s.includes as a name, which asks the learner about a part of the spelling rather than about what happens');
     let callee_includes = property_get(piece, "callee");
