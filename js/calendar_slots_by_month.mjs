@@ -1,3 +1,4 @@
+import { math_min } from "./math_min.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
@@ -56,7 +57,14 @@ export function calendar_slots_by_month(
   let now_ms = new Date(now_iso).getTime();
   let left = multiply(notice_hours, 60);
   let left2 = multiply(left, 60);
-  let first = new Date(now_ms + multiply(left2, 1000));
+  ('The walk starts at the earliest open time when that comes before the notice - the host\'s own instant time - so its date is listed first rather than after every other (human, 2026-12-04: "dec 11 / dec 18 / dec 4 - should be in order?").');
+  let notice_ms = now_ms + multiply(left2, 1000);
+  function slot_ms(s) {
+    let ms = new Date(s.start_utc).getTime();
+    return ms;
+  }
+  let m2 = math_min(notice_ms, ...slots.map(slot_ms));
+  let first = new Date(m2);
   let left3 = multiply(days_ahead, 24);
   let left4 = multiply(left3, 60);
   let left5 = multiply(left4, 60);
