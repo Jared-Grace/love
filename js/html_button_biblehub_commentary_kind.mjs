@@ -1,11 +1,6 @@
 import { app_shared_text_reader_language } from "./app_shared_text_reader_language.mjs";
-import { html_button_biblehub_open } from "./html_button_biblehub_open.mjs";
-export function html_button_biblehub_commentary_kind(
-  parent,
-  chapter_name,
-  book_name,
-  verse_number,
-) {
+export function html_button_biblehub_commentary_kind() {
+  "answers what its button says and where on biblehub it goes: {button_text, folder, ending}";
   "the way out to what the commentators said about the verse, named in the language the reader of this app reads";
   "its neighbour the interlinear says why the button is in the reader's language while the page it opens is in English";
   let texts = {
@@ -38,13 +33,10 @@ export function html_button_biblehub_commentary_kind(
     },
   };
   let text = app_shared_text_reader_language(texts);
-  html_button_biblehub_open({
-    parent,
-    book_name,
-    chapter_name,
-    verse_number,
+  let kind = {
     button_text: text,
     folder: "",
     ending: "#commentary",
-  });
+  };
+  return kind;
 }

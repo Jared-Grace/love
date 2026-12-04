@@ -3,7 +3,7 @@ import { property_get } from "./property_get.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_shared_bible_home_share_button } from "./app_shared_bible_home_share_button.mjs";
 import { html_span } from "./html_span.mjs";
-import { app_shared_bible_biblehub_buttons } from "./app_shared_bible_biblehub_buttons.mjs";
+import { app_shared_bible_biblehub_buttons_verses } from "./app_shared_bible_biblehub_buttons_verses.mjs";
 import { app_shared_bible_home_chapter_button } from "./app_shared_bible_home_chapter_button.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_shared_bible_passage_verses_draw } from "./app_shared_bible_passage_verses_draw.mjs";
@@ -53,11 +53,11 @@ export async function app_shared_bible_home_generic_lambda$a(
   });
   ("The picture Bible is only known once the screen has answered, so its place is held here, between share and the biblehub buttons, and handed back for the app that has one to fill. An app without it leaves the place empty, which draws nothing.");
   let pictures_place = html_span(bottom);
-  app_shared_bible_biblehub_buttons(
+  app_shared_bible_biblehub_buttons_verses(
     bottom,
     chapter_name,
     book_name,
-    verse_number,
+    verse_numbers_shown,
   );
   app_shared_bible_home_chapter_button(
     context,
