@@ -1,6 +1,6 @@
 import { app_shared_text_reader_language } from "./app_shared_text_reader_language.mjs";
 import { html_button_biblehub_open } from "./html_button_biblehub_open.mjs";
-export function html_button_biblehub_open_commentary(
+export function html_button_biblehub_commentary_kind(
   parent,
   chapter_name,
   book_name,
