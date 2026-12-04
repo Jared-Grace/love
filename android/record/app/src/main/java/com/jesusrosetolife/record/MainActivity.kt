@@ -72,8 +72,11 @@ class MainActivity : AppCompatActivity() {
     private var page_has_take = false
     private var start_over = false
 
-    // Leaving the camera, from joining the pieces until the page has kept the joined video.
-    private var joining = false
+    // Leaving the camera, from joining the pieces until the page has kept the joined video. The
+    // camera closes at once and the saving goes on behind it (human 2026-12-04: one piece seemed
+    // slower to save), so the camera stays shut until it is done: opening it again before then
+    // could join the same pieces twice. Read by the page's thread too.
+    @Volatile private var joining = false
 
     // Left in the pieces folder once a Start over piece is saved: the older video is not joined.
     private val replace_mark: File? get() = pieces_folder?.let { File(it, "replace") }
@@ -188,6 +191,10 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun record_open(message: String) {
             runOnUiThread {
+                if (joining) {
+                    Toast.makeText(this@MainActivity, "Still saving the last video...", Toast.LENGTH_SHORT).show()
+                    return@runOnUiThread
+                }
                 val o = JSONObject(message)
                 words = o
                 // The passage's name may hold signs a folder cannot, so a code made from it is used.
@@ -200,6 +207,10 @@ class MainActivity : AppCompatActivity() {
                 camera_open()
             }
         }
+
+        // Asked by the page before it opens the camera, so it can say why it will not open yet.
+        @JavascriptInterface
+        fun saving_is(): Boolean = joining
 
         // The page hands over the passage's older video, in base64 pieces, when asked for it.
         @JavascriptInterface
@@ -392,19 +403,14 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
-    // Leaving the camera: the saved pieces are joined into the passage's one video and handed to
-    // the page. The camera's screen stays, its buttons off, until the page has kept the video,
-    // so a second opening cannot join the same pieces twice.
+    // Leaving the camera: the camera closes at once, and the saved pieces are joined into the
+    // passage's one video and handed to the page behind it. Until the page has kept the video
+    // the camera will not open again, so a second opening cannot join the same pieces twice.
     private fun camera_finish() {
-        if (pieces().isEmpty()) {
-            camera_close()
-            return
-        }
+        camera_close()
+        if (pieces().isEmpty()) return
         joining = true
-        recorder.close()
-        record_button.text = "Saving…"
-        restart_button.visibility = View.GONE
-        buttons_enabled(false)
+        Toast.makeText(this, "Saving...", Toast.LENGTH_SHORT).show()
         if (replace_mark?.exists() == true) pieces_join(emptyList())
         else web.evaluateJavascript("window.love_record_native_existing()", null)
     }
