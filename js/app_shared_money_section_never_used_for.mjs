@@ -121,6 +121,15 @@ export function app_shared_money_section_never_used_for() {
         "Dacă vine mai mult decât are nevoie lucrarea, încetăm să primim daruri sau lărgim cercul celor plătiți dintre cei care contribuie. Nu păstrăm diferența și nu trimitem banii voștri undeva unde nu ați ales.",
       ],
     },
+    deu: {
+      title: "Wofür eine Gabe nie verwendet wird",
+      lines: [
+        "Niemals für Gewinn.",
+        "Die Schrift sagt, nicht geldgierig zu sein (1. Timotheus 3,3), darum ist es nicht unser Ziel, uns selbst reich zu machen. Heute hungern zu viele Menschen und sind in dringender Not, als dass wir Gewinn für uns selbst sammeln dürften.",
+        "Es ist auch nicht unser Ziel, Ihre Gabe anzunehmen und sie in Ihrem Namen für einen anderen Zweck weiterzugeben.",
+        "Wenn mehr hereinkommt, als die Arbeit braucht, nehmen wir keine Gaben mehr an, oder wir bezahlen mehr der Menschen, die mitarbeiten. Wir behalten den Unterschied nicht, und wir schicken Ihr Geld nicht irgendwohin, wo Sie es nicht gewählt haben.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -222,6 +231,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       ron: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      deu: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
