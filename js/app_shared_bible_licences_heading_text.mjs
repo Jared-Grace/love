@@ -15,6 +15,7 @@ export function app_shared_bible_licences_heading_text() {
     ukr: "Біблії в цьому застосунку і хто їх дав",
     pol: "Biblie w tej aplikacji i kto je udostępnił",
     ron: "Bibliile din această aplicație și cine le-a dăruit",
+    deu: "Die Bibeln in dieser App und wer sie geschenkt hat",
     translated_from: {
       urd: "The Bibles in this app, and who gave them",
       tgl: "The Bibles in this app, and who gave them",
@@ -28,6 +29,7 @@ export function app_shared_bible_licences_heading_text() {
       ukr: "The Bibles in this app, and who gave them",
       pol: "The Bibles in this app, and who gave them",
       ron: "The Bibles in this app, and who gave them",
+      deu: "The Bibles in this app, and who gave them",
     },
   };
   let text = app_shared_text_reader_language(texts);
