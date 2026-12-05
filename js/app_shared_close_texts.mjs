@@ -16,6 +16,7 @@ export function app_shared_close_texts() {
     ukr: "Закрити",
     pol: "Zamknij",
     ron: "Închideți",
+    deu: "Schließen",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -29,6 +30,7 @@ export function app_shared_close_texts() {
       ukr: "Close",
       pol: "Close",
       ron: "Close",
+      deu: "Close",
     },
   };
   return r;
