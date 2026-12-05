@@ -16,6 +16,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     ukr: "Це посилання просить те, чого в нас немає",
     pol: "Ten link prosi o rzeczy, których nie mamy",
     ron: "Acest link cere lucruri pe care nu le avem",
+    deu: "Dieser Link fragt nach Dingen, die wir nicht haben",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -29,6 +30,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       ukr: "This link asks for things we do not have",
       pol: "This link asks for things we do not have",
       ron: "This link asks for things we do not have",
+      deu: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
