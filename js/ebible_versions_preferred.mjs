@@ -1,3 +1,4 @@
+import { ebible_folder_german } from "./ebible_folder_german.mjs";
 export function ebible_versions_preferred() {
   "Which translation a reader is given first in the few languages that offer a real choice between them - written down one language at a time, because the thing being chosen on is not written down anywhere on disk.";
   "Two hundred and nineteen of the two hundred and seventy two languages offer exactly one translation, so nothing here concerns them. Of the fifty three that offer several, most of the choice is between the same translation written in another script or another dialect, and how full each one is already settles those. What is left is this.";
@@ -13,7 +14,7 @@ export function ebible_versions_preferred() {
     twi: "twiasante",
     san: "sandev",
     ron: "ronbtf",
-    deu: "deu1951",
+    deu: ebible_folder_german(),
     ukr: "ukrfb",
     srp: "srponspc",
     nld: "nldnbg",
