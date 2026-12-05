@@ -38,6 +38,18 @@ class MainActivity : AppCompatActivity() {
         url_box.setText(meeting_alarms_url(this))
         val page_url_box = findViewById<EditText>(R.id.page_url_box)
         page_url_box.setText(meeting_page_url(this))
+        val server_text = findViewById<TextView>(R.id.server_text)
+        server_text.text = server_label(url_box.text.toString())
+        // Human, 2026-12-05: "need to be able to test both from test and prod". Each button fills BOTH
+        // boxes with its server's pair, so the page a ringing alarm opens matches the meetings it read.
+        fun server_choose(alarms_url: String, page_url: String) {
+            url_box.setText(alarms_url)
+            page_url_box.setText(page_url)
+            server_text.text = server_label(alarms_url)
+            status.text = getString(R.string.server_chosen)
+        }
+        findViewById<Button>(R.id.live_button).setOnClickListener { server_choose(DEFAULT_ALARMS_URL, DEFAULT_PAGE_URL) }
+        findViewById<Button>(R.id.test_server_button).setOnClickListener { server_choose(TEST_ALARMS_URL, TEST_PAGE_URL) }
         val test_status = findViewById<TextView>(R.id.test_status_text)
         val update_status = findViewById<TextView>(R.id.update_status_text)
         findViewById<Button>(R.id.test_alarm_button).setOnClickListener {
@@ -50,9 +62,11 @@ class MainActivity : AppCompatActivity() {
             meeting_alarms_url_save(this, url_box.text.toString().trim())
             meeting_page_url_save(this, page_url_box.text.toString().trim())
             status.text = getString(R.string.sync_running)
+            val read_label = server_label(url_box.text.toString())
+            server_text.text = read_label
             Thread {
                 val result = meeting_alarms_sync(this)
-                runOnUiThread { status.text = sync_text(result) }
+                runOnUiThread { status.text = read_label + "\n" + sync_text(result) }
             }.start()
         }
         findViewById<Button>(R.id.update_button).setOnClickListener {
@@ -70,6 +84,15 @@ class MainActivity : AppCompatActivity() {
         status.text = getString(R.string.exact_alarms_needed)
         return false
     }
+
+    /** Which server an alarms address reads, in words for the screen. */
+    private fun server_label(url: String): String = getString(
+        when (meeting_server(url)) {
+            MeetingServer.LIVE -> R.string.server_live
+            MeetingServer.TEST -> R.string.server_test
+            MeetingServer.OTHER -> R.string.server_other
+        }
+    )
 
     /** What the sync did, then each warning it set, in the phone's own time. */
     private fun sync_text(result: SyncResult): String {

@@ -31,6 +31,20 @@ class AlarmSyncTest {
     }
 
     @Test
+    fun server_is_named_by_the_address_host() {
+        assertEquals(MeetingServer.LIVE, meeting_server(DEFAULT_ALARMS_URL))
+        assertEquals(MeetingServer.TEST, meeting_server(TEST_ALARMS_URL))
+        assertEquals(MeetingServer.OTHER, meeting_server("https://example.com/calendar/api/alarms?host=jm"))
+        assertEquals(MeetingServer.OTHER, meeting_server("not an address"))
+    }
+
+    @Test
+    fun a_ring_at_the_start_is_kept_until_the_start() {
+        val rings = meeting_rings(listOf(MeetingWarnings(100 * minute, listOf(15, 5, 0))), 96 * minute)
+        assertEquals(listOf(100 * minute), rings.map { it.ring_at_ms })
+    }
+
+    @Test
     fun passed_warnings_are_left_out() {
         val rings = meeting_rings(listOf(MeetingWarnings(100 * minute, listOf(15, 5))), 90 * minute)
         assertEquals(listOf(95 * minute), rings.map { it.ring_at_ms })

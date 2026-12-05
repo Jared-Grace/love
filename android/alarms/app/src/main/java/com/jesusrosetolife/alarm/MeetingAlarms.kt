@@ -42,6 +42,31 @@ fun meeting_alarms_url_save(context: Context, url: String) {
 const val PREF_PAGE_URL = "page_url"
 const val DEFAULT_PAGE_URL = "https://christarose.org/calendar"
 
+/**
+ * The test server's pair of addresses, for the "Test" button (human, 2026-12-05: "need to be able to test
+ * both from test and prod"). The test server answers alarms but serves no page, so its page is the dev
+ * page on the computer. The live pair is the DEFAULT_ pair above.
+ */
+const val TEST_ALARMS_URL = "https://calendar.christarose.workers.dev/calendar/api/alarms?host=jm"
+const val TEST_PAGE_URL = "https://omnibook5ml.local:8443/dev/calendar.html"
+
+/** Which server an alarms address reads, so the screen can always say it. */
+enum class MeetingServer { LIVE, TEST, OTHER }
+
+/**
+ * Pure: names the server an alarms address belongs to by its host. Said on every sync because a
+ * phone left on the test address found "0 upcoming meetings" while the live server held one
+ * (2026-12-05), and nothing on the screen showed which server it had read.
+ */
+fun meeting_server(url: String): MeetingServer {
+    val host = try { java.net.URI(url.trim()).host ?: "" } catch (e: Exception) { "" }
+    return when (host) {
+        "christarose.org" -> MeetingServer.LIVE
+        "calendar.christarose.workers.dev" -> MeetingServer.TEST
+        else -> MeetingServer.OTHER
+    }
+}
+
 fun meeting_page_url(context: Context): String =
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(PREF_PAGE_URL, DEFAULT_PAGE_URL)!!
 

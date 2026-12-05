@@ -3,6 +3,12 @@
     <string name="url_label">Meetings address</string>
     <string name="url_hint">https://christarose.org/calendar/api/alarms?host=…</string>
     <string name="sync_button">Sync meetings</string>
+    <string name="live_button">Use live</string>
+    <string name="test_server_button">Use test</string>
+    <string name="server_live">Reading: LIVE server</string>
+    <string name="server_test">Reading: TEST server (only meetings booked on test)</string>
+    <string name="server_other">Reading: an address that is neither live nor test</string>
+    <string name="server_chosen">Press Sync meetings to read it.</string>
     <string name="sync_running">Reading the address…</string>
     <string name="sync_result">Set %1$d alarms for %2$d upcoming meetings. Checks again every hour.</string>
     <string name="sync_error">Could not read the address: %1$s</string>
