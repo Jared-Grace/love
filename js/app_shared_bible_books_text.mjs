@@ -16,6 +16,7 @@ export function app_shared_bible_books_text() {
     ukr: "Книги",
     pol: "Księgi",
     ron: "Cărți",
+    deu: "Bücher",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -29,6 +30,7 @@ export function app_shared_bible_books_text() {
       ukr: "Books",
       pol: "Books",
       ron: "Books",
+      deu: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
