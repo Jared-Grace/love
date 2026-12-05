@@ -9,7 +9,7 @@ import { html_clear } from "./html_clear.mjs";
 import { app_calendar_guest } from "./app_calendar_guest.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
 import { not } from "./not.mjs";
-import { calendar_api_call } from "./calendar_api_call.mjs";
+import { app_shared_calendar_guest_delete } from "./app_shared_calendar_guest_delete.mjs";
 import { app_shared_toast } from "./app_shared_toast.mjs";
 import { html_hash_set_object } from "./html_hash_set_object.mjs";
 import { app_shared_data_delete_request_send } from "./app_shared_data_delete_request_send.mjs";
@@ -19,6 +19,7 @@ import { app_shared_button_red } from "./app_shared_button_red.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { app_calendar_host } from "./app_calendar_host.mjs";
 import { firebase_auth_ensure } from "./firebase_auth_ensure.mjs";
+import { calendar_api_call } from "./calendar_api_call.mjs";
 import { equal } from "./equal.mjs";
 import { function_one_at_a_time } from "./function_one_at_a_time.mjs";
 import { firebase_sign_out } from "./firebase_sign_out.mjs";
@@ -74,14 +75,13 @@ export async function app_calendar(context) {
       return;
     }
     async function forget_run() {
-      let deleted = await calendar_api_call("POST", "delete_me", {}, guest_key);
-      if (not(deleted.body.ok)) {
+      let deleted = await app_shared_calendar_guest_delete(guest_key);
+      if (not(deleted)) {
         app_shared_toast("Could not delete. Try again.");
         return;
       }
-      ("The key goes from this browser and from the address, or a reload of a #key= link would bring back a key the server no longer knows.");
+      ("The key goes from this browser (the delete above forgets it there) and from the address, or a reload of a #key= link would bring back a key the server no longer knows.");
       guest_key = null;
-      storage_local_set(app_calendar, "guest_key", null);
       if (hash.key) {
         html_hash_set_object(
           slug
