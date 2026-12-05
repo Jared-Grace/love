@@ -51,6 +51,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
     ukr: "Копіювати вірші",
     pol: "Kopiuj wersety",
     ron: "Copiați versetele",
+    deu: "Verse kopieren",
     translated_from: {
       urd: "Copy verses",
       tgl: "Copy verses",
@@ -64,6 +65,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
       ukr: "Copy verses",
       pol: "Copy verses",
       ron: "Copy verses",
+      deu: "Copy verses",
     },
   };
   let link_texts = {
@@ -80,6 +82,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
     ukr: "Копіювати вірші з посиланням",
     pol: "Kopiuj wersety z linkiem",
     ron: "Copiați versetele cu link",
+    deu: "Verse mit Link kopieren",
     translated_from: {
       urd: "Copy verses with link",
       tgl: "Copy verses with link",
@@ -93,6 +96,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
       ukr: "Copy verses with link",
       pol: "Copy verses with link",
       ron: "Copy verses with link",
+      deu: "Copy verses with link",
     },
   };
   if (single) {
@@ -149,6 +153,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
     ukr: "Більше застосунків",
     pol: "Więcej aplikacji",
     ron: "Mai multe aplicații",
+    deu: "Weitere Apps",
     translated_from: {
       urd: "More apps",
       tgl: "More apps",
@@ -162,6 +167,7 @@ export function app_shared_bible_share_card({ url, text, single, extras }) {
       ukr: "More apps",
       pol: "More apps",
       ron: "More apps",
+      deu: "More apps",
     },
   };
   async function more() {
