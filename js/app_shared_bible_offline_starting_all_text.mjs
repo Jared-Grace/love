@@ -16,6 +16,7 @@ export function app_shared_bible_offline_starting_all_text() {
     ukr: "Починаємо завантаження",
     pol: "Rozpoczynanie pobierania",
     ron: "Încep descărcările",
+    deu: "Die Downloads werden gestartet",
     translated_from: {
       urd: "Starting the downloads",
       tgl: "Starting the downloads",
@@ -29,6 +30,7 @@ export function app_shared_bible_offline_starting_all_text() {
       ukr: "Starting the downloads",
       pol: "Starting the downloads",
       ron: "Starting the downloads",
+      deu: "Starting the downloads",
     },
   };
   let text = app_shared_text_reader_language(texts);
