@@ -18,6 +18,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     ukr: "Увесь розділ",
     pol: "Cały rozdział",
     ron: "Tot capitolul",
+    deu: "Ganzes Kapitel",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -31,6 +32,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       ukr: "Whole chapter",
       pol: "Whole chapter",
       ron: "Whole chapter",
+      deu: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
