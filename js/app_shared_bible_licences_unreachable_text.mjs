@@ -16,6 +16,7 @@ export function app_shared_bible_licences_unreachable_text() {
     ukr: "Зараз не вдалося завантажити подяки. Для них потрібен інтернет, і вони з'являться тут, коли він повернеться",
     pol: "Nie udało się teraz pobrać informacji o autorach. Potrzebny jest internet; pojawią się tutaj, gdy wróci połączenie",
     ron: "Mulțumirile nu au putut fi încărcate acum. Este nevoie de internet; vor apărea aici când revine conexiunea",
+    deu: "Die Angaben konnten gerade nicht geladen werden. Sie brauchen das Internet und sind wieder da, sobald es zurück ist",
     translated_from: {
       urd: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tgl: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
@@ -29,6 +30,7 @@ export function app_shared_bible_licences_unreachable_text() {
       ukr: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       pol: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       ron: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
+      deu: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
     },
   };
   let text = app_shared_text_reader_language(texts);
