@@ -3,11 +3,11 @@ import { object_copy } from "./object_copy.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { property_set } from "./property_set.mjs";
-import { js_parse_expression } from "./js_parse_expression.mjs";
-import { app_learn_js_expression_from_js } from "./app_learn_js_expression_from_js.mjs";
-import { app_learn_js_expression_names_apart } from "./app_learn_js_expression_names_apart.mjs";
+import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
-import { subtract } from "./subtract.mjs";
+import { list_size } from "./list_size.mjs";
+import { properties_get } from "./properties_get.mjs";
+import { not } from "./not.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
 import { error } from "./error.mjs";
 export function app_learn_js_program_step_slice_tree(
@@ -35,16 +35,19 @@ export function app_learn_js_program_step_slice_tree(
       property_set(calls_given, from_called, value_called);
     }
   }
-  let expression = js_parse_expression(slice);
-  let shape = app_learn_js_expression_from_js(expression, values_called);
-  let apart = app_learn_js_expression_names_apart(shape);
+  let apart = app_learn_js_program_step_slice_shape(
+    slice,
+    slice_from,
+    values_called,
+    calls_given,
+  );
   let calleds = app_learn_js_expression_calleds(apart);
-  for (let called of calleds) {
-    let called_start = property_get(called, "start");
-    let expression_start = property_get(expression, "start");
-    let at = subtract(called_start, expression_start) + slice_from;
-    let given = property_get(calls_given, at);
-    property_set(called, "value", given);
+  ("a call in the slice that is not among operators is one the line never reached: every call operators holds starts at a place of its own inside the slice, so there is one such call exactly when the shape holds more calls than operators gave back. Such a line is left asked as before rather than pressed");
+  let list = properties_get(calls_given);
+  let given_count = list_size(list);
+  let b = list_size_equal(calleds, given_count);
+  if (not(b)) {
+    error("a call in this line was never reached");
   }
   let alone =
     app_learn_js_expression_called_is(apart) && list_size_equal(calleds, 1);

@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { property_equals } from "./property_equals.mjs";
@@ -19,9 +20,6 @@ import { greater_than } from "./greater_than.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { js_parse_expression } from "./js_parse_expression.mjs";
-import { app_learn_js_expression_from_js } from "./app_learn_js_expression_from_js.mjs";
-import { app_learn_js_expression_names_apart } from "./app_learn_js_expression_names_apart.mjs";
 import { app_learn_js_expression_stops_early_marked } from "./app_learn_js_expression_stops_early_marked.mjs";
 import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
 import { property_exists } from "./property_exists.mjs";
@@ -141,20 +139,13 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
     }
     let slice = text_slice(code, from_least, to_most);
     function shape_read() {
-      let expression = js_parse_expression(slice);
-      let shape = app_learn_js_expression_from_js(expression, values);
-      let apart = app_learn_js_expression_names_apart(shape);
-      let marked = app_learn_js_expression_stops_early_marked(apart);
-      for (let called of app_learn_js_expression_calleds(marked)) {
-        let left3 = property_get(called, "start");
-        let right = property_get(expression, "start");
-        let at = subtract(left3, right) + from_least;
-        ("a call the line never reaches gives nothing back, and is never pressed, so any value does for it");
-        let given = property_exists(call_values, at)
-          ? property_get(call_values, at)
-          : 0;
-        property_set(called, "value", given);
-      }
+      let shape = app_learn_js_program_step_slice_shape(
+        slice,
+        from_least,
+        values,
+        call_values,
+      );
+      let marked = app_learn_js_expression_stops_early_marked(shape);
       return marked;
     }
     let tree = catch_null(shape_read);
@@ -181,8 +172,8 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
         let list3 = app_learn_js_expression_nodes_ready_first(current);
         let first = list_first(list3);
         let called = app_learn_js_expression_called_is(first);
-        let right2 = calls_is(action);
-        let b4 = equal(called, right2);
+        let right = calls_is(action);
+        let b4 = equal(called, right);
         if (not(b4)) {
           return null;
         }
