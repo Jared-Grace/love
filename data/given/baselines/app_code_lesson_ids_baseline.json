@@ -679,6 +679,15 @@
   "fn_return_compare",
   "fn_is_even",
   "fn_bigger",
-  "fn_abs"
+  "fn_abs",
+  "fn_greet",
+  "fn_average_three",
+  "fn_middle",
+  "fn_sum_to",
+  "fn_last_digit",
+  "fn_drop_last",
+  "fn_later",
+  "fn_boxes",
+  "fn_handshakes"
  ]
 }
