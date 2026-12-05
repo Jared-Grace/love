@@ -15,6 +15,7 @@ export function app_shared_bible_passage_previous_text_get() {
     ukr: "Попередній уривок",
     pol: "Poprzedni fragment",
     ron: "Pasajul anterior",
+    deu: "Vorheriger Abschnitt",
     translated_from: {
       urd: "Previous passage",
       tgl: "Previous passage",
@@ -28,6 +29,7 @@ export function app_shared_bible_passage_previous_text_get() {
       ukr: "Previous passage",
       pol: "Previous passage",
       ron: "Previous passage",
+      deu: "Previous passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
