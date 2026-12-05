@@ -17,6 +17,7 @@ export function html_button_biblehub_interlinear_kind() {
     ukr: "Інтерлінеар",
     pol: "Przekład interlinearny",
     ron: "Interliniar",
+    deu: "Interlinear",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -30,6 +31,7 @@ export function html_button_biblehub_interlinear_kind() {
       ukr: "Interlinear",
       pol: "Interlinear",
       ron: "Interlinear",
+      deu: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
