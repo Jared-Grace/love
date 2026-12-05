@@ -1560,7 +1560,69 @@ export function app_learn_js_program_step_through_generic(
     }
     if (equal(kind, "declare")) {
       ("2026-10-14, at the human's asking: declaring a name puts a note above its line saying it holds undefined; the room opens first, moving the program down, and then the note fades in, so nothing jumps. Assigning then writes the value over the undefined.");
-      ("Not picked: keeping the list of names under the program as well, which would say every value twice; the note stands by the line that made it, where the program is being read.");
+      if (property_exists(action, "value")) {
+        ("2026-12-05, at the asking of the human: a let line declares its name already holding its value, what is right of the = being solved first. The note comes in with its value empty, a copy of the name goes up into it, and then a copy of what is right of the = goes up into the value, as an assign sends it, so the note never says undefined, which a let name never holds. A parameter is still declared holding undefined and then assigned, below");
+        let name_valued = property_get(action, "name");
+        let value_given = property_get(action, "value");
+        held_value_set(name_valued, value_given);
+        let declared_valued = property_get(state, "declared");
+        property_set(declared_valued, name_valued, line_index);
+        let slot_valued = list_get(slots, line_index);
+        let comment_valued = list_get(comments, line_index);
+        let duration_valued = app_shared_animation_duration();
+        let row_valued = note_row(line_index, name_valued);
+        html_style_opacity(row_valued, "0");
+        let name_hidden = [];
+        function note_empty_write() {
+          name_hidden = comment_draw(
+            line_index,
+            name_valued,
+            "",
+            "name",
+            "",
+            0,
+          );
+        }
+        await html_height_change_animate(
+          slot_valued,
+          comment_valued,
+          note_empty_write,
+          duration_valued,
+        );
+        await html_opacity_animate(row_valued, "1", duration_valued);
+        let line_from_valued = list_get(starts, line_index);
+        let left27 = property_get(action, "from");
+        let name_from_valued = subtract(left27, line_from_valued);
+        let left28 = property_get(action, "to");
+        let name_to_valued = subtract(left28, line_from_valued);
+        await piece_send(
+          line_index,
+          name_from_valued,
+          name_to_valued,
+          name_hidden,
+          duration_valued,
+        );
+        let valued_code = js_value_code(value_given);
+        let value_hidden = comment_draw(
+          line_index,
+          name_valued,
+          valued_code,
+          "value",
+          "",
+          0,
+        );
+        let value_span = {
+          from: property_get(action, "value_from"),
+          to: property_get(action, "value_to"),
+        };
+        await action_piece_send(
+          line_index,
+          value_span,
+          value_hidden,
+          duration_valued,
+        );
+        return;
+      }
       let name4 = property_get(action, "name");
       let declared = property_get(state, "declared");
       property_set(declared, name4, line_index);
