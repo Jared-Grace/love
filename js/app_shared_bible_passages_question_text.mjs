@@ -23,6 +23,7 @@ export function app_shared_bible_passages_question_text(
     ukr: "Який уривок з розділу {chapter} книги {book} ви хочете вибрати?",
     pol: "Który fragment z rozdziału {chapter} księgi {book} chcesz wybrać?",
     ron: "Ce pasaj din capitolul {chapter} al cărții {book} doriți să alegeți?",
+    deu: "Welchen Abschnitt aus Kapitel {chapter} des Buches {book} möchten Sie wählen?",
     translated_from: {
       urd: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
@@ -36,6 +37,7 @@ export function app_shared_bible_passages_question_text(
       ukr: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       pol: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       ron: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
+      deu: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
