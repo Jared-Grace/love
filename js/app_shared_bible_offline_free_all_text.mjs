@@ -15,6 +15,7 @@ export function app_shared_bible_offline_free_all_text() {
     ukr: "Звільнити місце, яке займають усі вони",
     pol: "Zwolnij miejsce zajmowane przez wszystkie",
     ron: "Eliberați spațiul ocupat de toate",
+    deu: "Den Speicher freigeben, den alle belegen",
     translated_from: {
       urd: "Free the space all of them use",
       tgl: "Free the space all of them use",
@@ -28,6 +29,7 @@ export function app_shared_bible_offline_free_all_text() {
       ukr: "Free the space all of them use",
       pol: "Free the space all of them use",
       ron: "Free the space all of them use",
+      deu: "Free the space all of them use",
     },
   };
   let text = app_shared_text_reader_language(texts);
