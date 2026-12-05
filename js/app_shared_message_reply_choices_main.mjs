@@ -1,3 +1,4 @@
+import { reply_kingdom_connection } from "./reply_kingdom_connection.mjs";
 import { app_shared_message_reply_greeting } from "./app_shared_message_reply_greeting.mjs";
 import { app_shared_message_reply_how_r_u } from "./app_shared_message_reply_how_r_u.mjs";
 import { app_shared_message_reply_phrases_single } from "./app_shared_message_reply_phrases_single.mjs";
@@ -82,6 +83,7 @@ export function app_shared_message_reply_choices_main() {
   let christmas_appeal = reply_appeal_christmas();
   let hope_glorified = reply_hope_glorified();
   let betting_ad = reply_betting_ad_unanswered();
+  let kingdom = reply_kingdom_connection();
   let choices_main = reply_choice([
     hru,
     greeting,
@@ -109,6 +111,7 @@ export function app_shared_message_reply_choices_main() {
     christmas_appeal,
     hope_glorified,
     betting_ad,
+    kingdom,
   ]);
   return choices_main;
 }
