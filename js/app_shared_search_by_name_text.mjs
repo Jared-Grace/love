@@ -16,6 +16,7 @@ export function app_shared_search_by_name_text() {
     ukr: "Шукати за назвою",
     pol: "Szukaj po nazwie",
     ron: "Căutați după nume",
+    deu: "Nach Namen suchen",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -29,6 +30,7 @@ export function app_shared_search_by_name_text() {
       ukr: "Search by name",
       pol: "Search by name",
       ron: "Search by name",
+      deu: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
