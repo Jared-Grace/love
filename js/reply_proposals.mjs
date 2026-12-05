@@ -36,6 +36,7 @@ import { reply_prayer_abundance_of_prayer } from "./reply_prayer_abundance_of_pr
 import { reply_response_how_r_u } from "./reply_response_how_r_u.mjs";
 import { reply_response_blessing_thanks } from "./reply_response_blessing_thanks.mjs";
 import { reply_response_unrecognized } from "./reply_response_unrecognized.mjs";
+import { reply_response_call_if_god_wills } from "./reply_response_call_if_god_wills.mjs";
 export function reply_proposals() {
   arguments_assert(arguments, 0);
   ("Changes to the reply rules that have been worked out and measured but not made, each one carrying the lines it would change, the messages it would newly answer, and what those messages would get back.");
@@ -5031,6 +5032,96 @@ export function reply_proposals() {
       "English that no rule reads, like Please share it with your friends and family, still goes to a person, because every word in it is a dictionary word that joins its neighbours.",
     ],
   };
+  let kingdom_betting_kept = text_combine_multiple([
+    "   let betting_ad = ",
+    fn_name("reply_betting_ad_unanswered"),
+    "();",
+  ]);
+  let kingdom_added = text_combine_multiple([
+    "+  let kingdom = ",
+    fn_name("reply_kingdom_connection"),
+    "();",
+  ]);
+  let kingdom_prayer = prayer_wrap(reply_prayer_will_done());
+  let kingdom_connection_said = {
+    title:
+      "answer somebody saying the Lord convicted them to build a kingdom connection with you",
+    fn: fn_name("app_shared_message_reply_choices_main"),
+    whole: [fn_name("reply_kingdom_connection")],
+    diff: [
+      kingdom_betting_kept,
+      kingdom_added,
+      "     betting_ad,",
+      "+    kingdom,",
+    ],
+    cases: [
+      {
+        from: "",
+        message:
+          "I got the conviction from the Lord to develop the kingdom connection with you my dear brother",
+        answered: true,
+        outputs: [kingdom_prayer],
+      },
+      {
+        from: "",
+        message: "I got the conviction to develop the kingdom connection",
+        answered: false,
+        outputs: [],
+      },
+    ],
+    decide: [
+      "the reply is the closing prayer's line asking for the LORD's will to be done - the same line a visit is answered with, as asked. It neither agrees to the connection nor declines it.",
+      "only the words of a message waiting for a reply are matched, with the before Lord allowed. A shorter way of saying it, like the second case, still goes to a person.",
+    ],
+  };
+  let call_hope_kept = text_combine_multiple([
+    "   let hope_glorified = ",
+    fn_name("reply_hope_glorified"),
+    "();",
+  ]);
+  let call_added = text_combine_multiple([
+    "+  let call_asked = ",
+    fn_name("reply_call_pray_asked"),
+    "();",
+  ]);
+  let call_said = reply_response_call_if_god_wills();
+  let call_pray_asked_said = {
+    title:
+      "answer somebody asking for a call to pray together, and add their own booking link in Messenger",
+    fn: fn_name("app_shared_message_reply_choices_main"),
+    whole: [
+      fn_name("reply_call_pray_asked"),
+      fn_name("reply_response_call_if_god_wills"),
+      fn_name("messenger_calendar_link_code"),
+      fn_name("messenger_calendar_link_paragraph"),
+    ],
+    diff: [
+      call_hope_kept,
+      call_added,
+      "     hope_glorified,",
+      "+    call_asked,",
+    ],
+    cases: [
+      {
+        from: "",
+        message:
+          "I want to do a call with you my dear brother in which we pray together",
+        answered: true,
+        outputs: [call_said],
+      },
+      {
+        from: "",
+        message: "I want to do a call with you",
+        answered: false,
+        outputs: [],
+      },
+    ],
+    decide: [
+      "the reply is If God wills, we can have a call! - then, in a Messenger draft only, a second paragraph with their own booking link and the warning that whoever has the link can book and remove their meetings. That paragraph is the last file shown above.",
+      "the link is not part of the rule's words, because each person's link is different and only a Messenger reply can make one. The rule keeps a code word, and the Messenger draft puts the link in its place.",
+      "★ THE MESSAGE APP SHARES THESE RULES, SO THERE THE ANSWER IS THE FIRST LINE ONLY, WITH NO LINK. The rejected reading was keeping the rule out of the message app; that needs a second list of rules the page cannot test.",
+    ],
+  };
   let proposals = [
     time_of_day,
     name_out,
@@ -5092,6 +5183,8 @@ export function reply_proposals() {
     christmas_appeal_said,
     brother_named,
     non_english_skipped,
+    kingdom_connection_said,
+    call_pray_asked_said,
   ];
   return proposals;
 }
