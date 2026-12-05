@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_last_two_sum } from "./app_learn_js_lesson_function_last_two_sum.mjs";
+import { app_learn_js_lesson_function_digit_second_last } from "./app_learn_js_lesson_function_digit_second_last.mjs";
 import { app_learn_js_lesson_function_biggest3 } from "./app_learn_js_lesson_function_biggest3.mjs";
 import { app_learn_js_lesson_function_is_odd } from "./app_learn_js_lesson_function_is_odd.mjs";
 import { app_learn_js_lesson_function_four_times } from "./app_learn_js_lesson_function_four_times.mjs";
@@ -1394,6 +1396,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_four_times,
     app_learn_js_lesson_function_is_odd,
     app_learn_js_lesson_function_biggest3,
+    app_learn_js_lesson_function_digit_second_last,
+    app_learn_js_lesson_function_last_two_sum,
   ];
   return fns;
 }

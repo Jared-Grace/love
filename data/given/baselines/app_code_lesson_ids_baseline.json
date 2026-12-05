@@ -689,6 +689,11 @@
   "fn_later",
   "fn_boxes",
   "fn_handshakes",
-  "fn_double_plus_one"
+  "fn_double_plus_one",
+  "fn_four_times",
+  "fn_is_odd",
+  "fn_biggest3",
+  "fn_digit_second_last",
+  "fn_last_two_sum"
  ]
 }
