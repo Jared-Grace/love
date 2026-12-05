@@ -15,6 +15,7 @@ export function app_shared_biblehub_word_text_get() {
     ukr: "Відкрити слово в BibleHub",
     pol: "Otwórz słowo w BibleHub",
     ron: "Deschideți cuvântul în BibleHub",
+    deu: "Wort in BibleHub öffnen",
     translated_from: {
       urd: "Open word in BibleHub",
       tgl: "Open word in BibleHub",
@@ -28,6 +29,7 @@ export function app_shared_biblehub_word_text_get() {
       ukr: "Open word in BibleHub",
       pol: "Open word in BibleHub",
       ron: "Open word in BibleHub",
+      deu: "Open word in BibleHub",
     },
   };
   let v = app_shared_text_reader_language(texts);
