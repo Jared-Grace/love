@@ -1,37 +1,37 @@
-import { app_shared_dev_shown_is } from "./app_shared_dev_shown_is.mjs";
-import { app_g_page_reload } from "./app_g_page_reload.mjs";
+import { fn_name } from "./fn_name.mjs";
+import { app_g_view_set } from "./app_g_view_set.mjs";
+import { html_remove } from "./html_remove.mjs";
+import { app_g_menu_frame } from "./app_g_menu_frame.mjs";
+import { emoji_pray } from "./emoji_pray.mjs";
+import { text_combine } from "./text_combine.mjs";
+import { app_g_menu_container } from "./app_g_menu_container.mjs";
+import { app_g_button_back } from "./app_g_button_back.mjs";
+import { app_g_container_text } from "./app_g_container_text.mjs";
+import { property_get } from "./property_get.mjs";
+import { g_conversation_key } from "./g_conversation_key.mjs";
+import { property_set } from "./property_set.mjs";
+import { app_g_player_save } from "./app_g_player_save.mjs";
+import { g_prayer_conversation } from "./g_prayer_conversation.mjs";
+import { app_shared_game_button_green } from "./app_shared_game_button_green.mjs";
 import { app_g_day_discern_wanted_is } from "./app_g_day_discern_wanted_is.mjs";
 import { app_g_day_discern } from "./app_g_day_discern.mjs";
 import { g_prayer_discern } from "./g_prayer_discern.mjs";
-import { app_g_container_text } from "./app_g_container_text.mjs";
-import { app_g_menu_container } from "./app_g_menu_container.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { g_conversation_key } from "./g_conversation_key.mjs";
-import { html_remove } from "./html_remove.mjs";
-import { app_g_view_set } from "./app_g_view_set.mjs";
+import { app_g_button_uncolored } from "./app_g_button_uncolored.mjs";
 import { app_g_study } from "./app_g_study.mjs";
 import { app_g_new_game } from "./app_g_new_game.mjs";
-import { app_shared_game_button_green } from "./app_shared_game_button_green.mjs";
-import { app_g_button_uncolored } from "./app_g_button_uncolored.mjs";
-import { app_g_button_back } from "./app_g_button_back.mjs";
-import { property_set } from "./property_set.mjs";
-import { property_get } from "./property_get.mjs";
-import { app_g_player_save } from "./app_g_player_save.mjs";
-import { emoji_pray } from "./emoji_pray.mjs";
-import { text_combine } from "./text_combine.mjs";
-import { g_prayer_conversation } from "./g_prayer_conversation.mjs";
+import { app_g_page_reload } from "./app_g_page_reload.mjs";
+import { app_g_menu_delete_request } from "./app_g_menu_delete_request.mjs";
+import { app_shared_dev_shown_is } from "./app_shared_dev_shown_is.mjs";
 import { app_g_dev_tools_open } from "./app_g_dev_tools_open.mjs";
 export function app_g_menu(overlay, player) {
   ("the tap-yourself menu (Pray / Study / New Game / Dev Tools): a heading card over bare buttons, top-anchored in the frame ",
     fn_name("app_g_menu_container"),
     " gives it, spaced only by the margin every control already carries. every screen you can reach FROM here wears this same look, including the pray sub-screen, rather than the menu borrowing the prayer TURN's speaker card.");
-  let container = app_g_menu_container(overlay);
   async function close() {
     await app_g_view_set(null);
     html_remove(overlay);
   }
-  app_g_container_text(container, "What would you like to do?");
-  app_g_button_back(container, close);
+  let container = app_g_menu_frame(overlay, close);
   let left = emoji_pray();
   let text = text_combine(left, " Pray");
   function lambda7() {
@@ -71,6 +71,8 @@ export function app_g_menu(overlay, player) {
   app_g_study(player, container, close);
   app_g_new_game(container, player);
   app_g_button_uncolored(container, "🔄 Refresh", app_g_page_reload);
+  ('asking for what this phone has sent to be deleted comes after every choice about playing, as it does at the bottom of the bible apps\' settings (human 2026-12-05: "for g: add to menu (tapping player)").');
+  app_g_menu_delete_request(container);
   ("dev tools only where they are offered at all, so a player of the deployed game is not shown a button into somebody else's test screens - and never a button that opens a directory the screens behind it would refuse");
   let dev_shown = app_shared_dev_shown_is();
   if (dev_shown) {
