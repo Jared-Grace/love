@@ -57,6 +57,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Salvați: ",
       after: "",
     },
+    deu: {
+      before: " ",
+      after: " speichern",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -103,6 +107,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       ron: {
+        before: " Save ",
+        after: "",
+      },
+      deu: {
         before: " Save ",
         after: "",
       },
