@@ -1,13 +1,15 @@
-import { fn_name } from "./fn_name.mjs";
-import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { path_join } from "./path_join.mjs";
 import { folder_repo_love } from "./folder_repo_love.mjs";
 import { text_combine } from "./text_combine.mjs";
+import { path_join } from "./path_join.mjs";
 import { property_get } from "./property_get.mjs";
+import { equal } from "./equal.mjs";
 import { function_import_relative } from "./function_import_relative.mjs";
 import { text_includes } from "./text_includes.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
+import { fn_name } from "./fn_name.mjs";
+import { messenger_calendar_link_standin } from "./messenger_calendar_link_standin.mjs";
+import { reply_outputs_calendar_link_filled } from "./reply_outputs_calendar_link_filled.mjs";
 import { json_equal } from "./json_equal.mjs";
 import { list_add } from "./list_add.mjs";
 export async function reply_rules_source_attempts(f_name, source, cases) {
@@ -47,14 +49,20 @@ export async function reply_rules_source_attempts(f_name, source, cases) {
   let rules_make = await function_import_relative(
     fn_name("app_shared_message_reply_choices"),
   );
-  let attempt_make = await function_import_relative(fn_name("reply_attempt"));
+  let attempt_make = await function_import_relative(
+    fn_name("reply_attempt_with_codes"),
+  );
+  ("★ A BOOKING LINK THE RULES ASK FOR IS SHOWN WITH A STAND-IN, so the reply checked here is the whole reply a person would be sent, not its words alone.");
+  let standin = messenger_calendar_link_standin();
   let rules = rules_make();
   let results = [];
   for (let one of cases) {
     let message = property_get(one, "message");
     let attempt = await attempt_make(message, rules);
     let answered = property_get(attempt, "answered");
-    let outputs = property_get(attempt, "outputs");
+    let outputs2 = property_get(attempt, "outputs");
+    let codes = property_get(attempt, "codes");
+    let outputs = reply_outputs_calendar_link_filled(outputs2, codes, standin);
     let answered_wanted = property_get(one, "answered");
     let outputs_wanted = property_get(one, "outputs");
     let ok =

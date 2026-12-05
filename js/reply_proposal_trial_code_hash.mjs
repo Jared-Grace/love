@@ -11,7 +11,9 @@ export async function reply_proposal_trial_code_hash(source, whole) {
   let ast = js_parse(source);
   let imported = js_visit_import_specifiers_names(ast);
   let live = [
-    fn_name("reply_attempt"),
+    fn_name("reply_attempt_with_codes"),
+    fn_name("reply_outputs_calendar_link_filled"),
+    fn_name("messenger_calendar_link_standin"),
     fn_name("app_shared_message_reply_choices"),
   ];
   let named = list_concat(live, whole);

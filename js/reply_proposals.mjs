@@ -37,6 +37,8 @@ import { reply_response_how_r_u } from "./reply_response_how_r_u.mjs";
 import { reply_response_blessing_thanks } from "./reply_response_blessing_thanks.mjs";
 import { reply_response_unrecognized } from "./reply_response_unrecognized.mjs";
 import { reply_response_call_if_god_wills } from "./reply_response_call_if_god_wills.mjs";
+import { messenger_calendar_link_paragraph } from "./messenger_calendar_link_paragraph.mjs";
+import { messenger_calendar_link_standin } from "./messenger_calendar_link_standin.mjs";
 export function reply_proposals() {
   arguments_assert(arguments, 0);
   ("Changes to the reply rules that have been worked out and measured but not made, each one carrying the lines it would change, the messages it would newly answer, and what those messages would get back.");
@@ -5086,6 +5088,8 @@ export function reply_proposals() {
     "();",
   ]);
   let call_said = reply_response_call_if_god_wills();
+  let link = messenger_calendar_link_standin();
+  let r = messenger_calendar_link_paragraph(link);
   let call_pray_asked_said = {
     title:
       "answer somebody asking for a call to pray together, and add their own booking link in Messenger",
@@ -5108,7 +5112,7 @@ export function reply_proposals() {
         message:
           "I want to do a call with you my dear brother in which we pray together",
         answered: true,
-        outputs: [call_said],
+        outputs: [call_said, r],
       },
       {
         from: "",
@@ -5118,7 +5122,7 @@ export function reply_proposals() {
       },
     ],
     decide: [
-      "the reply is If God wills, we can have a call! - then, in a Messenger draft only, a second paragraph with their own booking link and the warning that whoever has the link can book and remove their meetings. That paragraph is the last file shown above.",
+      "the reply is If God wills, we can have a call! - then, in a Messenger draft only, a second paragraph with their own booking link and the warning that whoever has the link can book and remove their meetings. The worked message shows it whole, with (their own link) standing where the real link goes.",
       "the link is not part of the rule's words, because each person's link is different and only a Messenger reply can make one. The rule keeps a code word, and the Messenger draft puts the link in its place.",
       "★ THE MESSAGE APP SHARES THESE RULES, SO THERE THE ANSWER IS THE FIRST LINE ONLY, WITH NO LINK. The rejected reading was keeping the rule out of the message app; that needs a second list of rules the page cannot test.",
     ],
