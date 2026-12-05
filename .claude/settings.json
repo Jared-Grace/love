@@ -3005,6 +3005,7 @@
       "Bash(node scripts/ai.mjs function_temp_write_multiple:*)",
       "Bash(node scripts/ai.mjs qa_gate_running_report:*)",
       "Bash(node scripts/ai.mjs youtube_video_record_reading_video:*)",
+      "Bash(node scripts/ai.mjs facebook_posts_owed:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5872,7 +5873,8 @@
       "Bash(node scripts/aig.mjs android_record_build_serve:*)",
       "Bash(node scripts/aig.mjs function_temp_write_multiple:*)",
       "Bash(node scripts/aig.mjs qa_gate_running_report:*)",
-      "Bash(node scripts/aig.mjs youtube_video_record_reading_video:*)"
+      "Bash(node scripts/aig.mjs youtube_video_record_reading_video:*)",
+      "Bash(node scripts/aig.mjs facebook_posts_owed:*)"
     ],
     "defaultMode": "acceptEdits"
   },
