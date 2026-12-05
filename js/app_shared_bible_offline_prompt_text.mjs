@@ -15,6 +15,7 @@ export function app_shared_bible_offline_prompt_text() {
     ukr: "Які мови ви хочете зберегти на цьому пристрої?",
     pol: "Które języki chcesz zachować na tym urządzeniu?",
     ron: "Ce limbi doriți să păstrați pe acest dispozitiv?",
+    deu: "Welche Sprachen möchten Sie auf diesem Gerät behalten?",
     translated_from: {
       urd: "Which languages do you want to keep on this device?",
       tgl: "Which languages do you want to keep on this device?",
@@ -28,6 +29,7 @@ export function app_shared_bible_offline_prompt_text() {
       ukr: "Which languages do you want to keep on this device?",
       pol: "Which languages do you want to keep on this device?",
       ron: "Which languages do you want to keep on this device?",
+      deu: "Which languages do you want to keep on this device?",
     },
   };
   let text = app_shared_text_reader_language(texts);
