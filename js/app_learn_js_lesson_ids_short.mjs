@@ -19,7 +19,7 @@ export function app_learn_js_lesson_ids_short() {
   ("A fourth pass, 2026-11-21, at the human's asking: forty eight above the ceiling shortened, the twelve just added and thirty six older ones, none of them in the released list, so nobody held one. Each drops its group word - array_, object_, string_, while_ - or a word the rest already says, and property becomes prop. array_for_if_even keeps array, as array_if_even, because if_even alone would read as the for lesson's.");
   ("★ BUILT ONCE A PAGE, measured 2026-11-21: a learner's arrow to the next lesson took three seconds, and a second and a half of it was this table being written out again - once for every lesson, every time the course list was asked for, which one press does many times. Nothing that asks for it ever changes it, so the one built first is handed to everybody after.");
   function built() {
-    let short = {
+    let ids = {
       app_learn_js_lesson_symbols_digits_numbered:
         text_frozen("digits_numbered"),
       app_learn_js_lesson_symbols_digit_number: text_frozen("digits_in_number"),
@@ -960,7 +960,7 @@ export function app_learn_js_lesson_ids_short() {
         "name_digit_second_last",
       ),
     };
-    return short;
+    return ids;
   }
   let short = global_function_initialize_lambda(
     app_learn_js_lesson_ids_short,

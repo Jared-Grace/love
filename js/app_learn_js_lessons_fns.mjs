@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_double_plus_one } from "./app_learn_js_lesson_function_double_plus_one.mjs";
 import { app_learn_js_lesson_statement_name_digit_second_last } from "./app_learn_js_lesson_statement_name_digit_second_last.mjs";
 import { app_learn_js_lesson_function_handshakes } from "./app_learn_js_lesson_function_handshakes.mjs";
 import { app_learn_js_lesson_function_boxes } from "./app_learn_js_lesson_function_boxes.mjs";
@@ -1386,6 +1387,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_later,
     app_learn_js_lesson_function_boxes,
     app_learn_js_lesson_function_handshakes,
+    app_learn_js_lesson_function_double_plus_one,
   ];
   return fns;
 }
