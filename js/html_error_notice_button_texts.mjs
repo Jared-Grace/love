@@ -30,6 +30,7 @@ export function html_error_notice_button_texts() {
       tgl: "Try again",
       spa: "Try again",
       por: "Try again",
+      deu: "Try again",
     },
     deu: "Erneut versuchen",
   };
