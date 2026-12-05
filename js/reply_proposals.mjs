@@ -5042,7 +5042,8 @@ export function reply_proposals() {
     fn_name("reply_kingdom_connection"),
     "();",
   ]);
-  let kingdom_prayer = prayer_wrap(reply_prayer_will_done());
+  let prayer4 = reply_prayer_will_done();
+  let kingdom_prayer = prayer_wrap(prayer4);
   let kingdom_connection_said = {
     title:
       "answer somebody saying the Lord convicted them to build a kingdom connection with you",
