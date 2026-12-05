@@ -12,7 +12,7 @@ import { app_learn_js_lesson_function_drop_last } from "./app_learn_js_lesson_fu
 import { app_learn_js_lesson_function_last_digit } from "./app_learn_js_lesson_function_last_digit.mjs";
 import { app_learn_js_lesson_function_sum_to } from "./app_learn_js_lesson_function_sum_to.mjs";
 import { app_learn_js_lesson_function_middle } from "./app_learn_js_lesson_function_middle.mjs";
-import { app_learn_js_lesson_function_average_three } from "./app_learn_js_lesson_function_average_three.mjs";
+import { app_learn_js_lesson_function_average_3 } from "./app_learn_js_lesson_function_average_3.mjs";
 import { app_learn_js_lesson_statement_name_negative } from "./app_learn_js_lesson_statement_name_negative.mjs";
 import { app_learn_js_lesson_function_abs } from "./app_learn_js_lesson_function_abs.mjs";
 import { app_learn_js_lesson_function_bigger } from "./app_learn_js_lesson_function_bigger.mjs";
@@ -1384,7 +1384,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_is_even,
     app_learn_js_lesson_function_bigger,
     app_learn_js_lesson_function_abs,
-    app_learn_js_lesson_function_average_three,
+    app_learn_js_lesson_function_average_3,
     app_learn_js_lesson_function_middle,
     app_learn_js_lesson_function_sum_to,
     app_learn_js_lesson_function_last_digit,
