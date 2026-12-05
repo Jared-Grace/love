@@ -18,6 +18,7 @@ export function app_shared_bible_history_text() {
     ukr: " Де ви читали (історія)",
     pol: " Gdzie czytałeś (historia)",
     ron: " Unde ați citit (istoric)",
+    deu: " Wo Sie gelesen haben (Verlauf)",
     translated_from: {
       urd: " Where you were reading (history)",
       tgl: " Where you were reading (history)",
@@ -31,6 +32,7 @@ export function app_shared_bible_history_text() {
       ukr: " Where you were reading (history)",
       pol: " Where you were reading (history)",
       ron: " Where you were reading (history)",
+      deu: " Where you were reading (history)",
     },
   };
   let label = app_shared_text_reader_language(texts);
