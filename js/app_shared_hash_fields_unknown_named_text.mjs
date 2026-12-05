@@ -58,6 +58,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Acest link cere ceva ce nu avem: ",
       after: "",
     },
+    deu: {
+      before: "Dieser Link fragt nach ",
+      after: ", das wir nicht haben",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -104,6 +108,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       ron: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      deu: {
         before: "This link asks for a ",
         after: " we do not have",
       },
