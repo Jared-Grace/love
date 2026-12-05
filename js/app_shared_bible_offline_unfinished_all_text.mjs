@@ -58,6 +58,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "Acestea nu s-au terminat: ",
       after: ". Doriți să verificați conexiunea și să încercați din nou?",
     },
+    deu: {
+      before: "Diese wurden nicht fertig: ",
+      after: ". Möchten Sie Ihre Verbindung prüfen und es erneut versuchen?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -104,6 +108,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       ron: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      deu: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
