@@ -18,6 +18,7 @@ export function app_shared_bible_verse_words_none_text() {
     ukr: "У цій Біблії немає слів для цього вірша.",
     pol: "Ta Biblia nie ma słów dla tego wersetu.",
     ron: "Această Biblie nu are cuvinte pentru acest verset.",
+    deu: "Diese Bibel hat keine Worte für diesen Vers.",
     translated_from: {
       urd: "This Bible has no words for this verse.",
       tgl: "This Bible has no words for this verse.",
@@ -31,6 +32,7 @@ export function app_shared_bible_verse_words_none_text() {
       ukr: "This Bible has no words for this verse.",
       pol: "This Bible has no words for this verse.",
       ron: "This Bible has no words for this verse.",
+      deu: "This Bible has no words for this verse.",
     },
   };
   let text = app_shared_text_reader_language(texts);
