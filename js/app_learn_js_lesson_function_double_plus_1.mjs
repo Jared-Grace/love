@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_lesson_function_calls_line } from "./app_learn_js_lesson_function_calls_line.mjs";
 import { app_learn_js_lesson_function_return } from "./app_learn_js_lesson_function_return.mjs";
-export function app_learn_js_lesson_function_double_plus_one() {
+export function app_learn_js_lesson_function_double_plus_1() {
   arguments_assert(arguments, 0);
   ("a function calling a function: double_plus_one(n) returns double(n) + 1, using double from an earlier lesson");
   ("2026-12-05, at the human's asking: the first of the functions that call functions. The program calls double alone first, so it is stepped into once; inside double_plus_one the call is pressed once for its value. The wrong program doubles after adding; the other wrong output forgets to double. The writing is a first draft by Claude 2026-12-05. The function the learner reads was named double_plus_one, then double_plus_1 at the human's asking, for brevity.");
