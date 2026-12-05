@@ -16,6 +16,7 @@ export function app_shared_bible_licences_fetching_text() {
     ukr: "Завантажуємо подяки",
     pol: "Pobieranie informacji o autorach",
     ron: "Se încarcă mulțumirile",
+    deu: "Die Angaben werden geladen",
     translated_from: {
       urd: "Fetching the credits",
       tgl: "Fetching the credits",
@@ -29,6 +30,7 @@ export function app_shared_bible_licences_fetching_text() {
       ukr: "Fetching the credits",
       pol: "Fetching the credits",
       ron: "Fetching the credits",
+      deu: "Fetching the credits",
     },
   };
   let text = app_shared_text_reader_language(texts);
