@@ -86,6 +86,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Dați cum ați hotărât în inima voastră, nu cu părere de rău și nu pentru că ați fost presați (2 Corinteni 9:7).",
       ],
     },
+    deu: {
+      title: "Gaben sind willkommen, und es gibt nie Druck zu geben",
+      lines: [
+        "Geben Sie, wie Sie es sich in Ihrem eigenen Herzen vorgenommen haben, nicht widerwillig und nicht unter Druck (2. Korinther 9,7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -154,6 +160,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       ron: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      deu: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
