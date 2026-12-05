@@ -1,9 +1,10 @@
-import { app_g_hero_killer } from "./app_g_hero_killer.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_shared_game_event_target_closest_tile } from "./app_shared_game_event_target_closest_tile.mjs";
 import { not } from "./not.mjs";
 import { app_shared_game_tile_coordinates_get } from "./app_shared_game_tile_coordinates_get.mjs";
+import { app_g_menu_delete_only_self_tapped } from "./app_g_menu_delete_only_self_tapped.mjs";
+import { app_g_hero_killer } from "./app_g_hero_killer.mjs";
 import { app_g_hero_evil_aimed_is } from "./app_g_hero_evil_aimed_is.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_g_hero_burn } from "./app_g_hero_burn.mjs";
@@ -26,6 +27,11 @@ export function app_g_hero_tapped(hero) {
       return;
     }
     let target = app_shared_game_tile_coordinates_get(tile);
+    ('a tap on the player themselves opens the menu, the same one the blessing game opens (human 2026-12-05: "g_hero also should have a DRY overlay on tap self with delete data").');
+    let self = app_g_menu_delete_only_self_tapped(world, div_map, target);
+    if (self) {
+      return;
+    }
     let evil = app_g_hero_killer(hero);
     let aimed = app_g_hero_evil_aimed_is(evil, target);
     property_set(hero, "busy", true);

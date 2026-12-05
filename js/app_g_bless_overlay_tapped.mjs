@@ -4,9 +4,7 @@ import { app_g_bless_arrows } from "./app_g_bless_arrows.mjs";
 import { app_shared_game_event_target_closest_tile } from "./app_shared_game_event_target_closest_tile.mjs";
 import { not } from "./not.mjs";
 import { app_shared_game_tile_coordinates_get } from "./app_shared_game_tile_coordinates_get.mjs";
-import { g_coordinates_key } from "./g_coordinates_key.mjs";
-import { equal } from "./equal.mjs";
-import { app_g_menu_delete_only } from "./app_g_menu_delete_only.mjs";
+import { app_g_menu_delete_only_self_tapped } from "./app_g_menu_delete_only_self_tapped.mjs";
 import { bless_walk } from "./bless_walk.mjs";
 export function app_g_bless_overlay_tapped(r) {
   arguments_assert(arguments, 1);
@@ -30,12 +28,8 @@ export function app_g_bless_overlay_tapped(r) {
       return;
     }
     let target = app_shared_game_tile_coordinates_get(tile);
-    ('a tap on the player themselves opens the menu, as it does in the main game, rather than walking nowhere (human 2026-12-05: "tapping on player should open menu (DRY with g)").');
-    let me = property_get(world, "player");
-    let target_key = g_coordinates_key(target);
-    let me_key = g_coordinates_key(me);
-    if (equal(target_key, me_key)) {
-      app_g_menu_delete_only(div_map);
+    let self = app_g_menu_delete_only_self_tapped(world, div_map, target);
+    if (self) {
       return;
     }
     ("one tap and two verbs, told apart by what is standing there: somebody the player can");
