@@ -31,6 +31,7 @@ export function html_error_notice_message_texts() {
       tgl: "Sorry — this didn't finish loading.",
       spa: "Sorry — this didn't finish loading.",
       por: "Sorry — this didn't finish loading.",
+      deu: "Sorry — this didn't finish loading.",
     },
     deu: "Entschuldigung — die Seite wurde nicht vollständig geladen.",
   };
