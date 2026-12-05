@@ -17,6 +17,7 @@ export function html_button_share_text() {
     ukr: " Поділитися",
     pol: " Udostępnij",
     ron: " Distribuiți",
+    deu: " Teilen",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -30,6 +31,7 @@ export function html_button_share_text() {
       ukr: " Share",
       pol: " Share",
       ron: " Share",
+      deu: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
