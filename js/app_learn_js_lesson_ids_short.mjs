@@ -947,8 +947,6 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_bigger: text_frozen("fn_bigger"),
       app_learn_js_lesson_function_abs: text_frozen("fn_abs"),
       app_learn_js_lesson_statement_name_negative: text_frozen("name_negative"),
-      app_learn_js_lesson_function_average_three:
-        text_frozen("fn_average_three"),
       app_learn_js_lesson_function_middle: text_frozen("fn_middle"),
       app_learn_js_lesson_function_sum_to: text_frozen("fn_sum_to"),
       app_learn_js_lesson_function_last_digit: text_frozen("fn_last_digit"),
@@ -959,15 +957,16 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_statement_name_digit_second_last: text_frozen(
         "name_digit_second_last",
       ),
-      app_learn_js_lesson_function_double_plus_one:
-        text_frozen("fn_double_plus_one"),
-      app_learn_js_lesson_function_four_times: text_frozen("fn_four_times"),
       app_learn_js_lesson_function_is_odd: text_frozen("fn_is_odd"),
-      app_learn_js_lesson_function_biggest3: text_frozen("fn_biggest3"),
       app_learn_js_lesson_function_digit_second_last: text_frozen(
         "fn_digit_second_last",
       ),
       app_learn_js_lesson_function_last_two_sum: text_frozen("fn_last_two_sum"),
+      app_learn_js_lesson_function_average_3: text_frozen("fn_average_3"),
+      app_learn_js_lesson_function_double_plus_1:
+        text_frozen("fn_double_plus_1"),
+      app_learn_js_lesson_function_times_4: text_frozen("fn_times_4"),
+      app_learn_js_lesson_function_biggest_3: text_frozen("fn_biggest_3"),
     };
     return ids;
   }

@@ -3,7 +3,7 @@ import { app_learn_js_lesson_function_calls_line } from "./app_learn_js_lesson_f
 import { app_learn_js_lesson_function_bigger } from "./app_learn_js_lesson_function_bigger.mjs";
 export function app_learn_js_lesson_function_biggest_3() {
   arguments_assert(arguments, 0);
-  ("a function calling a function twice: biggest3(a, b, c) returns bigger(bigger(a, b), c), the bigger of the first two and then the bigger of that and the third");
+  ("a function calling a function twice: biggest_3(a, b, c) returns bigger(bigger(a, b), c), the bigger of the first two and then the bigger of that and the third");
   ("2026-12-05, at the human's asking: the fourth of the functions that call functions. The one wrong program forgets c, so every input puts the biggest last, or the mistake would write out the right answer. The writing is a first draft by Claude 2026-12-05.");
   let lesson = app_learn_js_lesson_function_calls_line({
     title: "The biggest of three",
@@ -17,7 +17,7 @@ export function app_learn_js_lesson_function_biggest_3() {
       "}",
     ],
     logged_before: [],
-    called: "biggest3",
+    called: "biggest_3",
     params: "a, b, c",
     returned: "bigger(bigger(a, b), c)",
     title_code: "bigger(bigger(a, b), c)",
@@ -42,7 +42,7 @@ export function app_learn_js_lesson_function_biggest_3() {
       ["The call inside is solved first"],
       [
         "In ",
-        "biggest3(4, 9, 2)",
+        "biggest_3(4, 9, 2)",
         " the inputs ",
         "a",
         ", ",
