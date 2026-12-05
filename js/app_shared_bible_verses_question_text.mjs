@@ -21,6 +21,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
     ukr: "Який вірш з розділу {chapter} книги {book} ви хочете вибрати?",
     pol: "Który werset z rozdziału {chapter} księgi {book} chcesz wybrać?",
     ron: "Ce verset din capitolul {chapter} al cărții {book} doriți să alegeți?",
+    deu: "Welchen Vers aus Kapitel {chapter} des Buches {book} möchten Sie wählen?",
     translated_from: {
       urd: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
@@ -34,6 +35,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
       ukr: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       pol: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       ron: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
+      deu: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
