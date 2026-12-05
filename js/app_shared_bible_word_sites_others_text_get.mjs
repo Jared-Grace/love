@@ -15,6 +15,7 @@ export function app_shared_bible_word_sites_others_text_get() {
     ukr: "Інші:",
     pol: "Inne:",
     ron: "Altele:",
+    deu: "Andere:",
     translated_from: {
       urd: "Others:",
       tgl: "Others:",
@@ -28,6 +29,7 @@ export function app_shared_bible_word_sites_others_text_get() {
       ukr: "Others:",
       pol: "Others:",
       ron: "Others:",
+      deu: "Others:",
     },
   };
   let v = app_shared_text_reader_language(texts);
