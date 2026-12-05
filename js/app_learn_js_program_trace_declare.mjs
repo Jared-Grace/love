@@ -3,7 +3,6 @@ import { property_get } from "./property_get.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_add } from "./list_add.mjs";
-import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { property_set } from "./property_set.mjs";
 export function app_learn_js_program_trace_declare(
   node,
@@ -26,7 +25,15 @@ export function app_learn_js_program_trace_declare(
     to: property_get(id, "end"),
   });
   ("a declare says where its name is written, and an assign where what is right of the = is written, as an evaluate says where its name is, so a stepper can send a copy of either into the note it writes");
-  let value = app_learn_js_program_trace_value(init, actions, code, values);
+  list_add(actions, {
+    kind: "declare",
+    name,
+    from: property_get(id, "start"),
+    to: property_get(id, "end"),
+    value,
+    value_from: property_get(init, "start"),
+    value_to: property_get(init, "end"),
+  });
   list_add(actions, {
     kind: "assign",
     name,
