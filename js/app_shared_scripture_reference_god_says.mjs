@@ -57,6 +57,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Dumnezeu spune în ",
       after: "",
     },
+    deu: {
+      before: "Gott sagt in ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -103,6 +107,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       ron: {
+        before: "God says in ",
+        after: "",
+      },
+      deu: {
         before: "God says in ",
         after: "",
       },
