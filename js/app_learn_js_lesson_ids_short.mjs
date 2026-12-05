@@ -956,6 +956,9 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_later: text_frozen("fn_later"),
       app_learn_js_lesson_function_boxes: text_frozen("fn_boxes"),
       app_learn_js_lesson_function_handshakes: text_frozen("fn_handshakes"),
+      app_learn_js_lesson_statement_name_digit_second_last: text_frozen(
+        "name_digit_second_last",
+      ),
     };
     return short;
   }

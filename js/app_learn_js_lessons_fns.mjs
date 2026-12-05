@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_statement_name_digit_second_last } from "./app_learn_js_lesson_statement_name_digit_second_last.mjs";
 import { app_learn_js_lesson_function_handshakes } from "./app_learn_js_lesson_function_handshakes.mjs";
 import { app_learn_js_lesson_function_boxes } from "./app_learn_js_lesson_function_boxes.mjs";
 import { app_learn_js_lesson_function_later } from "./app_learn_js_lesson_function_later.mjs";
@@ -904,6 +905,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_statement_name_sum_to,
     app_learn_js_lesson_statement_name_digit_split,
     app_learn_js_lesson_statement_name_digit_rest,
+    app_learn_js_lesson_statement_name_digit_second_last,
     app_learn_js_lesson_statement_name_digit_append,
     app_learn_js_lesson_statement_name_clock_face,
     app_learn_js_lesson_statement_name_clock_next,
