@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_step_slice_tree.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { property_get } from "./property_get.mjs";
@@ -14,9 +15,6 @@ import { less_than_equal } from "./less_than_equal.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { property_set } from "./property_set.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { js_parse_expression } from "./js_parse_expression.mjs";
-import { app_learn_js_expression_from_js } from "./app_learn_js_expression_from_js.mjs";
-import { app_learn_js_expression_names_apart } from "./app_learn_js_expression_names_apart.mjs";
 import { catch_null } from "./catch_null.mjs";
 import { app_learn_js_expression_values_number_boolean_is } from "./app_learn_js_expression_values_number_boolean_is.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
@@ -101,10 +99,13 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     let slice = text_slice(code, root_from, root_to);
     function parse() {
-      let expression = js_parse_expression(slice);
-      let shape = app_learn_js_expression_from_js(expression, values);
-      let apart = app_learn_js_expression_names_apart(shape);
-      return apart;
+      let shape_read = app_learn_js_program_step_slice_tree(
+        slice,
+        root_from,
+        values,
+        operators,
+      );
+      return shape_read;
     }
     let tree = catch_null(parse);
     if (null_is(tree)) {
