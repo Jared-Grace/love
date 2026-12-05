@@ -953,6 +953,10 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_middle: text_frozen("fn_middle"),
       app_learn_js_lesson_function_sum_to: text_frozen("fn_sum_to"),
       app_learn_js_lesson_function_last_digit: text_frozen("fn_last_digit"),
+      app_learn_js_lesson_function_drop_last: text_frozen("fn_drop_last"),
+      app_learn_js_lesson_function_later: text_frozen("fn_later"),
+      app_learn_js_lesson_function_boxes: text_frozen("fn_boxes"),
+      app_learn_js_lesson_function_handshakes: text_frozen("fn_handshakes"),
     };
     return short;
   }
