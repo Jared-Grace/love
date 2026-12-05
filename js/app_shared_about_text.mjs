@@ -17,6 +17,7 @@ export function app_shared_about_text() {
     ukr: " Про застосунок",
     pol: " O aplikacji",
     ron: " Despre",
+    deu: " Über uns",
     translated_from: {
       urd: " About",
       tgl: " About",
@@ -30,6 +31,7 @@ export function app_shared_about_text() {
       ukr: " About",
       pol: " About",
       ron: " About",
+      deu: " About",
     },
   };
   let label = app_shared_text_reader_language(texts);
