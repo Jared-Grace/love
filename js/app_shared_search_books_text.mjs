@@ -16,6 +16,7 @@ export function app_shared_search_books_text() {
     ukr: "Шукати книги",
     pol: "Szukaj ksiąg",
     ron: "Căutați cărți",
+    deu: "Bücher suchen",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -29,6 +30,7 @@ export function app_shared_search_books_text() {
       ukr: "Search books",
       pol: "Search books",
       ron: "Search books",
+      deu: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
