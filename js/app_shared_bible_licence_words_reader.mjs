@@ -29,6 +29,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       ukr: "Умови не прочитано",
       pol: "Nie udało się odczytać warunków",
       ron: "Termenii nu au putut fi citiți",
+      deu: "Bedingungen nicht gelesen",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -42,6 +43,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         ukr: "Terms not read",
         pol: "Terms not read",
         ron: "Terms not read",
+        deu: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
