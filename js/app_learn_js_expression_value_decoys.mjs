@@ -1,4 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { app_learn_js_expression_value_decoys_called } from "./app_learn_js_expression_value_decoys_called.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
@@ -47,6 +49,14 @@ export function app_learn_js_expression_value_decoys(current, node) {
   ("Both are mistakes somebody actually makes, and neither is a near miss. The first is the slip of reading the symbol wrong - 2 * 3 answered as 5. The second is answering the line instead of the step, which is the very habit the step-at-a-time lesson before this one exists to break; a learner still thinking in whole lines reaches for it.");
   ("Nothing invented and nothing counted off. A wrong answer built by nudging the right one - one more, one less - would sit in the dead zone where the learner cannot tell whether they have miscounted or misread, and would be asking about arithmetic rather than about the step.");
   ("Either candidate is dropped when it equals the right answer, so the last step of a line offers only the one wrong value: by then the step IS the whole line, and the two are the same number.");
+  if (app_learn_js_expression_called_is(node)) {
+    ("2026-12-05, for functions calling functions: a call of a function taught before, stepped over, has no other operator to slip on");
+    let called_wrong = app_learn_js_expression_value_decoys_called(
+      current,
+      node,
+    );
+    return called_wrong;
+  }
   let symbol = property_get(node, "operator");
   let called_before =
     app_learn_js_expression_node_before_is(node) &&
