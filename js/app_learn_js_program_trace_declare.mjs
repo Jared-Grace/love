@@ -1,3 +1,4 @@
+import { list_add_multiple } from "./list_add_multiple.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
@@ -25,22 +26,24 @@ export function app_learn_js_program_trace_declare(
     to: property_get(id, "end"),
   });
   ("a declare says where its name is written, and an assign where what is right of the = is written, as an evaluate says where its name is, so a stepper can send a copy of either into the note it writes");
-  list_add(actions, {
-    kind: "declare",
-    name,
-    from: property_get(id, "start"),
-    to: property_get(id, "end"),
-    value,
-    value_from: property_get(init, "start"),
-    value_to: property_get(init, "end"),
-  });
-  list_add(actions, {
-    kind: "assign",
-    name,
-    value,
-    from: property_get(init, "start"),
-    to: property_get(init, "end"),
-    long: null,
-  });
+  list_add_multiple(actions, [
+    {
+      kind: "declare",
+      name,
+      from: property_get(id, "start"),
+      to: property_get(id, "end"),
+      value,
+      value_from: property_get(init, "start"),
+      value_to: property_get(init, "end"),
+    },
+    {
+      kind: "assign",
+      name,
+      value,
+      from: property_get(init, "start"),
+      to: property_get(init, "end"),
+      long: null,
+    },
+  ]);
   property_set(values, name, value);
 }
