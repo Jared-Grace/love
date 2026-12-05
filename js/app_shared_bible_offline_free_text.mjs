@@ -56,6 +56,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "Eliberați spațiul ocupat de: ",
       after: "",
     },
+    deu: {
+      before: "Den Speicher freigeben, den ",
+      after: " belegt",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -102,6 +106,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       ron: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      deu: {
         before: "Free the space ",
         after: " uses",
       },
