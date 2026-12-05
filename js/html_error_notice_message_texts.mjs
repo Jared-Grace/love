@@ -32,6 +32,7 @@ export function html_error_notice_message_texts() {
       spa: "Sorry — this didn't finish loading.",
       por: "Sorry — this didn't finish loading.",
     },
+    deu: "Entschuldigung — die Seite wurde nicht vollständig geladen.",
   };
   return r;
 }
