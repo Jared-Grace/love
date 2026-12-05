@@ -58,6 +58,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "În acest link, aceasta nu este un număr: ",
       after: "",
     },
+    deu: {
+      before: "",
+      after: " in diesem Link ist keine Zahl",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -104,6 +108,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       ron: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      deu: {
         before: "The ",
         after: " in this link is not a number",
       },
