@@ -26,6 +26,7 @@ export function app_shared_bible_phrase_google_question_text_get(
     ukr: 'Поясни, що означає фраза "{word}" тут: {reference} "{verse}"',
     pol: 'Wyjaśnij, co znaczy tutaj zwrot "{word}": {reference} "{verse}"',
     ron: 'Explicați ce înseamnă expresia "{word}" aici: {reference} "{verse}"',
+    deu: 'Erkläre, was der Ausdruck "{word}" hier bedeutet: {reference} "{verse}"',
     translated_from: {
       urd: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       tgl: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
@@ -39,6 +40,7 @@ export function app_shared_bible_phrase_google_question_text_get(
       ukr: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       pol: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       ron: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      deu: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
