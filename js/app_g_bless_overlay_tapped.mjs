@@ -6,7 +6,7 @@ import { not } from "./not.mjs";
 import { app_shared_game_tile_coordinates_get } from "./app_shared_game_tile_coordinates_get.mjs";
 import { g_coordinates_key } from "./g_coordinates_key.mjs";
 import { equal } from "./equal.mjs";
-import { app_g_bless_menu } from "./app_g_bless_menu.mjs";
+import { app_g_menu_delete_only } from "./app_g_menu_delete_only.mjs";
 import { bless_walk } from "./bless_walk.mjs";
 export function app_g_bless_overlay_tapped(r) {
   arguments_assert(arguments, 1);
@@ -35,7 +35,7 @@ export function app_g_bless_overlay_tapped(r) {
     let target_key = g_coordinates_key(target);
     let me_key = g_coordinates_key(me);
     if (equal(target_key, me_key)) {
-      app_g_bless_menu(div_map);
+      app_g_menu_delete_only(div_map);
       return;
     }
     ("one tap and two verbs, told apart by what is standing there: somebody the player can");
