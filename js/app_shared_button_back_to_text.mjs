@@ -60,6 +60,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Înapoi la: ",
       after: "",
     },
+    deu: {
+      before: " Zurück zu ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -106,6 +110,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       ron: {
+        before: " Back to ",
+        after: "",
+      },
+      deu: {
         before: " Back to ",
         after: "",
       },
