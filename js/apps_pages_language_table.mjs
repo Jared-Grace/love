@@ -61,6 +61,11 @@ export function apps_pages_language_table() {
    "code": "ron",
    "title": "Învățați engleza",
    "description": "Mai întâi citiți versetul din Biblie în română, apoi în engleză. Fiecare cuvânt englezesc este explicat în română."
+  },
+  {
+   "code": "deu",
+   "title": "Englisch lernen",
+   "description": "Lesen Sie zuerst den Bibelvers auf Deutsch, dann auf Englisch. Jedes englische Wort wird auf Deutsch erklärt."
   }
  ]
 };
