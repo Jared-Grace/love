@@ -99,7 +99,9 @@ export function app_learn_js_lesson_function_calls_line(spec) {
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let title = property_get(spec, "title");
-  let name_id = app_learn_js_lesson_statement_title_name_id(title, returned);
+  ("title_code is the code shown beside the title, mostly what the function returns; a title holds thirty characters of code at most, so a longer return is shown as the call instead");
+  let title_code = property_get(spec, "title_code");
+  let name_id = app_learn_js_lesson_statement_title_name_id(title, title_code);
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
       name_id,

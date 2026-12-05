@@ -19,6 +19,7 @@ export function app_learn_js_lesson_function_digit_second_last() {
     called: "digit_second_last",
     params: "n",
     returned: "last_digit(drop_last(n))",
+    title_code: "last_digit(drop_last(n))",
     wrong_returns: ["drop_last(last_digit(n))", "last_digit(n)"],
     inputs: [["472"], ["935"], ["281"], ["3614"]],
     example_args: ["123"],

@@ -12,6 +12,7 @@ export function app_learn_js_lesson_function_four_times() {
     called: "four_times",
     params: "n",
     returned: "double(double(n))",
+    title_code: "double(double(n))",
     wrong_returns: ["double(n)", "double(n) * double(n)"],
     inputs: [["3"], ["5"], ["7"], ["9"]],
     example_args: ["4"],

@@ -12,6 +12,7 @@ export function app_learn_js_lesson_function_double_plus_one() {
     called: "double_plus_one",
     params: "n",
     returned: "double(n) + 1",
+    title_code: "double(n) + 1",
     wrong_returns: ["double(n + 1)", "n + 1"],
     inputs: [["3"], ["5"], ["7"], ["9"]],
     example_args: ["6"],

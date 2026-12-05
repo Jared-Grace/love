@@ -19,6 +19,7 @@ export function app_learn_js_lesson_function_last_two_sum() {
     called: "last_two_sum",
     params: "n",
     returned: "last_digit(n) + last_digit(drop_last(n))",
+    title_code: "last_two_sum(n)",
     wrong_returns: [
       "last_digit(n) + drop_last(n)",
       "last_digit(n) + last_digit(n)",

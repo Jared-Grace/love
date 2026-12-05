@@ -1,5 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
+import { property_get } from "./property_get.mjs";
 import { app_learn_js_lesson_function_calls_line } from "./app_learn_js_lesson_function_calls_line.mjs";
 export function app_learn_js_lesson_function_return_line(spec) {
   arguments_assert(arguments, 1);
@@ -9,6 +10,7 @@ export function app_learn_js_lesson_function_return_line(spec) {
   let spec_alone = object_copy_assign(spec, {
     declared_before: [],
     logged_before: [],
+    title_code: property_get(spec, "returned"),
   });
   let lesson = app_learn_js_lesson_function_calls_line(spec_alone);
   return lesson;

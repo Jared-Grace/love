@@ -20,6 +20,7 @@ export function app_learn_js_lesson_function_biggest3() {
     called: "biggest3",
     params: "a, b, c",
     returned: "bigger(bigger(a, b), c)",
+    title_code: "bigger(bigger(a, b), c)",
     wrong_returns: ["bigger(a, b)"],
     inputs: [
       ["4", "2", "9"],

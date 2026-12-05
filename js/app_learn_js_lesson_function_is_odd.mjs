@@ -12,6 +12,7 @@ export function app_learn_js_lesson_function_is_odd() {
     called: "is_odd",
     params: "n",
     returned: "!is_even(n)",
+    title_code: "!is_even(n)",
     wrong_returns: ["is_even(n)"],
     inputs: [["7"], ["4"], ["9"], ["6"]],
     example_args: ["5"],
