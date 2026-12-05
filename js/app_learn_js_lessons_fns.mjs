@@ -2,7 +2,7 @@ import { app_learn_js_lesson_function_last_two_sum } from "./app_learn_js_lesson
 import { app_learn_js_lesson_function_digit_second_last } from "./app_learn_js_lesson_function_digit_second_last.mjs";
 import { app_learn_js_lesson_function_biggest3 } from "./app_learn_js_lesson_function_biggest3.mjs";
 import { app_learn_js_lesson_function_is_odd } from "./app_learn_js_lesson_function_is_odd.mjs";
-import { app_learn_js_lesson_function_four_times } from "./app_learn_js_lesson_function_four_times.mjs";
+import { app_learn_js_lesson_function_times_4 } from "./app_learn_js_lesson_function_times_4.mjs";
 import { app_learn_js_lesson_function_double_plus_1 } from "./app_learn_js_lesson_function_double_plus_1.mjs";
 import { app_learn_js_lesson_statement_name_digit_second_last } from "./app_learn_js_lesson_statement_name_digit_second_last.mjs";
 import { app_learn_js_lesson_function_handshakes } from "./app_learn_js_lesson_function_handshakes.mjs";
@@ -1393,7 +1393,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_boxes,
     app_learn_js_lesson_function_handshakes,
     app_learn_js_lesson_function_double_plus_1,
-    app_learn_js_lesson_function_four_times,
+    app_learn_js_lesson_function_times_4,
     app_learn_js_lesson_function_is_odd,
     app_learn_js_lesson_function_biggest3,
     app_learn_js_lesson_function_digit_second_last,
