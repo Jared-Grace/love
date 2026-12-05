@@ -947,6 +947,9 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_bigger: text_frozen("fn_bigger"),
       app_learn_js_lesson_function_abs: text_frozen("fn_abs"),
       app_learn_js_lesson_statement_name_negative: text_frozen("name_negative"),
+      app_learn_js_lesson_function_greet: text_frozen("fn_greet"),
+      app_learn_js_lesson_function_average_three:
+        text_frozen("fn_average_three"),
     };
     return short;
   }
