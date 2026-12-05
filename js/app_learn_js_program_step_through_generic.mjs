@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_step_trace } from "./app_learn_js_program_step_trace.mjs";
@@ -1399,6 +1400,7 @@ export function app_learn_js_program_step_through_generic(
             on_wrong: solve_wrong,
             on_success: resolve,
             value_arrive,
+            asked_is: app_learn_js_program_step_value_asked_get(code),
           });
         }
         await promise_wrap(solver_start);

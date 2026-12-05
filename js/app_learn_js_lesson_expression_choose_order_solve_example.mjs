@@ -1,3 +1,4 @@
+import { app_learn_js_expression_value_asked_every } from "./app_learn_js_expression_value_asked_every.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
 import { text_empty } from "./text_empty.mjs";
@@ -62,5 +63,6 @@ export function app_learn_js_lesson_expression_choose_order_solve_example(
     on_wrong: noop,
     on_success: noop,
     value_arrive: noop,
+    asked_is: app_learn_js_expression_value_asked_every,
   });
 }
