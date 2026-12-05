@@ -1,3 +1,4 @@
+import { ebible_folder_german } from "./ebible_folder_german.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { ebible_folder_japanese } from "./ebible_folder_japanese.mjs";
 export function ebible_languages_more_rows() {
@@ -62,7 +63,7 @@ export function ebible_languages_more_rows() {
     ["Dano", "aso", "aso"],
     ["Danu", "dnv", "dnv"],
     ["Dawro", "dwrl", "dwr"],
-    ["Deutsch (German, Standard)", "deu1951", "deu"],
+    ["Deutsch (German, Standard)", ebible_folder_german(), "deu"],
     ["Dhanki", "dhn", "dhn"],
     ["Dhao", "nfa", "nfa"],
     ["Didayi (Gata')", "gaq", "gaq"],
