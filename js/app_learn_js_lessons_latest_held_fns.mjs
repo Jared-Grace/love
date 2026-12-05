@@ -1,3 +1,6 @@
+import { app_learn_js_lesson_function_middle } from "./app_learn_js_lesson_function_middle.mjs";
+import { app_learn_js_lesson_function_average_3 } from "./app_learn_js_lesson_function_average_3.mjs";
+import { app_learn_js_lesson_function_abs } from "./app_learn_js_lesson_function_abs.mjs";
 import { function_duplicate_kind_parallel } from "./function_duplicate_kind_parallel.mjs";
 import { fn_name } from "./fn_name.mjs";
 export function app_learn_js_lessons_latest_held_fns() {
@@ -125,6 +128,10 @@ export function app_learn_js_lessons_latest_held_fns() {
   ("2026-12-02: the eighteen object lessons released by the human, to latest and to the public site: nothing held");
   ("2026-12-03: hold the four function practice lessons and the six return lessons, new at the human's asking at the end of the run, until the human has read their first drafts");
   ("2026-12-03: the four function practice lessons and the six return lessons approved by the human: nothing held");
-  let fns = [];
+  let fns = [
+    app_learn_js_lesson_function_abs,
+    app_learn_js_lesson_function_average_3,
+    app_learn_js_lesson_function_middle,
+  ];
   return fns;
 }
