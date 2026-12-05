@@ -29,7 +29,12 @@ import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_delete } from "./property_delete.mjs";
+import { js_visit_type } from "./js_visit_type.mjs";
+import { object_copy } from "./object_copy.mjs";
+import { list_remove_at_count } from "./list_remove_at_count.mjs";
+import { object_replace } from "./object_replace.mjs";
 import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
 import { app_learn_js_program_trace_statement_piece } from "./app_learn_js_program_trace_statement_piece.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
@@ -283,6 +288,7 @@ export function app_learn_js_program_trace(code) {
       to: to2,
       text: call_text,
     });
+    calls_over_mark(called);
     statements_run(body);
     list_pop(calls_running);
     let returned_now = returning;
@@ -324,6 +330,70 @@ export function app_learn_js_program_trace(code) {
   ("2026-12-02, for return: calls_running holds the calls whose bodies are running, innermost last; returning holds what a return gives back while it is on its way out of the body, and stops the rest of the body");
   let calls_running = [];
   let returning = null;
+  ("2026-12-05, at the human's asking, for functions calling functions: only the new function is stepped through. A call made inside a function's body is of a function taught before, so it is stepped over - pressed once, as Math.floor is, and answered with the value it gives back - while a call from the program itself, outside every function, is stepped into. Not picked: each lesson naming the functions it steps over, which every lesson would have to keep in step with the course, where the program already says which function is the new one by calling it from outside");
+  function calls_over_mark(called) {
+    "each call in a function's body of a function the program declares is marked to be stepped over: its value is worked out by running the function out of sight, and nothing it runs is added to the trace";
+    let body_node = property_get(called, "body");
+    function call_mark(v) {
+      let call = property_get(v, "node");
+      let callee = property_get(call, "callee");
+      let callee_type = property_get(callee, "type");
+      if (not_equal(callee_type, "Identifier")) {
+        return;
+      }
+      let over_name = property_get(callee, "name");
+      let b4 = property_exists(functions, over_name);
+      if (not(b4)) {
+        return;
+      }
+      function over_run(inputs) {
+        let value_over = call_over_value(over_name, inputs);
+        return value_over;
+      }
+      property_set(call, "over_run", over_run);
+    }
+    js_visit_type(body_node, "CallExpression", call_mark);
+  }
+  function call_over_value(over_name, inputs) {
+    "what a call stepped over gives back: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but its value";
+    let over_called = property_get(functions, over_name);
+    let values_before = object_copy(values);
+    let size_before = list_size(trace);
+    let params_over = property_get(over_called, "params");
+    let names_over = list_map_property(params_over, "name");
+    let size = list_size(names_over);
+    list_size_assert(inputs, size);
+    for (let k = 0; less_than(k, list_size(names_over)); k++) {
+      let property_name = list_get(names_over, k);
+      let value3 = list_get(inputs, k);
+      property_set(values, property_name, value3);
+    }
+    list_add(calls_running, {
+      line: null,
+      from: null,
+      to: null,
+      text: null,
+    });
+    calls_over_mark(over_called);
+    let body_over = property_path_get_2(over_called, "body", "body");
+    statements_run(body_over);
+    list_pop(calls_running);
+    let returned_over = returning;
+    returning = null;
+    if (null_is(returned_over)) {
+      error({
+        message:
+          "a call stepped over of a function that does not return is not followed so far",
+        code,
+      });
+    }
+    let size_after = list_size(trace);
+    let count2 = subtract(size_after, size_before);
+    list_remove_at_count(trace, size_before, count2);
+    object_replace(values, values_before);
+    let value_returned = property_get(returned_over, "value");
+    return value_returned;
+  }
   function return_run(node) {
     "a return run: what is after it is solved, and then its value goes back to the call";
     let line = app_learn_js_program_trace_line(node, code);
@@ -391,7 +461,7 @@ export function app_learn_js_program_trace(code) {
       return;
     }
     let calls_held = app_learn_js_program_trace_calls_inside(node, functions);
-    if (list_empty_not_is(calls_held)) {
+    if (list_empty_not_is(calls_held) && list_empty_is(calls_running)) {
       line_calls_run(node, calls_held);
       return;
     }

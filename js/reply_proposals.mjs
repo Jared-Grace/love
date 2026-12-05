@@ -37,8 +37,8 @@ import { reply_response_how_r_u } from "./reply_response_how_r_u.mjs";
 import { reply_response_blessing_thanks } from "./reply_response_blessing_thanks.mjs";
 import { reply_response_unrecognized } from "./reply_response_unrecognized.mjs";
 import { reply_response_call_if_god_wills } from "./reply_response_call_if_god_wills.mjs";
-import { messenger_calendar_link_paragraph } from "./messenger_calendar_link_paragraph.mjs";
 import { messenger_calendar_link_standin } from "./messenger_calendar_link_standin.mjs";
+import { messenger_calendar_link_paragraph } from "./messenger_calendar_link_paragraph.mjs";
 export function reply_proposals() {
   arguments_assert(arguments, 0);
   ("Changes to the reply rules that have been worked out and measured but not made, each one carrying the lines it would change, the messages it would newly answer, and what those messages would get back.");
@@ -5127,6 +5127,58 @@ export function reply_proposals() {
       "★ THE MESSAGE APP SHARES THESE RULES, SO THERE THE ANSWER IS THE FIRST LINE ONLY, WITH NO LINK. The rejected reading was keeping the rule out of the message app; that needs a second list of rules the page cannot test.",
     ],
   };
+  let lord_together_removed = text_combine_multiple([
+    "-  let together = ",
+    fn_name("reply_sequence"),
+    "([",
+  ]);
+  let lord_added = text_combine_multiple([
+    "+  let lord = ",
+    fn_name("reply_phrase_lord"),
+    "();",
+  ]);
+  let lord_together_added = text_combine_multiple([
+    "+  let together = ",
+    fn_name("reply_sequence"),
+    "([",
+  ]);
+  let lord_shared = {
+    title:
+      "say Lord one shared way in the hope and glorify rule, so the Lord and Lord are read there too",
+    fn: fn_name("reply_hope_glorified"),
+    whole: [fn_name("reply_phrase_lord")],
+    diff: [
+      lord_together_removed,
+      lord_added,
+      lord_together_added,
+      '     "of",',
+      '-    "our",',
+      '-    "lord",',
+      "+    lord,",
+      '     "jesus",',
+    ],
+    cases: [
+      {
+        from: "",
+        message:
+          "Together we can bring hope to many lives and glorify the name of our Lord Jesus Christ",
+        answered: true,
+        outputs: [christmas_hope_prayer],
+      },
+      {
+        from: "",
+        message:
+          "Together we can bring hope to many lives and glorify the name of the Lord Jesus Christ",
+        answered: true,
+        outputs: [christmas_hope_prayer],
+      },
+    ],
+    decide: [
+      "Lord is now said one shared way - Lord, the Lord or our Lord - in this rule and in the kingdom connection rule, which already uses it.",
+      "this rule then also reads the Lord and plain Lord where it read only our Lord. The reply is unchanged.",
+      "God is left out of the shared piece, because no message has said it in either place yet.",
+    ],
+  };
   let proposals = [
     time_of_day,
     name_out,
@@ -5190,6 +5242,7 @@ export function reply_proposals() {
     non_english_skipped,
     kingdom_connection_said,
     call_pray_asked_said,
+    lord_shared,
   ];
   return proposals;
 }

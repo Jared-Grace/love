@@ -11,8 +11,10 @@ import { text_slice } from "./text_slice.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
-import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
+import { list_add } from "./list_add.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { app_learn_js_program_trace_piece_solved } from "./app_learn_js_program_trace_piece_solved.mjs";
+import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
 import { js_code_length } from "./js_code_length.mjs";
 import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
@@ -35,7 +37,6 @@ import { list_first } from "./list_first.mjs";
 import { list_second } from "./list_second.mjs";
 import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
 import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
-import { app_learn_js_program_trace_piece_solved } from "./app_learn_js_program_trace_piece_solved.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { app_learn_js_expression_stops_early_marked } from "./app_learn_js_expression_stops_early_marked.mjs";
@@ -129,6 +130,32 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let value_called = called_run();
     app_learn_js_program_trace_record(state, from, to, value_called);
     return value_called;
+  }
+  let over_run = property_get_or(piece, "over_run", null);
+  if (null_not_is(over_run)) {
+    ("2026-12-05, at the human's asking, for functions calling functions: a call of a function taught before, made inside the new function, reads its inputs first and is then one evaluate, as Math.floor(n / 10) is - pressed once and answered with what it gives back, in the call shape the expression lessons press f() in");
+    let pieces_input = property_get(piece, "arguments");
+    let inputs = [];
+    for (let piece_input of pieces_input) {
+      let input = app_learn_js_program_trace_piece(state, piece_input, true);
+      list_add(inputs, input);
+    }
+    let value_over = over_run(inputs);
+    let over_name = property_path_get_2(piece, "callee", "name");
+    let expression_over = {
+      operator: over_name,
+      inputs,
+      value: value_over,
+      start: property_get(piece, "start"),
+    };
+    let value_solved = app_learn_js_program_trace_piece_solved(
+      state,
+      piece,
+      expression_over,
+      from,
+      to,
+    );
+    return value_solved;
   }
   if (equal(type, "Identifier")) {
     let name_looked = property_get(piece, "name");
