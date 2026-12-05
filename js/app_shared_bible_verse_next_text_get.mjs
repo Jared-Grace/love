@@ -16,6 +16,7 @@ export function app_shared_bible_verse_next_text_get() {
     ukr: "Наступний вірш",
     pol: "Następny werset",
     ron: "Versetul următor",
+    deu: "Nächster Vers",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -29,6 +30,7 @@ export function app_shared_bible_verse_next_text_get() {
       ukr: "Next verse",
       pol: "Next verse",
       ron: "Next verse",
+      deu: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
