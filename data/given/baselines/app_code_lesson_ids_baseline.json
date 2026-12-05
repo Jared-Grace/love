@@ -688,6 +688,7 @@
   "fn_drop_last",
   "fn_later",
   "fn_boxes",
-  "fn_handshakes"
+  "fn_handshakes",
+  "fn_double_plus_one"
  ]
 }

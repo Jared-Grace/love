@@ -959,6 +959,8 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_statement_name_digit_second_last: text_frozen(
         "name_digit_second_last",
       ),
+      app_learn_js_lesson_function_double_plus_one:
+        text_frozen("fn_double_plus_one"),
     };
     return ids;
   }
