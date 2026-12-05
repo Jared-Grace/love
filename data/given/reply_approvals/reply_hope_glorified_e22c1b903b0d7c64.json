@@ -1,0 +1,1 @@
+{"f_name":"reply_hope_glorified_e22c1b903b0d7c64","text":"-  let together = reply_sequence([\n+  let lord = reply_phrase_lord();\n+  let together = reply_sequence([\n-    \"our\",\n-    \"lord\",\n+    lord,"}
