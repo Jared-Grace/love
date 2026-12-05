@@ -58,6 +58,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Salvați-le pe toate (",
       after: ")",
     },
+    deu: {
+      before: " Alle ",
+      after: " speichern",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -104,6 +108,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       ron: {
+        before: " Save all ",
+        after: " of them",
+      },
+      deu: {
         before: " Save all ",
         after: " of them",
       },
