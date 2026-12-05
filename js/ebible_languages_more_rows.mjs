@@ -1,3 +1,4 @@
+import { ebible_folder_russian } from "./ebible_folder_russian.mjs";
 import { ebible_folder_german } from "./ebible_folder_german.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { ebible_folder_japanese } from "./ebible_folder_japanese.mjs";
@@ -298,7 +299,7 @@ export function ebible_languages_more_rows() {
     ["Zinza", "zin", "zin"],
     ["Ἑλληνική (Greek, Ancient)", "grcbrent", "grc"],
     ["ⲘⲉⲧⲢⲉⲙ̀ⲛⲭⲏⲙⲓ (Coptic)", "copbhc", "cop"],
-    ["русский (Russian)", "russyn", "rus"],
+    ["русский (Russian)", ebible_folder_russian(), "rus"],
     ["Српски/ Srpski (Serbian)", "srponspc", "srp"],
     ["Українська (Ukrainian)", "ukrfb", "ukr"],
     ["יידיש מזרחית (Yiddish, Eastern)", "ydd", "ydd"],
