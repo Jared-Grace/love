@@ -15,6 +15,7 @@ export function app_shared_languages_prompt_text() {
     ukr: "Якою мовою або якими мовами ви хочете бачити переклад біблійних віршів?",
     pol: "Na jaki język lub języki chcesz tłumaczyć wersety Biblii?",
     ron: "În ce limbă sau limbi doriți să fie traduse versetele Bibliei?",
+    deu: "In welche Sprache oder Sprachen sollen die Bibelverse übersetzt werden?",
     translated_from: {
       urd: "What language or languages you want the Bible verses to be translated into?",
       tgl: "What language or languages you want the Bible verses to be translated into?",
@@ -28,6 +29,7 @@ export function app_shared_languages_prompt_text() {
       ukr: "What language or languages you want the Bible verses to be translated into?",
       pol: "What language or languages you want the Bible verses to be translated into?",
       ron: "What language or languages you want the Bible verses to be translated into?",
+      deu: "What language or languages you want the Bible verses to be translated into?",
     },
   };
   let text = app_shared_text_reader_language(texts);
