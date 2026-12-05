@@ -18,6 +18,7 @@ export function app_shared_device_report_text() {
     ukr: " Надіслати дані про пристрій",
     pol: " Wyślij informacje o urządzeniu",
     ron: " Trimiteți informații despre dispozitiv",
+    deu: " Geräteinformationen hochladen",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -31,6 +32,7 @@ export function app_shared_device_report_text() {
       ukr: " Upload device info",
       pol: " Upload device info",
       ron: " Upload device info",
+      deu: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
