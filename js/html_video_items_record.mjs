@@ -1,7 +1,10 @@
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { html_video_url_muted_loaded } from "./html_video_url_muted_loaded.mjs";
+import { list_first } from "./list_first.mjs";
 import { html_media_recorder_start } from "./html_media_recorder_start.mjs";
+import { less_than } from "./less_than.mjs";
 import { html_video_span_play } from "./html_video_span_play.mjs";
+import { list_get } from "./list_get.mjs";
 export async function html_video_items_record(context, items) {
   "$plain context";
   "$plain items";
@@ -14,20 +17,10 @@ export async function html_video_items_record(context, items) {
   for (let item of items) {
     let address = URL.createObjectURL(item.blob);
     addresses.push(address);
-    let video = document.createElement("video");
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.src = address;
-    await new Promise(function loaded(resolve, reject) {
-      video.onloadeddata = resolve;
-      video.onerror = function failed() {
-        reject(new Error("A video could not be read"));
-      };
-    });
+    let video = await html_video_url_muted_loaded(address);
     videos.push(video);
   }
-  let first = videos[0];
+  let first = list_first(videos);
   let canvas = document.createElement("canvas");
   let width = first.videoWidth;
   let height = first.videoHeight;
@@ -50,10 +43,10 @@ export async function html_video_items_record(context, items) {
         ctx,
         width,
         height,
-        video: videos[i],
+        video: list_get(videos, i),
         context,
         destination,
-        item: items[i],
+        item: list_get(items, i),
       });
     }
   } finally {

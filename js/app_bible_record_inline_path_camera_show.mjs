@@ -13,9 +13,7 @@ import { html_text_set } from "./html_text_set.mjs";
 import { html_camera_microphone_stream } from "./html_camera_microphone_stream.mjs";
 import { text_combine } from "./text_combine.mjs";
 import { html_display_block } from "./html_display_block.mjs";
-import { app_bible_record_frame_size } from "./app_bible_record_frame_size.mjs";
-import { html_request_animation_frame } from "./html_request_animation_frame.mjs";
-import { app_bible_record_frame_draw } from "./app_bible_record_frame_draw.mjs";
+import { app_bible_record_inline_path_camera_draw } from "./app_bible_record_inline_path_camera_draw.mjs";
 export async function app_bible_record_inline_path_camera_show({
   held,
   playback_element,
@@ -108,21 +106,11 @@ export async function app_bible_record_inline_path_camera_show({
   ("every take is upright 9:16 whatever shape the camera sends, so it can go up as a YouTube Short");
   ("THE WHOLE CAMERA PICTURE IS SHOWN, never cropped (human 2026-11-23: camera is very zoomed in on my face). Filling the upright frame from a wide camera picture keeps only its middle third, which is a close-up of a face. So the picture is fitted inside the frame and the rest left black - the text band then sits on the black below it rather than across the face.");
   ("REJECTED: cropping to fill (what this replaced) - the zoom it causes is the complaint. Asking the camera for an upright picture instead - a browser treats the request as a wish, and a phone that still sends a wide picture would be cropped again.");
-  let size = app_bible_record_frame_size();
-  let width = property_get(size, "width");
-  let height = property_get(size, "height");
-  canvas_element.width = width;
-  canvas_element.height = height;
-  let ctx = canvas_element.getContext("2d");
-  while (property_get(held, "camera_on")) {
-    await html_request_animation_frame();
-    app_bible_record_frame_draw(
-      ctx,
-      camera_element,
-      width,
-      height,
-      reference,
-      text,
-    );
-  }
+  await app_bible_record_inline_path_camera_draw({
+    held,
+    camera_element,
+    canvas_element,
+    reference,
+    text,
+  });
 }

@@ -1,8 +1,8 @@
-import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_audio_buffer_or_null } from "./html_audio_buffer_or_null.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { audio_buffer_window_levels } from "./audio_buffer_window_levels.mjs";
-import { audio_speech_span_or_null } from "./audio_speech_span_or_null.mjs";
+import { video_speech_span_or_null } from "./video_speech_span_or_null.mjs";
 import { html_video_items_record } from "./html_video_items_record.mjs";
 export async function html_video_blobs_speech_trim_join(blobs) {
   "$plain blobs";
@@ -17,9 +17,8 @@ export async function html_video_blobs_speech_trim_join(blobs) {
       let audio = await html_audio_buffer_or_null(context, blob);
       let span = null;
       if (not_equal(audio, null)) {
-        let window_ms = 50;
-        let levels = audio_buffer_window_levels(audio, window_ms);
-        span = audio_speech_span_or_null(levels, window_ms);
+        let levels = audio_buffer_window_levels(audio, 50);
+        span = video_speech_span_or_null(levels);
       }
       items.push({
         blob,

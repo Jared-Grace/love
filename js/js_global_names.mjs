@@ -73,6 +73,7 @@ export function js_global_names() {
     "Headers",
     "Image",
     "MediaRecorder",
+    "MediaStream",
     "IntersectionObserver",
     "MutationObserver",
     "ResizeObserver",
