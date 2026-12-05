@@ -81,6 +81,12 @@ export function app_shared_money_section_used_for() {
         "Darurile merg la oamenii care fac lucrarea - salariile lor și întreținerea propriilor familii. Scriptura spune că omul trebuie să poarte grijă de casa lui (1 Timotei 5:8).",
       ],
     },
+    deu: {
+      title: "Wofür wird eine Gabe verwendet?",
+      lines: [
+        "Gaben gehen an die Menschen, die die Arbeit tun – für ihren Lohn und die Versorgung ihrer eigenen Familien. Die Schrift sagt, dass ein Mann für seine Familie sorgen muss (1. Timotheus 5,8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -149,6 +155,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       ron: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      deu: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
