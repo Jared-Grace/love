@@ -1,3 +1,4 @@
+import { app_learn_js_names_unworded_gate_run } from "./app_learn_js_names_unworded_gate_run.mjs";
 import { calendar_dates_order_gate_run } from "./calendar_dates_order_gate_run.mjs";
 import { calendar_host_instant_gate_run } from "./calendar_host_instant_gate_run.mjs";
 import { bible_glyph_meanings_plain_stale_gate_run } from "./bible_glyph_meanings_plain_stale_gate_run.mjs";
@@ -1317,6 +1318,7 @@ export function qa_gates() {
     bible_glyph_meanings_plain_stale_gate_run,
     calendar_host_instant_gate_run,
     calendar_dates_order_gate_run,
+    app_learn_js_names_unworded_gate_run,
   ];
   return gates;
 }
