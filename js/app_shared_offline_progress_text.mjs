@@ -24,6 +24,7 @@ export function app_shared_offline_progress_text(name, done, total) {
     ukr: "Зберігаємо {name}: {done} з {total} розділів",
     pol: "Zapisywanie: {name} — {done} z {total} rozdziałów",
     ron: "Se salvează {name}: {done} din {total} capitole",
+    deu: "{name} wird gespeichert: {done} von {total} Kapiteln",
     translated_from: {
       urd: "Saving {name}: {done} of {total} chapters",
       tgl: "Saving {name}: {done} of {total} chapters",
@@ -37,6 +38,7 @@ export function app_shared_offline_progress_text(name, done, total) {
       ukr: "Saving {name}: {done} of {total} chapters",
       pol: "Saving {name}: {done} of {total} chapters",
       ron: "Saving {name}: {done} of {total} chapters",
+      deu: "Saving {name}: {done} of {total} chapters",
     },
   };
   let fills = {
