@@ -32,6 +32,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
     ukr: "Facebook",
     pol: "Facebook",
     ron: "Facebook",
+    deu: "Facebook",
     translated_from: {
       urd: "Facebook",
       tgl: "Facebook",
@@ -45,6 +46,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
       ukr: "Facebook",
       pol: "Facebook",
       ron: "Facebook",
+      deu: "Facebook",
     },
   });
   app_shared_button(choices, "📘 " + facebook_label, facebook);
@@ -62,6 +64,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
     ukr: "Messenger",
     pol: "Messenger",
     ron: "Messenger",
+    deu: "Messenger",
     translated_from: {
       urd: "Messenger",
       tgl: "Messenger",
@@ -75,6 +78,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
       ukr: "Messenger",
       pol: "Messenger",
       ron: "Messenger",
+      deu: "Messenger",
     },
   });
   app_shared_button(choices, "💬 " + messenger_label, messenger);
@@ -92,6 +96,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
     ukr: "WhatsApp",
     pol: "WhatsApp",
     ron: "WhatsApp",
+    deu: "WhatsApp",
     translated_from: {
       urd: "WhatsApp",
       tgl: "WhatsApp",
@@ -105,6 +110,7 @@ export function app_shared_bible_share_card_apps(choices, url, with_link) {
       ukr: "WhatsApp",
       pol: "WhatsApp",
       ron: "WhatsApp",
+      deu: "WhatsApp",
     },
   });
   app_shared_button(choices, "🟢 " + whatsapp_label, whatsapp);
