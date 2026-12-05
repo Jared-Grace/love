@@ -108,6 +108,14 @@ export function app_shared_money_section_free() {
         "Dacă nu aveți bani de dat, aveți totuși acces la tot.",
       ],
     },
+    deu: {
+      title: "Alles ist kostenlos, und alles wird es immer bleiben",
+      lines: [
+        "Nichts muss bezahlt werden.",
+        "Sie werden nie gezwungen, für etwas zu bezahlen.",
+        "Wenn Sie kein Geld zu geben haben, haben Sie trotzdem Zugang zu allem.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -198,6 +206,14 @@ export function app_shared_money_section_free() {
         ],
       },
       ron: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      deu: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
