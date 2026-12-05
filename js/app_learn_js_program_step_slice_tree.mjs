@@ -5,11 +5,12 @@ import { app_learn_js_expression_called_is } from "./app_learn_js_expression_cal
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
-import { list_size } from "./list_size.mjs";
 import { properties_get } from "./properties_get.mjs";
-import { not } from "./not.mjs";
+import { list_size } from "./list_size.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
+import { not } from "./not.mjs";
 import { error } from "./error.mjs";
+import { app_learn_js_expression_stops_early_marked } from "./app_learn_js_expression_stops_early_marked.mjs";
 export function app_learn_js_program_step_slice_tree(
   slice,
   slice_from,
@@ -54,5 +55,7 @@ export function app_learn_js_program_step_slice_tree(
   if (alone) {
     error("a call that is all there is to solve has no order to choose");
   }
-  return apart;
+  ("2026-12-05, at the human's asking: every && and || is marked to stop early, as a line run in parts marks it and as the expression lessons press it, so in a || b the learner presses a before b: the left side decides whether the right is read at all. Before this a line run in one go let b be pressed first");
+  let marked = app_learn_js_expression_stops_early_marked(apart);
+  return marked;
 }
