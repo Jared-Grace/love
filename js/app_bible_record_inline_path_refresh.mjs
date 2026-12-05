@@ -10,7 +10,6 @@ import { text_combine } from "./text_combine.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { app_bible_record_backup_label } from "./app_bible_record_backup_label.mjs";
-import { app_bible_record_native_is } from "./app_bible_record_native_is.mjs";
 import { html_display_block } from "./html_display_block.mjs";
 import { html_display_none } from "./html_display_none.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -64,12 +63,10 @@ export function app_bible_record_inline_path_refresh({
   ]);
   html_text_set(count_line, text6);
   app_bible_record_backup_label(backup_button);
-  if (app_bible_record_native_is()) {
-    if (several) {
-      html_display_block(chapter_button);
-    } else {
-      html_display_none(chapter_button);
-    }
+  if (several) {
+    html_display_block(chapter_button);
+  } else {
+    html_display_none(chapter_button);
   }
   let text4 = ebible_verse_numbers_runs_text(verse_numbers);
   let text5 = text_combine_multiple([
