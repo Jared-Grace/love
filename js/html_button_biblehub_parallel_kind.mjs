@@ -17,6 +17,7 @@ export function html_button_biblehub_parallel_kind() {
     ukr: "Паралельно",
     pol: "Teksty równoległe",
     ron: "Texte paralele",
+    deu: "Parallel",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -30,6 +31,7 @@ export function html_button_biblehub_parallel_kind() {
       ukr: "Parallel",
       pol: "Parallel",
       ron: "Parallel",
+      deu: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
