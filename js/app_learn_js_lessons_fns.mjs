@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_drop_last } from "./app_learn_js_lesson_function_drop_last.mjs";
 import { app_learn_js_lesson_function_last_digit } from "./app_learn_js_lesson_function_last_digit.mjs";
 import { app_learn_js_lesson_function_sum_to } from "./app_learn_js_lesson_function_sum_to.mjs";
 import { app_learn_js_lesson_function_middle } from "./app_learn_js_lesson_function_middle.mjs";
@@ -1378,6 +1379,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_middle,
     app_learn_js_lesson_function_sum_to,
     app_learn_js_lesson_function_last_digit,
+    app_learn_js_lesson_function_drop_last,
   ];
   return fns;
 }

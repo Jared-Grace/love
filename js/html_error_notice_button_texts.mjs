@@ -31,6 +31,7 @@ export function html_error_notice_button_texts() {
       spa: "Try again",
       por: "Try again",
     },
+    deu: "Erneut versuchen",
   };
   return r;
 }
