@@ -107,6 +107,14 @@ export function app_shared_money_section_why_receive() {
         "Darurile date de bunăvoie, niciodată cele cerute cu forța, pot întreține pe slujitorii lui Dumnezeu.",
       ],
     },
+    deu: {
+      title: "Warum dann überhaupt etwas annehmen?",
+      lines: [
+        "Du sollst dem Ochsen, der da drischt, nicht das Maul verbinden (5. Mose 25,4, und Paulus sagt es noch einmal von den Arbeitern in 1. Timotheus 5,18).",
+        "Der Ochse wird gefüttert, damit er weiter für andere arbeiten kann.",
+        "Freiwillig gegebene Gaben, nie geforderte, können für Diener Gottes sorgen.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -197,6 +205,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       ron: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      deu: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
