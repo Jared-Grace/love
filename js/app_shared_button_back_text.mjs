@@ -17,6 +17,7 @@ export function app_shared_button_back_text() {
     ukr: " Назад",
     pol: " Wstecz",
     ron: " Înapoi",
+    deu: " Zurück",
     translated_from: {
       urd: " Back",
       tgl: " Back",
@@ -30,6 +31,7 @@ export function app_shared_button_back_text() {
       ukr: " Back",
       pol: " Back",
       ron: " Back",
+      deu: " Back",
     },
   };
   let label = app_shared_text_reader_language(texts);
