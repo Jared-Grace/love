@@ -1,4 +1,3 @@
-import { bless_coordinates_footway } from "./bless_coordinates_footway.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { g_genders_without_img } from "./g_genders_without_img.mjs";
@@ -7,10 +6,11 @@ import { bless_person_new } from "./bless_person_new.mjs";
 import { property_set } from "./property_set.mjs";
 import { set_new } from "./set_new.mjs";
 import { g_coordinates_key } from "./g_coordinates_key.mjs";
-import { set_add } from "./set_add.mjs";
+import { set_add_try } from "./set_add_try.mjs";
 import { each } from "./each.mjs";
 import { g_npc_id } from "./g_npc_id.mjs";
 import { g_coordinates_land_reachable_get } from "./g_coordinates_land_reachable_get.mjs";
+import { bless_coordinates_footway } from "./bless_coordinates_footway.mjs";
 import { bless_people_place } from "./bless_people_place.mjs";
 import { g_npc_id_ensure } from "./g_npc_id_ensure.mjs";
 import { g_character_img } from "./g_character_img.mjs";
@@ -39,16 +39,17 @@ export function bless_person_replace(world, div_map, neighbour, blocked) {
   property_set(person, "roam", roam);
   let taken = set_new();
   let key = g_coordinates_key(player);
-  set_add(taken, key);
+  ("A square may be named twice - somebody still standing on the square they first stood on is named once by where they stand and once by their id, and two blocked squares may be the same square - so naming it again changes nothing rather than refusing (2026-12-05: g_hero stopped with an error the first time somebody was replaced while a neighbour had not yet moved).");
+  set_add_try(taken, key);
   function tile_take(tile) {
     let tile_key = g_coordinates_key(tile);
-    set_add(taken, tile_key);
+    set_add_try(taken, tile_key);
   }
   each(blocked, tile_take);
   function npc_take(npc) {
     tile_take(npc);
     let id = g_npc_id(npc);
-    set_add(taken, id);
+    set_add_try(taken, id);
   }
   each(npcs, npc_take);
   let land = g_coordinates_land_reachable_get(coordinates);
