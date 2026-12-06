@@ -18,6 +18,7 @@ export function app_shared_money_text() {
     pol: " Co dzieje się tutaj z pieniędzmi",
     ron: " Ce se întâmplă cu banii aici",
     deu: " Was hier mit Geld geschieht",
+    rus: " Что здесь происходит с деньгами",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -32,6 +33,7 @@ export function app_shared_money_text() {
       pol: " What happens with money here",
       ron: " What happens with money here",
       deu: " What happens with money here",
+      rus: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
