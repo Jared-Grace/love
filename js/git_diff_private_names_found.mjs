@@ -1,16 +1,16 @@
-import { equal } from "./equal.mjs";
-import { less_than } from "./less_than.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { private_names_watched } from "./private_names_watched.mjs";
 import { folder_private_path } from "./folder_private_path.mjs";
 import { file_exists } from "./file_exists.mjs";
 import { file_read_json } from "./file_read_json.mjs";
+import { equal } from "./equal.mjs";
+import { less_than } from "./less_than.mjs";
 import { git_folder_run } from "./git_folder_run.mjs";
-import { git_folder_grep_case_blind_paths } from "./git_folder_grep_case_blind_paths.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { not } from "./not.mjs";
 import { text_word_start_regex } from "./text_word_start_regex.mjs";
+import { git_folder_grep_case_blind_paths } from "./git_folder_grep_case_blind_paths.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
 export async function git_diff_private_names_found(folder, since) {
   "$plain folder";
   "$plain since";
@@ -71,7 +71,9 @@ export async function git_diff_private_names_found(folder, since) {
   async function rare_is(word) {
     let b = rare.has(word);
     if (not(b)) {
-      let pattern = text_word_start_regex(word);
+      ("★ A NAME IN ANOTHER SCRIPT IS COUNTED WHEREVER IT SITS (2026-12-06): the word-start pattern takes only Latin letters and threw on the first Persian name on the list. Matched anywhere, such a word can only be found in more files, so it can only be taken as ordinary more often - a rare word missed, never a push held for nothing. Its letters mean nothing special to a pattern, so it is safe to hand over as it is.");
+      let plain = /^[a-z0-9_]+$/.test(word);
+      let pattern = plain ? text_word_start_regex(word) : word;
       let holding = await git_folder_grep_case_blind_paths(folder, pattern);
       let l = less_than(holding.length, 5);
       rare.set(word, l);
