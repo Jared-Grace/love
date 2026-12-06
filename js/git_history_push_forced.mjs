@@ -1,9 +1,10 @@
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { git_folder_head_commit } from "./git_folder_head_commit.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { git_push_urls } from "./git_push_urls.mjs";
 import { git_push_url_pieces } from "./git_push_url_pieces.mjs";
 import { catch_error_text_or_null_async } from "./catch_error_text_or_null_async.mjs";
+import { git_fetch_folder_try } from "./git_fetch_folder_try.mjs";
 import { git_url_head_carries_commit } from "./git_url_head_carries_commit.mjs";
 import { list_map_async } from "./list_map_async.mjs";
 import { not } from "./not.mjs";
@@ -30,6 +31,8 @@ export async function git_history_push_forced(folder) {
     }
   }
   let push_trouble = await catch_error_text_or_null_async(push_forced);
+  ("★ THEN THE MACHINE'S NOTE OF WHERE THE SITE STANDS IS REFRESHED (2026-12-06). Sending to an address rather than to the remote's name never moves that note, so after the name-pair rewrite it kept pointing at the replaced history for a week - which kept that history, name and all, alive in this folder past the cleanup, and made the next rewrite's rehearsal count 219,131 commits against 143,478 and stop. Fetching is how ordinary sending already ends; it is tried rather than required, because the asking below is the real proof and a failed refresh changes nothing that was sent.");
+  await git_fetch_folder_try(folder);
   async function url_carries(url) {
     let carried = await git_url_head_carries_commit(folder, url, commit);
     return carried;
