@@ -18,6 +18,7 @@ export function app_shared_loading_wait_texts() {
     pol: "Chwileczkę",
     ron: "Un moment, vă rog",
     deu: "Einen Moment bitte",
+    rus: "Минутку, пожалуйста",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -32,6 +33,7 @@ export function app_shared_loading_wait_texts() {
       pol: "One moment, please",
       ron: "One moment, please",
       deu: "One moment, please",
+      rus: "One moment, please",
     },
   };
   return texts;
