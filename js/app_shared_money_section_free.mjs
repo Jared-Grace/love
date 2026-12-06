@@ -116,6 +116,14 @@ export function app_shared_money_section_free() {
         "Wenn Sie kein Geld zu geben haben, haben Sie trotzdem Zugang zu allem.",
       ],
     },
+    rus: {
+      title: "Всё бесплатно, и всегда будет бесплатно",
+      lines: [
+        "Ни за что не нужно платить.",
+        "Вас никогда не заставят платить за то, чтобы чем-то пользоваться.",
+        "Если у вас нет денег, чтобы дать, у вас всё равно есть доступ ко всему.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -214,6 +222,14 @@ export function app_shared_money_section_free() {
         ],
       },
       deu: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      rus: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
