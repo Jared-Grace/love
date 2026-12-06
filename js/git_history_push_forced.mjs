@@ -1,8 +1,9 @@
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { git_folder_head_commit } from "./git_folder_head_commit.mjs";
-import { git_folder_run } from "./git_folder_run.mjs";
-import { catch_error_text_or_null_async } from "./catch_error_text_or_null_async.mjs";
 import { git_push_urls } from "./git_push_urls.mjs";
+import { git_push_url_pieces } from "./git_push_url_pieces.mjs";
+import { catch_error_text_or_null_async } from "./catch_error_text_or_null_async.mjs";
 import { git_url_head_carries_commit } from "./git_url_head_carries_commit.mjs";
 import { list_map_async } from "./list_map_async.mjs";
 import { not } from "./not.mjs";
@@ -19,11 +20,16 @@ export async function git_history_push_forced(folder) {
   "★ AND THE COMPLAINT IS WHERE TO LOOK FIRST, BEFORE THE HINT BELOW. One address refusing and another taking it exits as a single plain failure, because addresses are pushed to together and git reports the pair; the complaint is the only thing that says which was which. Measured the same day, the complaint held a completed forced update for one address and a dropped connection for the other, while the hint said the branch was probably protected - and it was not protected anywhere. A large send failing part way through is at least as ordinary as a protected branch, so the hint names a likely cause and the complaint names the real one.";
   arguments_assert(arguments, 1);
   let commit = await git_folder_head_commit(folder);
+  ("★ EACH ADDRESS IS SENT TO ON ITS OWN, IN PIECES (2026-12-06). One push to origin went to every address in a row, and the 724 MB rewritten history dropped on GitHub three times and hit a size limit on GitLab; git retries neither. ",
+    fn_name("git_push_url_pieces"),
+    " sends oldest first and halves a piece that fails.");
+  let urls = await git_push_urls(folder);
   async function push_forced() {
-    await git_folder_run(folder, ["push", "--force", "origin", "main"]);
+    for (let url of urls) {
+      await git_push_url_pieces(folder, url, commit);
+    }
   }
   let push_trouble = await catch_error_text_or_null_async(push_forced);
-  let urls = await git_push_urls(folder);
   async function url_carries(url) {
     let carried = await git_url_head_carries_commit(folder, url, commit);
     return carried;
