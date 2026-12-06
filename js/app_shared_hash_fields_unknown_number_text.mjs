@@ -62,6 +62,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "",
       after: " in diesem Link ist keine Zahl",
     },
+    rus: {
+      before: "В этой ссылке не число: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -112,6 +116,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       deu: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      rus: {
         before: "The ",
         after: " in this link is not a number",
       },
