@@ -18,6 +18,7 @@ export function app_g_ask_what_to_do_text() {
     pol: "Co chcesz zrobić?",
     ron: "Ce doriți să faceți?",
     deu: "Was möchten Sie tun?",
+    rus: "Что вы хотите сделать?",
     translated_from: {
       urd: "What would you like to do?",
       tgl: "What would you like to do?",
@@ -32,6 +33,7 @@ export function app_g_ask_what_to_do_text() {
       pol: "What would you like to do?",
       ron: "What would you like to do?",
       deu: "What would you like to do?",
+      rus: "What would you like to do?",
     },
   };
   let text = app_shared_text_reader_language(texts);
