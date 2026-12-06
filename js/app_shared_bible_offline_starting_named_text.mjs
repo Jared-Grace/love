@@ -61,6 +61,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "Der Download von ",
       after: " wird gestartet",
     },
+    rus: {
+      before: "Начинаем загрузку: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -111,6 +115,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       deu: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      rus: {
         before: "Starting the download of ",
         after: "",
       },
