@@ -18,6 +18,7 @@ export function app_shared_gear_settings_text() {
     pol: " Ustawienia",
     ron: " Setări",
     deu: " Einstellungen",
+    rus: " Настройки",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -32,6 +33,7 @@ export function app_shared_gear_settings_text() {
       pol: " Settings",
       ron: " Settings",
       deu: " Settings",
+      rus: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
