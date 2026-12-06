@@ -63,6 +63,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " ist auf diesem Gerät gespeichert",
     },
+    rus: {
+      before: " ",
+      after: ": сохранено на этом устройстве",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -113,6 +117,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       deu: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      rus: {
         before: " ",
         after: " is saved on this device",
       },
