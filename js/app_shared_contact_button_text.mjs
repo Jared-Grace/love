@@ -16,6 +16,7 @@ export function app_shared_contact_button_text() {
     pol: " Napisz do twórcy",
     ron: " Scrieți-i dezvoltatorului",
     deu: " Den Entwickler kontaktieren",
+    rus: " Написать разработчику",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -30,6 +31,7 @@ export function app_shared_contact_button_text() {
       pol: " Contact the developer",
       ron: " Contact the developer",
       deu: " Contact the developer",
+      rus: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
