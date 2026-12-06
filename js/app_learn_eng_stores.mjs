@@ -1,3 +1,4 @@
+import { app_learn_eng_store_russian } from "./app_learn_eng_store_russian.mjs";
 import { app_learn_eng_store_german } from "./app_learn_eng_store_german.mjs";
 import { app_learn_eng_store_urdu } from "./app_learn_eng_store_urdu.mjs";
 import { app_learn_eng_store_tagalog } from "./app_learn_eng_store_tagalog.mjs";
@@ -28,6 +29,7 @@ export function app_learn_eng_stores() {
   let polish = app_learn_eng_store_polish();
   let romanian = app_learn_eng_store_romanian();
   let german = app_learn_eng_store_german();
+  let r2 = app_learn_eng_store_russian();
   let r = [
     urdu,
     tagalog,
@@ -42,6 +44,7 @@ export function app_learn_eng_stores() {
     polish,
     romanian,
     german,
+    r2,
   ];
   return r;
 }
