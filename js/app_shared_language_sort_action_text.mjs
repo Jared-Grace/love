@@ -24,6 +24,7 @@ export function app_shared_language_sort_action_text(mode) {
       pol: "Sortuj według liczby mówiących",
       ron: "Sortați după numărul de vorbitori",
       deu: "Nach den meisten Sprechern sortieren",
+      rus: "Сначала самые распространённые",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -38,6 +39,7 @@ export function app_shared_language_sort_action_text(mode) {
         pol: "Sort by most speakers",
         ron: "Sort by most speakers",
         deu: "Sort by most speakers",
+        rus: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -58,6 +60,7 @@ export function app_shared_language_sort_action_text(mode) {
     pol: "Sortuj od A do Z",
     ron: "Sortați de la A la Z",
     deu: "Von A bis Z sortieren",
+    rus: "По алфавиту",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -72,6 +75,7 @@ export function app_shared_language_sort_action_text(mode) {
       pol: "Sort A to Z",
       ron: "Sort A to Z",
       deu: "Sort A to Z",
+      rus: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
