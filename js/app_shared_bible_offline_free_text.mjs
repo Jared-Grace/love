@@ -60,6 +60,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "Den Speicher freigeben, den ",
       after: " belegt",
     },
+    rus: {
+      before: "Освободить место, которое занимает ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -110,6 +114,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       deu: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      rus: {
         before: "Free the space ",
         after: " uses",
       },
