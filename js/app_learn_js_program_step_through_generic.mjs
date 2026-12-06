@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_declare_valued_last_or_null } from "./app_learn_js_program_step_declare_valued_last_or_null.mjs";
 import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -2387,9 +2388,10 @@ export function app_learn_js_program_step_through_generic(
           reason = "solved_already";
           ("the value said is the one this line assigns or logs: the action asked about, or, for a declare, the assign after it");
           let index3 = add(k, 1);
-          let valued = equal(kind, "declare")
-            ? list_get(actions, index3)
-            : action;
+          let valued =
+            equal(kind, "declare") && not(property_exists(action, "value"))
+              ? list_get(actions, index3)
+              : action;
           reason_words = app_learn_js_program_step_solved_already_words(
             said_text,
             valued,
@@ -2412,7 +2414,8 @@ export function app_learn_js_program_step_through_generic(
           ];
         } else if (equal(kind, "complete")) {
           ("2026-10-23, at the human's asking that every wrong choice says why: Solve on a finished line that never had anything to solve says its value was already one value, as the same press said earlier on that line - told by the last value the line assigns or logs");
-          let valued2 = null;
+          let valued2 =
+            app_learn_js_program_step_declare_valued_last_or_null(actions);
           for (let item2 of actions) {
             let kind2 = property_get(item2, "kind");
             if (

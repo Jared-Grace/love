@@ -33,7 +33,8 @@ export function app_learn_js_program_step_solved_already_words(
   let sum = js_value_code(value2) + " + 1";
   let line_sum = "console.log(" + sum + ");";
   let left = property_get(action, "kind");
-  if (equal(left, "assign")) {
+  ("2026-12-05: a let line's declare holds its value, as its assign did before, so it is said the same way");
+  if (equal(left, "assign") || equal(left, "declare")) {
     let name = property_get(action, "name");
     let target = item_is
       ? name + "[" + property_get(action, "index") + "]"
