@@ -21,6 +21,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
     pol: "🤖 Zapytaj {name}",
     ron: "🤖 Întrebați {name}",
     deu: "🤖 {name} fragen",
+    rus: "🤖 Спросить {name}",
     translated_from: {
       urd: "🤖 Ask {name}",
       tgl: "🤖 Ask {name}",
@@ -35,6 +36,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
       pol: "🤖 Ask {name}",
       ron: "🤖 Ask {name}",
       deu: "🤖 Ask {name}",
+      rus: "🤖 Ask {name}",
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
