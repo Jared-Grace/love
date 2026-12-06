@@ -13,7 +13,7 @@ import { qa_commit_named_said_forget } from "./qa_commit_named_said_forget.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { object_property_names } from "./object_property_names.mjs";
 import { qa_commit_named_path } from "./qa_commit_named_path.mjs";
-import { file_overwrite_json } from "./file_overwrite_json.mjs";
+import { qa_record_replace } from "./qa_record_replace.mjs";
 export async function qa_commit_named_said_expire() {
   "Takes what each gate said out of every remembered judgement that has fallen too far behind the folder to be asked about again, leaving the judgement itself untouched.";
   "What a gate said is kept beside the names read out of it so that a corrected reader can work the names out again instead of the gates being run a second time. That is worth having, and it is only worth having while somebody might still ask. A judgement further behind the folder than anything will be started from again is never read for its names again, so the saying under it is insurance on a question nobody will put.";
@@ -61,7 +61,7 @@ export async function qa_commit_named_said_expire() {
     return unchanged;
   }
   let path = qa_commit_named_path();
-  await file_overwrite_json(path, kept);
+  await qa_record_replace(path, kept);
   let r = {
     expired,
     kept: object_property_names(kept).length,

@@ -1,16 +1,16 @@
-import { qa_commit_named_stale_repair_names_now } from "./qa_commit_named_stale_repair_names_now.mjs";
-import { qa_commit_named_entry_stale_is } from "./qa_commit_named_entry_stale_is.mjs";
 import { qa_commit_named_all } from "./qa_commit_named_all.mjs";
-import { qa_commit_named_path } from "./qa_commit_named_path.mjs";
 import { functions_names } from "./functions_names.mjs";
-import { file_overwrite_json } from "./file_overwrite_json.mjs";
 import { object_property_names } from "./object_property_names.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_get_or_null } from "./property_get_or_null.mjs";
-import { json_equal } from "./json_equal.mjs";
-import { list_add } from "./list_add.mjs";
-import { list_empty_is } from "./list_empty_is.mjs";
 import { null_is } from "./null_is.mjs";
+import { qa_commit_named_entry_stale_is } from "./qa_commit_named_entry_stale_is.mjs";
+import { list_add } from "./list_add.mjs";
+import { qa_commit_named_stale_repair_names_now } from "./qa_commit_named_stale_repair_names_now.mjs";
+import { json_equal } from "./json_equal.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
+import { qa_commit_named_path } from "./qa_commit_named_path.mjs";
+import { qa_record_replace } from "./qa_record_replace.mjs";
 export async function qa_commit_named_stale_repair() {
   "Reads the names out of every judged commit again, using what each gate actually said, so that a judgement made by an older reader is corrected rather than thrown away";
   "Its older neighbour could only forget, because the record kept the reading and not the saying. Where the saying is kept this is a recomputation: the names are a pure function of what the gate said, so any later reader can work them out again without a single gate being run. Fourteen minutes of judging becomes a moment of reading";
@@ -61,7 +61,7 @@ export async function qa_commit_named_stale_repair() {
     return unchanged;
   }
   let path = qa_commit_named_path();
-  await file_overwrite_json(path, kept);
+  await qa_record_replace(path, kept);
   let r = {
     repaired,
     unhelpable,

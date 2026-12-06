@@ -4,7 +4,7 @@ import { property_get } from "./property_get.mjs";
 import { list_add } from "./list_add.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { qa_commit_named_path } from "./qa_commit_named_path.mjs";
-import { file_overwrite_json } from "./file_overwrite_json.mjs";
+import { qa_record_replace } from "./qa_record_replace.mjs";
 export async function qa_commit_named_forget(lambda$entry) {
   "Forgets every remembered judgement a given question says yes to, so that those commits are judged again instead of being answered out of the record.";
   "What is worth disbelieving changes; how to disbelieve it does not. Every reason for forgetting one of these arrives as a question that can be put to a single entry, and everything after that question is the same work - keep the ones it says no to, write what is left, and prove nothing it says yes to survived.";
@@ -35,7 +35,7 @@ export async function qa_commit_named_forget(lambda$entry) {
     return unchanged;
   }
   let path = qa_commit_named_path();
-  await file_overwrite_json(path, kept);
+  await qa_record_replace(path, kept);
   ("Asked again off the record just written, so what comes back is what the next deployment will read rather than what this meant to leave. An empty remaining is the proof");
   ("Whole again, for the same reason. A proof that reads through a filter which drops exactly what it is looking for passes without looking at anything.");
   let after = await qa_commit_named_all();

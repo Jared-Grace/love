@@ -1,10 +1,10 @@
-import { qa_gate_said_log_add } from "./qa_gate_said_log_add.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { qa_commit_beside_heads } from "./qa_commit_beside_heads.mjs";
 import { property_get } from "./property_get.mjs";
 import { json_equal } from "./json_equal.mjs";
 import { property_set } from "./property_set.mjs";
-import { file_json_transform_initialize } from "./file_json_transform_initialize.mjs";
+import { qa_record_entry_write } from "./qa_record_entry_write.mjs";
+import { qa_gate_said_log_add } from "./qa_gate_said_log_add.mjs";
 import { not } from "./not.mjs";
 export async function qa_commit_kept_file(named, kept, path, before) {
   "$plain named";
@@ -22,13 +22,10 @@ export async function qa_commit_kept_file(named, kept, path, before) {
   let silent = property_get(beside, "silent");
   let still = json_equal(before, heads);
   let fileable = keyable && still;
-  function entry_add(record) {
-    record[named] = kept;
-  }
-  ("The record is read again inside the writing rather than a copy taken earlier being handed back, because judging takes about a quarter of an hour and ten of us share the one folder. Only this run's own commit is added, so nothing else in the record is ever this run's to write.");
+  ("Only this run's own commit is written, as its own file, so nothing else in the record is ever this run's to write - and two runs finishing together can no longer overwrite each other.");
   if (fileable) {
     property_set(kept, "beside", heads);
-    await file_json_transform_initialize(path, {}, entry_add);
+    await qa_record_entry_write(path, named, kept);
     await qa_gate_said_log_add(named, kept);
   }
   let r = {

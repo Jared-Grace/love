@@ -181,3 +181,4 @@ __pycache__/
 # 29 MB for one song, and remade by song_image_kept_publish from the pictures the
 # video was made from. Storage holds them for readers; history need not.
 /web/assets/song/*/large/
+/data/found/findings/qa_gate_names.json
