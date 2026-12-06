@@ -12,6 +12,7 @@ import { text_to } from "./text_to.mjs";
 import { equal } from "./equal.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { list_add } from "./list_add.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { property_text_to } from "./property_text_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
@@ -83,7 +84,10 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
     }
     for (let action of actions) {
       let kind = property_get(action, "kind");
-      if (equal(kind, "assign")) {
+      ("2026-12-05: a let line's declare holds its value, as its assign did before, so it is said the same way");
+      let valued_declare =
+        equal(kind, "declare") && property_exists(action, "value");
+      if (equal(kind, "assign") || valued_declare) {
         let value = property_get(action, "value");
         let name = property_get(action, "name");
         then_add();

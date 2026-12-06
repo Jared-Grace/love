@@ -7,6 +7,7 @@ import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { not } from "./not.mjs";
 import { property_get_or } from "./property_get_or.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
@@ -50,6 +51,7 @@ export function app_learn_js_program_step_order_words(
   let value = null;
   let solved = null;
   let declared = false;
+  let declared_valued_at = -1;
   let assigned = false;
   let logged = false;
   let pushed = false;
@@ -90,6 +92,12 @@ export function app_learn_js_program_step_order_words(
     if (equal(left, "declare")) {
       declared = true;
       name = property_get(item, "name");
+      ("2026-12-05: a let line's declare holds its value, as its assign did before");
+      if (property_exists(item, "value")) {
+        declared_valued_at = index;
+        let value10 = property_get(item, "value");
+        value = js_value_code(value10);
+      }
     }
     if (equal(left, "evaluate")) {
       ("the last piece solved is the whole, so its value is what the line comes to");
@@ -139,7 +147,9 @@ export function app_learn_js_program_step_order_words(
   }
   ("where the value is solved: inside the ( ) on a line that logs, right of the = on a line that assigns, and otherwise the condition of an if");
   let solved_in = ["The condition is"];
-  if (assigned) {
+  let b3 = equal(declared_valued_at, -1);
+  let let_valued = not(b3);
+  if (assigned || let_valued) {
     solved_in = ["The right of the ", "=", " is"];
   }
   if (logged) {
@@ -435,6 +445,31 @@ export function app_learn_js_program_step_order_words(
     };
     return r19;
   }
+  if (equal(at, -1) && equal(option_kind, "assign") && let_valued) {
+    ("2026-12-05, at the human's asking, the words approved that day: a let line has an =, so Assign a value chosen on it is told why the = is not an assign of its own. Said once the declare is done as well, without telling the learner to choose it");
+    let declare_ahead = less_than_equal(k, declared_valued_at);
+    let r46 = {
+      reason: "assign_in_declare",
+      words: declare_ahead
+        ? [
+            "On a ",
+            "let",
+            " line, the ",
+            "=",
+            " gives the name its first value as it is declared, so choose Declare a variable",
+          ]
+        : [
+            "On a ",
+            "let",
+            " line, the ",
+            "=",
+            " gives the name its first value as it is declared, and ",
+            name,
+            " has already been declared",
+          ],
+    };
+    return r46;
+  }
   if (equal(at, -1) && equal(option_kind, "assign")) {
     ("line_text is the line as written, so the words can name an operator holding = that is not an assign");
     let r20 = {
@@ -499,14 +534,24 @@ export function app_learn_js_program_step_order_words(
     let r3 = {
       reason: "declare_first",
       words: words_then(not_yet, [
-        ". This app takes a ",
-        "let",
-        " line in this order: declare the name, then solve the right of the ",
-        "=",
-        ", then assign",
+        ", and a name is declared before it is given a value",
       ]),
     };
     return r3;
+  }
+  if (equal(kind, "evaluate") && equal(option_kind, "declare")) {
+    ("2026-12-05, at the human's asking: a let line solves the right of the = first, and then declares its name holding that value. This replaces the order of 2026-10-23, which declared first");
+    let r47 = {
+      reason: "evaluate_first",
+      words: words_then(not_yet, [
+        ", and a ",
+        "let",
+        " line declares its name once the right of the ",
+        "=",
+        " is solved, holding that value",
+      ]),
+    };
+    return r47;
   }
   if (equal(kind, "evaluate") && equal(option_kind, "assign")) {
     let r4 = {

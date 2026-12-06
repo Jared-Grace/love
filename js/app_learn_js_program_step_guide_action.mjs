@@ -15,6 +15,8 @@ import { list_last_property } from "./list_last_property.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
+import { app_learn_js_program_step_declare_valued_last_or_null } from "./app_learn_js_program_step_declare_valued_last_or_null.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
 import { text_starts_with } from "./text_starts_with.mjs";
 import { list_concat } from "./list_concat.mjs";
@@ -172,6 +174,27 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ];
     }
   }
+  ("2026-12-05, at the human's asking: a let line solves the right of the = first and then declares its name holding that value, so what kind of line it is, in the human's words of 2026-10-14, is said at its first step, whichever that is, rather than at its declare");
+  let let_declare =
+    app_learn_js_program_step_declare_valued_last_or_null(actions);
+  let let_is = null_not_is(let_declare);
+  if (let_is && equal(k, start) && not(resumed)) {
+    let let_name = property_get(let_declare, "name");
+    intro = [
+      ["This is a ", "let", " declaration and assign (", "=", ") statement"],
+      [
+        "The declaration means the code is telling JS there is a variable named ",
+        let_name,
+      ],
+      [
+        "The assign means the variable named ",
+        let_name,
+        " will be given a value of whatever is to the right of the ",
+        "=",
+      ],
+    ];
+  }
+  let right_valued = list_includes(kinds, "assign") || let_is;
   if (equal(kind, "return")) {
     ("2026-12-02, at the human's asking, for the return lessons: once what is after return is one value, the value goes back to the call");
     let return_value = property_get(action, "value");
@@ -249,6 +272,28 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ["So choose: Assign a value"],
     ];
     return r43;
+  }
+  if (equal(kind, "declare") && property_exists(action, "value")) {
+    ("2026-12-05: a let line's declare comes once the right of the = is one value, so it is said the way its assign was");
+    if (solved_before) {
+      let r50 = [
+        ["The expression is solved to a single value"],
+        ["So choose: Declare a variable"],
+      ];
+      return r50;
+    }
+    let declared_value = property_get(action, "value");
+    let declared_code = js_value_code(declared_value);
+    let r51 = [
+      [
+        "",
+        declared_code,
+        " is already a solved value, so no solving is needed",
+      ],
+      ["So choose: Declare a variable"],
+    ];
+    let concated5 = list_concat(intro, r51);
+    return concated5;
   }
   if (equal(kind, "declare")) {
     let name2 = property_get(action, "name");
@@ -511,7 +556,7 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ]);
       return r46;
     }
-    if (list_includes(kinds, "assign")) {
+    if (right_valued) {
       let r12 = [["The expression on the right is ", ...said_of("")], solve];
       let concated2 = list_concat(intro, r12);
       return concated2;
@@ -566,7 +611,7 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       ]);
       return r48;
     }
-    if (list_includes(kinds, "assign")) {
+    if (right_valued) {
       let r14 = [["The expression on the right is ", within, ...inside], solve];
       let concated4 = list_concat(intro, r14);
       return concated4;
@@ -608,7 +653,7 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     ];
     return r43;
   }
-  if (list_includes(kinds, "assign")) {
+  if (right_valued) {
     let r8 = [
       [
         "The expression on the right is the name ",
