@@ -16,6 +16,7 @@ export function app_shared_all_apps_button_text() {
     pol: " Wszystkie aplikacje",
     ron: " Toate aplicațiile",
     deu: " Alle Apps",
+    rus: " Все приложения",
     translated_from: {
       urd: " All apps",
       tgl: " All apps",
@@ -30,6 +31,7 @@ export function app_shared_all_apps_button_text() {
       pol: " All apps",
       ron: " All apps",
       deu: " All apps",
+      rus: " All apps",
     },
   };
   let label = app_shared_text_reader_language(texts);
