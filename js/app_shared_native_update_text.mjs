@@ -18,6 +18,7 @@ export function app_shared_native_update_text() {
     pol: " Zaktualizuj aplikację",
     ron: " Actualizați aplicația",
     deu: " App aktualisieren",
+    rus: " Обновить приложение",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -32,6 +33,7 @@ export function app_shared_native_update_text() {
       pol: " Update app",
       ron: " Update app",
       deu: " Update app",
+      rus: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
