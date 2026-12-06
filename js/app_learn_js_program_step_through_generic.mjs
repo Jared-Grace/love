@@ -1,3 +1,4 @@
+import { app_shared_color_ink } from "./app_shared_color_ink.mjs";
 import { app_learn_js_program_step_declare_valued_last_or_null } from "./app_learn_js_program_step_declare_valued_last_or_null.mjs";
 import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -99,7 +100,6 @@ import { app_learn_js_program_step_return_words } from "./app_learn_js_program_s
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { app_learn_js_quiz_choice_button_answer_generic } from "./app_learn_js_quiz_choice_button_answer_generic.mjs";
-import { app_shared_color_green_deep } from "./app_shared_color_green_deep.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_copy } from "./list_copy.mjs";
@@ -982,7 +982,7 @@ export function app_learn_js_program_step_through_generic(
     html_style_background_color_set(program, background);
     html_font_color_set_white(program);
     ("2026-11-22, at the human's asking: the notes, drawn gray, were pale on the green; they turn a deep green instead");
-    let note_green = app_shared_color_green_deep();
+    let note_green = app_shared_color_ink();
     for (let note_span of note_spans) {
       html_font_color_set(note_span, note_green);
     }
