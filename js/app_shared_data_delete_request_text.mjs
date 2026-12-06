@@ -18,6 +18,7 @@ export function app_shared_data_delete_request_text() {
     pol: " Poproś o usunięcie danych",
     ron: " Cereți ștergerea datelor",
     deu: " Löschung der Daten beantragen",
+    rus: " Запросить удаление данных",
     translated_from: {
       urd: " Request data deletion",
       tgl: " Request data deletion",
@@ -32,6 +33,7 @@ export function app_shared_data_delete_request_text() {
       pol: " Request data deletion",
       ron: " Request data deletion",
       deu: " Request data deletion",
+      rus: " Request data deletion",
     },
   };
   let label = app_shared_text_reader_language(texts);
