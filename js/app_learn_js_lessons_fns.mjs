@@ -1,3 +1,7 @@
+import { app_learn_js_lesson_function_shout } from "./app_learn_js_lesson_function_shout.mjs";
+import { app_learn_js_lesson_function_last_letter } from "./app_learn_js_lesson_function_last_letter.mjs";
+import { app_learn_js_lesson_function_first_letter } from "./app_learn_js_lesson_function_first_letter.mjs";
+import { app_learn_js_lesson_function_greet } from "./app_learn_js_lesson_function_greet.mjs";
 import { app_learn_js_lesson_function_last_two_sum } from "./app_learn_js_lesson_function_last_two_sum.mjs";
 import { app_learn_js_lesson_function_digit_second_last } from "./app_learn_js_lesson_function_digit_second_last.mjs";
 import { app_learn_js_lesson_function_biggest_3 } from "./app_learn_js_lesson_function_biggest_3.mjs";
@@ -1398,6 +1402,10 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_biggest_3,
     app_learn_js_lesson_function_digit_second_last,
     app_learn_js_lesson_function_last_two_sum,
+    app_learn_js_lesson_function_greet,
+    app_learn_js_lesson_function_first_letter,
+    app_learn_js_lesson_function_last_letter,
+    app_learn_js_lesson_function_shout,
   ];
   return fns;
 }
