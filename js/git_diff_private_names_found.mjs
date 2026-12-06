@@ -81,6 +81,22 @@ export async function git_diff_private_names_found(folder, since) {
     let r3 = rare.get(word);
     return r3;
   }
+  let rare_pairs = new Map();
+  async function rare_pair_is(first, second) {
+    let key = first + " " + second;
+    let b2 = rare_pairs.has(key);
+    if (not(b2)) {
+      let plain = /^[a-z0-9_]+$/.test(first) && /^[a-z0-9_]+$/.test(second);
+      let pattern = plain
+        ? "\\b" + first + "[^[:alnum:]]{0,3}" + second
+        : first + ".{0,3}" + second;
+      let holding = await git_folder_grep_case_blind_paths(folder, pattern);
+      let l2 = less_than(holding.length, 5);
+      rare_pairs.set(key, l2);
+    }
+    let r4 = rare_pairs.get(key);
+    return r4;
+  }
   let found = [];
   for (let [file, text] of added) {
     let lower = text.toLowerCase();
@@ -113,7 +129,12 @@ export async function git_diff_private_names_found(folder, since) {
     }
     for (let i = 0; less_than(i + 1, words_in_order.length); i++) {
       let pair = words_in_order[i] + " " + words_in_order[i + 1];
-      if (gap_ok[i + 1] && pairs.has(pair)) {
+      ("★ A WHOLE NAME COUNTS ONLY WHERE IT IS RARE TOO (2026-12-06): the first run over six weeks found 933 whole names, because about 2,800 people's names include pairs this repository says all the time in its Bible text and its built pages. A pair held by five files or more at the newest commit is ordinary words; a person's name in one test file is not.");
+      if (
+        gap_ok[i + 1] &&
+        pairs.has(pair) &&
+        (await rare_pair_is(words_in_order[i], words_in_order[i + 1]))
+      ) {
         let v = pairs.get(pair);
         note("whole name", v, words_in_order[i]);
       }
