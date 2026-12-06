@@ -18,6 +18,7 @@ export function app_shared_bible_verse_previous_text_get() {
     pol: "Poprzedni werset",
     ron: "Versetul anterior",
     deu: "Vorheriger Vers",
+    rus: "Предыдущий стих",
     translated_from: {
       urd: "Previous verse",
       tgl: "Previous verse",
@@ -32,6 +33,7 @@ export function app_shared_bible_verse_previous_text_get() {
       pol: "Previous verse",
       ron: "Previous verse",
       deu: "Previous verse",
+      rus: "Previous verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
