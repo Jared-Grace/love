@@ -19,6 +19,7 @@ export function app_shared_contact_send_text() {
     pol: " Wyślij",
     ron: " Trimiteți",
     deu: " Senden",
+    rus: " Отправить",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -33,6 +34,7 @@ export function app_shared_contact_send_text() {
       pol: " Send",
       ron: " Send",
       deu: " Send",
+      rus: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
