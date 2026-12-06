@@ -92,6 +92,13 @@ export function app_shared_money_section_gifts_welcome() {
         "Geben Sie, wie Sie es sich in Ihrem eigenen Herzen vorgenommen haben, nicht widerwillig und nicht unter Druck (2. Korinther 9,7).",
       ],
     },
+    rus: {
+      title:
+        "Пожертвования приветствуются, и никто никогда не заставляет давать",
+      lines: [
+        "Давайте так, как решили в своём сердце, не с огорчением и не по принуждению (2 Коринфянам 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -166,6 +173,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       deu: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      rus: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
