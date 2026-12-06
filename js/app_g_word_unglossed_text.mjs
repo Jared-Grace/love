@@ -19,6 +19,7 @@ export function app_g_word_unglossed_text() {
     pol: "Dla tego słowa nic jeszcze nie napisano.",
     ron: "Pentru acest cuvânt nu s-a scris încă nimic.",
     deu: "Zu diesem Wort ist noch nichts geschrieben.",
+    rus: "Для этого слова пока ничего не написано.",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -33,6 +34,7 @@ export function app_g_word_unglossed_text() {
       pol: "There is nothing written for this word yet.",
       ron: "There is nothing written for this word yet.",
       deu: "There is nothing written for this word yet.",
+      rus: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
