@@ -18,6 +18,7 @@ export function app_shared_bible_languages_text() {
     pol: " Wybierz języki",
     ron: " Alegeți limbile",
     deu: " Sprachen wählen",
+    rus: " Выбрать языки",
     translated_from: {
       urd: " Choose languages",
       tgl: " Choose languages",
@@ -32,6 +33,7 @@ export function app_shared_bible_languages_text() {
       pol: " Choose languages",
       ron: " Choose languages",
       deu: " Choose languages",
+      rus: " Choose languages",
     },
   };
   let label = app_shared_text_reader_language(texts);
