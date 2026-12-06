@@ -61,6 +61,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " ",
       after: " speichern",
     },
+    rus: {
+      before: " Сохранить: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -111,6 +115,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       deu: {
+        before: " Save ",
+        after: "",
+      },
+      rus: {
         before: " Save ",
         after: "",
       },
