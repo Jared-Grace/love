@@ -87,6 +87,12 @@ export function app_shared_money_section_used_for() {
         "Gaben gehen an die Menschen, die die Arbeit tun – für ihren Lohn und die Versorgung ihrer eigenen Familien. Die Schrift sagt, dass ein Mann für seine Familie sorgen muss (1. Timotheus 5,8).",
       ],
     },
+    rus: {
+      title: "На что идёт пожертвование?",
+      lines: [
+        "Пожертвования идут людям, которые делают работу, — на их оплату и на обеспечение их собственных семей. Писание говорит, что человек должен заботиться о своей семье (1 Тимофею 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -161,6 +167,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       deu: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      rus: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
