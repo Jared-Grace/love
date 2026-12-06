@@ -64,6 +64,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Zurück zu ",
       after: "",
     },
+    rus: {
+      before: " Назад: ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -114,6 +118,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       deu: {
+        before: " Back to ",
+        after: "",
+      },
+      rus: {
         before: " Back to ",
         after: "",
       },
