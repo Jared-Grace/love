@@ -130,6 +130,15 @@ export function app_shared_money_section_never_used_for() {
         "Wenn mehr hereinkommt, als die Arbeit braucht, nehmen wir keine Gaben mehr an, oder wir bezahlen mehr der Menschen, die mitarbeiten. Wir behalten den Unterschied nicht, und wir schicken Ihr Geld nicht irgendwohin, wo Sie es nicht gewählt haben.",
       ],
     },
+    rus: {
+      title: "На что пожертвование никогда не идёт",
+      lines: [
+        "Никогда не на прибыль.",
+        "Писание говорит не быть сребролюбивым (1 Тимофею 3:3), поэтому наша цель не в том, чтобы обогатиться. Сегодня слишком много людей голодает и находится в острой нужде, чтобы мы копили прибыль для себя.",
+        "Наша цель также не в том, чтобы принять ваше пожертвование и отдать его от вашего имени на какую-то другую цель.",
+        "Если приходит больше, чем нужно для работы, мы перестаём принимать пожертвования или платим большему числу людей, которые участвуют в работе. Мы не оставляем разницу себе и не отправляем ваши деньги туда, куда вы не выбирали.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -240,6 +249,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       deu: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      rus: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
