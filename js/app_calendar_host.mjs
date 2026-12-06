@@ -8,9 +8,11 @@ import { greater_than } from "./greater_than.mjs";
 import { subtract } from "./subtract.mjs";
 import { equal } from "./equal.mjs";
 import { divide } from "./divide.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { calendar_page_url } from "./calendar_page_url.mjs";
 import { app_calendar_host_about } from "./app_calendar_host_about.mjs";
 import { app_calendar_host_hours } from "./app_calendar_host_hours.mjs";
+import { app_calendar_host_busy } from "./app_calendar_host_busy.mjs";
 import { app_calendar_host_rules } from "./app_calendar_host_rules.mjs";
 import { app_calendar_host_share } from "./app_calendar_host_share.mjs";
 import { calendar_host_link } from "./calendar_host_link.mjs";
@@ -19,7 +21,7 @@ import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_steps } from "./app_shared_steps.mjs";
 export async function app_calendar_host(parent, key, signed_out) {
   arguments_assert(arguments, 3);
-  ("The host's page, for a signed-in host's session key, as screens in the order a host sets up: About you (name, WhatsApp, link name), Free hours, Rules, then Share. Home lists them all with what each holds, and shows every upcoming meeting below, the ones waiting for a code on top of what to do.");
+  ("The host's page, for a signed-in host's session key, as screens in the order a host sets up: About you (name, WhatsApp, link name), Free hours, Busy times, Rules, then Share. Home lists them all with what each holds, and shows every upcoming meeting below, the ones waiting for a code on top of what to do.");
   ('SCREENS, NEXT, HOME (human, 2026-11-22: "each section is a button/screen", "a next button that goes to the next unfinished screen", "a link would be last?", "you can go home and see everything?", "and jump to any screen?"). About you is finished once the person and the link name are saved, Free hours once any hour is set, Rules once saved even as they start (human, 2026-11-22: "Rules should also be configured? and initially be unconfigured?"); Share has nothing to finish, and stays locked until the other three are finished (human: "share button should be disabled until everything is configured"); Next goes to what is unfinished first, then on in order. signed_out() is called by the Sign out button at the foot of home.');
   ("Answers false when the key is no longer a host session, so the page can sign in again; true once drawn.");
   let read = await calendar_api_call("GET", "settings", {}, key);
@@ -75,6 +77,20 @@ export async function app_calendar_host(parent, key, signed_out) {
     let hours = divide(minutes, 60);
     let r2 = hours + (equal(hours, 1) ? " hour" : " hours") + " a week";
     return r2;
+  }
+  function busy_summary() {
+    "Busy times are optional, so the screen is never unfinished; home says how many are still to come.";
+    function upcoming(d) {
+      let r = equal(d.open, 0) && greater_than_equal(d.day, today);
+      return r;
+    }
+    let count = settings.dated.filter(upcoming).length;
+    if (equal(count, 0)) {
+      let r2 = "None";
+      return r2;
+    }
+    let r3 = count + " coming up";
+    return r3;
   }
   function never_unfinished() {
     return null;
@@ -143,6 +159,17 @@ export async function app_calendar_host(parent, key, signed_out) {
       draw: function lambda2(area) {
         let r4 = app_calendar_host_hours(area, key, settings);
         return r4;
+      },
+    },
+    {
+      key: "busy",
+      title: "Busy times",
+      done: never_unfinished,
+      locked: never_locked,
+      summary: busy_summary,
+      draw: function lambda5(area) {
+        let r7 = app_calendar_host_busy(area, key, settings);
+        return r7;
       },
     },
     {

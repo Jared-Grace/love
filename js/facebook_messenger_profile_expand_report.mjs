@@ -1,8 +1,8 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { facebook_page_open } from "./facebook_page_open.mjs";
 import { sleep_human_pace } from "./sleep_human_pace.mjs";
 import { folder_gitignore_join } from "./folder_gitignore_join.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 export async function facebook_messenger_profile_expand_report(id) {
   "$plain id";
   "Opens the profile of person number id, presses Message, and reports the names of the buttons in the small chat window that opens; then presses the one that opens the whole conversation in Messenger and reports the address reached and how many messages its main pane labels, and whether the newest is yours. It types nothing, sends nothing, and answers no message's words. A picture is kept in gitignore.";
@@ -22,7 +22,7 @@ export async function facebook_messenger_profile_expand_report(id) {
     await sleep_human_pace();
     await sleep_human_pace();
     let labels = await page.evaluate(
-      "(function(){var m=document.querySelector('[role=main]');var t=Array.from(document.querySelectorAll('[contenteditable=true],[role=textbox]')).filter(function(e){return !(m&&m.contains(e))});if(!t.length)return null;var w=t[t.length-1];for(var i=0;i<14&&w.parentElement;i++){w=w.parentElement}w.setAttribute('data-love-chat','1');return Array.from(w.querySelectorAll('[role=button][aria-label],a[aria-label]')).map(function(e){return e.getAttribute('aria-label')}).filter(function(l){return !/^At |***REMOVED***|Philips/.test(l)}).slice(0,40)})()",
+      "(function(){var m=document.querySelector('[role=main]');var t=Array.from(document.querySelectorAll('[contenteditable=true],[role=textbox]')).filter(function(e){return !(m&&m.contains(e))});if(!t.length)return null;var w=t[t.length-1];for(var i=0;i<14&&w.parentElement;i++){w=w.parentElement}w.setAttribute('data-love-chat','1');return Array.from(w.querySelectorAll('[role=button][aria-label],a[aria-label]')).map(function(e){return e.getAttribute('aria-label')}).filter(function(l){return !/^At |^Enter, Message/.test(l)}).slice(0,40)})()",
     );
     if (labels === null) {
       let r0 = {
@@ -39,12 +39,11 @@ export async function facebook_messenger_profile_expand_report(id) {
     await sleep_human_pace();
     await sleep_human_pace();
     await sleep_human_pace();
-    let picture = folder_gitignore_join(
-      text_combine_multiple([
-        fn_name("facebook_messenger_profile_expand_report"),
-        ".png",
-      ]),
-    );
+    let name = text_combine_multiple([
+      fn_name("facebook_messenger_profile_expand_report"),
+      ".png",
+    ]);
+    let picture = folder_gitignore_join(name);
     await page.screenshot({
       path: picture,
     });
