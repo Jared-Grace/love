@@ -967,7 +967,6 @@ export function app_learn_js_lesson_ids_short() {
         text_frozen("fn_double_plus_1"),
       app_learn_js_lesson_function_times_4: text_frozen("fn_times_4"),
       app_learn_js_lesson_function_biggest_3: text_frozen("fn_biggest_3"),
-      app_learn_js_lesson_function_greet: text_frozen("fn_greet"),
       app_learn_js_lesson_function_first_letter: text_frozen("fn_first_letter"),
       app_learn_js_lesson_function_last_letter: text_frozen("fn_last_letter"),
       app_learn_js_lesson_function_shout: text_frozen("fn_shout"),
