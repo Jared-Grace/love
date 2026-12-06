@@ -1,18 +1,18 @@
 import { fn_name } from "./fn_name.mjs";
-import { object_property_names } from "./object_property_names.mjs";
-import { json_from } from "./json_from.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { equal } from "./equal.mjs";
-import { modulo } from "./modulo.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { qa_record_folder } from "./qa_record_folder.mjs";
 import { path_join } from "./path_join.mjs";
 import { git_folder_love } from "./git_folder_love.mjs";
 import { qa_commit_named_path } from "./qa_commit_named_path.mjs";
 import { file_read_json } from "./file_read_json.mjs";
+import { object_property_names } from "./object_property_names.mjs";
 import { file_overwrite_json } from "./file_overwrite_json.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { git_folder_run } from "./git_folder_run.mjs";
+import { json_from } from "./json_from.mjs";
 import { log } from "./log.mjs";
+import { modulo } from "./modulo.mjs";
+import { equal } from "./equal.mjs";
 import { git_init_folder } from "./git_init_folder.mjs";
 export async function qa_record_pieces_build() {
   "Copies the QA record into its own repository as one file per judged commit: live/ holds exactly what the record holds now, and retired/ holds every judgement only an older committed version of it held. Answers how many of each, and how many versions were read.";
@@ -28,7 +28,8 @@ export async function qa_record_pieces_build() {
   let retired_folder = path_join([folder, "retired"]);
   let love = await git_folder_love();
   let record_path = qa_commit_named_path();
-  let relative = record_path.slice(love.length + 1);
+  ("The record's path is already written from the repository's root, which is the spelling git asks for.");
+  let relative = record_path;
   let live = await file_read_json(record_path);
   let live_keys = object_property_names(live);
   for (let commit of live_keys) {
