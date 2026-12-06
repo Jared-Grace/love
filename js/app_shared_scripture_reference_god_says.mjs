@@ -61,6 +61,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Gott sagt in ",
       after: "",
     },
+    rus: {
+      before: "Бог говорит в ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -111,6 +115,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       deu: {
+        before: "God says in ",
+        after: "",
+      },
+      rus: {
         before: "God says in ",
         after: "",
       },
