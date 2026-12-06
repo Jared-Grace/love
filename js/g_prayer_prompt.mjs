@@ -17,6 +17,7 @@ export function g_prayer_prompt() {
     pol: "O co chcesz modlić się do Boga?",
     ron: "Ce doriți să-I spuneți lui Dumnezeu în rugăciune?",
     deu: "Was möchten Sie zu Gott beten?",
+    rus: "О чём вы хотите помолиться Богу?",
     translated_from: {
       urd: "What would you like to pray to God?",
       tgl: "What would you like to pray to God?",
@@ -31,6 +32,7 @@ export function g_prayer_prompt() {
       pol: "What would you like to pray to God?",
       ron: "What would you like to pray to God?",
       deu: "What would you like to pray to God?",
+      rus: "What would you like to pray to God?",
     },
   };
   let v = app_shared_text_reader_language(texts);
