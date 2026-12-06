@@ -66,6 +66,11 @@ export function apps_pages_language_table() {
    "code": "deu",
    "title": "Englisch lernen",
    "description": "Lesen Sie zuerst den Bibelvers auf Deutsch, dann auf Englisch. Jedes englische Wort wird auf Deutsch erklärt."
+  },
+  {
+   "code": "rus",
+   "title": "Учим английский",
+   "description": "Сначала прочитайте стих Библии на русском, потом на английском. Каждое английское слово объясняется на русском."
   }
  ]
 };
