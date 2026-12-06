@@ -16,6 +16,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
     pol: " Kopiuj Biblię i kazanie",
     ron: " Copiați Biblia și predica",
     deu: " Bibel und Predigt kopieren",
+    rus: " Копировать Библию и проповедь",
     translated_from: {
       urd: " Copy Bible and sermon",
       tgl: " Copy Bible and sermon",
@@ -30,6 +31,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
       pol: " Copy Bible and sermon",
       ron: " Copy Bible and sermon",
       deu: " Copy Bible and sermon",
+      rus: " Copy Bible and sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
