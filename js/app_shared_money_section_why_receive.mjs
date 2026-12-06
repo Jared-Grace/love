@@ -115,6 +115,14 @@ export function app_shared_money_section_why_receive() {
         "Freiwillig gegebene Gaben, nie geforderte, können für Diener Gottes sorgen.",
       ],
     },
+    rus: {
+      title: "Тогда зачем вообще что-то принимать?",
+      lines: [
+        "Не заграждай рта волу, когда он молотит (Второзаконие 25:4, и Павел повторяет это о работниках в 1 Тимофею 5:18).",
+        "Вола кормят, чтобы он мог и дальше трудиться для других.",
+        "Добровольные пожертвования, а не требуемые, могут обеспечивать служителей Божьих.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -213,6 +221,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       deu: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      rus: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
