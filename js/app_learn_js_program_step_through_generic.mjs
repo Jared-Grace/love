@@ -197,15 +197,16 @@ export function app_learn_js_program_step_through_generic(
     fn_name("app_learn_js_program_functions_hidden"),
     "'s to say. Not picked: making the function's name in the line tappable, since a tap on the line is the answer; and putting the glass right before the name, since the line is written over piece by piece as it is solved");
   let functions_hidden = app_learn_js_program_functions_hidden(code);
-  let lines_hidden = list_flat(list_map_property(functions_hidden, "lines"));
+  let nested = list_map_property(functions_hidden, "lines");
+  let lines_hidden = list_flat(nested);
   function trace_entry_shown_is(trace_entry) {
     let line_entry = property_get(trace_entry, "line");
-    return not(list_includes(lines_hidden, line_entry));
+    let b29 = list_includes(lines_hidden, line_entry);
+    let n2 = not(b29);
+    return n2;
   }
-  let trace = list_filter(
-    app_learn_js_program_step_trace(code),
-    trace_entry_shown_is,
-  );
+  let list2 = app_learn_js_program_step_trace(code);
+  let trace = list_filter(list2, trace_entry_shown_is);
   let noun = app_learn_js_program_step_noun(trace);
   let resets = false;
   ("2026-11-26: Declare a function and Call a function are offered only in a program that declares one, so every lesson before functions keeps the choices it had");
@@ -260,21 +261,22 @@ export function app_learn_js_program_step_through_generic(
   }
   function hidden_open(hidden_function) {
     let r = app_shared_overlay_card_closable();
-    html_text_set(
-      property_get(r, "title"),
-      property_get(hidden_function, "name"),
-    );
-    let box = html_div(property_get(r, "body"));
+    let component6 = property_get(r, "title");
+    let text11 = property_get(hidden_function, "name");
+    html_text_set(component6, text11);
+    let parent2 = property_get(r, "body");
+    let box = html_div(parent2);
     html_style_code_dark(box);
     html_style_white_space(box, "pre-wrap");
     html_text_align_left(box);
-    let lines_function = list_map(
-      property_get(hidden_function, "lines"),
-      function line_text(line_index) {
-        return list_get(lines, line_index);
-      },
-    );
-    html_text_set(box, list_join_newline(lines_function));
+    function line_text(line_index) {
+      let item3 = list_get(lines, line_index);
+      return item3;
+    }
+    let list3 = property_get(hidden_function, "lines");
+    let lines_function = list_map(list3, line_text);
+    let text12 = list_join_newline(lines_function);
+    html_text_set(box, text12);
   }
   function row_clear(row) {
     "a row emptied to be written again, with a glass at its start for each function from before that its line calls";
@@ -292,7 +294,8 @@ export function app_learn_js_program_step_through_generic(
       if (not(called)) {
         continue;
       }
-      let glass = html_span_text(row, emoji_search());
+      let text13 = emoji_search();
+      let glass = html_span_text(row, text13);
       html_cursor_pointer(glass);
       function on_glass(event) {
         html_stop_propagation(event);
@@ -321,10 +324,10 @@ export function app_learn_js_program_step_through_generic(
     list_add(bases, line);
     list_add(noted, {});
     list_add(note_rows, {});
-    let line_hidden = list_size(rows) - 1;
+    let left29 = list_size(rows);
+    let line_hidden = subtract(left29, 1);
     if (list_includes(lines_hidden, line_hidden)) {
-      html_display_none(slot);
-      html_display_none(row);
+      each([slot, row], html_display_none);
     }
     list_add(starts, line_start);
     line_start = line_start + text_size(line) + 1;
