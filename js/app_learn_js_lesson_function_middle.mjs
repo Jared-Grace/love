@@ -37,16 +37,9 @@ export function app_learn_js_lesson_function_middle() {
         " is ",
         "10",
       ],
-      [
-        "",
-        "Math.floor((5 + 10) / 2)",
-        " is ",
-        "Math.floor(15 / 2)",
-        ", which is ",
-        "Math.floor(7.5)",
-        ", which is ",
-        "7",
-      ],
+      ["", "Math.floor((5 + 10) / 2)", " is ", "Math.floor(15 / 2)"],
+      ["", "Math.floor(15 / 2)", " is ", "Math.floor(7.5)"],
+      ["", "Math.floor(7.5)", " rounds down to ", "7"],
     ],
   });
   return lesson;

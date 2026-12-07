@@ -21,16 +21,9 @@ export function app_learn_js_lesson_function_handshakes() {
     ],
     explain: [
       ["In ", "handshakes(10)", " the input ", "people", " is ", "10"],
-      [
-        "",
-        "10 * (10 - 1) / 2",
-        " is ",
-        "10 * 9 / 2",
-        ", which is ",
-        "90 / 2",
-        ", which is ",
-        "45",
-      ],
+      ["", "10 * (10 - 1) / 2", " is ", "10 * 9 / 2"],
+      ["", "10 * 9 / 2", " is ", "90 / 2"],
+      ["", "90 / 2", " is ", "45"],
     ],
   });
   return lesson;

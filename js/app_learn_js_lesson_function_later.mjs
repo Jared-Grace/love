@@ -42,8 +42,9 @@ export function app_learn_js_lesson_function_later() {
         " is ",
         "3",
       ],
-      ["", "(22 + 3) % 24", " is ", "25 % 24", ", which is ", "1"],
-      ["so ", "3", " hours after ", "22", " is ", "1", " in the morning"],
+      ["", "(22 + 3) % 24", " is ", "25 % 24"],
+      ["", "25 % 24", " is ", "1"],
+      ["So ", "3", " hours after ", "22", " is ", "1", " in the morning"],
     ],
   });
   return lesson;
