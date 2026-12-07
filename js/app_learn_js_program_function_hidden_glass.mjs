@@ -1,4 +1,3 @@
-import { app_shared_style_control_padding } from "./app_shared_style_control_padding.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { html_span } from "./html_span.mjs";
@@ -6,7 +5,9 @@ import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { emoji_search } from "./emoji_search.mjs";
 import { app_shared_button_style } from "./app_shared_button_style.mjs";
+import { app_shared_style_control_padding } from "./app_shared_style_control_padding.mjs";
 import { html_span_text } from "./html_span_text.mjs";
+import { html_attribute_set } from "./html_attribute_set.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -65,12 +66,16 @@ export function app_learn_js_program_function_hidden_glass(
       bottom: "0",
       filter: filter,
     });
+    return layer;
   }
-  layer_add(
+  let outline = layer_add(
     "brightness(0) drop-shadow(0.6px 0 0 #000) drop-shadow(-0.6px 0 0 #000) drop-shadow(0 0.6px 0 #000) drop-shadow(0 -0.6px 0 #000)",
   );
-  layer_add("brightness(0) invert(1)");
+  let white = layer_add("brightness(0) invert(1)");
   layer_add("none");
+  ("2026-12-07: the outline and white layers are drawing only, so a screen reader and a page's copied text meet one glass, not three");
+  html_attribute_set(outline, "aria-hidden", "true");
+  html_attribute_set(white, "aria-hidden", "true");
   function hidden_open() {
     let r = app_shared_overlay_card_closable();
     let component = property_get(r, "title");
