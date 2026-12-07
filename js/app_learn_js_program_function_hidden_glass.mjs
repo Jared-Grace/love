@@ -3,6 +3,8 @@ import { fn_name } from "./fn_name.mjs";
 import { emoji_search } from "./emoji_search.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
+import { app_shared_button_style } from "./app_shared_button_style.mjs";
+import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -26,6 +28,20 @@ export function app_learn_js_program_function_hidden_glass(
   let text = emoji_search();
   let glass = html_span_text(parent, text);
   html_cursor_pointer(glass);
+  ("2026-12-07, at the human's asking: the glass looks like a button, light on the dark code, so it reads as something to tap and not as part of the program; it is shrunk to take exactly two characters of the code's width, so the code's columns stay in step. Not picked: one character, as first asked - a code character is about 8px wide on a phone and the border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason");
+  app_shared_button_style(glass);
+  html_style_assign(glass, {
+    width: "calc(2ch / 0.7)",
+    height: "calc(1.2em / 0.7)",
+    padding: "0",
+    margin: "0",
+    boxSizing: "border-box",
+    fontSize: "0.7em",
+    lineHeight: "calc(1.2em / 0.7)",
+    textAlign: "center",
+    verticalAlign: "middle",
+    overflow: "hidden",
+  });
   function hidden_open() {
     let r = app_shared_overlay_card_closable();
     let component = property_get(r, "title");
