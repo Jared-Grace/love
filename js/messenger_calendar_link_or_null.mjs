@@ -1,3 +1,4 @@
+import { messenger_calendar_link_code } from "./messenger_calendar_link_code.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { facebook_messenger_profiles_file } from "./facebook_messenger_profiles_file.mjs";
@@ -22,7 +23,7 @@ export async function messenger_calendar_link_or_null(thread_id) {
   if (not(kept)) {
     return null;
   }
-  let link = property_get_or_null(kept, "calendar_link");
+  let link = property_get_or_null(kept, messenger_calendar_link_code());
   let b = equal(typeof link, "string");
   if (not(b) || equal(link, "")) {
     return null;
