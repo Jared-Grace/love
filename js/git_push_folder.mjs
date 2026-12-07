@@ -1,18 +1,18 @@
+import { catch_log_async } from "./catch_log_async.mjs";
+import { date_now } from "./date_now.mjs";
+import { date_iso_to } from "./date_iso_to.mjs";
+import { function_name_combine } from "./function_name_combine.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { user_data_path_folder } from "./user_data_path_folder.mjs";
+import { data_property_get_generic } from "./data_property_get_generic.mjs";
+import { date_to } from "./date_to.mjs";
+import { date_diff_mins } from "./date_diff_mins.mjs";
+import { less_than } from "./less_than.mjs";
 import { git_remote_origin_is } from "./git_remote_origin_is.mjs";
 import { not } from "./not.mjs";
-import { less_than } from "./less_than.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { git_push_folder_now } from "./git_push_folder_now.mjs";
-import { date_diff_mins } from "./date_diff_mins.mjs";
-import { data_set } from "./data_set.mjs";
+import { git_push_folder_checked } from "./git_push_folder_checked.mjs";
 import { lambda_get } from "./lambda_get.mjs";
-import { date_to } from "./date_to.mjs";
-import { data_property_get_generic } from "./data_property_get_generic.mjs";
-import { function_name_combine } from "./function_name_combine.mjs";
-import { date_iso_to } from "./date_iso_to.mjs";
-import { date_now } from "./date_now.mjs";
-import { catch_log_async } from "./catch_log_async.mjs";
+import { data_set } from "./data_set.mjs";
 export async function git_push_folder(folder) {
   await catch_log_async(lambda);
   async function lambda() {
@@ -35,7 +35,8 @@ export async function git_push_folder(folder) {
     if (nowhere) {
       return;
     }
-    await git_push_folder_now(folder);
+    ("★ THE PUBLIC REPOSITORY IS READ FOR PRIVATE NAMES BEFORE IT LEAVES (2026-12-07): a held push still counts as a try, so it is tried again in five minutes and says so in the log each time, never louder than that.");
+    await git_push_folder_checked(folder);
     let lambda$previous = lambda_get(now_iso);
     await data_set(lambda$previous, property_name, joined);
   }
