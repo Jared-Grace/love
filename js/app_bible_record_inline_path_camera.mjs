@@ -6,6 +6,9 @@ import { html_display_none } from "./html_display_none.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_flex_row_center } from "./html_flex_row_center.mjs";
 import { app_shared_button } from "./app_shared_button.mjs";
+import { text_combine } from "./text_combine.mjs";
+import { emoji_font_larger } from "./emoji_font_larger.mjs";
+import { emoji_font_smaller } from "./emoji_font_smaller.mjs";
 import { app_bible_record_band_share_step } from "./app_bible_record_band_share_step.mjs";
 import { app_bible_record_inline_path_camera_show } from "./app_bible_record_inline_path_camera_show.mjs";
 import { app_bible_record_inline_path_start } from "./app_bible_record_inline_path_start.mjs";
@@ -46,8 +49,13 @@ export function app_bible_record_inline_path_camera({
   ("THE WORDS' SIZE, AS A PAIR OF BUTTONS (asked 2026-12-07: a button pair to make the size larger or smaller, adjusting the global size so future passages occupy the same space). Each press makes the band the words fill a little taller or shorter, kept for every passage after; on a phone's browser the camera's picture shows the change at once, and in the Android app it shows the next time the camera opens. REJECTED: pressing and dragging on the words themselves (also asked) - on the Android app the words are on the camera screen, which the page does not draw, and a drag on a page also scrolls it.");
   let size_row = html_div(buttons);
   html_flex_row_center(size_row);
-  app_shared_button(size_row, "A− Smaller words", smaller);
-  app_shared_button(size_row, "A+ Bigger words", bigger);
+  ("THE SAME PICTURES, IN THE SAME ORDER, AS EVERY APP'S TEXT SIZE PAIR (human 2026-12-07: reuse the emoji for font size in settings), so a reader who has met one knows the other. The words differ on purpose: these size the words on the video, not the page's writing.");
+  let left = emoji_font_larger();
+  let text = text_combine(left, " Bigger words");
+  app_shared_button(size_row, text, bigger);
+  let left2 = emoji_font_smaller();
+  let text2 = text_combine(left2, " Smaller words");
+  app_shared_button(size_row, text2, smaller);
   function smaller() {
     app_bible_record_band_share_step(-0.05);
   }
