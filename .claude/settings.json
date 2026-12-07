@@ -3008,6 +3008,7 @@
       "Bash(node scripts/ai.mjs facebook_posts_owed:*)",
       "Bash(node scripts/ai.mjs youtube_video_comment_write_reading_video:*)",
       "Bash(node scripts/ai.mjs android_record_compile:*)",
+      "Bash(node scripts/ai.mjs app_learn_js_lessons_append:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5878,7 +5879,8 @@
       "Bash(node scripts/aig.mjs youtube_video_record_reading_video:*)",
       "Bash(node scripts/aig.mjs facebook_posts_owed:*)",
       "Bash(node scripts/aig.mjs youtube_video_comment_write_reading_video:*)",
-      "Bash(node scripts/aig.mjs android_record_compile:*)"
+      "Bash(node scripts/aig.mjs android_record_compile:*)",
+      "Bash(node scripts/aig.mjs app_learn_js_lessons_append:*)"
     ],
     "defaultMode": "acceptEdits"
   },
