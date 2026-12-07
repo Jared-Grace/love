@@ -21,10 +21,8 @@ import { text_split_newline } from "./text_split_newline.mjs";
 import { html_text_hyphen_runs_write } from "./html_text_hyphen_runs_write.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
+import { app_learn_js_program_text_glasses_write } from "./app_learn_js_program_text_glasses_write.mjs";
 import { html_clear } from "./html_clear.mjs";
-import { list_index_of } from "./list_index_of.mjs";
-import { less_than } from "./less_than.mjs";
-import { app_learn_js_program_line_glasses } from "./app_learn_js_program_line_glasses.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
 import { html_style_bleed_x } from "./html_style_bleed_x.mjs";
@@ -50,6 +48,7 @@ import { app_learn_js_lesson_quiz_wrong_code_background_color } from "./app_lear
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
 import { app_shared_glow_clear } from "./app_shared_glow_clear.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { less_than } from "./less_than.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { html_on_click } from "./html_on_click.mjs";
@@ -188,9 +187,9 @@ export function app_learn_js_program_step_through_generic(
   ("2026-10-17, at the human's asking: an expression holding more than one operator is solved whole, as the expression lessons solve a line - the learner presses the operator that goes next and chooses what it comes to, until one value is left - and that value is written into the program's line; which expressions, and how their names are asked for first, is ",
     fn_name("app_learn_js_program_step_actions_solve_whole"),
     "'s to say. This replaces the operators being asked for one after another in the order the computer takes them, which left the order to the program rather than to the learner");
-  ("2026-12-07, at the human's asking: a function taught before is drawn out of sight, and is never stepped through, so the steps on its lines - declaring it - are left out too. A line calling one has a magnifying glass at its start that opens the function's code over the page, so tapping the line itself still answers which line runs next. Which functions, is ",
+  ("2026-12-07, at the human's asking: a function taught before is drawn out of sight, and is never stepped through, so the steps on its lines - declaring it - are left out too. Each call of one has a magnifying glass right before it that opens the function's code over the page, so tapping the line itself still answers which line runs next. Which functions, is ",
     fn_name("app_learn_js_program_functions_hidden"),
-    "'s to say. Not picked: making the function's name in the line tappable, since a tap on the line is the answer; and putting the glass right before the name, since the line is written over piece by piece as it is solved");
+    "'s to say. Not picked: making the function's name in the line tappable, since a tap on the line is the answer; and one glass for each function at the start of the line, built first the same day, which cannot say which call it opens");
   let functions_hidden = app_learn_js_program_functions_hidden(code);
   let nested = list_map_property(functions_hidden, "lines");
   let lines_hidden = list_flat(nested);
@@ -254,18 +253,24 @@ export function app_learn_js_program_step_through_generic(
     text_write(span, text);
     return span;
   }
-  function row_clear(row) {
-    "a row emptied to be written again, with a glass at its start for each function from before that its line calls";
-    html_clear(row);
-    let line_index = list_index_of(rows, row);
-    if (less_than(line_index, 0)) {
-      return;
-    }
-    app_learn_js_program_line_glasses(row, lines, functions_hidden, line_index);
+  function row_write(into, text) {
+    "a line's text written with a glass before each call of a function from before. The piece of a line cut out to be solved or sent is written without, since it is copied as it is drawn, and a glass would travel with the copy";
+    app_learn_js_program_text_glasses_write(
+      into,
+      text,
+      lines,
+      functions_hidden,
+      text_write,
+    );
+  }
+  function row_span_text(into, text) {
+    let span = html_span(into);
+    row_write(span, text);
+    return span;
   }
   function row_text(row, text) {
-    row_clear(row);
-    text_write(row, text);
+    html_clear(row);
+    row_write(row, text);
   }
   for (let line of lines) {
     let slot = html_div(program);
@@ -413,7 +418,7 @@ export function app_learn_js_program_step_through_generic(
       }
       let row = list_get(rows, line_index);
       let text = list_get(shown, line_index);
-      row_clear(row);
+      html_clear(row);
       let drawn = [];
       let at = 0;
       for (let k = 0; less_than(k, list_size(pieces)); k++) {
@@ -422,7 +427,7 @@ export function app_learn_js_program_step_through_generic(
         let from_now = position_now(line_index, from);
         let to_now = piece_to_now(line_index, k);
         let text6 = text_slice(text, at, from_now);
-        span_text(row, text6);
+        row_span_text(row, text6);
         let text7 = text_slice(text, from_now, to_now);
         let span = span_text(row, text7);
         function on_piece() {
@@ -444,7 +449,7 @@ export function app_learn_js_program_step_through_generic(
         at = to_now;
       }
       let text8 = text_skip(text, at);
-      span_text(row, text8);
+      row_span_text(row, text8);
       list_set(row_spans, line_index, drawn);
     }
   }
@@ -509,7 +514,7 @@ export function app_learn_js_program_step_through_generic(
     "2026-11-04, at the human's asking: a part of a line stays coloured for as long as it is what is running, as a whole line does. A whole line keeps its colour on the row, which writing its words again does not touch, while a part's is on its span, so when what is written over sits inside the coloured part, the colour is held by a span around it, and shows behind the value as it fades and slides";
     let row = list_get(rows, line_index);
     let text = list_get(shown, line_index);
-    row_clear(row);
+    html_clear(row);
     let lit = lit_piece_now(line_index);
     let inside =
       null_not_is(lit) &&
@@ -518,20 +523,20 @@ export function app_learn_js_program_step_through_generic(
     let holder_from = inside ? property_get(lit, "from_now") : from;
     let holder_to = inside ? property_get(lit, "to_now") : to;
     let text3 = text_slice(text, 0, holder_from);
-    span_text(row, text3);
+    row_span_text(row, text3);
     let holder = html_span(row);
     if (inside) {
       let color = property_get(state, "lit_color");
       html_style_background_color_set(holder, color);
     }
     let text4 = text_slice(text, holder_from, from);
-    span_text(holder, text4);
+    row_span_text(holder, text4);
     let text5 = text_slice(text, from, to);
     let piece = span_text(holder, text5);
     let text9 = text_slice(text, to, holder_to);
-    span_text(holder, text9);
+    row_span_text(holder, text9);
     let text10 = text_skip(text, holder_to);
-    span_text(row, text10);
+    row_span_text(row, text10);
     return piece;
   }
   function note_row(line_index, name) {
