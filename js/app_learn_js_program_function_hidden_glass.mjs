@@ -38,18 +38,16 @@ export function app_learn_js_program_function_hidden_glass(
   let text = emoji_search();
   let button = html_span_text(glass, text);
   app_shared_button_style(button);
-  ("2026-12-07, at the human's asking: the button is smaller than the room and sits in its bottom right corner, against the bottom left corner of the name after it, so it reads as belonging to that name. Not picked: the room's bottom left corner, the other reading of the ask - it would leave the gap against the name and the button nearer the word before");
+  ("2026-12-07, at the human's asking: the button stands on the line the letters stand on, at the right of its room, against the name after it, so it reads as belonging to that name. It stands there because a box that hides what overflows it is lined up by its bottom edge. Not picked: the room's bottom left corner, the other reading of an earlier ask - it would leave the gap against the name and the button nearer the word before");
   html_style_assign(button, {
-    position: "absolute",
-    right: "0",
-    bottom: "0",
-    width: "calc(1.5ch / 0.55)",
-    height: "calc(0.8em / 0.55)",
+    width: "calc(1.8ch / 0.7)",
+    height: "calc(0.8em / 0.7)",
     padding: "0",
     margin: "0",
     boxSizing: "border-box",
-    fontSize: "0.55em",
-    lineHeight: "calc(0.7em / 0.55)",
+    verticalAlign: "baseline",
+    fontSize: "0.7em",
+    lineHeight: "calc(0.75em / 0.7)",
     textAlign: "center",
     overflow: "hidden",
   });
