@@ -1,3 +1,6 @@
+import { app_learn_js_lesson_function_sign_named } from "./app_learn_js_lesson_function_sign_named.mjs";
+import { app_learn_js_lesson_function_is_negative } from "./app_learn_js_lesson_function_is_negative.mjs";
+import { app_learn_js_lesson_function_is_positive } from "./app_learn_js_lesson_function_is_positive.mjs";
 import { app_learn_js_lesson_function_sign } from "./app_learn_js_lesson_function_sign.mjs";
 import { app_learn_js_lesson_symbols_digits_numbered } from "./app_learn_js_lesson_symbols_digits_numbered.mjs";
 import { app_learn_js_lesson_symbols_digit_number } from "./app_learn_js_lesson_symbols_digit_number.mjs";
@@ -1413,6 +1416,9 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_is_between,
     app_learn_js_lesson_function_clamp,
     app_learn_js_lesson_function_sign,
+    app_learn_js_lesson_function_is_positive,
+    app_learn_js_lesson_function_is_negative,
+    app_learn_js_lesson_function_sign_named,
   ];
   return fns;
 }
