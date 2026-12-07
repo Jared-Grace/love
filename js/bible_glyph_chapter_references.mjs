@@ -1,3 +1,4 @@
+import { bible_sentence_end_sample_chapter } from "./bible_sentence_end_sample_chapter.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 export function bible_glyph_chapter_references() {
@@ -3905,7 +3906,7 @@ export function bible_glyph_chapter_references() {
       reference: "Mark 16",
     },
     {
-      chapter_code: "LUK01",
+      chapter_code: bible_sentence_end_sample_chapter(),
       reference: "Luke 1",
     },
     {
