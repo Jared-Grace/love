@@ -1,11 +1,14 @@
-import { app_shared_color_ink } from "./app_shared_color_ink.mjs";
-import { app_learn_js_program_step_declare_valued_last_or_null } from "./app_learn_js_program_step_declare_valued_last_or_null.mjs";
-import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
+import { list_flat } from "./list_flat.mjs";
+import { list_map_property } from "./list_map_property.mjs";
+import { property_get } from "./property_get.mjs";
+import { not } from "./not.mjs";
+import { list_includes } from "./list_includes.mjs";
+import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_program_step_trace } from "./app_learn_js_program_step_trace.mjs";
 import { app_learn_js_program_step_noun } from "./app_learn_js_program_step_noun.mjs";
-import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_flex_column_stretch } from "./html_flex_column_stretch.mjs";
@@ -18,16 +21,28 @@ import { text_split_newline } from "./text_split_newline.mjs";
 import { html_text_hyphen_runs_write } from "./html_text_hyphen_runs_write.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
+import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
+import { html_text_set } from "./html_text_set.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_get } from "./list_get.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
 import { html_clear } from "./html_clear.mjs";
+import { list_index_of } from "./list_index_of.mjs";
+import { less_than } from "./less_than.mjs";
+import { text_includes } from "./text_includes.mjs";
+import { emoji_search } from "./emoji_search.mjs";
+import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
+import { html_stop_propagation } from "./html_stop_propagation.mjs";
+import { html_on_click } from "./html_on_click.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
 import { html_style_bleed_x } from "./html_style_bleed_x.mjs";
+import { list_size } from "./list_size.mjs";
+import { html_display_none } from "./html_display_none.mjs";
 import { text_size } from "./text_size.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
-import { list_get } from "./list_get.mjs";
 import { property_equals } from "./property_equals.mjs";
-import { not } from "./not.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_set } from "./property_set.mjs";
@@ -41,11 +56,8 @@ import { app_learn_js_lesson_quiz_wrong_code_background_color } from "./app_lear
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
 import { app_shared_glow_clear } from "./app_shared_glow_clear.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
-import { less_than } from "./less_than.mjs";
-import { list_size } from "./list_size.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { html_on_click } from "./html_on_click.mjs";
 import { text_skip } from "./text_skip.mjs";
 import { list_set } from "./list_set.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
@@ -63,7 +75,6 @@ import { app_learn_js_note_runs_cut } from "./app_learn_js_note_runs_cut.mjs";
 import { html_display_inline_block } from "./html_display_inline_block.mjs";
 import { html_style_set } from "./html_style_set.mjs";
 import { app_learn_js_note_name_colors } from "./app_learn_js_note_name_colors.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { app_shared_color_code_font } from "./app_shared_color_code_font.mjs";
 import { html_font_color_set } from "./html_font_color_set.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
@@ -82,7 +93,6 @@ import { app_shared_glow_look_here } from "./app_shared_glow_look_here.mjs";
 import { html_scroll_nearest } from "./html_scroll_nearest.mjs";
 import { app_shared_button_inline_sentence } from "./app_shared_button_inline_sentence.mjs";
 import { app_learn_js_code_dots_chip_add } from "./app_learn_js_code_dots_chip_add.mjs";
-import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_height_change_animate } from "./html_height_change_animate.mjs";
 import { list_index_past_end_is } from "./list_index_past_end_is.mjs";
@@ -100,6 +110,7 @@ import { app_learn_js_program_step_return_words } from "./app_learn_js_program_s
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { app_learn_js_quiz_choice_button_answer_generic } from "./app_learn_js_quiz_choice_button_answer_generic.mjs";
+import { app_shared_color_ink } from "./app_shared_color_ink.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_copy } from "./list_copy.mjs";
@@ -109,7 +120,6 @@ import { property_in_list } from "./property_in_list.mjs";
 import { html_opacity_animate } from "./html_opacity_animate.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { each } from "./each.mjs";
-import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
@@ -124,6 +134,7 @@ import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 import { app_learn_js_expression_choose_order_ask } from "./app_learn_js_expression_choose_order_ask.mjs";
+import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { promise_wrap } from "./promise_wrap.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
@@ -144,7 +155,6 @@ import { app_learn_js_program_step_complete_words } from "./app_learn_js_program
 import { app_learn_js_program_step_option_words } from "./app_learn_js_program_step_option_words.mjs";
 import { properties_get } from "./properties_get.mjs";
 import { equal_not } from "./equal_not.mjs";
-import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { app_learn_js_program_step_guide_action } from "./app_learn_js_program_step_guide_action.mjs";
 import { app_learn_js_program_step_call_code } from "./app_learn_js_program_step_call_code.mjs";
@@ -158,6 +168,7 @@ import { app_learn_js_program_step_call_words } from "./app_learn_js_program_ste
 import { app_learn_js_program_step_group } from "./app_learn_js_program_step_group.mjs";
 import { app_learn_js_program_step_order_words } from "./app_learn_js_program_step_order_words.mjs";
 import { app_learn_js_program_step_solved_already_words } from "./app_learn_js_program_step_solved_already_words.mjs";
+import { app_learn_js_program_step_declare_valued_last_or_null } from "./app_learn_js_program_step_declare_valued_last_or_null.mjs";
 import { html_scroll_center } from "./html_scroll_center.mjs";
 export function app_learn_js_program_step_through_generic(
   parent,
@@ -182,7 +193,19 @@ export function app_learn_js_program_step_through_generic(
   ("2026-10-17, at the human's asking: an expression holding more than one operator is solved whole, as the expression lessons solve a line - the learner presses the operator that goes next and chooses what it comes to, until one value is left - and that value is written into the program's line; which expressions, and how their names are asked for first, is ",
     fn_name("app_learn_js_program_step_actions_solve_whole"),
     "'s to say. This replaces the operators being asked for one after another in the order the computer takes them, which left the order to the program rather than to the learner");
-  let trace = app_learn_js_program_step_trace(code);
+  ("2026-12-07, at the human's asking: a function taught before is drawn out of sight, and is never stepped through, so the steps on its lines - declaring it - are left out too. A line calling one has a magnifying glass at its start that opens the function's code over the page, so tapping the line itself still answers which line runs next. Which functions, is ",
+    fn_name("app_learn_js_program_functions_hidden"),
+    "'s to say. Not picked: making the function's name in the line tappable, since a tap on the line is the answer; and putting the glass right before the name, since the line is written over piece by piece as it is solved");
+  let functions_hidden = app_learn_js_program_functions_hidden(code);
+  let lines_hidden = list_flat(list_map_property(functions_hidden, "lines"));
+  function trace_entry_shown_is(trace_entry) {
+    let line_entry = property_get(trace_entry, "line");
+    return not(list_includes(lines_hidden, line_entry));
+  }
+  let trace = list_filter(
+    app_learn_js_program_step_trace(code),
+    trace_entry_shown_is,
+  );
   let noun = app_learn_js_program_step_noun(trace);
   let resets = false;
   ("2026-11-26: Declare a function and Call a function are offered only in a program that declares one, so every lesson before functions keeps the choices it had");
@@ -235,8 +258,51 @@ export function app_learn_js_program_step_through_generic(
     text_write(span, text);
     return span;
   }
-  function row_text(row, text) {
+  function hidden_open(hidden_function) {
+    let r = app_shared_overlay_card_closable();
+    html_text_set(
+      property_get(r, "title"),
+      property_get(hidden_function, "name"),
+    );
+    let box = html_div(property_get(r, "body"));
+    html_style_code_dark(box);
+    html_style_white_space(box, "pre-wrap");
+    html_text_align_left(box);
+    let lines_function = list_map(
+      property_get(hidden_function, "lines"),
+      function line_text(line_index) {
+        return list_get(lines, line_index);
+      },
+    );
+    html_text_set(box, list_join_newline(lines_function));
+  }
+  function row_clear(row) {
+    "a row emptied to be written again, with a glass at its start for each function from before that its line calls";
     html_clear(row);
+    let line_index = list_index_of(rows, row);
+    if (less_than(line_index, 0)) {
+      return;
+    }
+    let written = list_get(lines, line_index);
+    for (let hidden_function of functions_hidden) {
+      let called = text_includes(
+        written,
+        property_get(hidden_function, "name") + "(",
+      );
+      if (not(called)) {
+        continue;
+      }
+      let glass = html_span_text(row, emoji_search());
+      html_cursor_pointer(glass);
+      function on_glass(event) {
+        html_stop_propagation(event);
+        hidden_open(hidden_function);
+      }
+      html_on_click(glass, on_glass);
+    }
+  }
+  function row_text(row, text) {
+    row_clear(row);
     text_write(row, text);
   }
   for (let line of lines) {
@@ -248,13 +314,18 @@ export function app_learn_js_program_step_through_generic(
     ("2026-10-14, at the human's asking: a line's colour runs to both edges of the program rather than stopping at its padding, and its text stays where it was");
     let padding = app_shared_code_padding_x();
     html_style_bleed_x(row, padding);
+    list_add(rows, row);
     row_text(row, line);
     list_add(shown, line);
     list_add(replaced, []);
     list_add(bases, line);
     list_add(noted, {});
     list_add(note_rows, {});
-    list_add(rows, row);
+    let line_hidden = list_size(rows) - 1;
+    if (list_includes(lines_hidden, line_hidden)) {
+      html_display_none(slot);
+      html_display_none(row);
+    }
     list_add(starts, line_start);
     line_start = line_start + text_size(line) + 1;
   }
@@ -380,7 +451,7 @@ export function app_learn_js_program_step_through_generic(
       }
       let row = list_get(rows, line_index);
       let text = list_get(shown, line_index);
-      html_clear(row);
+      row_clear(row);
       let drawn = [];
       let at = 0;
       for (let k = 0; less_than(k, list_size(pieces)); k++) {
@@ -476,7 +547,7 @@ export function app_learn_js_program_step_through_generic(
     "2026-11-04, at the human's asking: a part of a line stays coloured for as long as it is what is running, as a whole line does. A whole line keeps its colour on the row, which writing its words again does not touch, while a part's is on its span, so when what is written over sits inside the coloured part, the colour is held by a span around it, and shows behind the value as it fades and slides";
     let row = list_get(rows, line_index);
     let text = list_get(shown, line_index);
-    html_clear(row);
+    row_clear(row);
     let lit = lit_piece_now(line_index);
     let inside =
       null_not_is(lit) &&
