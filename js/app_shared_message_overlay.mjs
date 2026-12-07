@@ -1,3 +1,4 @@
+import { app_shared_color_black_behind_words } from "./app_shared_color_black_behind_words.mjs";
 import { html_reflow_opacity_full } from "./html_reflow_opacity_full.mjs";
 import { html_viewport_width_full } from "./html_viewport_width_full.mjs";
 import { html_viewport_height_full } from "./html_viewport_height_full.mjs";
@@ -34,7 +35,7 @@ export function app_shared_message_overlay(emoji_text, message) {
   });
   let card = html_div(div);
   html_style_assign(card, {
-    background: "rgba(0, 0, 0, 0.55)",
+    background: app_shared_color_black_behind_words(),
     "border-radius": "1.5rem",
     padding: "1.75rem 2.25rem",
     "max-width": "88vw",
