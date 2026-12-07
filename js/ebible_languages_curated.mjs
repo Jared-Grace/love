@@ -1,3 +1,4 @@
+import { ebible_folder_hindi } from "./ebible_folder_hindi.mjs";
 import { text_combine } from "./text_combine.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { ebible_language_english } from "./ebible_language_english.mjs";
@@ -36,7 +37,7 @@ export function ebible_languages_curated() {
     te,
     {
       name: "हिन्दी (Hindi)",
-      bible_folder: "hin2017",
+      bible_folder: ebible_folder_hindi(),
       language_code: "hin",
     },
     ar,
