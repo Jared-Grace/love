@@ -1,3 +1,5 @@
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { private_names_watched } from "./private_names_watched.mjs";
 import { folder_private_path } from "./folder_private_path.mjs";
@@ -61,6 +63,26 @@ export async function git_diff_private_names_found(folder, since) {
   for (let line of String(diff).split("\n")) {
     if (line.startsWith("+++ ")) {
       path = line.startsWith("+++ b/") ? line.slice(6) : null;
+      ("★ FILES THAT CANNOT HOLD A LEAK ARE NOT READ (2026-12-07): the English word list, the built pages (made from code that is read anyway), and Bible text in every form held 21 of 31 whole names in six weeks, every one ordinary words. Both real leaks so far sat in hand-written code - a test and a comment - and those are still read.");
+      function skips(prefix) {
+        let r = not_equal(path, null) && path.startsWith(prefix);
+        return r;
+      }
+      let combined = text_combine_multiple([
+        "js/",
+        fn_name("bible_glyph_chapter"),
+      ]);
+      let skipped = [
+        "web/assets/english/words.json",
+        "web/public/",
+        "web/assets/bible",
+        "data/bible",
+        combined,
+        "data/given/lyric_videos/",
+      ].some(skips);
+      if (skipped) {
+        path = null;
+      }
       continue;
     }
     if (not_equal(path, null) && line.startsWith("+")) {
