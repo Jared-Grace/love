@@ -1,3 +1,4 @@
+import { app_shared_style_control_padding } from "./app_shared_style_control_padding.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { html_span } from "./html_span.mjs";
@@ -47,7 +48,7 @@ export function app_learn_js_program_function_hidden_glass(
     margin: "0",
     boxSizing: "border-box",
     verticalAlign: "calc(-0.06em / 0.55)",
-    fontSize: "0.55em",
+    fontSize: app_shared_style_control_padding(),
     lineHeight: "calc(0.75em / 0.55)",
     position: "relative",
     textAlign: "center",
