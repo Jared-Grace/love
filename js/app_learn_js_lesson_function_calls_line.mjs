@@ -12,7 +12,22 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { each } from "./each.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
+import { list_flat } from "./list_flat.mjs";
+import { list_map_property } from "./list_map_property.mjs";
+import { list_filter } from "./list_filter.mjs";
+import { list_indexes } from "./list_indexes.mjs";
+import { not } from "./not.mjs";
+import { list_includes } from "./list_includes.mjs";
+import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
+import { html_span } from "./html_span.mjs";
+import { app_learn_js_program_line_glasses } from "./app_learn_js_program_line_glasses.mjs";
+import { list_get } from "./list_get.mjs";
+import { equal } from "./equal.mjs";
+import { list_last } from "./list_last.mjs";
+import { app_learn_js_code_dark_lines_comments_add } from "./app_learn_js_code_dark_lines_comments_add.mjs";
+import { app_learn_js_code_lines_writes_out_on } from "./app_learn_js_code_lines_writes_out_on.mjs";
+import { app_learn_js_style_normal_text } from "./app_learn_js_style_normal_text.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_calls_line(spec) {
@@ -96,7 +111,48 @@ export function app_learn_js_lesson_function_calls_line(spec) {
     let code3 = program_of(example_args);
     let lines2 = text_split_newline(code3);
     let value = eval_console_log_lines(code3);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    ("2026-12-07, at the human's asking: the functions taught before are left out of the complete program, as they are out of the step-through, and a line calling one has a magnifying glass at its start that opens its code");
+    let functions_hidden = app_learn_js_program_functions_hidden(code3);
+    let nested = list_map_property(functions_hidden, "lines");
+    let lines_hidden = list_flat(nested);
+    function line_shown_is(line_index) {
+      let b = list_includes(lines_hidden, line_index);
+      let n = not(b);
+      return n;
+    }
+    let list = list_indexes(lines2);
+    let indexes_shown = list_filter(list, line_shown_is);
+    function on_code(component, code_shown) {
+      app_learn_js_code_dark_lines_comments(component, "");
+      for (let line_index of indexes_shown) {
+        let line_span = html_span(component);
+        app_learn_js_program_line_glasses(
+          line_span,
+          lines2,
+          functions_hidden,
+          line_index,
+        );
+        let text_line = list_get(lines2, line_index);
+        let right = list_last(indexes_shown);
+        let last = equal(line_index, right);
+        app_learn_js_code_dark_lines_comments_add(
+          line_span,
+          last ? text_line : text_line + "\n",
+        );
+      }
+    }
+    function line_get(line_index) {
+      let item = list_get(lines2, line_index);
+      return item;
+    }
+    let lines_shown = list_map(indexes_shown, line_get);
+    app_learn_js_code_lines_writes_out_on(
+      box_program,
+      lines_shown,
+      value,
+      on_code,
+      app_learn_js_style_normal_text,
+    );
   }
   let title = property_get(spec, "title");
   ("title_code is the code shown beside the title, mostly what the function returns; a title holds thirty characters of code at most, so a longer return is shown as the call instead");

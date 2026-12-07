@@ -1,3 +1,5 @@
+import { app_learn_eng_gloss_authored_bengali } from "./app_learn_eng_gloss_authored_bengali.mjs";
+import { app_learn_eng_gloss_authored_hindi } from "./app_learn_eng_gloss_authored_hindi.mjs";
 import { app_learn_eng_gloss_authored_russian } from "./app_learn_eng_gloss_authored_russian.mjs";
 import { app_learn_eng_gloss_authored_german } from "./app_learn_eng_gloss_authored_german.mjs";
 import { ebible_language_tagalog } from "./ebible_language_tagalog.mjs";
@@ -44,6 +46,8 @@ export function app_learn_eng_gloss_authored() {
   let romanian = app_learn_eng_gloss_authored_romanian();
   let german = app_learn_eng_gloss_authored_german();
   let russian = app_learn_eng_gloss_authored_russian();
+  let hindi = app_learn_eng_gloss_authored_hindi();
+  let bengali = app_learn_eng_gloss_authored_bengali();
   let r = [
     tagalog,
     spanish,
@@ -58,6 +62,8 @@ export function app_learn_eng_gloss_authored() {
     romanian,
     german,
     russian,
+    hindi,
+    bengali,
   ];
   return r;
 }

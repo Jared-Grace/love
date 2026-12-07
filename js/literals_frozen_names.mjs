@@ -109,6 +109,8 @@ export function literals_frozen_names() {
     fn_name("gloss_upload_namespace_en_learn_bible_romanian"),
     fn_name("gloss_upload_namespace_en_learn_bible_german"),
     fn_name("gloss_upload_namespace_en_learn_bible_russian"),
+    fn_name("gloss_upload_namespace_en_learn_bible_hindi"),
+    fn_name("gloss_upload_namespace_en_learn_bible_bengali"),
   ];
   return names;
 }

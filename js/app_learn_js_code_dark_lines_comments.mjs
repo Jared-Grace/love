@@ -1,14 +1,9 @@
-import { html_span } from "./html_span.mjs";
-import { html_text_code_breakable_add } from "./html_text_code_breakable_add.mjs";
 import { html_style_code_dark } from "./html_style_code_dark.mjs";
 import { html_style_white_space } from "./html_style_white_space.mjs";
 import { html_text_align_left } from "./html_text_align_left.mjs";
 import { text_empty } from "./text_empty.mjs";
 import { html_text_set } from "./html_text_set.mjs";
-import { app_learn_js_note_runs } from "./app_learn_js_note_runs.mjs";
-import { html_span_text } from "./html_span_text.mjs";
-import { html_font_color_set } from "./html_font_color_set.mjs";
-import { html_style_opacity } from "./html_style_opacity.mjs";
+import { app_learn_js_code_dark_lines_comments_add } from "./app_learn_js_code_dark_lines_comments_add.mjs";
 export function app_learn_js_code_dark_lines_comments(component, code) {
   "code standing on more than one line, written into a code chip with every note in it drawn dimmer than the code around it, and every name a note marks drawn in the same colour there as in the code";
   "A note is the one part of the screen the machine does not read, and the only thing a picture can do to say so is draw it as less than what surrounds it.";
@@ -25,11 +20,5 @@ export function app_learn_js_code_dark_lines_comments(component, code) {
   html_text_align_left(component);
   let nothing = text_empty();
   html_text_set(component, nothing);
-  let runs = app_learn_js_note_runs(code);
-  for (let run of runs) {
-    let span = html_span(component);
-    html_text_code_breakable_add(span, run[0], html_span_text);
-    html_font_color_set(span, run[1]);
-    html_style_opacity(span, run[2]);
-  }
+  app_learn_js_code_dark_lines_comments_add(component, code);
 }
