@@ -1,5 +1,3 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { private_names_watched } from "./private_names_watched.mjs";
 import { folder_private_path } from "./folder_private_path.mjs";
@@ -9,6 +7,8 @@ import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { git_folder_run } from "./git_folder_run.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { not } from "./not.mjs";
 import { text_word_start_regex } from "./text_word_start_regex.mjs";
 import { git_folder_grep_case_blind_paths } from "./git_folder_grep_case_blind_paths.mjs";
@@ -27,9 +27,13 @@ export async function git_diff_private_names_found(folder, since) {
   let allowed = (await file_exists(allowed_path))
     ? await file_read_json(allowed_path)
     : [];
-  function excused(word, path) {
+  ("★ A ROW MAY NAME A PERSON BY THEIR CHAT ID INSTEAD OF A WORD (2026-12-07): a find is reported by place on the list and never by name, so the one who excuses it is never shown the word; the id is what the list itself keys a person by, and it sits only in the private file.");
+  function excused(word, person, path) {
     function row_allows(row) {
-      let r2 = equal(row.word, word) && row.paths.includes(path);
+      let same = not_equal(row.word, undefined)
+        ? equal(row.word, word)
+        : equal(row.id, people[person].id);
+      let r2 = same && row.paths.includes(path);
       return r2;
     }
     let r = allowed.some(row_allows);
@@ -125,7 +129,7 @@ export async function git_diff_private_names_found(folder, since) {
     let seen = new Set();
     function note(kind, person, word) {
       let key = kind + " " + person;
-      if (seen.has(key) || excused(word, file)) {
+      if (seen.has(key) || excused(word, person, file)) {
         return;
       }
       seen.add(key);
