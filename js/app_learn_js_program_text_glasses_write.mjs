@@ -3,7 +3,7 @@ import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_text_calls_hidden } from "./app_learn_js_program_text_calls_hidden.mjs";
 import { property_get } from "./property_get.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { app_learn_js_program_function_hidden_glass } from "./app_learn_js_program_function_hidden_glass.mjs";
+import { app_learn_js_program_function_hidden_glass_call } from "./app_learn_js_program_function_hidden_glass_call.mjs";
 import { text_skip } from "./text_skip.mjs";
 export function app_learn_js_program_text_glasses_write(
   parent,
@@ -24,8 +24,13 @@ export function app_learn_js_program_text_glasses_write(
     let sliced = text_slice(text, written, from2);
     write(parent, sliced);
     let hidden_function = property_get(call, "hidden_function");
-    app_learn_js_program_function_hidden_glass(parent, lines, hidden_function);
-    written = from2;
+    let size = app_learn_js_program_function_hidden_glass_call(
+      parent,
+      lines,
+      hidden_function,
+      write,
+    );
+    written = from2 + size;
   }
   let skipped = text_skip(text, written);
   write(parent, skipped);

@@ -25,9 +25,9 @@ import { app_learn_js_note_runs } from "./app_learn_js_note_runs.mjs";
 import { text_size } from "./text_size.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
-import { app_learn_js_code_dark_run_add } from "./app_learn_js_code_dark_run_add.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { app_learn_js_program_function_hidden_glass } from "./app_learn_js_program_function_hidden_glass.mjs";
+import { app_learn_js_code_dark_run_add } from "./app_learn_js_code_dark_run_add.mjs";
+import { app_learn_js_program_function_hidden_glass_call } from "./app_learn_js_program_function_hidden_glass_call.mjs";
 import { list_get } from "./list_get.mjs";
 import { app_learn_js_code_lines_writes_out_on } from "./app_learn_js_code_lines_writes_out_on.mjs";
 import { app_learn_js_style_normal_text } from "./app_learn_js_style_normal_text.mjs";
@@ -145,12 +145,16 @@ export function app_learn_js_lesson_function_calls_line(spec) {
           let text = text_slice(code_shown, written, from);
           app_learn_js_code_dark_run_add(component, text, run[1], run[2]);
           let hidden_function = property_get(call, "hidden_function");
-          app_learn_js_program_function_hidden_glass(
+          function name_write(pair, name) {
+            app_learn_js_code_dark_run_add(pair, name, run[1], run[2]);
+          }
+          let size = app_learn_js_program_function_hidden_glass_call(
             component,
             lines2,
             hidden_function,
+            name_write,
           );
-          written = from;
+          written = from + size;
         }
         let text2 = text_slice(code_shown, written, run_to);
         app_learn_js_code_dark_run_add(component, text2, run[1], run[2]);
