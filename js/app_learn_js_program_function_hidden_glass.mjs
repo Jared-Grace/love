@@ -39,7 +39,7 @@ export function app_learn_js_program_function_hidden_glass(
     fontSize: "0.7em",
     lineHeight: "calc(1.2em / 0.7)",
     textAlign: "center",
-    verticalAlign: "middle",
+    verticalAlign: "text-top",
     overflow: "hidden",
   });
   function hidden_open() {
