@@ -28,8 +28,11 @@ export function app_learn_js_program_function_hidden_glass(
   ("2026-12-07, at the human's asking: the glass takes exactly the room of two characters of the code - it is two no-break spaces of the code's own font - so every line keeps the height of a line of code and every character stays on the code's grid. The button that shows sits inside that room, drawn over it, and so cannot move anything around it. Not picked: one character, as first asked - a code character is about 8px wide on a phone and a button's border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason");
   let glass = html_span_text(parent, "  ");
   html_cursor_pointer(glass);
+  ("its width is set to two characters as well: measured, two no-break spaces came out about 5px narrower than two characters of the code's font, which put the name after it off the grid");
   html_style_assign(glass, {
     position: "relative",
+    display: "inline-block",
+    width: "2ch",
   });
   ("the button looks like the app's buttons, light on the dark code, so it reads as something to tap and not as part of the program");
   let text = emoji_search();
