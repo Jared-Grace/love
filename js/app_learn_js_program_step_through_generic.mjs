@@ -1,13 +1,13 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
-import { list_flat } from "./list_flat.mjs";
 import { list_map_property } from "./list_map_property.mjs";
+import { list_flat } from "./list_flat.mjs";
 import { property_get } from "./property_get.mjs";
-import { not } from "./not.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { list_filter } from "./list_filter.mjs";
+import { not } from "./not.mjs";
 import { app_learn_js_program_step_trace } from "./app_learn_js_program_step_trace.mjs";
+import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_program_step_noun } from "./app_learn_js_program_step_noun.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
@@ -21,27 +21,21 @@ import { text_split_newline } from "./text_split_newline.mjs";
 import { html_text_hyphen_runs_write } from "./html_text_hyphen_runs_write.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
-import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
-import { html_text_set } from "./html_text_set.mjs";
-import { list_map } from "./list_map.mjs";
-import { list_get } from "./list_get.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { list_index_of } from "./list_index_of.mjs";
 import { less_than } from "./less_than.mjs";
-import { text_includes } from "./text_includes.mjs";
-import { emoji_search } from "./emoji_search.mjs";
-import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
-import { html_stop_propagation } from "./html_stop_propagation.mjs";
-import { html_on_click } from "./html_on_click.mjs";
+import { app_learn_js_program_line_glasses } from "./app_learn_js_program_line_glasses.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
 import { html_style_bleed_x } from "./html_style_bleed_x.mjs";
 import { list_size } from "./list_size.mjs";
+import { subtract } from "./subtract.mjs";
+import { each } from "./each.mjs";
 import { html_display_none } from "./html_display_none.mjs";
 import { text_size } from "./text_size.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
+import { list_get } from "./list_get.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
@@ -58,12 +52,12 @@ import { app_shared_glow_clear } from "./app_shared_glow_clear.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { html_on_click } from "./html_on_click.mjs";
 import { text_skip } from "./text_skip.mjs";
 import { list_set } from "./list_set.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
 import { list_get_property } from "./list_get_property.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
-import { subtract } from "./subtract.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { app_learn_js_note_name_mark_open } from "./app_learn_js_note_name_mark_open.mjs";
@@ -93,6 +87,7 @@ import { app_shared_glow_look_here } from "./app_shared_glow_look_here.mjs";
 import { html_scroll_nearest } from "./html_scroll_nearest.mjs";
 import { app_shared_button_inline_sentence } from "./app_shared_button_inline_sentence.mjs";
 import { app_learn_js_code_dots_chip_add } from "./app_learn_js_code_dots_chip_add.mjs";
+import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_height_change_animate } from "./html_height_change_animate.mjs";
 import { list_index_past_end_is } from "./list_index_past_end_is.mjs";
@@ -119,7 +114,7 @@ import { html_data_set_test_happy } from "./html_data_set_test_happy.mjs";
 import { property_in_list } from "./property_in_list.mjs";
 import { html_opacity_animate } from "./html_opacity_animate.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
-import { each } from "./each.mjs";
+import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
@@ -259,25 +254,6 @@ export function app_learn_js_program_step_through_generic(
     text_write(span, text);
     return span;
   }
-  function hidden_open(hidden_function) {
-    let r = app_shared_overlay_card_closable();
-    let component6 = property_get(r, "title");
-    let text11 = property_get(hidden_function, "name");
-    html_text_set(component6, text11);
-    let parent2 = property_get(r, "body");
-    let box = html_div(parent2);
-    html_style_code_dark(box);
-    html_style_white_space(box, "pre-wrap");
-    html_text_align_left(box);
-    function line_text(line_index) {
-      let item3 = list_get(lines, line_index);
-      return item3;
-    }
-    let list3 = property_get(hidden_function, "lines");
-    let lines_function = list_map(list3, line_text);
-    let text12 = list_join_newline(lines_function);
-    html_text_set(box, text12);
-  }
   function row_clear(row) {
     "a row emptied to be written again, with a glass at its start for each function from before that its line calls";
     html_clear(row);
@@ -285,24 +261,7 @@ export function app_learn_js_program_step_through_generic(
     if (less_than(line_index, 0)) {
       return;
     }
-    let written = list_get(lines, line_index);
-    for (let hidden_function of functions_hidden) {
-      let called = text_includes(
-        written,
-        property_get(hidden_function, "name") + "(",
-      );
-      if (not(called)) {
-        continue;
-      }
-      let text13 = emoji_search();
-      let glass = html_span_text(row, text13);
-      html_cursor_pointer(glass);
-      function on_glass(event) {
-        html_stop_propagation(event);
-        hidden_open(hidden_function);
-      }
-      html_on_click(glass, on_glass);
-    }
+    app_learn_js_program_line_glasses(row, lines, functions_hidden, line_index);
   }
   function row_text(row, text) {
     row_clear(row);

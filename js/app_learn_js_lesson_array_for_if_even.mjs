@@ -78,7 +78,7 @@ export function app_learn_js_lesson_array_for_if_even() {
     ]);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
-    "Every other item, with an if",
+    "Even indexes, using %",
     "if (i % 2 === 0)",
   );
   let lesson = app_learn_js_lesson_array_for_generic({
