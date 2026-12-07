@@ -13,19 +13,20 @@ import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { each } from "./each.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
-import { list_flat } from "./list_flat.mjs";
 import { list_map_property } from "./list_map_property.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { list_indexes } from "./list_indexes.mjs";
-import { not } from "./not.mjs";
+import { list_flat } from "./list_flat.mjs";
 import { list_includes } from "./list_includes.mjs";
+import { not } from "./not.mjs";
+import { list_indexes } from "./list_indexes.mjs";
+import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
-import { html_span } from "./html_span.mjs";
-import { app_learn_js_program_line_glasses } from "./app_learn_js_program_line_glasses.mjs";
 import { list_get } from "./list_get.mjs";
-import { equal } from "./equal.mjs";
-import { list_last } from "./list_last.mjs";
-import { app_learn_js_code_dark_lines_comments_add } from "./app_learn_js_code_dark_lines_comments_add.mjs";
+import { app_learn_js_program_line_glasses } from "./app_learn_js_program_line_glasses.mjs";
+import { app_learn_js_note_runs } from "./app_learn_js_note_runs.mjs";
+import { less_than } from "./less_than.mjs";
+import { list_size } from "./list_size.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { app_learn_js_code_dark_run_add } from "./app_learn_js_code_dark_run_add.mjs";
 import { app_learn_js_code_lines_writes_out_on } from "./app_learn_js_code_lines_writes_out_on.mjs";
 import { app_learn_js_style_normal_text } from "./app_learn_js_style_normal_text.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
@@ -123,22 +124,30 @@ export function app_learn_js_lesson_function_calls_line(spec) {
     let list = list_indexes(lines2);
     let indexes_shown = list_filter(list, line_shown_is);
     function on_code(component, code_shown) {
+      "the shown program is painted whole, since how a note is coloured is read from the whole program, and each run is cut where a line ends so a line's glasses go in at its start";
       app_learn_js_code_dark_lines_comments(component, "");
-      for (let line_index of indexes_shown) {
-        let line_span = html_span(component);
+      let shown_at = 0;
+      function glasses_draw() {
+        let line_index = list_get(indexes_shown, shown_at);
         app_learn_js_program_line_glasses(
-          line_span,
+          component,
           lines2,
           functions_hidden,
           line_index,
         );
-        let text_line = list_get(lines2, line_index);
-        let right = list_last(indexes_shown);
-        let last = equal(line_index, right);
-        app_learn_js_code_dark_lines_comments_add(
-          line_span,
-          last ? text_line : text_line + "\n",
-        );
+      }
+      glasses_draw();
+      for (let run of app_learn_js_note_runs(code_shown)) {
+        let pieces = text_split_newline(run[0]);
+        for (let k = 0; less_than(k, list_size(pieces)); k++) {
+          if (greater_than(k, 0)) {
+            app_learn_js_code_dark_run_add(component, "\n", run[1], run[2]);
+            shown_at = shown_at + 1;
+            glasses_draw();
+          }
+          let text = list_get(pieces, k);
+          app_learn_js_code_dark_run_add(component, text, run[1], run[2]);
+        }
       }
     }
     function line_get(line_index) {
