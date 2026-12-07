@@ -1,3 +1,4 @@
+import { bible_sentence_end_sample_chapter } from "./bible_sentence_end_sample_chapter.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
@@ -3909,7 +3910,7 @@ export async function bible_glyph_chapter_fetch_found(chapter_code) {
     let chapter_module = await import("./bible_glyph_chapter_mrk16.mjs");
     stored = chapter_module.bible_glyph_chapter_mrk16();
   }
-  if (equal(chapter_code, "LUK01")) {
+  if (equal(chapter_code, bible_sentence_end_sample_chapter())) {
     let chapter_module = await import("./bible_glyph_chapter_luk01.mjs");
     stored = chapter_module.bible_glyph_chapter_luk01();
   }
