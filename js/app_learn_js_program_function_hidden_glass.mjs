@@ -1,9 +1,10 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { html_span_text } from "./html_span_text.mjs";
+import { html_span } from "./html_span.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { emoji_search } from "./emoji_search.mjs";
+import { html_span_text } from "./html_span_text.mjs";
 import { app_shared_button_style } from "./app_shared_button_style.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
@@ -25,14 +26,13 @@ export function app_learn_js_program_function_hidden_glass(
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
   ("2026-12-07, at the human's asking. A tap on the glass goes no further, so a line it stands in that is pressed for an answer is not pressed by it");
-  ("2026-12-07, at the human's asking: the glass takes exactly the room of two characters of the code - it is two no-break spaces of the code's own font - so every line keeps the height of a line of code and every character stays on the code's grid. The button that shows sits inside that room, drawn over it, and so cannot move anything around it. Not picked: one character, as first asked - a code character is about 8px wide on a phone and a button's border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason");
-  let glass = html_span_text(parent, "  ");
+  ("2026-12-07, at the human's asking: the glass takes exactly the width of two characters of the code, so every character stays on the code's grid, and the button in it is no taller than the letters reach above the line they stand on, so every line keeps the height of a line of code. Not picked: one character wide, as first asked - a code character is about 8px wide on a phone and a button's border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason. Not picked: two no-break spaces for the width - measured, they came out about 5px narrower than two characters of the code's font");
+  let glass = html_span(parent);
   html_cursor_pointer(glass);
-  ("its width is set to two characters as well: measured, two no-break spaces came out about 5px narrower than two characters of the code's font, which put the name after it off the grid");
   html_style_assign(glass, {
-    position: "relative",
     display: "inline-block",
     width: "2ch",
+    textAlign: "right",
   });
   ("the button looks like the app's buttons, light on the dark code, so it reads as something to tap and not as part of the program");
   let text = emoji_search();
