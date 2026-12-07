@@ -1,3 +1,4 @@
+import { app_shared_button_border_width } from "./app_shared_button_border_width.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
@@ -66,7 +67,7 @@ export function app_calendar_guest_proof_waiting(
       "font-size": size,
       "font-weight": "bold",
       "text-align": "center",
-      "letter-spacing": "0.05em",
+      "letter-spacing": app_shared_button_border_width(),
     });
   }
   async function code_copy() {
