@@ -1,3 +1,4 @@
+import { app_shared_content_edge_gap } from "./app_shared_content_edge_gap.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
 import { property_get } from "./property_get.mjs";
@@ -69,7 +70,7 @@ export function app_shared_choice_cards(parent, choices, chosen, on_choose) {
       html_style_assign(unavailable_line, {
         color: app_shared_color_red_dark(),
         "font-weight": "bold",
-        "margin-top": "0.4em",
+        "margin-top": app_shared_content_edge_gap(),
       });
     }
     html_checked_set(box, on);
