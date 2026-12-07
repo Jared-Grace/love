@@ -4,8 +4,8 @@ import { html_span } from "./html_span.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { emoji_search } from "./emoji_search.mjs";
-import { html_span_text } from "./html_span_text.mjs";
 import { app_shared_button_style } from "./app_shared_button_style.mjs";
+import { html_span_text } from "./html_span_text.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -36,7 +36,7 @@ export function app_learn_js_program_function_hidden_glass(
   });
   ("the button looks like the app's buttons, light on the dark code, so it reads as something to tap and not as part of the program");
   let text = emoji_search();
-  let button = html_span_text(glass, text);
+  let button = html_span(glass);
   app_shared_button_style(button);
   ("2026-12-07, at the human's asking: on the light button the pale glass could hardly be told from it, so the glass is drawn smaller with a thin dark outline, and the button keeps its size and the app's light gray. Not picked: a middle gray button - tried, and the human asked for the light one back");
   ("2026-12-07, at the human's asking: the button stands on the line the letters stand on, at the right of its room, against the name after it, so it reads as belonging to that name. It stands there because a box that hides what overflows it is lined up by its bottom edge; it is let down by about a pixel more, since its rounded bottom edge is soft where the letters are solid, and measured it read as a pixel higher than they. Not picked: the room's bottom left corner, the other reading of an earlier ask - it would leave the gap against the name and the button nearer the word before");
@@ -49,10 +49,27 @@ export function app_learn_js_program_function_hidden_glass(
     verticalAlign: "calc(-0.06em / 0.55)",
     fontSize: "0.55em",
     lineHeight: "calc(0.75em / 0.55)",
-    textShadow: "0.6px 0 #000, -0.6px 0 #000, 0 0.6px #000, 0 -0.6px #000",
+    position: "relative",
     textAlign: "center",
     overflow: "hidden",
   });
+  ("2026-12-07, at the human's asking: the outline must not darken the glass itself. The glass's lens lets some of what is behind it through, so a dark outline drawn behind it showed through the lens; it is drawn as three copies of the glass, one over the other - at the back a black one widened into the outline, then a white one of exactly the glass's shape, which is what the lens now lets through, as on a light page, and on top the glass itself. Not picked: one glass with a dark text shadow - tried, and measured the lens went from light to middle gray");
+  function layer_add(filter) {
+    let layer = html_span_text(button, text);
+    html_style_assign(layer, {
+      position: "absolute",
+      left: "0",
+      right: "0",
+      top: "0",
+      bottom: "0",
+      filter: filter,
+    });
+  }
+  layer_add(
+    "brightness(0) drop-shadow(0.6px 0 0 #000) drop-shadow(-0.6px 0 0 #000) drop-shadow(0 0.6px 0 #000) drop-shadow(0 -0.6px 0 #000)",
+  );
+  layer_add("brightness(0) invert(1)");
+  layer_add("none");
   function hidden_open() {
     let r = app_shared_overlay_card_closable();
     let component = property_get(r, "title");

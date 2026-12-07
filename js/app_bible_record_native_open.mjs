@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_bible_record_frame_size } from "./app_bible_record_frame_size.mjs";
 import { property_get } from "./property_get.mjs";
 import { multiply } from "./multiply.mjs";
+import { app_bible_record_band_share } from "./app_bible_record_band_share.mjs";
 import { app_bible_record_text_layout_band } from "./app_bible_record_text_layout_band.mjs";
 import { text_empty_not_is } from "./text_empty_not_is.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
@@ -30,8 +31,9 @@ export function app_bible_record_native_open({
   let size = app_bible_record_frame_size();
   let width = property_get(size, "width");
   let height = property_get(size, "height");
-  ("THE WORDS FILL A FIXED BAND, 40% OF THE HEIGHT, ACROSS THE TOP (human 2026-11-24: the overlay always the same size, its letters adjusting to fit): every take then looks alike, whatever the passage's length.");
-  let band = multiply(height, 0.4);
+  ("THE WORDS FILL A FIXED BAND ACROSS THE TOP (human 2026-11-24: the overlay always the same size, its letters adjusting to fit): every take then looks alike, whatever the passage's length. How tall the band is - 40% of the height at first - is the one setting the size buttons change, and it holds for every passage after.");
+  let right = app_bible_record_band_share();
+  let band = multiply(height, right);
   let layout = app_bible_record_text_layout_band(ctx, width, text, band);
   let message = {
     key,

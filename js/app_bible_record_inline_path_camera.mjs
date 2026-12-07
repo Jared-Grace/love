@@ -3,6 +3,10 @@ import { app_shared_button_wide } from "./app_shared_button_wide.mjs";
 import { app_bible_record_native_is } from "./app_bible_record_native_is.mjs";
 import { each } from "./each.mjs";
 import { html_display_none } from "./html_display_none.mjs";
+import { html_div } from "./html_div.mjs";
+import { html_flex_row_center } from "./html_flex_row_center.mjs";
+import { app_shared_button } from "./app_shared_button.mjs";
+import { app_bible_record_band_share_step } from "./app_bible_record_band_share_step.mjs";
 import { app_bible_record_inline_path_camera_show } from "./app_bible_record_inline_path_camera_show.mjs";
 import { app_bible_record_inline_path_start } from "./app_bible_record_inline_path_start.mjs";
 import { app_bible_record_inline_path_finish } from "./app_bible_record_inline_path_finish.mjs";
@@ -38,6 +42,17 @@ export function app_bible_record_inline_path_camera({
   ("IN THE APP NO RECORD OR STOP: the Android app records on its own camera screen, which has Record and Stop of its own, so here they could only ever be faded.");
   if (app_bible_record_native_is()) {
     each([record_button, stop_button], html_display_none);
+  }
+  ("THE WORDS' SIZE, AS A PAIR OF BUTTONS (asked 2026-12-07: a button pair to make the size larger or smaller, adjusting the global size so future passages occupy the same space). Each press makes the band the words fill a little taller or shorter, kept for every passage after; on a phone's browser the camera's picture shows the change at once, and in the Android app it shows the next time the camera opens. REJECTED: pressing and dragging on the words themselves (also asked) - on the Android app the words are on the camera screen, which the page does not draw, and a drag on a page also scrolls it.");
+  let size_row = html_div(buttons);
+  html_flex_row_center(size_row);
+  app_shared_button(size_row, "A− Smaller words", smaller);
+  app_shared_button(size_row, "A+ Bigger words", bigger);
+  function smaller() {
+    app_bible_record_band_share_step(-0.05);
+  }
+  function bigger() {
+    app_bible_record_band_share_step(0.05);
   }
   async function camera_show() {
     await app_bible_record_inline_path_camera_show({

@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { html_canvas_draw_cover } from "./html_canvas_draw_cover.mjs";
 import { multiply } from "./multiply.mjs";
+import { app_bible_record_band_share } from "./app_bible_record_band_share.mjs";
 import { html_canvas_draw_contain_top } from "./html_canvas_draw_contain_top.mjs";
 import { app_bible_record_text_draw_band } from "./app_bible_record_text_draw_band.mjs";
 export function app_bible_record_frame_draw(
@@ -37,7 +38,8 @@ export function app_bible_record_frame_draw(
       );
     } else {
       ("THE WHOLE WIDTH OF THE CAMERA PICTURE IS SHOWN, at the top, and the words grow to fill what is left beneath it (human 2026-11-23: camera zoomed in). REJECTED: the picture filling all the room above the words (what this replaced) - it trimmed the wide picture's sides, which is a zoom on the face, the complaint made twice now. The cost: a wide picture in an upright frame can only be a little under half its height, and the bigger words take the rest.");
-      let p = multiply(height, 0.4);
+      let right = app_bible_record_band_share();
+      let p = multiply(height, right);
       ctx.translate(0, p);
       html_canvas_draw_contain_top(
         ctx,
