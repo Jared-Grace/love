@@ -37,8 +37,8 @@ export function app_learn_js_lesson_function_last_two_sum() {
       " returns the second-last digit of ",
       "n",
     ],
+    explain_before: [],
     explain: [
-      ["In ", "last_two_sum(123)", " the input ", "n", " is ", "123"],
       ["", "last_digit(123)", " is ", "3"],
       ["", "digit_second_last(123)", " is ", "2"],
       ["So ", "3 + 2", " is ", "5"],

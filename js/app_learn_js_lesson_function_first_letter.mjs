@@ -15,17 +15,8 @@ export function app_learn_js_lesson_function_first_letter() {
     example_args: ['"grace"'],
     remember_lesson: app_learn_js_lesson_string_letter,
     remember_parts: ["", "a[0]", " is the first letter of the string ", "a"],
-    explain: [
-      [
-        "In ",
-        'first_letter("grace")',
-        " the input ",
-        "word",
-        " is ",
-        '"grace"',
-      ],
-      ["Counting starts at ", "0", ", so ", "word[0]", " is ", '"g"'],
-    ],
+    explain_before: [],
+    explain: [["Counting starts at ", "0", ", so ", "word[0]", " is ", '"g"']],
   });
   return lesson;
 }

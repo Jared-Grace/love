@@ -20,9 +20,8 @@ export function app_learn_js_lesson_function_last_letter() {
       " is the last item of the array ",
       "a",
     ],
+    explain_before: [["A string is read the same way an array is"]],
     explain: [
-      ["A string is read the same way an array is"],
-      ["In ", 'last_letter("grace")', " the input ", "word", " is ", '"grace"'],
       ["", "word.length", " is ", "5", ", so ", "word.length - 1", " is ", "4"],
       ["", "word[4]", " is ", '"e"'],
     ],

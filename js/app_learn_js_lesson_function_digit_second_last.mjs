@@ -30,7 +30,7 @@ export function app_learn_js_lesson_function_digit_second_last() {
       " is the second-last digit of ",
       "n",
     ],
-    explain: [
+    explain_before: [
       [
         "In ",
         "last_digit(drop_last(n))",
@@ -38,7 +38,8 @@ export function app_learn_js_lesson_function_digit_second_last() {
         "drop_last(n)",
         " is solved first",
       ],
-      ["In ", "digit_second_last(123)", " the input ", "n", " is ", "123"],
+    ],
+    explain: [
       [
         "",
         "drop_last(123)",

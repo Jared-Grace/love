@@ -23,8 +23,8 @@ export function app_learn_js_lesson_function_sum_to() {
       "n + 1",
       ", halved",
     ],
+    explain_before: [],
     explain: [
-      ["In ", "sum_to(10)", " the input ", "n", " is ", "10"],
       ["", "10 * (10 + 1) / 2", " is ", "10 * 11 / 2"],
       ["", "10 * 11 / 2", " is ", "110 / 2"],
       ["", "110 / 2", " is ", "55"],

@@ -38,7 +38,7 @@ export function app_learn_js_lesson_function_biggest_3() {
       " and ",
       "b",
     ],
-    explain: [
+    explain_before: [
       [
         "In ",
         "bigger(bigger(a, b), c)",
@@ -46,22 +46,8 @@ export function app_learn_js_lesson_function_biggest_3() {
         "bigger(a, b)",
         " is solved first",
       ],
-      [
-        "In ",
-        "biggest_3(4, 9, 2)",
-        " the input ",
-        "a",
-        " is ",
-        "4",
-        ", ",
-        "b",
-        " is ",
-        "9",
-        " and ",
-        "c",
-        " is ",
-        "2",
-      ],
+    ],
+    explain: [
       [
         "",
         "bigger(4, 9)",

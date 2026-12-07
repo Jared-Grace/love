@@ -21,10 +21,8 @@ export function app_learn_js_lesson_function_shout() {
       "s",
       " with every letter a capital",
     ],
-    explain: [
-      ["In ", 'shout("praise")', " the input ", "word", " is ", '"praise"'],
-      ["", '"praise".toUpperCase()', " is ", '"PRAISE"'],
-    ],
+    explain_before: [],
+    explain: [["", '"praise".toUpperCase()', " is ", '"PRAISE"']],
   });
   return lesson;
 }

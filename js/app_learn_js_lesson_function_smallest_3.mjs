@@ -38,7 +38,7 @@ export function app_learn_js_lesson_function_smallest_3() {
       " and ",
       "b",
     ],
-    explain: [
+    explain_before: [
       [
         "In ",
         "smaller(smaller(a, b), c)",
@@ -46,22 +46,8 @@ export function app_learn_js_lesson_function_smallest_3() {
         "smaller(a, b)",
         " is solved first",
       ],
-      [
-        "In ",
-        "smallest_3(4, 2, 9)",
-        " the input ",
-        "a",
-        " is ",
-        "4",
-        ", ",
-        "b",
-        " is ",
-        "2",
-        " and ",
-        "c",
-        " is ",
-        "9",
-      ],
+    ],
+    explain: [
       [
         "",
         "smaller(4, 2)",

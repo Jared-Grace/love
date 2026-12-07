@@ -19,8 +19,9 @@ export function app_learn_js_lesson_function_boxes() {
       "Math.ceil(exact)",
       " rounds up, because a box that is not full is still a box",
     ],
+    explain_before: [],
     explain: [
-      ["In ", "boxes(27)", " the division ", "27 / 12", " is ", "2.25"],
+      ["", "27 / 12", " is ", "2.25"],
       [
         "",
         "Math.ceil(2.25)",

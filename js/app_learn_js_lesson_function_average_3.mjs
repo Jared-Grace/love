@@ -25,24 +25,10 @@ export function app_learn_js_lesson_function_average_3() {
       " divided by ",
       "3",
     ],
-    explain: [
+    explain_before: [
       ["A function can take three inputs, as in ", "average_3(a, b, c)"],
-      [
-        "In ",
-        "average_3(3, 5, 7)",
-        " the input ",
-        "a",
-        " is ",
-        "3",
-        ", ",
-        "b",
-        " is ",
-        "5",
-        " and ",
-        "c",
-        " is ",
-        "7",
-      ],
+    ],
+    explain: [
       ["", "(3 + 5 + 7) / 3", " is ", "15 / 3"],
       ["", "15 / 3", " is ", "5"],
     ],

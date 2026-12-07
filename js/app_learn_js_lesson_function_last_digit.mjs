@@ -15,8 +15,8 @@ export function app_learn_js_lesson_function_last_digit() {
     example_args: ["125"],
     remember_lesson: app_learn_js_lesson_statement_name_digit_split,
     remember_parts: ["", "n % 10", " is the last digit of ", "n"],
+    explain_before: [],
     explain: [
-      ["In ", "last_digit(125)", " the input ", "n", " is ", "125"],
       [
         "",
         "125",

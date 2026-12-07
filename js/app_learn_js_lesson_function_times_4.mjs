@@ -18,7 +18,7 @@ export function app_learn_js_lesson_function_times_4() {
     example_args: ["4"],
     remember_lesson: app_learn_js_lesson_function_return,
     remember_parts: ["", "double(n)", " returns ", "n * 2"],
-    explain: [
+    explain_before: [
       [
         "In ",
         "double(double(n))",
@@ -26,7 +26,8 @@ export function app_learn_js_lesson_function_times_4() {
         "double(n)",
         " is solved first",
       ],
-      ["In ", "times_4(4)", " the input ", "n", " is ", "4"],
+    ],
+    explain: [
       [
         "",
         "double(4)",

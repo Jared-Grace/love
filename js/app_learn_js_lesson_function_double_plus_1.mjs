@@ -18,9 +18,8 @@ export function app_learn_js_lesson_function_double_plus_1() {
     example_args: ["6"],
     remember_lesson: app_learn_js_lesson_function_return,
     remember_parts: ["", "double(n)", " returns ", "n * 2"],
+    explain_before: [["A function can call a function written above it"]],
     explain: [
-      ["A function can call a function written above it"],
-      ["In ", "double_plus_1(6)", " the input ", "n", " is ", "6"],
       ["", "double(6)", " is ", "12", ", so ", "double(6) + 1", " is ", "13"],
     ],
   });

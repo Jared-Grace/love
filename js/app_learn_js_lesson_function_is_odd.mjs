@@ -18,9 +18,8 @@ export function app_learn_js_lesson_function_is_odd() {
     example_args: ["5"],
     remember_lesson: app_learn_js_lesson_function_is_even,
     remember_parts: ["", "is_even(n)", " returns ", "n % 2 === 0"],
+    explain_before: [["A number is odd when it is not even"]],
     explain: [
-      ["A number is odd when it is not even"],
-      ["In ", "is_odd(5)", " the input ", "n", " is ", "5"],
       [
         "",
         "is_even(5)",

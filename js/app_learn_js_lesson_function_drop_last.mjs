@@ -21,8 +21,9 @@ export function app_learn_js_lesson_function_drop_last() {
       "n",
       " without its last digit",
     ],
+    explain_before: [],
     explain: [
-      ["In ", "drop_last(125)", " the division ", "125 / 10", " is ", "12.5"],
+      ["", "125 / 10", " is ", "12.5"],
       [
         "",
         "Math.floor(12.5)",

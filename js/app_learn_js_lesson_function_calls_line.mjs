@@ -11,6 +11,7 @@ import { app_learn_js_container_light_blue } from "./app_learn_js_container_ligh
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { each } from "./each.mjs";
+import { app_learn_js_call_inputs_parts } from "./app_learn_js_call_inputs_parts.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -37,7 +38,7 @@ export function app_learn_js_lesson_function_calls_line(spec) {
   arguments_assert(arguments, 1);
   ("a one-line function lesson made from its parts, whose function may call functions taught before: those are declared above it, and the program may log calls of them before it logs the new one");
   ("2026-12-05, at the human's asking, for functions calling functions: only the new function is stepped through. A function taught before is declared above it, so a call of one inside the new function is stepped over, pressed once for its value; a call of one in logged_before is from the program itself, so it is stepped into, which the first of these lessons uses to step into double once");
-  ("The spec holds: title; declared_before, the lines of the functions taught before; logged_before, lines run before the new function's call; called, the function's name; params, its inputs as written; returned, the expression it returns; wrong_returns, wrong expressions whose first is the wrong program and each of which gives one wrong output; inputs, a list of argument lists written as code; example_args, the arguments of the program shown above; remember_lesson and remember_parts, the earlier lesson remembered; explain, a list of text and code parts, one line each.");
+  ("The spec holds: title; declared_before, the lines of the functions taught before; logged_before, lines run before the new function's call; called, the function's name; params, its inputs as written; returned, the expression it returns; wrong_returns, wrong expressions whose first is the wrong program and each of which gives one wrong output; inputs, a list of argument lists written as code; example_args, the arguments of the program shown above; remember_lesson and remember_parts, the earlier lesson remembered; explain_before and explain, lists of text and code parts, one line each, with the line saying what each input of example_args is written between them.");
   ("Each wrong expression must write out something different from the right one, and from each other, for every input; that is the author's to choose, since only the author knows which mistakes are worth showing.");
   let declared_before = property_get(spec, "declared_before");
   let logged_before = property_get(spec, "logged_before");
@@ -103,14 +104,22 @@ export function app_learn_js_lesson_function_calls_line(spec) {
       remember_parts,
     );
     let box = app_learn_js_container_light_blue(root);
+    let explain_before = property_get(spec, "explain_before");
     let explain = property_get(spec, "explain");
+    let example_args = property_get(spec, "example_args");
     function line_write(parts) {
       app_learn_js_div_cycle_code(box, parts);
     }
+    each(explain_before, line_write);
+    let inputs_parts = app_learn_js_call_inputs_parts(
+      called,
+      params,
+      example_args,
+    );
+    line_write(inputs_parts);
     each(explain, line_write);
     let box_program = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
-    let example_args = property_get(spec, "example_args");
     let code3 = program_of(example_args);
     let lines2 = text_split_newline(code3);
     let value = eval_console_log_lines(code3);
