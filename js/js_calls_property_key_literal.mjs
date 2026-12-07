@@ -1,3 +1,4 @@
+import { js_field_call_prefix } from "./js_field_call_prefix.mjs";
 import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
@@ -25,7 +26,7 @@ export function js_calls_property_key_literal(ast, literal) {
     if (null_is(name)) {
       return;
     }
-    let helper = text_starts_with(name, "property_");
+    let helper = text_starts_with(name, js_field_call_prefix());
     if (not(helper)) {
       return;
     }
