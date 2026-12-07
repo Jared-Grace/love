@@ -1,3 +1,4 @@
+import { bible_sentence_end_sample_chapter } from "./bible_sentence_end_sample_chapter.mjs";
 export function bible_glyph_chapter_luk01() {
   "Luke 1, drawn in pictures: Luke writes his orderly account for Theophilus, Gabriel announces John's birth to Zechariah and Jesus' birth to Mary, Mary visits Elizabeth and sings her song, John is born and named, and Zechariah prophesies.";
   "EVERY ORIGINAL WORD OF THIS CHAPTER HAS A SEAT, SO EVERY ONE IS DRAWN. The English words still standing are ones the Greek does not have, an of or a to for a case ending, or a will or a was that English needs around its verb. Each line was laid out in the order the English reads, with the picture put where its English word stands.";
@@ -5,7 +6,7 @@ export function bible_glyph_chapter_luk01() {
   "THE SON OF THE MOST HIGH. The child is called the Son of the Most High and the Son of God, the son with the highest picture and the son with the heart on fire, and the Lord God gives Him the throne of His father David, where father is the plain father of the line. Holy draws the sparkle, so the Holy One to be born and the holy covenant carry it.";
   "GOD IS GRACIOUS. John's name draws the heart on fire with the gift, and Gabriel's draws the might of God; Zechariah's name carries the remembrance beside I am, and Elizabeth's the heart on fire beside the raised hand of an oath. Nothing will be impossible with God, and the Lord, drawn as the crown, has visited and redeemed His people.";
   let chapter = {
-    chapter_code: "LUK01",
+    chapter_code: bible_sentence_end_sample_chapter(),
     reference: "Luke 1",
     verses: [
       {
