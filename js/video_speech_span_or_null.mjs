@@ -1,16 +1,15 @@
 import { fn_name } from "./fn_name.mjs";
-import { floor } from "./floor.mjs";
-import { math_max } from "./math_max.mjs";
-import { math_min } from "./math_min.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { subtract } from "./subtract.mjs";
-import { divide } from "./divide.mjs";
+import { float_list_quiet_level } from "./float_list_quiet_level.mjs";
 import { multiply } from "./multiply.mjs";
+import { math_max } from "./math_max.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
-import { not } from "./not.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
+import { list_true_run_first } from "./list_true_run_first.mjs";
+import { list_true_run_last_end } from "./list_true_run_last_end.mjs";
+import { subtract } from "./subtract.mjs";
+import { math_min } from "./math_min.mjs";
 export function video_speech_span_or_null(levels) {
   "$plain levels";
   ("Where the speaking starts and ends in a recording, given its loudness per 50 ms window (",
@@ -32,63 +31,22 @@ export function video_speech_span_or_null(levels) {
   if (less_than(loudest, loudest_floor)) {
     return null;
   }
-  function lambda(v) {
-    let g = greater_than(v, 0);
-    return g;
-  }
-  function lambda2(a, b) {
-    let difference = subtract(a, b);
-    return difference;
-  }
-  let heard = levels.filter(lambda).sort(lambda2);
-  let p = divide(heard.length, 5);
-  let room = equal(heard.length, 0) ? 0 : heard[floor(p)];
-  let a2 = multiply(loudest, share_of_loudest);
-  let b2 = multiply(room, over_room);
-  let line = math_max(a2, b2);
+  let room = float_list_quiet_level(levels);
+  let a = multiply(loudest, share_of_loudest);
+  let b = multiply(room, over_room);
+  let line = math_max(a, b);
   function lambda3(v) {
     let ge = greater_than_equal(v, line);
     return ge;
   }
   let loud = levels.map(lambda3);
-  function run_at(start) {
-    if (less_than(start, 0) || greater_than(start + run_windows, loud.length)) {
-      return false;
-    }
-    for (let i = start; less_than(i, start + run_windows); i++) {
-      if (not(loud[i])) {
-        return false;
-      }
-    }
-    return true;
-  }
-  let first = -1;
-  for (let i = 0; less_than(i, loud.length); i++) {
-    if (run_at(i)) {
-      first = i;
-      break;
-    }
-  }
+  let first = list_true_run_first(loud, run_windows);
   if (equal(first, -1)) {
-    function lambda4(v) {
-      let ge2 = greater_than_equal(v, line);
-      return ge2;
-    }
-    first = levels.findIndex(lambda4);
+    first = levels.findIndex(lambda3);
   }
-  let last = -1;
-  for (let i = subtract(loud.length, 1); greater_than_equal(i, 0); i--) {
-    if (run_at(subtract(i, run_windows) + 1)) {
-      last = i;
-      break;
-    }
-  }
+  let last = list_true_run_last_end(loud, run_windows);
   if (equal(last, -1)) {
-    function lambda5(v) {
-      let ge3 = greater_than_equal(v, line);
-      return ge3;
-    }
-    last = levels.findLastIndex(lambda5);
+    last = levels.findLastIndex(lambda3);
   }
   let total_ms = multiply(levels.length, window_ms);
   let left = multiply(first, window_ms);
