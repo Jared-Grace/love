@@ -697,6 +697,8 @@ import { app_learn_js_lesson_function_digit_second_last } from "./app_learn_js_l
 import { app_learn_js_lesson_function_last_two_sum } from "./app_learn_js_lesson_function_last_two_sum.mjs";
 import { app_learn_js_lesson_function_first_letter } from "./app_learn_js_lesson_function_first_letter.mjs";
 import { app_learn_js_lesson_function_last_letter } from "./app_learn_js_lesson_function_last_letter.mjs";
+import { app_learn_js_lesson_function_is_between } from "./app_learn_js_lesson_function_is_between.mjs";
+import { app_learn_js_lesson_function_clamp } from "./app_learn_js_lesson_function_clamp.mjs";
 export function app_learn_js_lessons_fns() {
   "Every lesson of the code app, as the functions that build them, in the order a learner meets them.";
   "2026-12-07, at the human's asking: the function lesson shout taken out. shout(s) only returned s.toUpperCase(), a new name for one built-in, and the app prepares people for jobs where built-ins are called directly. Its function and its id fn_shout are kept, as the step lessons' were. Not picked: keeping it as practice in writing a function, which the other function lessons already give without teaching a wrapper";
@@ -1407,6 +1409,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_last_two_sum,
     app_learn_js_lesson_function_first_letter,
     app_learn_js_lesson_function_last_letter,
+    app_learn_js_lesson_function_is_between,
+    app_learn_js_lesson_function_clamp,
   ];
   return fns;
 }
