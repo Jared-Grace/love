@@ -1,16 +1,16 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { html_span_text } from "./html_span_text.mjs";
 import { emoji_search } from "./emoji_search.mjs";
+import { html_span_text } from "./html_span_text.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
-import { html_text_set } from "./html_text_set.mjs";
 import { property_get } from "./property_get.mjs";
+import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { html_div } from "./html_div.mjs";
-import { list_map } from "./list_map.mjs";
 import { list_get } from "./list_get.mjs";
-import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
+import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
 import { html_stop_propagation } from "./html_stop_propagation.mjs";
 import { html_on_click } from "./html_on_click.mjs";
 export function app_learn_js_program_function_hidden_glass(
@@ -30,7 +30,8 @@ export function app_learn_js_program_function_hidden_glass(
     let r = app_shared_overlay_card_closable();
     let component = property_get(r, "title");
     let text2 = property_get(hidden_function, "name");
-    html_text_set(component, text2);
+    ("2026-12-07, at the human's asking: the title is the function's name written as code, as every name of code in a lesson is");
+    app_learn_js_cycle_code(component, ["", text2]);
     let parent2 = property_get(r, "body");
     let box = html_div(parent2);
     function line_text(line_index) {
