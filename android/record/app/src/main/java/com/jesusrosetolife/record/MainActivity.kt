@@ -181,6 +181,11 @@ class MainActivity : AppCompatActivity() {
         web.loadUrl(web_url_remembered_or_start(this, START_URL))
     }
 
+    override fun onResume() {
+        super.onResume()
+        WebShell.reload_if_failed(web)
+    }
+
     // Kept whenever the app leaves the screen, so reopening it opens the same passage.
     override fun onPause() {
         super.onPause()

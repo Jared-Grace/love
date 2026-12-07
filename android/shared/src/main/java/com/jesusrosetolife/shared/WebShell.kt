@@ -36,6 +36,15 @@ object WebShell {
         return url.host == start.host && url.path?.removeSuffix(".html") == start.path?.removeSuffix(".html")
     }
 
+    // The pages whose last load failed - a page that has loaded is never reloaded under its reader.
+    private val failed = java.util.WeakHashMap<WebView, Boolean>()
+
+    // Called when the app comes back to the screen (human 2026-12-07: "if the page didn't load,
+    // then when the app gets focus it should try refreshing"), so you need not wait for the next try.
+    fun reload_if_failed(web: WebView) {
+        if (failed.containsKey(web)) web.reload()
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     fun create(activity: Activity, dev_host: String, start_url: String, native_file: (String) -> File?): WebView {
         val web = WebView(activity)
@@ -64,8 +73,14 @@ object WebShell {
             // show, and afterwards only clearing the cache and restarting the app brought it back).
             // One try waits at a time, however many errors one failed load reports.
             var retry_waiting = false
+            override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
+                failed.remove(view)
+            }
+
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                if (!request.isForMainFrame || retry_waiting) return
+                if (!request.isForMainFrame) return
+                failed[view] = true
+                if (retry_waiting) return
                 retry_waiting = true
                 view.postDelayed({
                     retry_waiting = false
