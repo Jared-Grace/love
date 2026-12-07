@@ -19,7 +19,13 @@ export function app_learn_js_lesson_function_times_4() {
     remember_lesson: app_learn_js_lesson_function_return,
     remember_parts: ["", "double(n)", " returns ", "n * 2"],
     explain: [
-      ["The call inside is solved first"],
+      [
+        "In ",
+        "double(double(n))",
+        " the call ",
+        "double(n)",
+        " is solved first",
+      ],
       ["In ", "times_4(4)", " the input ", "n", " is ", "4"],
       [
         "",

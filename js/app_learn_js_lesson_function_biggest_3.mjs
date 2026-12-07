@@ -39,7 +39,13 @@ export function app_learn_js_lesson_function_biggest_3() {
       "b",
     ],
     explain: [
-      ["The call inside is solved first"],
+      [
+        "In ",
+        "bigger(bigger(a, b), c)",
+        " the call ",
+        "bigger(a, b)",
+        " is solved first",
+      ],
       [
         "In ",
         "biggest_3(4, 9, 2)",

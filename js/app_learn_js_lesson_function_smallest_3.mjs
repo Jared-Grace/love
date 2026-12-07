@@ -39,7 +39,13 @@ export function app_learn_js_lesson_function_smallest_3() {
       "b",
     ],
     explain: [
-      ["The call inside is solved first"],
+      [
+        "In ",
+        "smaller(smaller(a, b), c)",
+        " the call ",
+        "smaller(a, b)",
+        " is solved first",
+      ],
       [
         "In ",
         "smallest_3(4, 2, 9)",

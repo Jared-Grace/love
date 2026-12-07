@@ -31,7 +31,13 @@ export function app_learn_js_lesson_function_digit_second_last() {
       "n",
     ],
     explain: [
-      ["The call inside is solved first"],
+      [
+        "In ",
+        "last_digit(drop_last(n))",
+        " the call ",
+        "drop_last(n)",
+        " is solved first",
+      ],
       ["In ", "digit_second_last(123)", " the input ", "n", " is ", "123"],
       [
         "",
