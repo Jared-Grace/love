@@ -6,6 +6,8 @@ import { html_style_assign } from "./html_style_assign.mjs";
 import { emoji_search } from "./emoji_search.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { app_shared_button_style } from "./app_shared_button_style.mjs";
+import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
+import { app_shared_color_gray } from "./app_shared_color_gray.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -38,6 +40,9 @@ export function app_learn_js_program_function_hidden_glass(
   let text = emoji_search();
   let button = html_span_text(glass, text);
   app_shared_button_style(button);
+  ("2026-12-07, at the human's asking: the button is a middle gray, not the light gray of the app's buttons - on the light gray the pale glass could hardly be told from it, and a middle gray still stands out from the black code");
+  let background = app_shared_color_gray();
+  html_style_background_color_set(button, background);
   ("2026-12-07, at the human's asking: the button stands on the line the letters stand on, at the right of its room, against the name after it, so it reads as belonging to that name. It stands there because a box that hides what overflows it is lined up by its bottom edge. Not picked: the room's bottom left corner, the other reading of an earlier ask - it would leave the gap against the name and the button nearer the word before");
   html_style_assign(button, {
     width: "calc(1.8ch / 0.7)",
