@@ -11,6 +11,7 @@ import android.webkit.WebChromeClient
 import android.widget.Toast
 import android.net.http.SslError
 import android.webkit.SslErrorHandler
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -55,6 +56,21 @@ object WebShell {
             // the phone trusts; it alone is let through, and every other address is refused.
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
                 if (Uri.parse(error.url).host == dev_host) handler.proceed() else handler.cancel()
+            }
+
+            // When the page itself cannot load - the Wi-Fi is down, or the laptop serving the
+            // owner's build is off - it is tried again every few seconds until it does, so the
+            // app comes back on its own (human 2026-12-07: with the Wi-Fi down the page could not
+            // show, and afterwards only clearing the cache and restarting the app brought it back).
+            // One try waits at a time, however many errors one failed load reports.
+            var retry_waiting = false
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                if (!request.isForMainFrame || retry_waiting) return
+                retry_waiting = true
+                view.postDelayed({
+                    retry_waiting = false
+                    view.reload()
+                }, 3000)
             }
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {

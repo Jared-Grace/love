@@ -1,10 +1,10 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { emoji_search } from "./emoji_search.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
-import { app_shared_button_style } from "./app_shared_button_style.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
+import { emoji_search } from "./emoji_search.mjs";
+import { app_shared_button_style } from "./app_shared_button_style.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -25,21 +25,29 @@ export function app_learn_js_program_function_hidden_glass(
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
   ("2026-12-07, at the human's asking. A tap on the glass goes no further, so a line it stands in that is pressed for an answer is not pressed by it");
-  let text = emoji_search();
-  let glass = html_span_text(parent, text);
+  ("2026-12-07, at the human's asking: the glass takes exactly the room of two characters of the code - it is two no-break spaces of the code's own font - so every line keeps the height of a line of code and every character stays on the code's grid. The button that shows sits inside that room, drawn over it, and so cannot move anything around it. Not picked: one character, as first asked - a code character is about 8px wide on a phone and a button's border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason");
+  let glass = html_span_text(parent, "  ");
   html_cursor_pointer(glass);
-  ("2026-12-07, at the human's asking: the glass looks like a button, light on the dark code, so it reads as something to tap and not as part of the program; it is shrunk to take exactly two characters of the code's width, so the code's columns stay in step. Not picked: one character, as first asked - a code character is about 8px wide on a phone and the border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason");
-  app_shared_button_style(glass);
   html_style_assign(glass, {
-    width: "calc(2ch / 0.7)",
-    height: "calc(1.2em / 0.7)",
+    position: "relative",
+  });
+  ("the button looks like the app's buttons, light on the dark code, so it reads as something to tap and not as part of the program");
+  let text = emoji_search();
+  let button = html_span_text(glass, text);
+  app_shared_button_style(button);
+  html_style_assign(button, {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "calc(1.8ch / 0.7)",
+    height: "calc(1em / 0.7)",
     padding: "0",
     margin: "0",
     boxSizing: "border-box",
     fontSize: "0.7em",
-    lineHeight: "calc(1.2em / 0.7)",
+    lineHeight: "calc(0.9em / 0.7)",
     textAlign: "center",
-    verticalAlign: "text-top",
     overflow: "hidden",
   });
   function hidden_open() {
