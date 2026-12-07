@@ -30,14 +30,21 @@ export function app_learn_js_lesson_function_average_3() {
       [
         "In ",
         "average_3(3, 5, 7)",
-        " the inputs are ",
+        " the input ",
+        "a",
+        " is ",
         "3",
         ", ",
+        "b",
+        " is ",
         "5",
         " and ",
+        "c",
+        " is ",
         "7",
       ],
-      ["", "(3 + 5 + 7) / 3", " is ", "15 / 3", ", which is ", "5"],
+      ["", "(3 + 5 + 7) / 3", " is ", "15 / 3"],
+      ["", "15 / 3", " is ", "5"],
     ],
   });
   return lesson;
