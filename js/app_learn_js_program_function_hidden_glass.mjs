@@ -73,7 +73,7 @@ export function app_learn_js_program_function_hidden_glass(
   );
   let white = layer_add("brightness(0) invert(1)");
   layer_add("none");
-  ("2026-12-07: the outline and white layers are drawing only, so a screen reader and a page's copied text meet one glass, not three");
+  ("2026-12-07: the outline and white layers are drawing only, so a screen reader meets one glass, not three");
   html_attribute_set(outline, "aria-hidden", "true");
   html_attribute_set(white, "aria-hidden", "true");
   function hidden_open() {
