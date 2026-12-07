@@ -23,25 +23,24 @@ export function app_learn_js_program_function_hidden_glass(
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
   ("2026-12-07, at the human's asking. A tap on the glass goes no further, so a line it stands in that is pressed for an answer is not pressed by it");
-  let glass = html_span_text(parent, emoji_search());
+  let text = emoji_search();
+  let glass = html_span_text(parent, text);
   html_cursor_pointer(glass);
   function hidden_open() {
     let r = app_shared_overlay_card_closable();
-    html_text_set(
-      property_get(r, "title"),
-      property_get(hidden_function, "name"),
-    );
-    let box = html_div(property_get(r, "body"));
-    let lines_function = list_map(
-      property_get(hidden_function, "lines"),
-      function line_text(line_index) {
-        return list_get(lines, line_index);
-      },
-    );
-    app_learn_js_code_dark_lines_comments(
-      box,
-      list_join_newline(lines_function),
-    );
+    let component = property_get(r, "title");
+    let text2 = property_get(hidden_function, "name");
+    html_text_set(component, text2);
+    let parent2 = property_get(r, "body");
+    let box = html_div(parent2);
+    function line_text(line_index) {
+      let item = list_get(lines, line_index);
+      return item;
+    }
+    let list = property_get(hidden_function, "lines");
+    let lines_function = list_map(list, line_text);
+    let code = list_join_newline(lines_function);
+    app_learn_js_code_dark_lines_comments(box, code);
   }
   function on_glass(event) {
     html_stop_propagation(event);
