@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_sign } from "./app_learn_js_lesson_function_sign.mjs";
 import { app_learn_js_lesson_symbols_digits_numbered } from "./app_learn_js_lesson_symbols_digits_numbered.mjs";
 import { app_learn_js_lesson_symbols_digit_number } from "./app_learn_js_lesson_symbols_digit_number.mjs";
 import { app_learn_js_lesson_symbols_digits } from "./app_learn_js_lesson_symbols_digits.mjs";
@@ -1411,6 +1412,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_last_letter,
     app_learn_js_lesson_function_is_between,
     app_learn_js_lesson_function_clamp,
+    app_learn_js_lesson_function_sign,
   ];
   return fns;
 }

@@ -974,6 +974,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_shout: text_frozen("fn_shout"),
       app_learn_js_lesson_function_smaller: text_frozen("fn_smaller"),
       app_learn_js_lesson_function_smallest_3: text_frozen("fn_smallest_3"),
+      app_learn_js_lesson_function_sign: text_frozen("fn_sign"),
     };
     return ids;
   }
