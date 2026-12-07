@@ -1,3 +1,4 @@
+import { bible_sentence_end_sample_chapter } from "./bible_sentence_end_sample_chapter.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
@@ -5855,7 +5856,7 @@ export async function bible_glyph_chapter_rosetta_lines_fetched_known(
     );
     found = lines_module.bible_glyph_chapter_rosetta_lines_mrk16();
   }
-  if (equal(chapter_code, "LUK01")) {
+  if (equal(chapter_code, bible_sentence_end_sample_chapter())) {
     let lines_module = await import(
       "./bible_glyph_chapter_rosetta_lines_luk01.mjs"
     );
