@@ -5,7 +5,7 @@ import { html_text_content_set } from "./html_text_content_set.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
 import { app_shared_confirm_over_red } from "./app_shared_confirm_over_red.mjs";
 import { app_shared_button_red } from "./app_shared_button_red.mjs";
-export function app_calendar_meeting_cancel_draw(
+export function app_calendar_meeting_cancel_draw({
   card,
   meeting,
   status,
@@ -14,8 +14,8 @@ export function app_calendar_meeting_cancel_draw(
   link,
   on_change,
   empty_shown,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   async function cancel() {
     let cancelled = await calendar_api_call(
       "POST",

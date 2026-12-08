@@ -74,7 +74,7 @@ export function app_calendar_meetings_meeting(
     } else {
       app_calendar_meeting_confirmed_draw(card, status, meeting, app_name);
     }
-    app_calendar_meeting_cancel_draw(
+    app_calendar_meeting_cancel_draw({
       card,
       meeting,
       status,
@@ -83,6 +83,6 @@ export function app_calendar_meetings_meeting(
       link,
       on_change,
       empty_shown,
-    );
+    });
   }
 }
