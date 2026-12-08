@@ -3,7 +3,10 @@
  "beth": "bˈɛθ",
  "of": "ʌv",
  "pas": "pˈæs",
- "scavenge": "skˈævənʧ",
+ "scavenge": {
+  "any": "skˈævənʧ",
+  "af_bella": "skˈævəndʒ"
+ },
  "than": "ðˈæn",
  "the": {
   "any": "ðˈʌ",
