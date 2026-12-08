@@ -1,7 +1,7 @@
+import { calendar_slots_by_month_slots } from "./calendar_slots_by_month_slots.mjs";
 import { calendar_slots_by_month_slot } from "./calendar_slots_by_month_slot.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { multiply } from "./multiply.mjs";
-import { less_than } from "./less_than.mjs";
 export function calendar_slots_by_month(
   slots,
   now_iso,
@@ -17,18 +17,7 @@ export function calendar_slots_by_month(
   let left = multiply(notice_hours, 60);
   let left2 = multiply(left, 60);
   ('The walk starts at the earliest open time when that comes before the notice - the host\'s own instant time - so its date is listed first rather than after every other (human, 2026-12-04: "dec 11 / dec 18 / dec 4 - should be in order?").');
-  let notice_ms = now_ms + multiply(left2, 1000);
-  function slot_ms(s) {
-    let ms = new Date(s.start_utc).getTime();
-    return ms;
-  }
-  let first_ms = notice_ms;
-  for (let s of slots) {
-    let ms2 = slot_ms(s);
-    if (less_than(ms2, first_ms)) {
-      first_ms = ms2;
-    }
-  }
+  let first_ms = calendar_slots_by_month_slots(now_ms, left2, slots);
   let first = new Date(first_ms);
   calendar_slots_by_month_slot(days_ahead, now_ms, first, months, slots);
   return months;
