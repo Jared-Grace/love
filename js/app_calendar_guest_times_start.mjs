@@ -8,7 +8,7 @@ import { app_shared_field } from "./app_shared_field.mjs";
 import { html_div } from "./html_div.mjs";
 import { app_calendar_guest_book_final_make } from "./app_calendar_guest_book_final_make.mjs";
 import { app_calendar_guest_pick_first_show } from "./app_calendar_guest_pick_first_show.mjs";
-export function app_calendar_guest_times_start(
+export function app_calendar_guest_times_start({
   step,
   free,
   back_button,
@@ -20,8 +20,8 @@ export function app_calendar_guest_times_start(
   zone,
   host,
   on_booked,
-) {
-  arguments_assert(arguments, 11);
+}) {
+  arguments_assert(arguments, 1);
   html_clear(step);
   let slots = free.body.slots;
   if (equal(slots.length, 0)) {

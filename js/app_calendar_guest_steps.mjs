@@ -59,7 +59,7 @@ export async function app_calendar_guest_steps(
   let times_back = apps_show;
   function times_show() {
     "Reads proof, times_back and key as they stand when the times are opened.";
-    app_calendar_guest_times_start(
+    app_calendar_guest_times_start({
       step,
       free,
       back_button,
@@ -71,7 +71,7 @@ export async function app_calendar_guest_steps(
       zone,
       host,
       on_booked,
-    );
+    });
   }
   function meet_on_show() {
     app_calendar_guest_meet_on_draw(
