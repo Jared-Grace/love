@@ -42,7 +42,7 @@ export function app_calendar_invite_form(parent, key) {
   let status = html_div_text(card, "");
   let result = html_div(card);
   async function link_make() {
-    let r = await app_calendar_invite_form_link_make(
+    let r = await app_calendar_invite_form_link_make({
       contact,
       via,
       key,
@@ -50,7 +50,7 @@ export function app_calendar_invite_form(parent, key) {
       contact_field,
       status,
       make_button,
-    );
+    });
     return r;
   }
   let make_button = app_shared_button_green(card, "Make link", link_make);

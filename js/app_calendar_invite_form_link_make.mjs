@@ -16,7 +16,7 @@ import { app_shared_toast } from "./app_shared_toast.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { calendar_chat_url } from "./calendar_chat_url.mjs";
 import { window_open } from "./window_open.mjs";
-export async function app_calendar_invite_form_link_make(
+export async function app_calendar_invite_form_link_make({
   contact,
   via,
   key,
@@ -24,8 +24,8 @@ export async function app_calendar_invite_form_link_make(
   contact_field,
   status,
   make_button,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   let typed = html_value_get(contact).trim();
   let sent = await calendar_api_call(
     "POST",
