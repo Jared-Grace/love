@@ -1,6 +1,5 @@
+import { app_shared_steps_home_next } from "./app_shared_steps_home_next.mjs";
 import { app_shared_steps_screen_next } from "./app_shared_steps_screen_next.mjs";
-import { app_shared_steps_step_get } from "./app_shared_steps_step_get.mjs";
-import { app_shared_steps_unfinished_first } from "./app_shared_steps_unfinished_first.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { html_clear } from "./html_clear.mjs";
@@ -63,11 +62,13 @@ export async function app_shared_steps(
     }
   }
   async function home_next() {
-    await refresh();
-    let target =
-      app_shared_steps_unfinished_first(steps) ??
-      app_shared_steps_step_get(fallback_key, steps);
-    await draw(target);
+    let r2 = await app_shared_steps_home_next(
+      refresh,
+      steps,
+      fallback_key,
+      draw,
+    );
+    return r2;
   }
   async function go(step) {
     await refresh();
