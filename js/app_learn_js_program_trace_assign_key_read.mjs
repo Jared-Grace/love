@@ -1,8 +1,8 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { not } from "./not.mjs";
-import { equal } from "./equal.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 export function app_learn_js_program_trace_assign_key_read(
   target,
@@ -19,8 +19,7 @@ export function app_learn_js_program_trace_assign_key_read(
     return;
   }
   let key_node = property_get(target, "property");
-  let key_type = property_get(key_node, "type");
-  let b = equal(key_type, "Identifier");
+  let b = property_equals(key_node, "type", "Identifier");
   if (not(b)) {
     return;
   }
