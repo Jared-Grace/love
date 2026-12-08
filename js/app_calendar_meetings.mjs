@@ -1,12 +1,10 @@
+import { app_calendar_meetings_empty } from "./app_calendar_meetings_empty.mjs";
 import { app_calendar_meetings_meeting } from "./app_calendar_meetings_meeting.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { not } from "./not.mjs";
 import { html_div_text } from "./html_div_text.mjs";
-import { property_get_or } from "./property_get_or.mjs";
-import { app_calendar_proofs_waiting } from "./app_calendar_proofs_waiting.mjs";
-import { equal } from "./equal.mjs";
 import { app_shared_heading } from "./app_shared_heading.mjs";
 import { html_centered } from "./html_centered.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
@@ -34,12 +32,15 @@ export async function app_calendar_meetings(
   }
   let meetings = answer.body.meetings;
   ("A host sees first the guests waiting for them to see a code arrive, since each is waiting on the host before they can pick a time. A guest's answer holds none.");
-  async function redraw() {
-    await app_calendar_meetings(box, key, link, on_change, empty_shown);
-  }
-  let proofs = property_get_or(answer.body, "proofs", []);
-  app_calendar_proofs_waiting(box, proofs, key, link, redraw);
-  let empty = equal(meetings.length, 0);
+  let empty = app_calendar_meetings_empty(
+    box,
+    key,
+    link,
+    on_change,
+    empty_shown,
+    answer,
+    meetings,
+  );
   if (empty && not(empty_shown)) {
     return;
   }
