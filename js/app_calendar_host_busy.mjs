@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
 import { equal } from "./equal.mjs";
@@ -8,12 +9,7 @@ import { calendar_day_text } from "./calendar_day_text.mjs";
 import { calendar_minute_text } from "./calendar_minute_text.mjs";
 import { not } from "./not.mjs";
 import { multiply } from "./multiply.mjs";
-import { html_clear } from "./html_clear.mjs";
-import { app_shared_field } from "./app_shared_field.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { app_shared_button_back_text } from "./app_shared_button_back_text.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
-import { app_shared_field_title } from "./app_shared_field_title.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_color_red } from "./app_shared_color_red.mjs";
@@ -69,16 +65,6 @@ export function app_calendar_host_busy(area, key, settings) {
     let r5 = multiply(left, 60) + Number(parts[1]);
     return r5;
   }
-  function screen(title, back) {
-    html_clear(area);
-    let field = app_shared_field(area);
-    if (not_equal(back, null)) {
-      let text = app_shared_button_back_text();
-      app_shared_button_uncolored(field, text, back);
-    }
-    app_shared_field_title(field, title);
-    return field;
-  }
   function problem_line(field) {
     let line = html_div_text(field, "");
     html_style_assign(line, {
@@ -87,7 +73,7 @@ export function app_calendar_host_busy(area, key, settings) {
     return line;
   }
   function list_show() {
-    let field = screen("Times you are busy", null);
+    let field = app_calendar_host_busy_screen("Times you are busy", null, area);
     let about = html_div_text(
       field,
       "Guests can't book a meeting during a busy time. Meetings already booked then stay booked.",
@@ -100,8 +86,8 @@ export function app_calendar_host_busy(area, key, settings) {
     }
     for (let item of items) {
       let row = html_div(field);
-      let text2 = range_text(item.day, item.start_minute, item.end_minute);
-      html_div_text(row, text2);
+      let text = range_text(item.day, item.start_minute, item.end_minute);
+      html_div_text(row, text);
       async function remove() {
         async function busy_remove() {
           let deleted = await calendar_api_call(
@@ -138,7 +124,11 @@ export function app_calendar_host_busy(area, key, settings) {
     app_shared_button_green(field, "Add a busy time", day_show);
   }
   function day_show() {
-    let field = screen("What day are you busy?", list_show);
+    let field = app_calendar_host_busy_screen(
+      "What day are you busy?",
+      list_show,
+      area,
+    );
     let input = app_shared_input_date(field, "Day");
     app_shared_input_style(input);
     let problem = problem_line(field);
@@ -160,9 +150,10 @@ export function app_calendar_host_busy(area, key, settings) {
     function back() {
       day_show();
     }
-    let field = screen(
+    let field = app_calendar_host_busy_screen(
       "What time does it start on " + calendar_day_text(day) + "?",
       back,
+      area,
     );
     let input = app_shared_input_time(field, "Starts at");
     app_shared_input_style(input);
@@ -182,11 +173,12 @@ export function app_calendar_host_busy(area, key, settings) {
     function back() {
       start_show(day);
     }
-    let field = screen(
+    let field = app_calendar_host_busy_screen(
       "What time does it end? It starts at " +
         calendar_minute_text(start_minute) +
         ".",
       back,
+      area,
     );
     let input = app_shared_input_time(field, "Ends at");
     app_shared_input_style(input);
@@ -217,7 +209,11 @@ export function app_calendar_host_busy(area, key, settings) {
     function back() {
       end_show(day, start_minute);
     }
-    let field = screen("Save this busy time?", back);
+    let field = app_calendar_host_busy_screen(
+      "Save this busy time?",
+      back,
+      area,
+    );
     let text3 = range_text(day, start_minute, end_minute);
     let chosen = html_div_text(field, text3);
     html_style_assign(chosen, {
