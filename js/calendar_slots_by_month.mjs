@@ -1,5 +1,5 @@
+import { calendar_slots_by_month_day_get } from "./calendar_slots_by_month_day_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
 import { less_than } from "./less_than.mjs";
 export function calendar_slots_by_month(
@@ -13,46 +13,6 @@ export function calendar_slots_by_month(
   ("Grouped by the reader's own date, not the host's, since that is the day the reader will be on the call. slots come soonest first, so months, days and times keep that order.");
   ("Every date the booking window touches is listed - from notice_hours after now_iso to days_ahead days after it, the host's window the server offers - even one with no open hour, whose times is empty, so the page can say that date is unavailable rather than leave it out.");
   let months = [];
-  function day_get(at) {
-    let month_label = at.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "long",
-    });
-    let day_label = at.toLocaleDateString(undefined, {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    });
-    function lambda(m) {
-      let eq = equal(m.label, month_label);
-      return eq;
-    }
-    let month = months.find(lambda);
-    if (equal(month, undefined)) {
-      month = {
-        label: month_label,
-        days: [],
-      };
-      months.push(month);
-    }
-    function lambda2(d) {
-      let eq2 = equal(d.label, day_label);
-      return eq2;
-    }
-    let day = month.days.find(lambda2);
-    if (equal(day, undefined)) {
-      day = {
-        label: day_label,
-        number: at.getDay(),
-        weekday: at.toLocaleDateString(undefined, {
-          weekday: "long",
-        }),
-        times: [],
-      };
-      month.days.push(day);
-    }
-    return day;
-  }
   let now_ms = new Date(now_iso).getTime();
   let left = multiply(notice_hours, 60);
   let left2 = multiply(left, 60);
@@ -79,7 +39,7 @@ export function calendar_slots_by_month(
   let v3 = first.getDate();
   let date = new Date(v, v2, v3);
   while (less_than(date.getTime(), end_ms)) {
-    day_get(date);
+    calendar_slots_by_month_day_get(date, months);
     let v4 = date.getFullYear();
     let v5 = date.getMonth();
     date = new Date(v4, v5, date.getDate() + 1);
@@ -90,7 +50,7 @@ export function calendar_slots_by_month(
       hour: "numeric",
       minute: "2-digit",
     });
-    day_get(at).times.push({
+    calendar_slots_by_month_day_get(at, months).times.push({
       label: time_label,
       slot,
     });
