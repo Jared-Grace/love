@@ -1,4 +1,3 @@
-import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
@@ -77,12 +76,14 @@ import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { text_nonspace_align } from "./text_nonspace_align.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_first } from "./list_first.mjs";
-import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
-import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
-import { list_wait } from "./list_wait.mjs";
-import { html_visibility_visible } from "./html_visibility_visible.mjs";
 import { html_client_rect_first } from "./html_client_rect_first.mjs";
+import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
+import { html_visibility_visible } from "./html_visibility_visible.mjs";
+import { range_map } from "./range_map.mjs";
+import { list_wait } from "./list_wait.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 import { list_last } from "./list_last.mjs";
 import { integer_even_is } from "./integer_even_is.mjs";
@@ -143,7 +144,6 @@ import { promise_wrap } from "./promise_wrap.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
@@ -664,6 +664,11 @@ export function app_learn_js_program_step_through_generic(
       }
       runs = app_learn_js_note_runs_cut(runs, key_to, value_from);
     }
+    ("2026-12-08, for a value written over several lines: note_value_cuts, set only while such a value is drawn, are places in value_text where a line of it starts, cut there too, so each line's part of the note can show as its own copy arrives");
+    for (let value_cut of property_get_or(state, "note_value_cuts", [])) {
+      let cut_at = subtract(size, right3) + value_cut;
+      runs = app_learn_js_note_runs_cut(runs, cut_at, cut_at);
+    }
     property_set(state, "note_gap", null);
     property_set(state, "note_hidden_from", []);
     html_clear(comment);
@@ -728,14 +733,8 @@ export function app_learn_js_program_step_through_generic(
     let right_to = subtract(left8, after_size);
     await piece_send(line_index, right_from, right_to, hidden, duration);
   }
-  async function value_lines_send(
-    line_index,
-    span,
-    value_code,
-    hidden,
-    duration,
-  ) {
-    "a value written over several lines, as let people = [ … ]; writes one, goes up into its note a line at a time, every line at once, each landing on the letter its own text starts at in the note, and the note shows once all have arrived";
+  function value_lines_pieces(line_index, span, value_code) {
+    "a value written over several lines, as let people = [ … ]; writes one, as the piece of each line it takes up: the line, from and to in it, and note_from, where the piece's first letter stands in value_code, the value as its note writes it. A line with no letter found there is left out";
     '2026-12-08, the human, on sending the whole value: "there\'s a line difference because of formatting and where the first char is on the first line" - the note writes the value on one line and wraps it where it fits, so the lines as written match nothing there as a block. Not picked: one copy of all the lines together, whose shape is the code\'s and not the note\'s; and a fade with nothing going up, which loses the value being seen going from the line into the note';
     let value_from = property_get(span, "from");
     let value_to = property_get(span, "to");
@@ -760,9 +759,7 @@ export function app_learn_js_program_step_through_generic(
     let to10 = subtract(value_to, line_from);
     let code_value = text_slice(joined, from5, to10);
     let aligned = text_nonspace_align(code_value, value_code);
-    let hidden_from = property_get(state, "note_hidden_from");
-    let value_at = list_first(hidden_from);
-    let flights = [];
+    let pieces = [];
     for (let index of value_lines) {
       let start = list_get(starts, index);
       let s3 = list_get(bases, index);
@@ -773,35 +770,62 @@ export function app_learn_js_program_step_through_generic(
       );
       let piece_to = subtract(less_than(value_to, end) ? value_to : end, start);
       let first = null;
-      let note_at = null;
+      let note_from = null;
       for (let c = piece_from; less_than(c, piece_to); c = c + 1) {
         let index7 = subtract(start + c, value_from);
         let matched = list_get(aligned, index7);
         if (greater_than_equal(matched, 0)) {
           first = c;
-          note_at = value_at + matched;
+          note_from = matched;
           break;
         }
       }
       if (null_is(first)) {
         continue;
       }
-      let span_index = 0;
-      for (let k = 0; less_than(k, list_size(hidden_from)); k = k + 1) {
-        let a2 = list_get(hidden_from, k);
-        if (less_than_equal(a2, note_at)) {
-          span_index = k;
+      list_add(pieces, {
+        line: index,
+        from: first,
+        to: piece_to,
+        note_from,
+      });
+    }
+    return pieces;
+  }
+  async function value_lines_send(pieces, hidden, duration) {
+    "the lines of value_lines_pieces go up into the note together, each to the letter its own text starts at there, and each line's own part of the note shows as its copy arrives, so what went up stays";
+    '2026-12-08, the human: "is it good to show items in a list copy one at a time?" then "because you\'re assigning the value of the list - you\'re doing something with the list - you\'re not reading or doing anything with the items". So every line goes up at once, the list moving as one value. Not picked: one line at a time, which reads as the items being taken one by one';
+    '2026-12-08, the human: "after they moved, they didn\'t stay - everything else appeared at the end". Each line\'s part of the note now shows as its own copy arrives; before, every part waited for the last';
+    let hidden_from = property_get(state, "note_hidden_from");
+    let value_at = list_first(hidden_from);
+    let count = list_size(pieces);
+    async function piece_go(i) {
+      let piece_item = list_get(pieces, i);
+      let own_from = value_at + property_get(piece_item, "note_from");
+      let next = i + 1;
+      let own_to = less_than(next, count)
+        ? value_at + property_get(list_get(pieces, next), "note_from")
+        : Infinity;
+      let own = [];
+      for (let k = 0; less_than(k, list_size(hidden)); k = k + 1) {
+        let at = list_get(hidden_from, k);
+        if (less_than_equal(own_from, at) && less_than(at, own_to)) {
+          list_add(own, list_get(hidden, k));
         }
       }
-      let component6 = list_get(hidden, span_index);
-      let right13 = list_get(hidden_from, span_index);
-      let offset = subtract(note_at, right13);
-      let rect = html_text_offset_rect(component6, offset);
-      let piece = row_piece(index, first, piece_to);
-      let item6 = await html_copy_fly_text_rect(piece, rect, duration);
-      list_add(flights, item6);
+      let rect = html_client_rect_first(list_first(own));
+      let piece = row_piece(
+        property_get(piece_item, "line"),
+        property_get(piece_item, "from"),
+        property_get(piece_item, "to"),
+      );
+      await html_copy_fly_text_rect(piece, rect, duration);
+      for (let span_own of own) {
+        html_visibility_visible(span_own);
+      }
     }
-    await list_wait(flights);
+    let going = range_map(count, piece_go);
+    await list_wait(going);
     for (let span_shown of hidden) {
       html_visibility_visible(span_shown);
     }
@@ -1801,6 +1825,22 @@ export function app_learn_js_program_step_through_generic(
           duration_valued,
         );
         let valued_code = js_value_code(value_given);
+        let value_span = {
+          from: property_get(action, "value_from"),
+          to: property_get(action, "value_to"),
+        };
+        let s4 = list_get(bases, line_index);
+        let line_end_valued = list_get(starts, line_index) + text_size(s4);
+        let a3 = property_get(value_span, "to");
+        let lines_many = greater_than(a3, line_end_valued);
+        let value_pieces = lines_many
+          ? value_lines_pieces(line_index, value_span, valued_code)
+          : [];
+        property_set(
+          state,
+          "note_value_cuts",
+          list_map_property(value_pieces, "note_from"),
+        );
         let value_hidden = comment_draw(
           line_index,
           name_valued,
@@ -1809,21 +1849,9 @@ export function app_learn_js_program_step_through_generic(
           "",
           0,
         );
-        let value_span = {
-          from: property_get(action, "value_from"),
-          to: property_get(action, "value_to"),
-        };
-        let s4 = list_get(bases, line_index);
-        let line_end_valued = list_get(starts, line_index) + text_size(s4);
-        let a3 = property_get(value_span, "to");
-        if (greater_than(a3, line_end_valued)) {
-          await value_lines_send(
-            line_index,
-            value_span,
-            valued_code,
-            value_hidden,
-            duration_valued,
-          );
+        property_set(state, "note_value_cuts", []);
+        if (lines_many) {
+          await value_lines_send(value_pieces, value_hidden, duration_valued);
           return;
         }
         await action_piece_send(
