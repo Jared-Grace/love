@@ -1,3 +1,4 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { youtube_oauth_token_path } from "./youtube_oauth_token_path.mjs";
@@ -8,7 +9,6 @@ import { property_get } from "./property_get.mjs";
 import { subtract } from "./subtract.mjs";
 import { youtube_oauth_access_token_spell } from "./youtube_oauth_access_token_spell.mjs";
 import { less_than } from "./less_than.mjs";
-import { equal } from "./equal.mjs";
 import { global_function_property_set } from "./global_function_property_set.mjs";
 export async function youtube_oauth_access_token() {
   "A key that opens the channel, bought when there is none to hand and reused for a short spell after that.";
@@ -32,8 +32,7 @@ export async function youtube_oauth_access_token() {
     let age = subtract(now, bought_at);
     let spell = youtube_oauth_access_token_spell();
     let young = less_than(age, spell);
-    let left = property_get(held_found, "file_path");
-    let same = equal(left, file_path);
+    let same = property_equals(held_found, "file_path", file_path);
     if (young && same) {
       let already = property_get(held_found, "access_token");
       return already;
