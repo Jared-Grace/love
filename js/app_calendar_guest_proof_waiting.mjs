@@ -76,30 +76,21 @@ export function app_calendar_guest_proof_waiting(
         return null;
       }
       await code_copy().catch(copy_failed);
-      send_show();
+      app_calendar_guest_proof_waiting_send_show(
+        top_draw,
+        copy_show,
+        confirm_first,
+        screen,
+        app_name,
+        proof,
+        sent_key,
+        waiting_show,
+        code_draw,
+        code_copy,
+        messenger,
+      );
     }
     app_shared_button_green(screen, "Copy code", copy_then_send);
-  }
-  function send_show() {
-    top_draw(copy_show, confirm_first);
-    html_div_text(screen, "Send the code to me on " + app_name + ":");
-    function send_then_wait() {
-      window_open(proof.send_url);
-      storage_local_set(app_calendar, sent_key, proof.code);
-      waiting_show();
-    }
-    app_shared_button_green(
-      screen,
-      "Send code to me on " + app_name,
-      send_then_wait,
-    );
-    code_draw("1.2em");
-    app_shared_button_uncolored(screen, "Copy code again", code_copy);
-    let sent_from = messenger
-      ? "Send it from the Facebook profile you want me to reach you on."
-      : "Send it from the WhatsApp number you want me to reach you on.";
-    let from_line = html_div_text(screen, sent_from);
-    app_shared_text_deemphasized(from_line);
   }
   function waiting_show() {
     '★ WAIT IS THE MAIN THING ON THIS SCREEN (human, 2026-11-27: "Thank you for sending the code - smaller then under: Please wait until I reply to your message on WhatsApp that should be the main focus of the UI - that next step is wait"). The thanks is plain and small; the wait is the big yellow box, which also keeps the guard that nothing here reads as booked. The earlier "If God wills, I will reply on WhatsApp that I have received your code" line went, as the wait now says the same.';
@@ -126,4 +117,38 @@ export function app_calendar_guest_proof_waiting(
     return;
   }
   copy_show();
+}
+function app_calendar_guest_proof_waiting_send_show(
+  top_draw,
+  copy_show,
+  confirm_first,
+  screen,
+  app_name,
+  proof,
+  sent_key,
+  waiting_show,
+  code_draw,
+  code_copy,
+  messenger,
+) {
+  arguments_assert(arguments, 11);
+  top_draw(copy_show, confirm_first);
+  html_div_text(screen, "Send the code to me on " + app_name + ":");
+  function send_then_wait() {
+    window_open(proof.send_url);
+    storage_local_set(app_calendar, sent_key, proof.code);
+    waiting_show();
+  }
+  app_shared_button_green(
+    screen,
+    "Send code to me on " + app_name,
+    send_then_wait,
+  );
+  code_draw("1.2em");
+  app_shared_button_uncolored(screen, "Copy code again", code_copy);
+  let sent_from = messenger
+    ? "Send it from the Facebook profile you want me to reach you on."
+    : "Send it from the WhatsApp number you want me to reach you on.";
+  let from_line = html_div_text(screen, sent_from);
+  app_shared_text_deemphasized(from_line);
 }
