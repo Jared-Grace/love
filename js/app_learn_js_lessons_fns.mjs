@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_king_steps_objects } from "./app_learn_js_lesson_function_king_steps_objects.mjs";
+import { app_learn_js_lesson_function_grid_steps_objects } from "./app_learn_js_lesson_function_grid_steps_objects.mjs";
 import { app_learn_js_lesson_function_in_range } from "./app_learn_js_lesson_function_in_range.mjs";
 import { app_learn_js_lesson_function_last_index } from "./app_learn_js_lesson_function_last_index.mjs";
 import { app_learn_js_lesson_function_king_steps } from "./app_learn_js_lesson_function_king_steps.mjs";
@@ -1433,6 +1435,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_distance,
     app_learn_js_lesson_function_grid_steps,
     app_learn_js_lesson_function_king_steps,
+    app_learn_js_lesson_function_grid_steps_objects,
+    app_learn_js_lesson_function_king_steps_objects,
     app_learn_js_lesson_function_last_index,
     app_learn_js_lesson_function_in_range,
   ];
