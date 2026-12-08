@@ -1,3 +1,4 @@
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { bible_audio_root_folder } from "./bible_audio_root_folder.mjs";
 import { path_join } from "./path_join.mjs";
@@ -25,8 +26,7 @@ export async function bible_audio_heteronyms_said_write(bible_folder) {
   let words = property_get(reported, "words");
   let said = {};
   for (let word of properties_get(words)) {
-    let counted = property_get(words, word);
-    let value = property_get(counted, "said");
+    let value = property_path_get_2(words, word, "said");
     property_set(said, word, value);
   }
   await file_overwrite_json(
