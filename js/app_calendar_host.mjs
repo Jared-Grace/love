@@ -1,3 +1,4 @@
+import { app_calendar_host_hours_summary } from "./app_calendar_host_hours_summary.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
 import { not } from "./not.mjs";
@@ -5,9 +6,7 @@ import { html_clear } from "./html_clear.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
 import { calendar_host_openings_current } from "./calendar_host_openings_current.mjs";
 import { greater_than } from "./greater_than.mjs";
-import { subtract } from "./subtract.mjs";
 import { equal } from "./equal.mjs";
-import { divide } from "./divide.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { calendar_page_url } from "./calendar_page_url.mjs";
 import { app_calendar_host_about } from "./app_calendar_host_about.mjs";
@@ -65,18 +64,8 @@ export async function app_calendar_host(parent, key, signed_out) {
     return r;
   }
   function hours_summary() {
-    let openings = calendar_host_openings_current(settings, today);
-    let minutes = 0;
-    for (let opening of openings) {
-      minutes = subtract(minutes + opening.end_minute, opening.start_minute);
-    }
-    if (equal(minutes, 0)) {
-      let r = "No hours yet";
-      return r;
-    }
-    let hours = divide(minutes, 60);
-    let r2 = hours + (equal(hours, 1) ? " hour" : " hours") + " a week";
-    return r2;
+    let r8 = app_calendar_host_hours_summary(settings, today);
+    return r8;
   }
   function busy_summary() {
     "Busy times are optional, so the screen is never unfinished; home says how many are still to come.";
