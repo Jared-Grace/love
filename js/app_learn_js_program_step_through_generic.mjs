@@ -139,6 +139,7 @@ import { app_learn_js_object_code_property_from } from "./app_learn_js_object_co
 import { properties_get } from "./properties_get.mjs";
 import { html_size } from "./html_size.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
+import { html_reflow_force } from "./html_reflow_force.mjs";
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { sleep } from "./sleep.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
@@ -1891,8 +1892,10 @@ export function app_learn_js_program_step_through_generic(
           duration7,
         );
         for (let span7 of colon_spans) {
+          ("2026-12-08, seen on the human's phone in Adding a property: the colon just appeared. It was drawn fully there and hidden, so made see-through and faded in with no measure between, the fade ran from fully there to fully there. The reflow makes see-through a state of its own before the fade starts from it");
           html_style_opacity(span7, "0");
           html_visibility_visible(span7);
+          html_reflow_force(span7);
           html_opacity_transition(span7, "1", duration7);
         }
         await sleep(duration7);
