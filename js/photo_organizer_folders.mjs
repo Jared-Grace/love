@@ -1,3 +1,4 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { photo_organizer_storage_path } from "./photo_organizer_storage_path.mjs";
 import { firebase_storage_list_browser_quiet } from "./firebase_storage_list_browser_quiet.mjs";
@@ -8,7 +9,6 @@ import { property_get } from "./property_get.mjs";
 import { property_set } from "./property_set.mjs";
 import { list_map_unordered_async } from "./list_map_unordered_async.mjs";
 import { text_frozen } from "./text_frozen.mjs";
-import { equal } from "./equal.mjs";
 import { list_any } from "./list_any.mjs";
 import { not } from "./not.mjs";
 import { list_add } from "./list_add.mjs";
@@ -35,8 +35,7 @@ export async function photo_organizer_folders() {
   let folders = await list_map_unordered_async(names, load);
   let top_key = text_frozen("top");
   function top_is(folder) {
-    let left = property_get(folder, "key");
-    let eq = equal(left, top_key);
+    let eq = property_equals(folder, "key", top_key);
     return eq;
   }
   let b = list_any(folders, top_is);
