@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_king_steps } from "./app_learn_js_lesson_function_king_steps.mjs";
+import { app_learn_js_lesson_function_grid_steps } from "./app_learn_js_lesson_function_grid_steps.mjs";
 import { app_learn_js_lesson_function_distance } from "./app_learn_js_lesson_function_distance.mjs";
 import { app_learn_js_lesson_function_age_group } from "./app_learn_js_lesson_function_age_group.mjs";
 import { app_learn_js_lesson_function_grade } from "./app_learn_js_lesson_function_grade.mjs";
@@ -1427,6 +1429,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_grade,
     app_learn_js_lesson_function_age_group,
     app_learn_js_lesson_function_distance,
+    app_learn_js_lesson_function_grid_steps,
+    app_learn_js_lesson_function_king_steps,
   ];
   return fns;
 }

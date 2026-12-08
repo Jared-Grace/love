@@ -982,6 +982,8 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_grade: text_frozen("fn_grade"),
       app_learn_js_lesson_function_age_group: text_frozen("fn_age_group"),
       app_learn_js_lesson_function_distance: text_frozen("fn_distance"),
+      app_learn_js_lesson_function_grid_steps: text_frozen("fn_grid_steps"),
+      app_learn_js_lesson_function_king_steps: text_frozen("fn_king_steps"),
     };
     return ids;
   }
