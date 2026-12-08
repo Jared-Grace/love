@@ -1,3 +1,4 @@
+import { math_max } from "./math_max.mjs";
 export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
   "Each mark in one drawn verse that its draft row asks to be its sibling instead - the eye where the draft says see, the plain ear where it says hear - with the position of the word in the verse.";
   "$plain words";
@@ -35,7 +36,7 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
       continue;
     }
     let before = words
-      .slice(Math.max(0, index - 4), index)
+      .slice(math_max(0, index - 4), index)
       .map((w) => (typeof w === "string" ? plain(w) : null));
     let best = null;
     let best_score = 0;
