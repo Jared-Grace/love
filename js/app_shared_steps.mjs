@@ -1,3 +1,4 @@
+import { app_shared_steps_unfinished_first } from "./app_shared_steps_unfinished_first.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { html_clear } from "./html_clear.mjs";
@@ -28,15 +29,6 @@ export async function app_shared_steps(
   function step_get(key) {
     for (let step of steps) {
       if (equal(step.key, key)) {
-        return step;
-      }
-    }
-    return null;
-  }
-  function unfinished_first() {
-    for (let step of steps) {
-      let left = step.done();
-      if (equal(left, false)) {
         return step;
       }
     }
@@ -75,7 +67,7 @@ export async function app_shared_steps(
     app_shared_button_green(parent, "Next", screen_next);
     async function screen_next() {
       await refresh();
-      let target = unfinished_first();
+      let target = app_shared_steps_unfinished_first(steps);
       if (equal(target, step)) {
         app_shared_toast("Save this screen first.");
         return;
@@ -88,7 +80,8 @@ export async function app_shared_steps(
   }
   async function home_next() {
     await refresh();
-    let target = unfinished_first() ?? step_get(fallback_key);
+    let target =
+      app_shared_steps_unfinished_first(steps) ?? step_get(fallback_key);
     await draw(target);
   }
   async function go(step) {
