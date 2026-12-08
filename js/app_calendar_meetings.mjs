@@ -1,3 +1,4 @@
+import { app_calendar_meetings_part_draw } from "./app_calendar_meetings_part_draw.mjs";
 import { app_calendar_meetings_profile_confirm } from "./app_calendar_meetings_profile_confirm.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -95,13 +96,8 @@ export async function app_calendar_meetings(
     if (greater_than(parts.length, 0)) {
       html_span_text(when_line, " (");
       function part_draw(text, index) {
-        if (greater_than(index, 0)) {
-          html_span_text(when_line, ", ");
-        }
-        let bold_part = html_span_text(when_line, text);
-        html_style_assign(bold_part, {
-          "font-weight": "bold",
-        });
+        let r2 = app_calendar_meetings_part_draw(text, index, when_line);
+        return r2;
       }
       parts.forEach(part_draw);
       html_span_text(when_line, ")");
