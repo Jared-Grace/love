@@ -25,7 +25,7 @@ export async function facebook_posted_history_links_fill() {
     let p = multiply(left, 20000);
     await sleep(20000 + floor(p));
   }
-  function identity(line) {
+  function post_identity(line) {
     if (equal(line.kind, "psalm")) {
       let r = "psalm " + line.title;
       return r;
@@ -40,7 +40,7 @@ export async function facebook_posted_history_links_fill() {
   let history = await facebook_posted_history_read();
   let latest = {};
   for (let line of history) {
-    latest[identity(line)] = line;
+    latest[post_identity(line)] = line;
   }
   let posts = Object.values(latest);
   let filled = [];
@@ -58,7 +58,7 @@ export async function facebook_posted_history_links_fill() {
       link_found_by: found_by,
     });
     filled.push({
-      post: identity(line),
+      post: post_identity(line),
       url,
       error: added.error,
     });
@@ -169,7 +169,7 @@ export async function facebook_posted_history_links_fill() {
         }
         if (not_equal(why, null)) {
           unfilled.push({
-            post: identity(line),
+            post: post_identity(line),
             why: passage + ": " + why,
           });
           continue;
@@ -208,7 +208,7 @@ export async function facebook_posted_history_links_fill() {
     }
     if (equal(text, null)) {
       unfilled.push({
-        post: identity(line),
+        post: post_identity(line),
         why: "its words could not be rebuilt",
       });
       continue;
@@ -217,7 +217,7 @@ export async function facebook_posted_history_links_fill() {
     let url = await facebook_post_url_find(text.split("\n")[0]);
     if (equal(url, null)) {
       unfilled.push({
-        post: identity(line),
+        post: post_identity(line),
         why: "not found near the top of the profile",
       });
       continue;
