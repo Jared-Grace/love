@@ -675,7 +675,8 @@ export function app_learn_js_program_step_through_generic(
           gap = span_text(comment, "");
           html_display_inline_block(gap);
           html_style_set(gap, "vertical-align", "top");
-          html_style_white_space(gap, "nowrap");
+          ('2026-12-08, seen on the human\'s phone in Adding a property: the room for a property added to {} holds the spaces around it, " peace: 2 ", and nowrap drops a space at the start or end of a box, so the note read {peace: 2}. pre keeps every space and still never wraps');
+          html_style_white_space(gap, "pre");
           html_style_overflow_hidden(gap);
           property_set(state, "note_gap", gap);
         }
