@@ -1,3 +1,4 @@
+import { property_list_get } from "./property_list_get.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
@@ -24,7 +25,6 @@ import { object_is } from "./object_is.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { list_last } from "./list_last.mjs";
 import { list_is } from "./list_is.mjs";
-import { list_get } from "./list_get.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { error } from "./error.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
@@ -285,8 +285,7 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let list_name = property_path_get_2(item_piece, "object", "name");
     let index_piece = property_get(item_piece, "property");
     let index_read = app_learn_js_program_trace_piece(state, index_piece, true);
-    let items_held = property_get(values_held, list_name);
-    let item_held = list_get(items_held, index_read);
+    let item_held = property_list_get(values_held, list_name, index_read);
     let item_property_name = property_path_get_2(piece, "property", "name");
     let item_read_code =
       list_name + "[" + js_value_code(index_read) + "]." + item_property_name;
