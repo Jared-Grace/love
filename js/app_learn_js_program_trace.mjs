@@ -1,3 +1,4 @@
+import { list_size_subtract } from "./list_size_subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_get } from "./property_get.mjs";
@@ -388,8 +389,7 @@ export function app_learn_js_program_trace(code) {
         code,
       });
     }
-    let size_after = list_size(trace);
-    let count2 = subtract(size_after, size_before);
+    let count2 = list_size_subtract(trace, size_before);
     list_remove_at_count(trace, size_before, count2);
     object_replace(values, values_before);
     let value_returned = property_get(returned_over, "value");
