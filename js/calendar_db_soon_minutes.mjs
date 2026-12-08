@@ -1,5 +1,5 @@
+import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { not } from "./not.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 export async function calendar_db_soon_minutes(db, slug, uid, soon_minutes) {
@@ -7,8 +7,7 @@ export async function calendar_db_soon_minutes(db, slug, uid, soon_minutes) {
   ("How many minutes from now this guest is offered one extra time with the host at slug, or null for none (human, 2026-12-03: \"what about recognizing the host phone number and allowing instant book like local?\"). soon_minutes is the Worker's own setting: the test Worker gives everyone its extra time, the live one gives null and then only the host's own number gets one, 7 minutes from now.");
   ("★ A TYPED NUMBER NEVER UNLOCKS THIS. Only a WhatsApp proof this same host has confirmed counts - a code still waiting, a Messenger proof, or a proof made with another host does not - and its number must be the one the host saved for themselves.");
   ("Numbers match on their digits alone, so +63 917 and 63917 are one number; fewer than six digits matches nothing.");
-  let b = equal(soon_minutes, null);
-  let set = not(b);
+  let set = equal_not(soon_minutes, null);
   if (set) {
     return soon_minutes;
   }
