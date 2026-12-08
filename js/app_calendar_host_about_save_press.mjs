@@ -8,7 +8,7 @@ import { not } from "./not.mjs";
 import { equal } from "./equal.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { app_shared_toast_saving } from "./app_shared_toast_saving.mjs";
-export function app_calendar_host_about_save_press(
+export function app_calendar_host_about_save_press({
   person,
   name,
   whatsapp,
@@ -18,8 +18,8 @@ export function app_calendar_host_about_save_press(
   area,
   zone,
   key,
-) {
-  arguments_assert(arguments, 9);
+}) {
+  arguments_assert(arguments, 1);
   if (person) {
     html_value_set(name, person.name);
     html_value_set(whatsapp, person.whatsapp);

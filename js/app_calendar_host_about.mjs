@@ -25,7 +25,7 @@ export function app_calendar_host_about(area, key, settings) {
   let slug = html_input_text(slug_field, "your_name");
   app_shared_input_style(slug);
   let person = settings.person;
-  let save_press = app_calendar_host_about_save_press(
+  let save_press = app_calendar_host_about_save_press({
     person,
     name,
     whatsapp,
@@ -35,6 +35,6 @@ export function app_calendar_host_about(area, key, settings) {
     area,
     zone,
     key,
-  );
+  });
   app_shared_button_green(area, "Save", save_press);
 }
