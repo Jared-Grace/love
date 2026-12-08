@@ -5,7 +5,7 @@ import { not } from "./not.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { html_text_content_set } from "./html_text_content_set.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
-export async function app_calendar_meetings_profile_confirm(
+export async function app_calendar_meetings_profile_confirm({
   meeting,
   profile,
   key,
@@ -14,8 +14,8 @@ export async function app_calendar_meetings_profile_confirm(
   link,
   on_change,
   empty_shown,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   let sent = await calendar_api_call(
     "POST",
     "confirm",

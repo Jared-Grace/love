@@ -37,7 +37,7 @@ export function app_calendar_meeting_profile_confirm_draw(
     html_value_set(profile, meeting.profile_url);
   }
   async function profile_confirm() {
-    let r = await app_calendar_meetings_profile_confirm(
+    let r = await app_calendar_meetings_profile_confirm({
       meeting,
       profile,
       key,
@@ -46,7 +46,7 @@ export function app_calendar_meeting_profile_confirm_draw(
       link,
       on_change,
       empty_shown,
-    );
+    });
     return r;
   }
   app_shared_button_green(card, "Confirm", profile_confirm);
