@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_age_group } from "./app_learn_js_lesson_function_age_group.mjs";
 import { app_learn_js_lesson_function_grade } from "./app_learn_js_lesson_function_grade.mjs";
 import { app_learn_js_lesson_function_even_or_odd } from "./app_learn_js_lesson_function_even_or_odd.mjs";
 import { app_learn_js_lesson_function_sign_named } from "./app_learn_js_lesson_function_sign_named.mjs";
@@ -1423,6 +1424,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_sign_named,
     app_learn_js_lesson_function_even_or_odd,
     app_learn_js_lesson_function_grade,
+    app_learn_js_lesson_function_age_group,
   ];
   return fns;
 }

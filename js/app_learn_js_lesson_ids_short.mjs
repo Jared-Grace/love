@@ -980,6 +980,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_sign_named: text_frozen("fn_sign_named"),
       app_learn_js_lesson_function_even_or_odd: text_frozen("fn_even_or_odd"),
       app_learn_js_lesson_function_grade: text_frozen("fn_grade"),
+      app_learn_js_lesson_function_age_group: text_frozen("fn_age_group"),
     };
     return ids;
   }
