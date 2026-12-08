@@ -1,3 +1,4 @@
+import {Input, BlobSource, ALL_FORMATS} from "mediabunny";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -23,7 +24,8 @@ export async function html_video_items_pieces_or_null(items) {
     let span = item.span;
     if (null_not_is(span)) {
       start = divide(span.start_ms, 1000);
-      end = math_min(end, divide(span.end_ms, 1000));
+      let b = divide(span.end_ms, 1000);
+      end = math_min(end, b);
     }
     pieces.push({
       video,
