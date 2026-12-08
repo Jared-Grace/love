@@ -73,7 +73,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     return;
   }
   let step = html_div(card);
-  await app_calendar_guest_steps(
+  await app_calendar_guest_steps({
     parent,
     step,
     slug,
@@ -86,5 +86,5 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     zone,
     guest_proofs,
     proof,
-  );
+  });
 }

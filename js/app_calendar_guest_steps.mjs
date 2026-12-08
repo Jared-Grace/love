@@ -14,7 +14,7 @@ import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
 import { app_calendar_guest_waiting_draw } from "./app_calendar_guest_waiting_draw.mjs";
 import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 import { app_calendar_guest_resume_take } from "./app_calendar_guest_resume_take.mjs";
-export async function app_calendar_guest_steps(
+export async function app_calendar_guest_steps({
   parent,
   step,
   slug,
@@ -27,8 +27,8 @@ export async function app_calendar_guest_steps(
   zone,
   guest_proofs,
   proof,
-) {
-  arguments_assert(arguments, 12);
+}) {
+  arguments_assert(arguments, 1);
   ("The guest page from its first choice on, once the host is read and the guest may book: key, proof and times_back change as the guest goes, and every reader of them is in here, so what the page above handed in is never read again after it changes.");
   ('★ ONE CHOICE AT A TIME (human, 2026-11-25: "the screen would clear and you would have one choice at a time"): step holds one screen - which app, then the code form or the times - and each press clears it and draws the next, with ← Back to the one before. First comes which app, each saying whether booking is open now or a code comes first (human: "whatsapp (book now) / Messenger (need to confirm before booking)"). A host without Messenger has one app, so that screen is skipped.');
   function key_keep(k) {
