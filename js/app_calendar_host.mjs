@@ -1,3 +1,4 @@
+import { app_calendar_host_about_summary } from "./app_calendar_host_about_summary.mjs";
 import { app_calendar_host_busy_summary } from "./app_calendar_host_busy_summary.mjs";
 import { app_calendar_host_hours_summary } from "./app_calendar_host_hours_summary.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -46,17 +47,8 @@ export async function app_calendar_host(parent, key, signed_out) {
     return r;
   }
   function about_summary() {
-    let person = settings.person;
-    if (not(person)) {
-      let r = "Not yet";
-      return r;
-    }
-    let host = settings.host;
-    let line = person.name + " · " + person.whatsapp;
-    if (host) {
-      line = line + " · link name " + host.slug;
-    }
-    return line;
+    let r10 = app_calendar_host_about_summary(settings);
+    return r10;
   }
   function hours_done() {
     let openings = calendar_host_openings_current(settings, today);
