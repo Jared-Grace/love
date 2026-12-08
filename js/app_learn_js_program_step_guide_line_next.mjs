@@ -1,3 +1,4 @@
+import { property_list_map_property } from "./property_list_map_property.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_size } from "./list_size.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
@@ -12,7 +13,6 @@ import { equal } from "./equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { app_learn_js_program_step_entered_call_code } from "./app_learn_js_program_step_entered_call_code.mjs";
-import { list_map_property } from "./list_map_property.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { text_to } from "./text_to.mjs";
 import { app_learn_js_braces_dots } from "./app_learn_js_braces_dots.mjs";
@@ -87,8 +87,7 @@ export function app_learn_js_program_step_guide_line_next(lines, trace, index) {
     ];
     return r41;
   }
-  let list = property_get(before, "actions");
-  let before_kinds = list_map_property(list, "kind");
+  let before_kinds = property_list_map_property(before, "actions", "kind");
   if (list_includes(before_kinds, "define")) {
     let r42 = [
       [
