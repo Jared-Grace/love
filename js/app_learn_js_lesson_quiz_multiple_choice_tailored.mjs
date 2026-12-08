@@ -1,3 +1,4 @@
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
@@ -19,8 +20,7 @@ export function app_learn_js_lesson_quiz_multiple_choice_tailored(
   let seen = property_get(r, "seen");
   let distractors = property_get(r, "distractors");
   let has_decoys = property_get(r, "has_decoys");
-  let r3 = property_get(r, "r3");
-  let decoy_fn = property_get(r3, "decoy_fn");
+  let decoy_fn = property_path_get_2(r, "r3", "decoy_fn");
   if (has_decoys) {
     ("seed the TAILORED wrong answers first (the tempting mistakes for this question, e.g. the rounded-UP value), so they are guaranteed to appear; the loop below then fills any remaining slots with random distractors from other questions. Opt-in via info.decoys - lessons without it behave exactly as before");
     ("2026-11-26, at the human's asking: no more than the answer count allows. Every tailored decoy used to be added, so a lesson with four wrong programs showed five choices past a maximum of four. They are shuffled and taken until the slots are full, so which ones show changes from question to question; a lesson with no more decoys than slots shows all of them, as before.");
