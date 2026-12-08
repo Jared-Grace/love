@@ -291,8 +291,7 @@ export function app_learn_js_program_step_through_generic(
     list_add(bases, line);
     list_add(noted, {});
     list_add(note_rows, {});
-    let left29 = list_size(rows);
-    let line_hidden = subtract(left29, 1);
+    let line_hidden = list_size_subtract(rows, 1);
     if (list_includes(lines_hidden, line_hidden)) {
       each([slot, row], html_display_none);
     }
