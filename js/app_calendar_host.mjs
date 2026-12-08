@@ -46,7 +46,7 @@ export async function app_calendar_host(parent, key, signed_out) {
   function settings_get() {
     return settings;
   }
-  let steps = app_calendar_host_steps(
+  let steps = app_calendar_host_steps({
     settings_get,
     today,
     about_done,
@@ -54,7 +54,7 @@ export async function app_calendar_host(parent, key, signed_out) {
     no_link_name,
     about_summary,
     key,
-  );
+  });
   async function cancelled() {
     "The host page draws its hours as openings, not as the times left free, so a cancel changes nothing else on it.";
   }

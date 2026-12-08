@@ -11,7 +11,7 @@ import { app_calendar_host_hours } from "./app_calendar_host_hours.mjs";
 import { app_calendar_host_busy } from "./app_calendar_host_busy.mjs";
 import { app_calendar_host_rules } from "./app_calendar_host_rules.mjs";
 import { app_calendar_host_share } from "./app_calendar_host_share.mjs";
-export function app_calendar_host_steps(
+export function app_calendar_host_steps({
   settings_get,
   today,
   about_done,
@@ -19,8 +19,8 @@ export function app_calendar_host_steps(
   no_link_name,
   about_summary,
   key,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   ("settings_get and not the settings themselves, because the host page fetches them again after each save and replaces the whole record; a copy handed in once would draw every step from the first fetch (found 2026-12-08, after a cut handed it in once).");
   function hours_summary() {
     let settings = settings_get();
