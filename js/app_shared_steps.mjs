@@ -45,7 +45,7 @@ export async function app_shared_steps(
   async function draw(step) {
     html_clear(parent);
     if (equal(step, null)) {
-      let card = app_shared_container(parent);
+      let home_card = app_shared_container(parent);
       for (let each_step of steps) {
         let done = each_step.done();
         let mark = equal(done, true) ? "✅ " : equal(done, false) ? "⭕ " : "";
@@ -53,14 +53,14 @@ export async function app_shared_steps(
           await go(each_step);
         }
         let button = app_shared_button_uncolored(
-          card,
+          home_card,
           mark + each_step.title,
           open,
         );
         let disabled = each_step.locked();
         app_shared_button_disabled_set(button, disabled);
         let text = each_step.summary();
-        let line = html_div_text(card, text);
+        let line = html_div_text(home_card, text);
         app_shared_text_deemphasized(line);
       }
       app_shared_button_green(parent, "Next", home_next);
