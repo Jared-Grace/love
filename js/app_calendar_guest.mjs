@@ -1,3 +1,4 @@
+import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { app_calendar_guest_draw_done } from "./app_calendar_guest_draw_done.mjs";
 import { app_calendar_guest_week_text } from "./app_calendar_guest_week_text.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -107,21 +108,11 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     let r8 = guest_proofs.find(is_v) || null;
     return r8;
   }
-  function app_where_text() {
-    'Both apps are named only while both are still a choice; a guest who has proved one is told just that one (human, 2026-11-24: "should it always say that or just what theyve configured/confirmed?").';
-    let proved = proof;
-    if (proved) {
-      let r4 = equal(proved.via, "messenger")
-        ? "On Messenger."
-        : "On WhatsApp.";
-      return r4;
-    }
-    let r5 = host.messenger ? "On WhatsApp or Messenger." : "On WhatsApp.";
-    return r5;
-  }
   let zone_line = html_div_text_content(
     card,
-    app_where_text() + " Times are in your time zone: " + zone,
+    app_calendar_guest_app_where_text(proof, host) +
+      " Times are in your time zone: " +
+      zone,
   );
   app_shared_text_deemphasized(zone_line);
   ('A guest already holding the most meetings this host allows sees no hours, only how to free one: their meetings are drawn above, each with a Cancel, and a cancel draws this screen again (human: "so that you only see existing meeting, and you can cancel to schedule a new one").');
