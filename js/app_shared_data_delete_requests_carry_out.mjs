@@ -1,10 +1,10 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_data_delete_requests_devices } from "./app_shared_data_delete_requests_devices.mjs";
 import { app_message_download_private_missing } from "./app_message_download_private_missing.mjs";
 import { app_message_private_records } from "./app_message_private_records.mjs";
 import { app_shared_data_delete_request_message } from "./app_shared_data_delete_request_message.mjs";
 import { property_get } from "./property_get.mjs";
-import { equal } from "./equal.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_concat } from "./list_concat.mjs";
@@ -21,8 +21,7 @@ export async function app_shared_data_delete_requests_carry_out() {
   let records = await app_message_private_records();
   let words = app_shared_data_delete_request_message();
   function requested(record) {
-    let message = property_get(record, "message");
-    let is = equal(message, words);
+    let is = property_equals(record, "message", words);
     return is;
   }
   let requests = list_filter(records, requested);
