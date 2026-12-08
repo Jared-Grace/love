@@ -9,8 +9,9 @@ import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_last } from "./list_last.mjs";
 import { not_equal } from "./not_equal.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { property_set } from "./property_set.mjs";
 import { text_slice } from "./text_slice.mjs";
@@ -65,6 +66,31 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     let root_from = property_get(root, "from");
     let root_to = property_get(root, "to");
+    ("2026-12-08: a name read wholly before the expression, as i in a[i] = a[i] * 2, which is read for the [ ] left of the = before the right side, is asked as before, on its own, and the expression after it is solved whole. Kept in the run, it would be left out of the pressed line, which holds only the expression, and never asked");
+    let leading_count = 0;
+    for (let action of run) {
+      let action_from = property_get(action, "from");
+      let b5 = operator_is(action);
+      let leading_is =
+        not(b5) &&
+        not(null_is(action_from)) &&
+        less_than_equal(property_get(action, "to"), root_from);
+      if (not(leading_is)) {
+        break;
+      }
+      leading_count = leading_count + 1;
+    }
+    if (greater_than(leading_count, 0)) {
+      let leading = run.slice(0, leading_count);
+      for (let action of leading) {
+        list_add(result, action);
+      }
+      run = run.slice(leading_count);
+      let presses_after = list_size(run);
+      if (less_than(presses_after, 2)) {
+        return false;
+      }
+    }
     for (let operator of operators) {
       let left2 = property_get(operator, "lead");
       let short_is =

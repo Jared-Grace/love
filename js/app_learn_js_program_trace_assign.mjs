@@ -4,6 +4,7 @@ import { app_learn_js_program_trace_property_key_or_null } from "./app_learn_js_
 import { null_not_is } from "./null_not_is.mjs";
 import { equal } from "./equal.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { app_learn_js_program_trace_assign_key_read } from "./app_learn_js_program_trace_assign_key_read.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { object_copy } from "./object_copy.mjs";
 import { property_set } from "./property_set.mjs";
@@ -40,6 +41,7 @@ export function app_learn_js_program_trace_assign(
   if (null_not_is(property_key) && equal(operator2, "=")) {
     ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; and p["name"] = "Peter"; give one property of an object a new value, and counts.peace = 8; gives it a property it did not have, as the lessons on setting and adding a property teach. value is the whole object after, so the name still holds its value as for any assign; property says which property changed. The object is copied rather than changed, so a value handed out earlier still says what it said then, as an array is');
     let object_name = property_path_get_2(target, "object", "name");
+    app_learn_js_program_trace_assign_key_read(target, actions, code, values);
     let right3 = property_get(expression, "right");
     let property_value = app_learn_js_program_trace_value(
       right3,
@@ -163,12 +165,14 @@ export function app_learn_js_program_trace_assign(
     if (equal(left3, "Literal")) {
       index = property_get(object, "value");
     }
-    ("2026-11-15, for Setting at a name and Changing every item: the index may be a name, a[i] = x;, and is then the value the name holds. It is read without a step of its own, as the value of i already shows on its // line. Not picked: a step solving i first, which writes a second value into the line and is not needed to see which item changed");
+    ("2026-11-15, for Setting at a name and Changing every item: the index may be a name, a[i] = x;, and is then the value the name holds.");
+    ('2026-12-08, at the human\'s asking: the name is read with a step of its own, before the right side, as JavaScript reads it, so a[i] = x; is asked i first and then reads a[2] = x;, and counts[w] = 8; reads counts["love"] = 8;, the form setting with brackets taught. This replaces: read without a step of its own, as the value of i already shows on its // line. Not picked: objects alone, which would step an array and an object differently');
     let left2 = property_get(object, "type");
     if (equal(left2, "Identifier")) {
       let index_name = property_get(object, "name");
       property_exists_assert(values, index_name);
       index = property_get(values, index_name);
+      app_learn_js_program_trace_assign_key_read(target, actions, code, values);
     }
     let right2 = property_get(expression, "right");
     let item = app_learn_js_program_trace_value(right2, actions, code, values);

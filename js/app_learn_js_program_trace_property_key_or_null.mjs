@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { equal } from "./equal.mjs";
 import { property_get } from "./property_get.mjs";
+import { equal } from "./equal.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { not } from "./not.mjs";
 import { property_get_or } from "./property_get_or.mjs";
@@ -12,7 +12,7 @@ export function app_learn_js_program_trace_property_key_or_null(
 ) {
   arguments_assert(arguments, 2);
   ('the name of the property a line gives a value to, when target is a property of an object a name holds - p.name, p["name"], or counts[w] with w holding a name - and null for anything else, an item of an array included');
-  ("2026-12-08, at the human's asking, for the object lessons stepped through. The name in the [ ] is read without a step of its own, as an array's index is when an item is set, since its value already shows on its // line");
+  ("2026-12-08, at the human's asking, for the object lessons stepped through. This only finds the name; the step reading it is added by the one that assigns, since 2026-12-08 at the human's asking");
   let left = property_get(target, "type");
   let member =
     equal(left, "MemberExpression") &&
