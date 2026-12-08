@@ -1,3 +1,4 @@
+import { app_calendar_guest_week_text } from "./app_calendar_guest_week_text.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_container } from "./app_shared_container.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -36,9 +37,6 @@ import { app_shared_button_back_arrow } from "./app_shared_button_back_arrow.mjs
 import { text_combine } from "./text_combine.mjs";
 import { html_component_element_get } from "./html_component_element_get.mjs";
 import { calendar_weekly_series_plan } from "./calendar_weekly_series_plan.mjs";
-import { subtract } from "./subtract.mjs";
-import { divide } from "./divide.mjs";
-import { multiply } from "./multiply.mjs";
 import { app_shared_problem_show } from "./app_shared_problem_show.mjs";
 import { app_shared_problem_clear } from "./app_shared_problem_clear.mjs";
 import { html_loading } from "./html_loading.mjs";
@@ -544,18 +542,8 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
       let plan = calendar_weekly_series_plan(chosen.day, clashes);
       ("A host day is drawn as the guest's own date by moving the chosen meeting's moment on by whole days; across a clock change that is an hour off, which moves the date only for a meeting within an hour of midnight.");
       function week_text(d) {
-        let left2 = Date.parse(d);
-        let right = Date.parse(chosen.day);
-        let top = subtract(left2, right);
-        let days = divide(top, 86400000);
-        let at = new Date(
-          Date.parse(chosen.start_utc) + multiply(days, 86400000),
-        );
-        let r12 = at.toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-        });
-        return r12;
+        let r14 = app_calendar_guest_week_text(d, chosen);
+        return r14;
       }
       function weekly_clash(c) {
         let r13 = c.weekly;
