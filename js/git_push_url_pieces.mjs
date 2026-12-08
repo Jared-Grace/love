@@ -1,4 +1,4 @@
-import { ceil } from "./ceil.mjs";
+import { divide_ceil } from "./divide_ceil.mjs";
 import { math_min } from "./math_min.mjs";
 import { floor } from "./floor.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -39,8 +39,7 @@ export async function git_push_url_pieces(folder, url, commit) {
   }
   let v = await git_folder_run(folder, ["rev-list", "--reverse", range]);
   let listed = String(v).split("\n").filter(present);
-  let p = divide(listed.length, 8);
-  let size = ceil(p);
+  let size = divide_ceil(listed.length, 8);
   let at = 0;
   let landed = 0;
   let failures = [];
