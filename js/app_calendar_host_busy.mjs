@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_minute_read } from "./app_calendar_host_busy_minute_read.mjs";
 import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
@@ -8,7 +9,6 @@ import { less_than } from "./less_than.mjs";
 import { calendar_day_text } from "./calendar_day_text.mjs";
 import { calendar_minute_text } from "./calendar_minute_text.mjs";
 import { not } from "./not.mjs";
-import { multiply } from "./multiply.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
@@ -54,16 +54,6 @@ export function app_calendar_host_busy(area, key, settings) {
       " – " +
       calendar_minute_text(end_minute);
     return r4;
-  }
-  function minute_read(value) {
-    "A time box's 'HH:MM' as minutes of the day, or null when it is empty.";
-    if (not(value)) {
-      return null;
-    }
-    let parts = value.split(":");
-    let left = Number(parts[0]);
-    let r5 = multiply(left, 60) + Number(parts[1]);
-    return r5;
   }
   function problem_line(field) {
     let line = html_div_text(field, "");
@@ -159,8 +149,8 @@ export function app_calendar_host_busy(area, key, settings) {
     app_shared_input_style(input);
     let problem = problem_line(field);
     function next() {
-      let value2 = html_value_get(input);
-      let start_minute = minute_read(value2);
+      let value = html_value_get(input);
+      let start_minute = app_calendar_host_busy_minute_read(value);
       if (equal(start_minute, null)) {
         html_text_content_set(problem, "Pick a time first.");
         return;
@@ -185,7 +175,7 @@ export function app_calendar_host_busy(area, key, settings) {
     let problem = problem_line(field);
     function next() {
       let value3 = html_value_get(input);
-      let end_minute = minute_read(value3);
+      let end_minute = app_calendar_host_busy_minute_read(value3);
       if (equal(end_minute, null)) {
         html_text_content_set(problem, "Pick a time first.");
         return;
