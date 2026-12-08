@@ -1,9 +1,8 @@
-import { round } from "./round.mjs";
+import { multiply_round } from "./multiply_round.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { add } from "./add.mjs";
 import { app_bible_record_band_share } from "./app_bible_record_band_share.mjs";
 import { divide } from "./divide.mjs";
-import { multiply } from "./multiply.mjs";
 import { math_number_clamp } from "./math_number_clamp.mjs";
 import { text_frozen } from "./text_frozen.mjs";
 import { storage_local_set } from "./storage_local_set.mjs";
@@ -13,8 +12,7 @@ export function app_bible_record_band_share_step(step) {
   arguments_assert(arguments, 1);
   let left = app_bible_record_band_share();
   let moved = add(left, step);
-  let n = multiply(moved, 100);
-  let top = round(n);
+  let top = multiply_round(moved, 100);
   let rounded = divide(top, 100);
   let share = math_number_clamp(rounded, 0.2, 0.7);
   let key = text_frozen("band_share");
