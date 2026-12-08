@@ -1,3 +1,4 @@
+import { app_calendar_host_share_summary } from "./app_calendar_host_share_summary.mjs";
 import { app_calendar_host_rules_summary } from "./app_calendar_host_rules_summary.mjs";
 import { app_calendar_host_hours_done } from "./app_calendar_host_hours_done.mjs";
 import { app_calendar_host_rules_done } from "./app_calendar_host_rules_done.mjs";
@@ -9,7 +10,6 @@ import { calendar_api_call } from "./calendar_api_call.mjs";
 import { not } from "./not.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
-import { calendar_page_url } from "./calendar_page_url.mjs";
 import { app_calendar_host_about } from "./app_calendar_host_about.mjs";
 import { app_calendar_host_hours } from "./app_calendar_host_hours.mjs";
 import { app_calendar_host_busy } from "./app_calendar_host_busy.mjs";
@@ -81,13 +81,12 @@ export async function app_calendar_host(parent, key, signed_out) {
     return r13;
   }
   function share_summary() {
-    if (share_locked()) {
-      let r2 = "Finish the screens above first";
-      return r2;
-    }
-    let host = settings.host;
-    let r = host ? calendar_page_url() + "#host=" + host.slug : no_link_name();
-    return r;
+    let r14 = app_calendar_host_share_summary(
+      share_locked,
+      settings,
+      no_link_name,
+    );
+    return r14;
   }
   let steps = [
     {
