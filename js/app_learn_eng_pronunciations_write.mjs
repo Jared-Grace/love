@@ -31,7 +31,7 @@ export async function app_learn_eng_pronunciations_write() {
   }
   let keys = list_map(names, key_of);
   let reported = await py_script_speech_json_report(
-    fn_name("english_words_pronunciations"),
+    "english_words_pronunciations",
     {
       keys,
     },
