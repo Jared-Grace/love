@@ -683,7 +683,9 @@ export function app_learn_js_program_step_through_generic(
     "the piece of the line an action's from and to name goes up into the hidden spans. It starts where it was written, and what follows it is untouched, so it ends that far from the end of the line as it now stands - which holds whether or not a name in it was evaluated into a value";
     let line_from3 = list_get(starts, line_index);
     let left5 = property_get(action, "from");
-    let right_from = subtract(left5, line_from3);
+    let written_from = subtract(left5, line_from3);
+    ('2026-12-08: the start is moved by every value solved into the line wholly before it, as w in counts[w] = 1 solved to "love", which pushes the 1 five places on. Taken as written, the piece sent was "] = 1" in place of the 1');
+    let right_from = position_now(line_index, written_from);
     let original = list_get(bases, line_index);
     let left6 = text_size(original);
     let left7 = property_get(action, "to");
