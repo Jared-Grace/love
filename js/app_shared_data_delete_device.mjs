@@ -1,3 +1,4 @@
+import { property_starts_with } from "./property_starts_with.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_empty_not_is_assert } from "./text_empty_not_is_assert.mjs";
 import { text_includes } from "./text_includes.mjs";
@@ -9,7 +10,6 @@ import { property_get } from "./property_get.mjs";
 import { app_shared_data_delete_device_owns } from "./app_shared_data_delete_device_owns.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_shared_data_delete_request_prefix } from "./app_shared_data_delete_request_prefix.mjs";
-import { text_starts_with } from "./text_starts_with.mjs";
 import { list_filter_not } from "./list_filter_not.mjs";
 import { list_map_unordered_async } from "./list_map_unordered_async.mjs";
 import { list_concat } from "./list_concat.mjs";
@@ -47,8 +47,7 @@ export async function app_shared_data_delete_device(device_id) {
   ("★ THE REQUEST GOES LAST. Deleted alongside the rest, a run that stopped part way could take the request and leave the data, and nothing would ever ask again; kept until everything else is gone, a stopped run is simply run again.");
   let request_prefix = app_shared_data_delete_request_prefix();
   function item_request_is(item) {
-    let name = property_get(item, "name");
-    let is = text_starts_with(name, request_prefix);
+    let is = property_starts_with(item, "name", request_prefix);
     return is;
   }
   let requests = list_filter(owned_items, item_request_is);
