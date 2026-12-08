@@ -83,11 +83,13 @@ import { greater_than } from "./greater_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_first } from "./list_first.mjs";
 import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
-import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
+import { html_copy_fly_text_rect_kept } from "./html_copy_fly_text_rect_kept.mjs";
 import { range_map } from "./range_map.mjs";
 import { list_wait } from "./list_wait.mjs";
 import { html_visibility_visible } from "./html_visibility_visible.mjs";
+import { html_remove } from "./html_remove.mjs";
 import { html_client_rect_first } from "./html_client_rect_first.mjs";
+import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 import { list_last } from "./list_last.mjs";
 import { integer_even_is } from "./integer_even_is.mjs";
@@ -144,7 +146,6 @@ import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 import { app_learn_js_expression_choose_order_ask } from "./app_learn_js_expression_choose_order_ask.mjs";
 import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { promise_wrap } from "./promise_wrap.mjs";
-import { html_remove } from "./html_remove.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
@@ -897,13 +898,22 @@ export function app_learn_js_program_step_through_generic(
         let cut_to = list_get(cut_cols, j + 1);
         let piece = row_piece(line_of, cut_from, cut_to);
         let rect_to = property_get(row_start, "rect");
-        await html_copy_fly_text_rect(piece, rect_to, duration);
+        let landed = await html_copy_fly_text_rect_kept(
+          piece,
+          rect_to,
+          duration,
+        );
+        return landed;
       }
       let count3 = list_size(row_starts);
       let cuts_going = range_map(count3, cut_go);
-      await list_wait(cuts_going);
+      ("2026-12-08, the human: \"it's got some blank-ness when it should be filled with chars\". Each piece's flight is paced by its own distance, so a line's pieces land at different moments; each landed copy now stays where it landed until the line's last piece is in, then the line's own text shows and the copies go in the same moment, so nothing that arrived goes blank");
+      let copies_landed = await list_wait(cuts_going);
       for (let span_own of own) {
         html_visibility_visible(span_own);
+      }
+      for (let copy_landed of copies_landed) {
+        html_remove(copy_landed);
       }
     }
     let going = range_map(count, piece_go);
