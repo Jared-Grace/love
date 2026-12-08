@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
 import { app_calendar_guest_days_open } from "./app_calendar_guest_days_open.mjs";
 import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { app_calendar_guest_draw_done } from "./app_calendar_guest_draw_done.mjs";
@@ -101,14 +102,6 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     let r7 = equal(v, "messenger") ? "Facebook Messenger" : "WhatsApp";
     return r7;
   }
-  function proof_for(v) {
-    function is_v(p) {
-      let r9 = equal(p.via, v);
-      return r9;
-    }
-    let r8 = guest_proofs.find(is_v) || null;
-    return r8;
-  }
   let zone_line = html_div_text_content(
     card,
     app_calendar_guest_app_where_text(proof, host) +
@@ -180,7 +173,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     let v2 = vias.filter(via_unproven);
     let vias_ordered = proven_vias.concat(v2);
     for (let v of vias_ordered) {
-      let p = proof_for(v);
+      let p = app_calendar_guest_proof_for(v, guest_proofs);
       if (both && p && p.proven) {
         continue;
       }
@@ -203,7 +196,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
       }
     }
     for (let v of vias) {
-      let p = proof_for(v);
+      let p = app_calendar_guest_proof_for(v, guest_proofs);
       if (not(p && p.proven)) {
         continue;
       }
@@ -230,7 +223,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     );
   }
   function via_proven(v) {
-    let p = proof_for(v);
+    let p = app_calendar_guest_proof_for(v, guest_proofs);
     let r12 = Boolean(p) && Boolean(p.proven);
     return r12;
   }
@@ -241,7 +234,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     back_button(step);
     app_shared_field_title(step, "Which app do you want to meet on?");
     function card_of(v) {
-      let p = proof_for(v);
+      let p = app_calendar_guest_proof_for(v, guest_proofs);
       let r10 = {
         key: v,
         title: [
@@ -260,7 +253,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     let cards = list_map(list3, card_of);
     function meet_on_choose(v) {
       via_choose(v);
-      proof = proof_for(v);
+      proof = app_calendar_guest_proof_for(v, guest_proofs);
       times_back = meet_on_show;
       times_start();
     }
@@ -269,7 +262,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   async function app_show(v) {
     times_back = apps_show;
     via_choose(v);
-    let p = proof_for(v);
+    let p = app_calendar_guest_proof_for(v, guest_proofs);
     if (equal(p, null)) {
       await form_show(v);
       return;
