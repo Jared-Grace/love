@@ -1,3 +1,4 @@
+import { app_calendar_host_rules_done } from "./app_calendar_host_rules_done.mjs";
 import { app_calendar_host_about_summary } from "./app_calendar_host_about_summary.mjs";
 import { app_calendar_host_busy_summary } from "./app_calendar_host_busy_summary.mjs";
 import { app_calendar_host_hours_summary } from "./app_calendar_host_hours_summary.mjs";
@@ -67,9 +68,8 @@ export async function app_calendar_host(parent, key, signed_out) {
     return null;
   }
   function rules_done() {
-    let host = settings.host;
-    let r = Boolean(host && host.rules_saved_at);
-    return r;
+    let r11 = app_calendar_host_rules_done(settings);
+    return r11;
   }
   function never_locked() {
     return false;
