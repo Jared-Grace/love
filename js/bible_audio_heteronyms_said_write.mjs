@@ -3,7 +3,6 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { bible_audio_root_folder } from "./bible_audio_root_folder.mjs";
 import { path_join } from "./path_join.mjs";
 import { py_script_speech_json_report } from "./py_script_speech_json_report.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { properties_get } from "./properties_get.mjs";
 import { property_set } from "./property_set.mjs";

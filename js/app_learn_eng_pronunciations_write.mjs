@@ -8,7 +8,6 @@ import { path_join } from "./path_join.mjs";
 import { text_suffix_without } from "./text_suffix_without.mjs";
 import { list_map } from "./list_map.mjs";
 import { py_script_speech_json_report } from "./py_script_speech_json_report.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { file_overwrite } from "./file_overwrite.mjs";
 import { web_assets_folder_join } from "./web_assets_folder_join.mjs";
