@@ -1,3 +1,4 @@
+import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
 import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
 import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
@@ -115,8 +116,8 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   function back_button(box) {
     'Back wears the words and arrow every app\'s way out wears (human, 2026-11-25: "can Back button be DRY with other back buttons? same emoji?"), kept in the calendar\'s plain button dress so it sits like the buttons beside it.';
     'BACK IS AT THE TOP of every screen (human, 2026-11-26: "Back should be at the top of all step by step UI\'s for consistency?"), so it is found in one place whatever the screen holds. Callers draw it first.';
-    let text2 = app_shared_button_back_text();
-    app_shared_button_uncolored(box, text2, apps_show);
+    let text = app_shared_button_back_text();
+    app_shared_button_uncolored(box, text, apps_show);
   }
   function apps_show() {
     let r2 = app_calendar_guest_apps_show(
@@ -147,19 +148,8 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     back_button(step);
     app_shared_field_title(step, "Which app do you want to meet on?");
     function card_of(v) {
-      let p = app_calendar_guest_proof_for(v, guest_proofs);
-      let r10 = {
-        key: v,
-        title: [
-          {
-            text: app_label(v),
-            bold: true,
-          },
-        ],
-        details: equal(v, "messenger") ? p.profile_url : p.whatsapp,
-        disabled: false,
-      };
-      return r10;
+      let r4 = app_calendar_guest_card_of(v, guest_proofs, app_label);
+      return r4;
     }
     let vias = host.messenger ? ["whatsapp", "messenger"] : ["whatsapp"];
     let list = vias.filter(via_proven);
