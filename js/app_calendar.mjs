@@ -1,3 +1,4 @@
+import { app_calendar_booked } from "./app_calendar_booked.mjs";
 import { app_calendar_guest_rest_draw } from "./app_calendar_guest_rest_draw.mjs";
 import { app_shared_app_fn_set } from "./app_shared_app_fn_set.mjs";
 import { property_get } from "./property_get.mjs";
@@ -114,12 +115,13 @@ export async function app_calendar(context) {
     await guest_show();
   }
   async function booked(draw) {
-    'A booking goes back to the home screen - what was booked and the guest\'s link on top, then their meetings, then the hours - and scrolls to the top so the booked line is the first thing seen (human, 2026-11-24: "when booked meeting should take back to home screen that says your meetings but the info should be at the top").';
-    html_clear(booked_area);
-    draw(booked_area);
-    await show_meetings();
-    await guest_show();
-    window.scrollTo(0, 0);
+    let r = await app_calendar_booked(
+      draw,
+      booked_area,
+      show_meetings,
+      guest_show,
+    );
+    return r;
   }
   await show_meetings();
   ('ONE SIGN-IN OR SIGN-OUT AT A TIME (human, 2026-11-28: "just saw two host sign out (or maybe sign in) - not sure how"): each clears the host area, waits, then draws; a second tap during the wait drew a second copy, so it is ignored until the first is done.');
