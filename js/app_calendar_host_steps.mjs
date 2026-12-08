@@ -61,56 +61,56 @@ export function app_calendar_host_steps(
     );
     return r14;
   }
-  let step = app_calendar_host_step(
-    "about",
-    "About you",
-    about_done,
-    never_locked,
-    about_summary,
-    app_calendar_host_about,
+  let step = app_calendar_host_step({
+    step_key: "about",
+    title: "About you",
+    done: about_done,
+    locked: never_locked,
+    summary: about_summary,
+    screen: app_calendar_host_about,
     key,
     settings_get,
-  );
-  let step2 = app_calendar_host_step(
-    "hours",
-    "Free hours",
-    hours_done,
-    never_locked,
-    hours_summary,
-    app_calendar_host_hours,
+  });
+  let step2 = app_calendar_host_step({
+    step_key: "hours",
+    title: "Free hours",
+    done: hours_done,
+    locked: never_locked,
+    summary: hours_summary,
+    screen: app_calendar_host_hours,
     key,
     settings_get,
-  );
-  let step3 = app_calendar_host_step(
-    "busy",
-    "Busy times",
-    never_unfinished,
-    never_locked,
-    busy_summary,
-    app_calendar_host_busy,
+  });
+  let step3 = app_calendar_host_step({
+    step_key: "busy",
+    title: "Busy times",
+    done: never_unfinished,
+    locked: never_locked,
+    summary: busy_summary,
+    screen: app_calendar_host_busy,
     key,
     settings_get,
-  );
-  let step4 = app_calendar_host_step(
-    "rules",
-    "Rules",
-    rules_done,
-    never_locked,
-    rules_summary,
-    app_calendar_host_rules,
+  });
+  let step4 = app_calendar_host_step({
+    step_key: "rules",
+    title: "Rules",
+    done: rules_done,
+    locked: never_locked,
+    summary: rules_summary,
+    screen: app_calendar_host_rules,
     key,
     settings_get,
-  );
-  let step5 = app_calendar_host_step(
-    "share",
-    "Share",
-    never_unfinished,
-    share_locked,
-    share_summary,
-    app_calendar_host_share,
+  });
+  let step5 = app_calendar_host_step({
+    step_key: "share",
+    title: "Share",
+    done: never_unfinished,
+    locked: share_locked,
+    summary: share_summary,
+    screen: app_calendar_host_share,
     key,
     settings_get,
-  );
+  });
   let steps = [step, step2, step3, step4, step5];
   return steps;
 }
