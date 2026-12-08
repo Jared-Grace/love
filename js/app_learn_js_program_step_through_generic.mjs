@@ -1265,8 +1265,7 @@ export function app_learn_js_program_step_through_generic(
       return null;
     }
     let note_line2 = property_get(declared3, name);
-    let object5 = list_get(noted, note_line2);
-    let value_text2 = property_get(object5, name);
+    let value_text2 = list_get_property(noted, note_line2, name);
     let spans = comment_draw(note_line2, name, value_text2, "value", "", 0);
     each(spans, html_visibility_visible);
     let first = list_first(spans);
@@ -1788,8 +1787,7 @@ export function app_learn_js_program_step_through_generic(
       ("2026-10-14, at the human's asking: the value the note said before fades out first, so it is seen going rather than vanishing as the new one sets off. Not picked: hiding it at once and pausing before the new one sets off, offered by the human as the other way; a fade is how this note already comes in, so it goes the same way");
       ("2026-10-15, at the human's asking: a name given a new value on a later line, as a = 5; does, has it written into the note above the line that declared it, the one note saying what that name holds, so the guide pointing there stays true. Not picked: a second note above the later line, which would leave the first one saying a value the name no longer holds");
       let note_line = property_path_get_2(state, "declared", name2);
-      let object6 = list_get(noted, note_line);
-      let old = property_get(object6, name2);
+      let old = list_get_property(noted, note_line, name2);
       ("2026-11-14, at the human's asking, for Setting an item: a[1] = x; changes one item, so only that item fades and the new one goes up into its place, the rest of the array staying unfaded, as a push leaves the items already there. The items before it are the same before and after, so the item starts at the same place in both");
       let part4 = "value";
       let old_item = "";
