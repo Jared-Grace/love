@@ -21,13 +21,14 @@ import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
 import { list_size } from "./list_size.mjs";
 import { object_is } from "./object_is.mjs";
+import { property_exists } from "./property_exists.mjs";
+import { list_last } from "./list_last.mjs";
 import { list_is } from "./list_is.mjs";
 import { list_get } from "./list_get.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { error } from "./error.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
 import { app_learn_js_program_trace_name } from "./app_learn_js_program_trace_name.mjs";
-import { list_last } from "./list_last.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_program_trace_method_is } from "./app_learn_js_program_trace_method_is.mjs";
 import { app_learn_js_program_trace_pop } from "./app_learn_js_program_trace_pop.mjs";
@@ -253,6 +254,14 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       to,
       side,
     );
+    ("2026-12-08, at the human's asking: a property the object has none by that name for is marked on its step, so the guide can say it is not there rather than point at a note");
+    let b2 = property_exists(object_held, property_name);
+    if (not(b2)) {
+      let list = property_get(state, "actions");
+      let step_missing = list_last(list);
+      property_set(step_missing, "missing_property", property_name);
+      property_set(step_missing, "missing_object", object_name);
+    }
     return value_read;
   }
   let item_property_read_is =

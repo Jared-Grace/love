@@ -140,7 +140,7 @@ import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { sleep } from "./sleep.mjs";
 import { html_size } from "./html_size.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
-import { property_text_to } from "./property_text_to.mjs";
+import { js_value_console_text } from "./js_value_console_text.mjs";
 import { app_learn_js_value_logged_output } from "./app_learn_js_value_logged_output.mjs";
 import { app_learn_js_label_of_code } from "./app_learn_js_label_of_code.mjs";
 import { app_learn_js_example_answer_label } from "./app_learn_js_example_answer_label.mjs";
@@ -1504,7 +1504,25 @@ export function app_learn_js_program_step_through_generic(
               name,
               " says what it holds",
             ];
-        guide_say([reason, ["So choose: ", said]], {
+        let guide_sentences = [reason, ["So choose: ", said]];
+        ('2026-12-08, at the human\'s asking, in their words: a property the object has none by that name for is said to be missing, "love" isn\'t a property on counts. So the value of "love" for counts is undefined. Not picked: pointing at the note, which shows no such property, so it never said why the value is undefined');
+        if (property_exists(action, "missing_property")) {
+          let value17 = property_get(action, "missing_property");
+          let missing_key = js_value_code(value17);
+          let missing_object = property_get(action, "missing_object");
+          guide_sentences = [
+            ["", missing_key, " isn't a property on ", missing_object],
+            [
+              "So the value of ",
+              missing_key,
+              " for ",
+              missing_object,
+              " is ",
+              said,
+            ],
+          ];
+        }
+        guide_say(guide_sentences, {
           words: said,
           button: true,
           target_get: value_get,
@@ -1918,7 +1936,9 @@ export function app_learn_js_program_step_through_generic(
     if (equal(kind, "log")) {
       ("2026-10-14, at the human's asking: what is logged comes in as the guide's words do - the room grows, and the words show once it has arrived - by the same function, so the two cannot come to move differently. Only what is new is hidden while it grows, so what was logged before stays readable");
       ("2026-10-14, at the human's asking: every line logged goes into the one box, under the one label, as the output of a program is drawn everywhere else in this course; the first log brings the label and the box, and each one after it adds a line to the box. Not picked: a box for each log, done first, which drew one output as several");
-      let answer = property_text_to(action, "value");
+      ("2026-12-08, seen on the human's phone in Reading a property that is not there: undefined logged threw, since it has no text of its own. What is logged is written as the lessons write a program's output, so undefined shows as undefined, an object as { joy: 8 } and an array as [1, 2], the same as the answer the lesson checks against");
+      let value18 = property_get(action, "value");
+      let answer = js_value_console_text(value18);
       let duration3 = app_shared_animation_duration();
       let box2 = property_get(state, "logged_box");
       if (null_is(box2)) {
