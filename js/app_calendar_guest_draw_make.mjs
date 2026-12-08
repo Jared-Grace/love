@@ -10,7 +10,7 @@ import { each } from "./each.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_shared_toast } from "./app_shared_toast.mjs";
 import { app_calendar_booked } from "./app_calendar_booked.mjs";
-export function app_calendar_guest_draw_make(
+export function app_calendar_guest_draw_make({
   hash,
   slug,
   guest_key,
@@ -18,8 +18,8 @@ export function app_calendar_guest_draw_make(
   meetings_area,
   guest_area,
   forget_area,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   ("The guest half of the calendar page: answers guest_show (the booking screen), show_meetings (the guest's meetings and the delete button) and guest_key_get. guest_key is the key read at load, or null; a first booking and a delete change it, and every writer of it is in here, so the page asks guest_key_get for it rather than keeping a copy.");
   function guest_key_keep(k) {
     guest_key = k;

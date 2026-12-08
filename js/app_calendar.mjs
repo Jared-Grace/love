@@ -28,7 +28,7 @@ export async function app_calendar(context) {
   ('A guest can delete everything the calendar keeps about them, from the device that holds their key (human, 2026-11-30, chose a delete button before the privacy page promises one, "but safe"). It sits in its own area under the booking screen, so redrawing the booking screen after a booking never takes it away.');
   let forget_area = html_div(root);
   let host_area = html_div(root);
-  let guest = app_calendar_guest_draw_make(
+  let guest = app_calendar_guest_draw_make({
     hash,
     slug,
     guest_key,
@@ -36,7 +36,7 @@ export async function app_calendar(context) {
     meetings_area,
     guest_area,
     forget_area,
-  );
+  });
   await guest.guest_show();
   await guest.show_meetings();
   async function guest_back(host_open) {
