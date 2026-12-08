@@ -1,20 +1,23 @@
-import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
+import { app_learn_js_program_trace_property_key_or_null } from "./app_learn_js_program_trace_property_key_or_null.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { equal } from "./equal.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
+import { object_copy } from "./object_copy.mjs";
+import { property_set } from "./property_set.mjs";
+import { list_add } from "./list_add.mjs";
+import { text_slice } from "./text_slice.mjs";
+import { subtract } from "./subtract.mjs";
+import { text_size } from "./text_size.mjs";
+import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { property_exists_assert } from "./property_exists_assert.mjs";
-import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { property_name_internal_not_assert } from "./property_name_internal_not_assert.mjs";
-import { list_add } from "./list_add.mjs";
-import { property_set } from "./property_set.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { error } from "./error.mjs";
-import { text_size } from "./text_size.mjs";
-import { subtract } from "./subtract.mjs";
-import { text_slice } from "./text_slice.mjs";
 import { not } from "./not.mjs";
-import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
 export function app_learn_js_program_trace_assign(
   expression,
   actions,
@@ -27,6 +30,61 @@ export function app_learn_js_program_trace_assign(
   let target = property_get(expression, "left");
   let target_type = property_get(target, "type");
   ("2026-11-14, at the human's asking, for Setting an item: a[1] = x; is an assign of one item, the index written out as a number, as every lesson setting an item writes it. value is the whole array after, so the name still holds its value as for any assign; item and index say which item changed, so the note changes only that item. The array is copied rather than changed, so a value handed out earlier still says what it said then. Not picked: an index needing solving, which no lesson writes yet");
+  let property_key = app_learn_js_program_trace_property_key_or_null(
+    target,
+    values,
+  );
+  if (null_not_is(property_key) && equal(operator2, "=")) {
+    ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; and p["name"] = "Peter"; give one property of an object a new value, and counts.peace = 8; gives it a property it did not have, as the lessons on setting and adding a property teach. value is the whole object after, so the name still holds its value as for any assign; property says which property changed. The object is copied rather than changed, so a value handed out earlier still says what it said then, as an array is');
+    let object_name = property_path_get_2(target, "object", "name");
+    let right3 = property_get(expression, "right");
+    let property_value = app_learn_js_program_trace_value(
+      right3,
+      actions,
+      code,
+      values,
+    );
+    let object_before = property_get(values, object_name);
+    let object_after = object_copy(object_before);
+    property_set(object_after, property_key, property_value);
+    list_add(actions, {
+      kind: "assign",
+      name: object_name,
+      value: object_after,
+      item: property_value,
+      property: property_key,
+      from: property_get(right3, "start"),
+      to: property_get(right3, "end"),
+      long: null,
+    });
+    property_set(values, object_name, object_after);
+    return;
+  }
+  if (null_not_is(property_key)) {
+    ("counts.joy += 2; is counts.joy = counts.joy + 2;, written out the long way as a += b; is, with the property as written in place of the name");
+    let target_from = property_get(target, "start");
+    let target_to = property_get(target, "end");
+    let target_text = text_slice(code, target_from, target_to);
+    let left4 = text_size(operator2);
+    let to2 = subtract(left4, 1);
+    let symbol2 = text_slice(operator2, 0, to2);
+    let right4 = property_get(expression, "right");
+    let from2 = property_get(right4, "start");
+    let to3 = property_get(right4, "end");
+    let right4_text = text_slice(code, from2, to3);
+    let long2 = app_learn_js_program_trace_long_way(
+      expression,
+      target_text,
+      symbol2,
+      right4_text,
+      actions,
+      code,
+    );
+    let expression2 = property_get(long2, "expression");
+    let code2 = property_get(long2, "code");
+    app_learn_js_program_trace_assign(expression2, actions, code2, values);
+    return;
+  }
   let item_set =
     equal(target_type, "MemberExpression") &&
     property_get(target, "computed") &&
@@ -39,16 +97,16 @@ export function app_learn_js_program_trace_assign(
   if (item_set) {
     let array_name = property_path_get_2(target, "object", "name");
     property_exists_assert(values, array_name);
-    let object2 = property_get(target, "property");
-    let index = app_learn_js_program_trace_value(object2, [], code, values);
-    let left3 = property_get(object2, "type");
+    let object = property_get(target, "property");
+    let index = app_learn_js_program_trace_value(object, [], code, values);
+    let left3 = property_get(object, "type");
     if (equal(left3, "Literal")) {
-      index = property_get(object2, "value");
+      index = property_get(object, "value");
     }
     ("2026-11-15, for Setting at a name and Changing every item: the index may be a name, a[i] = x;, and is then the value the name holds. It is read without a step of its own, as the value of i already shows on its // line. Not picked: a step solving i first, which writes a second value into the line and is not needed to see which item changed");
-    let left2 = property_get(object2, "type");
+    let left2 = property_get(object, "type");
     if (equal(left2, "Identifier")) {
-      let index_name = property_get(object2, "name");
+      let index_name = property_get(object, "name");
       property_exists_assert(values, index_name);
       index = property_get(values, index_name);
     }

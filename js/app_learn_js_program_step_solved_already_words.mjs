@@ -22,6 +22,11 @@ export function app_learn_js_program_step_solved_already_words(
   if (item_is) {
     value = property_get(action, "item");
   }
+  ('2026-12-08, for the object lessons stepped through: an assign of one property, as p.name = "Paul"; is, holds the whole object as its value, and the value on its line is the property\'s');
+  let property_is = property_exists(action, "property");
+  if (property_is) {
+    value = property_get(action, "item");
+  }
   let said = js_value_code(value);
   let parts = ["", said, " is already a solved value, so no solving is needed"];
   ("the line with a sum is shown only for a whole number, which is split as one less plus 1; a string or true or false has no sum this course has taught yet");
@@ -39,6 +44,9 @@ export function app_learn_js_program_step_solved_already_words(
     let target = item_is
       ? name + "[" + property_get(action, "index") + "]"
       : name;
+    if (property_is) {
+      target = name + "." + property_get(action, "property");
+    }
     line_sum = target + " = " + sum + ";";
     if (text_starts_with(line_text, "let ")) {
       line_sum = "let " + line_sum;

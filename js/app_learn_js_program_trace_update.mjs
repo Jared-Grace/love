@@ -1,6 +1,9 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
+import { app_learn_js_program_trace_property_key_or_null } from "./app_learn_js_program_trace_property_key_or_null.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { not } from "./not.mjs";
 import { error } from "./error.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
@@ -16,7 +19,13 @@ export function app_learn_js_program_trace_update(
   let prefix = property_get(expression, "prefix");
   let target = property_get(expression, "argument");
   let target_type2 = property_get(target, "type");
-  if (prefix || not_equal(target_type2, "Identifier")) {
+  ("2026-12-08, at the human's asking, for the object lessons stepped through: counts.joy++; and counts[w]++; are counts.joy = counts.joy + 1;, written out the long way with the property as written in place of the name");
+  let property_key = app_learn_js_program_trace_property_key_or_null(
+    target,
+    values,
+  );
+  let property_is = null_not_is(property_key);
+  if (prefix || (not_equal(target_type2, "Identifier") && not(property_is))) {
     error({
       message: "only a name followed by ++ or -- is run here",
       code,
@@ -26,7 +35,11 @@ export function app_learn_js_program_trace_update(
   let operator = property_get(expression, "operator");
   let symbol = text_slice(operator, 0, 1);
   ("2026-10-21, at the human's asking: the line is written the long way first, a = a + 1;, and then run as a line written that way is");
-  let name = property_get(target, "name");
+  let from2 = property_get(target, "start");
+  let to = property_get(target, "end");
+  let name = property_is
+    ? text_slice(code, from2, to)
+    : property_get(target, "name");
   let long = app_learn_js_program_trace_long_way(
     expression,
     name,

@@ -4,6 +4,8 @@ import { json_to } from "./json_to.mjs";
 import { list_is } from "./list_is.mjs";
 import { list_map } from "./list_map.mjs";
 import { js_code_array } from "./js_code_array.mjs";
+import { object_is } from "./object_is.mjs";
+import { js_value_code } from "./js_value_code.mjs";
 import { text_to } from "./text_to.mjs";
 export function app_learn_js_expression_value_code(value) {
   arguments_assert(arguments, 1);
@@ -18,6 +20,11 @@ export function app_learn_js_expression_value_code(value) {
     let codes = list_map(value, app_learn_js_expression_value_code);
     let array_code = js_code_array(codes);
     return array_code;
+  }
+  if (object_is(value)) {
+    ('2026-12-08, at the human\'s asking, for the object lessons stepped through: an object in its curly braces, each property name bare and each value written the same way, as { name: "Saul", town: "Tarsus" }, the way the object lessons write one, written by the same function that writes the note beside a line, so the two read alike');
+    let object_code = js_value_code(value);
+    return object_code;
   }
   let text = text_to(value);
   return text;

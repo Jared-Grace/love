@@ -135,6 +135,7 @@ import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_progra
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
+import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { sleep } from "./sleep.mjs";
 import { html_size } from "./html_size.mjs";
@@ -1748,6 +1749,23 @@ export function app_learn_js_program_step_through_generic(
         old_item = js_value_code(value13);
         let value14 = property_get(action, "item");
         new_item = js_value_code(value14);
+      }
+      ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; changes one property, so only its value fades and the new one goes up into its place, the rest of the object staying unfaded, as a[1] = x; does for an item. A property the object did not have yet, as counts.peace = 2; adds, has no old value to fade, so the whole object is written again as any assign writes its value. Not picked: opening a room for the new property, as a push does at the end of an array, which needs a part of its own in the note drawing for one lesson');
+      let list3 = property_path_get_2(state, "held_before", name2);
+      let held_before_object = property_exists(action, "property")
+        ? list_last(list3)
+        : null;
+      if (
+        property_exists(action, "property") &&
+        property_exists(held_before_object, property_get(action, "property"))
+      ) {
+        part4 = "item";
+        let key = property_get(action, "property");
+        item_from = app_learn_js_object_code_property_from(value2, key);
+        let property_old = property_get(held_before_object, key);
+        old_item = js_value_code(property_old);
+        let property_new = property_get(action, "item");
+        new_item = js_value_code(property_new);
       }
       let old_spans = comment_draw(
         note_line,

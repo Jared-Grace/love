@@ -4,6 +4,10 @@ import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
 import { text_to } from "./text_to.mjs";
 import { list_map } from "./list_map.mjs";
+import { object_is } from "./object_is.mjs";
+import { properties_get } from "./properties_get.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
+import { property_name_internal_not_assert } from "./property_name_internal_not_assert.mjs";
 import { json_to } from "./json_to.mjs";
 export function js_value_code(value) {
   arguments_assert(arguments, 1);
@@ -24,6 +28,22 @@ export function js_value_code(value) {
     let items = list_map(value, js_value_code);
     let list_code = "[" + items.join(", ") + "]";
     return list_code;
+  }
+  if (object_is(value)) {
+    ('2026-12-08, at the human\'s asking, for the object lessons stepped through: an object is written as a lesson\'s own code writes one, each property name bare, as { name: "Saul", town: "Tarsus" }, and {} when it holds nothing. Found when console.log(p) was solved to {"name":"Saul","town":"Tarsus"}, which is JSON rather than the line a learner types');
+    let keys = properties_get(value);
+    if (list_empty_is(keys)) {
+      let r = "{}";
+      return r;
+    }
+    function property_code(key) {
+      property_name_internal_not_assert(key);
+      let line = key + ": " + js_value_code(value[key]);
+      return line;
+    }
+    let lines = list_map(keys, property_code);
+    let object_code = "{ " + lines.join(", ") + " }";
+    return object_code;
   }
   let code = json_to(value);
   return code;

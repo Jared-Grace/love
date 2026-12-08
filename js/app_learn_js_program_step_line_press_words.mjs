@@ -3,8 +3,10 @@ import { list_index_past_end_is } from "./list_index_past_end_is.mjs";
 import { list_get } from "./list_get.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { app_learn_js_braces_dots } from "./app_learn_js_braces_dots.mjs";
-import { equal } from "./equal.mjs";
+import { app_learn_js_program_line_statement_start_or_null } from "./app_learn_js_program_line_statement_start_or_null.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { not } from "./not.mjs";
+import { equal } from "./equal.mjs";
 import { list_get_property } from "./list_get_property.mjs";
 import { text_starts_with } from "./text_starts_with.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -29,6 +31,35 @@ export function app_learn_js_program_step_line_press_words(
   let braces_shown = app_learn_js_braces_dots();
   let reason = null;
   let reason_words = null;
+  ("2026-12-08, at the human's asking, for the list-of-objects lessons: a later line of code written over several lines, as each object of let people = [ is, runs as part of the line it starts on, so pressing it is said as pressing that line is. When that line is the one due, the rule is said, not the answer, as for every other wrong press. The words are a first draft by Claude. Not picked: taking the press as right when the line due is the one it is part of, which would let a press of ]; stand for the let line");
+  let statement_start = app_learn_js_program_line_statement_start_or_null(
+    lines,
+    i,
+  );
+  if (null_not_is(statement_start)) {
+    let due_start =
+      not(done) &&
+      equal(list_get_property(trace, index, "line"), statement_start);
+    if (not(due_start)) {
+      let start_words = app_learn_js_program_step_line_press_words(
+        lines,
+        trace,
+        index,
+        statement_start,
+      );
+      return start_words;
+    }
+    let message2 = list_get(lines, statement_start);
+    let start_text = text_trim(message2);
+    let r_part = {
+      reason: "statement_part",
+      words: [
+        "Code written over several lines runs as one, from the line it starts on: ",
+        start_text,
+      ],
+    };
+    return r_part;
+  }
   if (equal(pressed_text, "}")) {
     reason = "brace";
     reason_words = [

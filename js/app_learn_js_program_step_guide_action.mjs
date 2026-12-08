@@ -173,6 +173,21 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
         ["The new item is whatever is to the right of the ", "="],
       ];
     }
+    ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; gives one property of the object a new value, or adds it when the object had none by that name, the rest of the object staying as it was');
+    if (property_exists(assigned, "property")) {
+      let property_name = property_get(assigned, "property");
+      intro = [
+        ["This is an assign (", "=", ") statement, with no ", "let"],
+        [
+          "It gives the property named ",
+          property_name,
+          " of the object named ",
+          name3,
+          " a new value, or adds it if the object has no property by that name",
+        ],
+        ["The new value is whatever is to the right of the ", "="],
+      ];
+    }
   }
   ("2026-12-05, at the human's asking: a let line solves the right of the = first and then declares its name holding that value, so what kind of line it is, in the human's words of 2026-10-14, is said at its first step, whichever that is, rather than at its declare");
   let let_declare =
@@ -323,7 +338,10 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       return r4;
     }
     let value = property_get(action, "value");
-    if (property_exists(action, "index")) {
+    if (
+      property_exists(action, "index") ||
+      property_exists(action, "property")
+    ) {
       value = property_get(action, "item");
     }
     let code = js_value_code(value);
