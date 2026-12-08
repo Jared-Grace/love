@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_problem_line } from "./app_calendar_host_busy_problem_line.mjs";
 import { app_calendar_host_busy_minute_read } from "./app_calendar_host_busy_minute_read.mjs";
 import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -12,7 +13,6 @@ import { not } from "./not.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
-import { app_shared_color_red } from "./app_shared_color_red.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
 import { html_div } from "./html_div.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -54,13 +54,6 @@ export function app_calendar_host_busy(area, key, settings) {
       " – " +
       calendar_minute_text(end_minute);
     return r4;
-  }
-  function problem_line(field) {
-    let line = html_div_text(field, "");
-    html_style_assign(line, {
-      color: app_shared_color_red(),
-    });
-    return line;
   }
   function list_show() {
     let field = app_calendar_host_busy_screen("Times you are busy", null, area);
@@ -121,7 +114,7 @@ export function app_calendar_host_busy(area, key, settings) {
     );
     let input = app_shared_input_date(field, "Day");
     app_shared_input_style(input);
-    let problem = problem_line(field);
+    let problem = app_calendar_host_busy_problem_line(field);
     function next() {
       let day = html_value_get(input);
       if (not(day)) {
@@ -147,7 +140,7 @@ export function app_calendar_host_busy(area, key, settings) {
     );
     let input = app_shared_input_time(field, "Starts at");
     app_shared_input_style(input);
-    let problem = problem_line(field);
+    let problem = app_calendar_host_busy_problem_line(field);
     function next() {
       let value = html_value_get(input);
       let start_minute = app_calendar_host_busy_minute_read(value);
@@ -172,7 +165,7 @@ export function app_calendar_host_busy(area, key, settings) {
     );
     let input = app_shared_input_time(field, "Ends at");
     app_shared_input_style(input);
-    let problem = problem_line(field);
+    let problem = app_calendar_host_busy_problem_line(field);
     function next() {
       let value3 = html_value_get(input);
       let end_minute = app_calendar_host_busy_minute_read(value3);
