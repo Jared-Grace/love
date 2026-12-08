@@ -1,8 +1,8 @@
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { list_unique_sorted } from "./list_unique_sorted.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { property_get } from "./property_get.mjs";
 import { js_parse_try } from "./js_parse_try.mjs";
 import { js_declared_names } from "./js_declared_names.mjs";
 import { text_split } from "./text_split.mjs";
@@ -17,8 +17,7 @@ export function app_learn_js_lessons_names_unworded() {
   let rounds = 3;
   let found = [];
   function on_exercise(exercise_visit) {
-    let exercise = property_get(exercise_visit, "exercise");
-    let code = property_get(exercise, "question");
+    let code = property_path_get_2(exercise_visit, "exercise", "question");
     if (not_equal(typeof code, "string")) {
       return;
     }
