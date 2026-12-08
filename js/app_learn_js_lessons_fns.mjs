@@ -1,17 +1,3 @@
-import { app_learn_js_lesson_function_king_steps_objects } from "./app_learn_js_lesson_function_king_steps_objects.mjs";
-import { app_learn_js_lesson_function_grid_steps_objects } from "./app_learn_js_lesson_function_grid_steps_objects.mjs";
-import { app_learn_js_lesson_function_in_range } from "./app_learn_js_lesson_function_in_range.mjs";
-import { app_learn_js_lesson_function_last_index } from "./app_learn_js_lesson_function_last_index.mjs";
-import { app_learn_js_lesson_function_king_steps } from "./app_learn_js_lesson_function_king_steps.mjs";
-import { app_learn_js_lesson_function_grid_steps } from "./app_learn_js_lesson_function_grid_steps.mjs";
-import { app_learn_js_lesson_function_distance } from "./app_learn_js_lesson_function_distance.mjs";
-import { app_learn_js_lesson_function_age_group } from "./app_learn_js_lesson_function_age_group.mjs";
-import { app_learn_js_lesson_function_grade } from "./app_learn_js_lesson_function_grade.mjs";
-import { app_learn_js_lesson_function_even_or_odd } from "./app_learn_js_lesson_function_even_or_odd.mjs";
-import { app_learn_js_lesson_function_sign_named } from "./app_learn_js_lesson_function_sign_named.mjs";
-import { app_learn_js_lesson_function_is_negative } from "./app_learn_js_lesson_function_is_negative.mjs";
-import { app_learn_js_lesson_function_is_positive } from "./app_learn_js_lesson_function_is_positive.mjs";
-import { app_learn_js_lesson_function_sign } from "./app_learn_js_lesson_function_sign.mjs";
 import { app_learn_js_lesson_symbols_digits_numbered } from "./app_learn_js_lesson_symbols_digits_numbered.mjs";
 import { app_learn_js_lesson_symbols_digit_number } from "./app_learn_js_lesson_symbols_digit_number.mjs";
 import { app_learn_js_lesson_symbols_digits } from "./app_learn_js_lesson_symbols_digits.mjs";
@@ -644,6 +630,7 @@ import { app_learn_js_lesson_object_property_add } from "./app_learn_js_lesson_o
 import { app_learn_js_lesson_object_properties_add } from "./app_learn_js_lesson_object_properties_add.mjs";
 import { app_learn_js_lesson_object_has_own } from "./app_learn_js_lesson_object_has_own.mjs";
 import { app_learn_js_lesson_object_has_own_set } from "./app_learn_js_lesson_object_has_own_set.mjs";
+import { app_learn_js_lesson_object_property_key_set } from "./app_learn_js_lesson_object_property_key_set.mjs";
 import { app_learn_js_lesson_object_count_words_empty } from "./app_learn_js_lesson_object_count_words_empty.mjs";
 import { app_learn_js_lesson_object_list_index } from "./app_learn_js_lesson_object_list_index.mjs";
 import { app_learn_js_lesson_object_list_people_for } from "./app_learn_js_lesson_object_list_people_for.mjs";
@@ -713,6 +700,20 @@ import { app_learn_js_lesson_function_first_letter } from "./app_learn_js_lesson
 import { app_learn_js_lesson_function_last_letter } from "./app_learn_js_lesson_function_last_letter.mjs";
 import { app_learn_js_lesson_function_is_between } from "./app_learn_js_lesson_function_is_between.mjs";
 import { app_learn_js_lesson_function_clamp } from "./app_learn_js_lesson_function_clamp.mjs";
+import { app_learn_js_lesson_function_sign } from "./app_learn_js_lesson_function_sign.mjs";
+import { app_learn_js_lesson_function_is_positive } from "./app_learn_js_lesson_function_is_positive.mjs";
+import { app_learn_js_lesson_function_is_negative } from "./app_learn_js_lesson_function_is_negative.mjs";
+import { app_learn_js_lesson_function_sign_named } from "./app_learn_js_lesson_function_sign_named.mjs";
+import { app_learn_js_lesson_function_even_or_odd } from "./app_learn_js_lesson_function_even_or_odd.mjs";
+import { app_learn_js_lesson_function_grade } from "./app_learn_js_lesson_function_grade.mjs";
+import { app_learn_js_lesson_function_age_group } from "./app_learn_js_lesson_function_age_group.mjs";
+import { app_learn_js_lesson_function_distance } from "./app_learn_js_lesson_function_distance.mjs";
+import { app_learn_js_lesson_function_grid_steps } from "./app_learn_js_lesson_function_grid_steps.mjs";
+import { app_learn_js_lesson_function_king_steps } from "./app_learn_js_lesson_function_king_steps.mjs";
+import { app_learn_js_lesson_function_grid_steps_objects } from "./app_learn_js_lesson_function_grid_steps_objects.mjs";
+import { app_learn_js_lesson_function_king_steps_objects } from "./app_learn_js_lesson_function_king_steps_objects.mjs";
+import { app_learn_js_lesson_function_last_index } from "./app_learn_js_lesson_function_last_index.mjs";
+import { app_learn_js_lesson_function_in_range } from "./app_learn_js_lesson_function_in_range.mjs";
 export function app_learn_js_lessons_fns() {
   "Every lesson of the code app, as the functions that build them, in the order a learner meets them.";
   "2026-12-07, at the human's asking: the function lesson shout taken out. shout(s) only returned s.toUpperCase(), a new name for one built-in, and the app prepares people for jobs where built-ins are called directly. Its function and its id fn_shout are kept, as the step lessons' were. Not picked: keeping it as practice in writing a function, which the other function lessons already give without teaching a wrapper";
@@ -1356,6 +1357,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_object_properties_add,
     app_learn_js_lesson_object_has_own,
     app_learn_js_lesson_object_has_own_set,
+    app_learn_js_lesson_object_property_key_set,
     app_learn_js_lesson_object_count_words_empty,
     app_learn_js_lesson_object_list_index,
     app_learn_js_lesson_object_list_people_for,

@@ -640,6 +640,7 @@ import { app_learn_js_lesson_object_property_add } from "./app_learn_js_lesson_o
 import { app_learn_js_lesson_object_properties_add } from "./app_learn_js_lesson_object_properties_add.mjs";
 import { app_learn_js_lesson_object_has_own } from "./app_learn_js_lesson_object_has_own.mjs";
 import { app_learn_js_lesson_object_has_own_set } from "./app_learn_js_lesson_object_has_own_set.mjs";
+import { app_learn_js_lesson_object_property_key_set } from "./app_learn_js_lesson_object_property_key_set.mjs";
 import { app_learn_js_lesson_object_count_words_empty } from "./app_learn_js_lesson_object_count_words_empty.mjs";
 import { app_learn_js_lesson_object_list_index } from "./app_learn_js_lesson_object_list_index.mjs";
 import { app_learn_js_lesson_object_list_people_for } from "./app_learn_js_lesson_object_list_people_for.mjs";
@@ -1330,6 +1331,7 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_object_properties_add,
     app_learn_js_lesson_object_has_own,
     app_learn_js_lesson_object_has_own_set,
+    app_learn_js_lesson_object_property_key_set,
     app_learn_js_lesson_object_count_words_empty,
     app_learn_js_lesson_object_list_index,
     app_learn_js_lesson_object_list_people_for,
