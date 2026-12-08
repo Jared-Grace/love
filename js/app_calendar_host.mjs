@@ -1,12 +1,12 @@
-import { app_calendar_host_steps } from "./app_calendar_host_steps.mjs";
-import { app_calendar_host_meetings_draw } from "./app_calendar_host_meetings_draw.mjs";
-import { app_calendar_host_hours_done } from "./app_calendar_host_hours_done.mjs";
-import { app_calendar_host_about_summary } from "./app_calendar_host_about_summary.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
 import { not } from "./not.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
+import { app_calendar_host_about_summary } from "./app_calendar_host_about_summary.mjs";
+import { app_calendar_host_hours_done } from "./app_calendar_host_hours_done.mjs";
+import { app_calendar_host_steps } from "./app_calendar_host_steps.mjs";
+import { app_calendar_host_meetings_draw } from "./app_calendar_host_meetings_draw.mjs";
 import { app_shared_steps } from "./app_shared_steps.mjs";
 export async function app_calendar_host(parent, key, signed_out) {
   arguments_assert(arguments, 3);
@@ -43,8 +43,11 @@ export async function app_calendar_host(parent, key, signed_out) {
     let r12 = app_calendar_host_hours_done(settings, today);
     return r12;
   }
+  function settings_get() {
+    return settings;
+  }
   let steps = app_calendar_host_steps(
-    settings,
+    settings_get,
     today,
     about_done,
     hours_done,

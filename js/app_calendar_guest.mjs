@@ -1,11 +1,3 @@
-import { app_calendar_guest_redraw_on } from "./app_calendar_guest_redraw_on.mjs";
-import { app_calendar_guest_via_proven } from "./app_calendar_guest_via_proven.mjs";
-import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
-import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
-import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
-import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
-import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
-import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_container } from "./app_shared_container.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -20,15 +12,23 @@ import { storage_local_get } from "./storage_local_get.mjs";
 import { app_calendar } from "./app_calendar.mjs";
 import { storage_local_set } from "./storage_local_set.mjs";
 import { html_div_text_content } from "./html_div_text_content.mjs";
+import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
-import { html_clear } from "./html_clear.mjs";
 import { html_div } from "./html_div.mjs";
 import { app_shared_button_back_text } from "./app_shared_button_back_text.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
+import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
+import { app_calendar_guest_via_proven } from "./app_calendar_guest_via_proven.mjs";
+import { html_clear } from "./html_clear.mjs";
 import { app_shared_field_title } from "./app_shared_field_title.mjs";
+import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
 import { list_map } from "./list_map.mjs";
+import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
+import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
 import { app_shared_choice_cards } from "./app_shared_choice_cards.mjs";
+import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
 import { app_calendar_guest_proof_waiting } from "./app_calendar_guest_proof_waiting.mjs";
+import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   arguments_assert(arguments, 5);
   ("on_booked(draw) runs once a booking is written; draw(box) draws what was booked and the guest's link into box. The page draws it at its top and goes back to its home screen, the guest's meetings with the hours under them (human, 2026-11-24: \"when booked meeting should take back to home screen that says your meetings but the info should be at the top\").");
@@ -202,13 +202,11 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     );
   }
   ("After a code is asked for or confirmed the page is drawn again from the server; it opens on the app the guest was on, not back on the app choice, so nothing is asked twice.");
-  let redraw_on = app_calendar_guest_redraw_on(
-    parent,
-    slug,
-    key,
-    on_key,
-    on_booked,
-  );
+  async function redraw_on(v) {
+    "Written here and not handed out, because key_keep writes key after this is made: a copy taken now would redraw a new guest with no key (the guest walk caught exactly that, 2026-12-08).";
+    storage_local_set(app_calendar, "guest_resume", v);
+    await app_calendar_guest_redraw(parent, slug, key, on_key, on_booked);
+  }
   function waiting_show(p) {
     html_clear(step);
     app_calendar_guest_proof_waiting(step, slug, key, p, apps_show);

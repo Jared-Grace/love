@@ -11,7 +11,7 @@ import { app_calendar_host_busy } from "./app_calendar_host_busy.mjs";
 import { app_calendar_host_rules } from "./app_calendar_host_rules.mjs";
 import { app_calendar_host_share } from "./app_calendar_host_share.mjs";
 export function app_calendar_host_steps(
-  settings,
+  settings_get,
   today,
   about_done,
   hours_done,
@@ -20,19 +20,23 @@ export function app_calendar_host_steps(
   key,
 ) {
   arguments_assert(arguments, 7);
+  ("settings_get and not the settings themselves, because the host page fetches them again after each save and replaces the whole record; a copy handed in once would draw every step from the first fetch (found 2026-12-08, after a cut handed it in once).");
   function hours_summary() {
+    let settings = settings_get();
     let r8 = app_calendar_host_hours_summary(settings, today);
     return r8;
   }
   function busy_summary() {
-    let r9 = app_calendar_host_busy_summary(today, settings);
+    let settings2 = settings_get();
+    let r9 = app_calendar_host_busy_summary(today, settings2);
     return r9;
   }
   function never_unfinished() {
     return null;
   }
   function rules_done() {
-    let r11 = app_calendar_host_rules_done(settings);
+    let settings3 = settings_get();
+    let r11 = app_calendar_host_rules_done(settings3);
     return r11;
   }
   function never_locked() {
@@ -43,13 +47,15 @@ export function app_calendar_host_steps(
     return r;
   }
   function rules_summary() {
-    let r13 = app_calendar_host_rules_summary(settings, no_link_name);
+    let settings4 = settings_get();
+    let r13 = app_calendar_host_rules_summary(settings4, no_link_name);
     return r13;
   }
   function share_summary() {
+    let settings5 = settings_get();
     let r14 = app_calendar_host_share_summary(
       share_locked,
-      settings,
+      settings5,
       no_link_name,
     );
     return r14;
@@ -62,7 +68,8 @@ export function app_calendar_host_steps(
       locked: never_locked,
       summary: about_summary,
       draw: function lambda(area) {
-        let r3 = app_calendar_host_about(area, key, settings);
+        let settings6 = settings_get();
+        let r3 = app_calendar_host_about(area, key, settings6);
         return r3;
       },
     },
@@ -73,7 +80,8 @@ export function app_calendar_host_steps(
       locked: never_locked,
       summary: hours_summary,
       draw: function lambda2(area) {
-        let r4 = app_calendar_host_hours(area, key, settings);
+        let settings7 = settings_get();
+        let r4 = app_calendar_host_hours(area, key, settings7);
         return r4;
       },
     },
@@ -84,7 +92,8 @@ export function app_calendar_host_steps(
       locked: never_locked,
       summary: busy_summary,
       draw: function lambda5(area) {
-        let r7 = app_calendar_host_busy(area, key, settings);
+        let settings8 = settings_get();
+        let r7 = app_calendar_host_busy(area, key, settings8);
         return r7;
       },
     },
@@ -95,7 +104,8 @@ export function app_calendar_host_steps(
       locked: never_locked,
       summary: rules_summary,
       draw: function lambda3(area) {
-        let r5 = app_calendar_host_rules(area, key, settings);
+        let settings9 = settings_get();
+        let r5 = app_calendar_host_rules(area, key, settings9);
         return r5;
       },
     },
@@ -106,7 +116,8 @@ export function app_calendar_host_steps(
       locked: share_locked,
       summary: share_summary,
       draw: function lambda4(area) {
-        let r6 = app_calendar_host_share(area, key, settings);
+        let settings10 = settings_get();
+        let r6 = app_calendar_host_share(area, key, settings10);
         return r6;
       },
     },
