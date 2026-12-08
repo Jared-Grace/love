@@ -1,3 +1,4 @@
+import { app_shared_steps_step_get } from "./app_shared_steps_step_get.mjs";
 import { app_shared_steps_unfinished_first } from "./app_shared_steps_unfinished_first.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
@@ -26,14 +27,6 @@ export async function app_shared_steps(
   ('2026-11-22: in order, not straight to fallback_key, because a step that can never be unfinished was skipped and so never seen on a first setup (human: "using next skipped rules and went to share"). Rejected: counting such a step unfinished until visited, which needs a memory of visits the page does not keep.');
   ('Not yet is a red ring rather than an empty box, which read as a shape rather than a mark (human: "just has a squareish shape - is that right?", "what about using some other emoji?").');
   ("ON A STILL-UNFINISHED SCREEN, Next pressed where the first unfinished step is that same screen says so instead of redrawing it, since the press would otherwise look like nothing happened.");
-  function step_get(key) {
-    for (let step of steps) {
-      if (equal(step.key, key)) {
-        return step;
-      }
-    }
-    return null;
-  }
   async function draw(step) {
     html_clear(parent);
     if (equal(step, null)) {
@@ -81,7 +74,8 @@ export async function app_shared_steps(
   async function home_next() {
     await refresh();
     let target =
-      app_shared_steps_unfinished_first(steps) ?? step_get(fallback_key);
+      app_shared_steps_unfinished_first(steps) ??
+      app_shared_steps_step_get(fallback_key, steps);
     await draw(target);
   }
   async function go(step) {
