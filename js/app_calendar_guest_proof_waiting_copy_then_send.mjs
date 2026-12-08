@@ -18,7 +18,7 @@ export async function app_calendar_guest_proof_waiting_copy_then_send(
     return null;
   }
   await code_copy().catch(copy_failed);
-  app_calendar_guest_proof_waiting_send_show(
+  app_calendar_guest_proof_waiting_send_show({
     top_draw,
     copy_show,
     confirm_first,
@@ -30,5 +30,5 @@ export async function app_calendar_guest_proof_waiting_copy_then_send(
     code_draw,
     code_copy,
     messenger,
-  );
+  });
 }

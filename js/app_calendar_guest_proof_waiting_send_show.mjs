@@ -6,7 +6,7 @@ import { app_calendar } from "./app_calendar.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
-export function app_calendar_guest_proof_waiting_send_show(
+export function app_calendar_guest_proof_waiting_send_show({
   top_draw,
   copy_show,
   confirm_first,
@@ -18,8 +18,8 @@ export function app_calendar_guest_proof_waiting_send_show(
   code_draw,
   code_copy,
   messenger,
-) {
-  arguments_assert(arguments, 11);
+}) {
+  arguments_assert(arguments, 1);
   top_draw(copy_show, confirm_first);
   html_div_text(screen, "Send the code to me on " + app_name + ":");
   function send_then_wait() {
