@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_button_refresh } from "./app_calendar_guest_proof_form_button_refresh.mjs";
 import { app_calendar_guest_proof_form_via_draw } from "./app_calendar_guest_proof_form_via_draw.mjs";
 import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
 import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
@@ -10,8 +11,6 @@ import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_field } from "./app_shared_field.mjs";
 import { storage_local_get } from "./storage_local_get.mjs";
 import { app_calendar } from "./app_calendar.mjs";
-import { html_text_content_set } from "./html_text_content_set.mjs";
-import { app_shared_button_disabled_set } from "./app_shared_button_disabled_set.mjs";
 import { calendar_turnstile_widget } from "./calendar_turnstile_widget.mjs";
 import { app_shared_problem_show } from "./app_shared_problem_show.mjs";
 import { app_shared_problem_clear } from "./app_shared_problem_clear.mjs";
@@ -70,7 +69,7 @@ export async function app_calendar_guest_proof_form(
       via,
       choice_pick,
     );
-    button_refresh();
+    app_calendar_guest_proof_form_button_refresh(code_button, check_ready, via);
   }
   app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
   app_calendar_guest_proof_form_via_draw(
@@ -84,20 +83,9 @@ export async function app_calendar_guest_proof_form(
   ('THE BUTTON WAITS FOR THE CHECK (human, 2026-11-26: "while cloudflare is verifying ... should the green button be disabled" ... "Waiting for Cloudflare check..."): faded and naming what it waits for, so a press before the check passes is not met by a small line under it. Named after Cloudflare, whose name the box above shows. code_button is null until drawn, below the check, since the check may answer before then.');
   let check_ready = false;
   let code_button = null;
-  function button_refresh() {
-    if (equal(code_button, null)) {
-      return;
-    }
-    let words = check_ready
-      ? app_calendar_guest_proof_form_code_text(via)
-      : "Waiting for Cloudflare check…";
-    html_text_content_set(code_button, words);
-    let disabled = not(check_ready);
-    app_shared_button_disabled_set(code_button, disabled);
-  }
   function check_ready_set(ready) {
     check_ready = ready;
-    button_refresh();
+    app_calendar_guest_proof_form_button_refresh(code_button, check_ready, via);
   }
   let check = await calendar_turnstile_widget(card, check_ready_set);
   let status = html_div_text(card, "");
@@ -150,5 +138,5 @@ export async function app_calendar_guest_proof_form(
   }
   let text = app_calendar_guest_proof_form_code_text(via);
   code_button = app_shared_button_green(card, text, code_get);
-  button_refresh();
+  app_calendar_guest_proof_form_button_refresh(code_button, check_ready, via);
 }
