@@ -216,7 +216,7 @@ export function app_learn_js_lesson_object_list_most_for_price() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }

@@ -1,11 +1,11 @@
-import { equal } from "./equal.mjs";
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_objects_array_lines } from "./app_learn_js_objects_array_lines.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { range_1 } from "./range_1.mjs";
 import { list_index_of } from "./list_index_of.mjs";
+import { equal } from "./equal.mjs";
+import { less_than } from "./less_than.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -169,7 +169,7 @@ export function app_learn_js_lesson_object_list_cheapest() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }
