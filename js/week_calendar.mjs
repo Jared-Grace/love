@@ -1,3 +1,4 @@
+import { week_calendar_summary_line } from "./week_calendar_summary_line.mjs";
 import { numbers_up_to } from "./numbers_up_to.mjs";
 import { week_calendar_day } from "./week_calendar_day.mjs";
 import { property_get } from "./property_get.mjs";
@@ -6,9 +7,6 @@ import { week_calendar_paint } from "./week_calendar_paint.mjs";
 import { week_calendar_slot_row } from "./week_calendar_slot_row.mjs";
 import { week_calendar_record_color } from "./week_calendar_record_color.mjs";
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
-import { week_range_label } from "./week_range_label.mjs";
-import { week_range_label_weekly } from "./week_range_label_weekly.mjs";
-import { app_shared_text_body } from "./app_shared_text_body.mjs";
 import { math_min } from "./math_min.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { math_max } from "./math_max.mjs";
@@ -51,11 +49,8 @@ export function week_calendar(
     html_style_background_color_set(record.element, color);
   }
   function summary_line(span) {
-    let text = week_range_label(span);
-    if (weekly) {
-      text = week_range_label_weekly(span);
-    }
-    app_shared_text_body(summary, text);
+    let r3 = week_calendar_summary_line(span, weekly, summary);
+    return r3;
   }
   function range_add(day_a, day_b, a, b) {
     let i = dates.indexOf(day_a);
