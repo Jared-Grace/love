@@ -27,7 +27,8 @@ export async function speech_word_sayings_sound_generic(
   "The word is the spelling the sentence writes it with, because that is the only spelling the reader looks it up under. The sayings are comma-joined phoneme strings; the first is usually what the reading says now, so the page shows the fault beside its candidate fixes.";
   arguments_assert(arguments, 6);
   let folder_name = citation ? word + "_alone" : word;
-  let folder = path_join([folder_web_dev(), "sound_test", folder_name]);
+  let r3 = folder_web_dev();
+  let folder = path_join([r3, "sound_test", folder_name]);
   let args = {
     folder,
     word,
@@ -43,17 +44,18 @@ export async function speech_word_sayings_sound_generic(
     args,
   );
   function row(w) {
-    return (
+    let r =
       '<p><button data-src="' +
       w.file +
       '">Play</button> ' +
       w.file +
       " &middot; " +
       w.phonemes +
-      "</p>"
-    );
+      "</p>";
+    return r;
   }
   let rows = list_map(reported.written, row);
+  let joined = list_join(rows, "\n");
   let page = list_join(
     [
       "<!doctype html>",
@@ -64,7 +66,7 @@ export async function speech_word_sayings_sound_generic(
       "</head><body>",
       "<h1>" + word + "</h1>",
       "<p>&ldquo;" + sentence + "&rdquo;</p>",
-      list_join(rows, "\n"),
+      joined,
       "<script>var s=null;document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(s)s.pause();s=new Audio(b.getAttribute('data-src'));s.play();});</script>",
       "</body></html>",
     ],
@@ -72,8 +74,9 @@ export async function speech_word_sayings_sound_generic(
   );
   let path = path_join([folder, "index.html"]);
   await file_overwrite(path, page);
-  return {
+  let r2 = {
     path,
     written: reported.written,
   };
+  return r2;
 }
