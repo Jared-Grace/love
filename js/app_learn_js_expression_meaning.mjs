@@ -1,6 +1,6 @@
-import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_is } from "./list_is.mjs";
+import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
@@ -9,9 +9,10 @@ import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
 import { js_code_index } from "./js_code_index.mjs";
+import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
+import { list_includes } from "./list_includes.mjs";
 export function app_learn_js_expression_meaning(item) {
   arguments_assert(arguments, 1);
   ("what a shape MEANS, written out with a pair of brackets round every single operator and nothing at all left to the reader: the shape printed as Math.floor(14 / 4) * 4 comes out (Math.floor((14/4))*4)");
@@ -46,6 +47,20 @@ export function app_learn_js_expression_meaning(item) {
     let array_name = property_get(item, "name");
     let indexed = js_code_index(array_name, right_meaning);
     return indexed;
+  }
+  if (app_learn_js_expression_node_property_is(item)) {
+    ("2026-12-08: a property read by its name means what the object means, then the dot and the name, as (people[1]).first");
+    let object_read = property_get(item, "left");
+    let object_meaning = app_learn_js_expression_meaning(object_read);
+    let key_read = property_get(item, "right");
+    let property_meaning = text_combine_multiple([
+      "(",
+      object_meaning,
+      ")",
+      symbol,
+      key_read,
+    ]);
+    return property_meaning;
   }
   let before_is = app_learn_js_expression_node_before_is(item);
   if (before_is) {

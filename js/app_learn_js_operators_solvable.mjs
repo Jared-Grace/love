@@ -6,6 +6,8 @@ import { js_operator_and } from "./js_operator_and.mjs";
 import { js_operator_or } from "./js_operator_or.mjs";
 import { app_learn_js_operator_index_symbol } from "./app_learn_js_operator_index_symbol.mjs";
 import { list_index_read } from "./list_index_read.mjs";
+import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
+import { object_property_read } from "./object_property_read.mjs";
 import { math_max } from "./math_max.mjs";
 import { math_min } from "./math_min.mjs";
 import { property_exists } from "./property_exists.mjs";
@@ -45,7 +47,14 @@ export function app_learn_js_operators_solvable() {
     operator: index_symbol,
     fn: list_index_read,
   };
-  let with_index = list_concat_single_right(with_or, indexing);
+  let with_index_only = list_concat_single_right(with_or, indexing);
+  ("2026-12-08, at the human's asking: reading a property by its name joins them, so people[1].first is people[1] and then .first; it has an object on its left and the property's name on its right");
+  let property_symbol = app_learn_js_operator_property_symbol();
+  let property_reading = {
+    operator: property_symbol,
+    fn: object_property_read,
+  };
+  let with_index = list_concat_single_right(with_index_only, property_reading);
   ("2026-11-12, at the human's asking: Math.max and Math.min act on two things and are worked out as the operators between two things are, so the Statements lessons that keep a value inside its edges can be stepped through");
   let larger = {
     operator: "Math.max",

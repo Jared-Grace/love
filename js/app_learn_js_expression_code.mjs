@@ -1,4 +1,3 @@
-import { property_list_map } from "./property_list_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
@@ -6,14 +5,16 @@ import { app_learn_js_expression_value_code } from "./app_learn_js_expression_va
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { property_list_map } from "./property_list_map.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { js_code_called } from "./js_code_called.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
 import { js_code_index } from "./js_code_index.mjs";
-import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
-import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
+import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
 import { app_learn_js_expression_side_code } from "./app_learn_js_expression_side_code.mjs";
+import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
+import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_is.mjs";
 import { app_learn_js_operator_code_before } from "./app_learn_js_operator_code_before.mjs";
 import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
 import { list_includes } from "./list_includes.mjs";
@@ -55,6 +56,18 @@ export function app_learn_js_expression_code(item) {
     return indexed;
   }
   let symbol = property_get(item, "operator");
+  if (app_learn_js_expression_node_property_is(item)) {
+    ("2026-12-08: a property read by its name is written as the object, gathered only if something weaker stands there, then the dot and the name joined to it, as people[1].first is");
+    let rank_property = app_learn_js_operator_rank(symbol);
+    let object_read = property_get(item, "left");
+    let object_code = app_learn_js_expression_side_code(
+      object_read,
+      rank_property,
+    );
+    let key_read = property_get(item, "right");
+    let property_code = object_code + symbol + key_read;
+    return property_code;
+  }
   let before_is = app_learn_js_expression_node_before_is(item);
   if (before_is) {
     ("a one-sided operator asks its single side for its own strength rather than one above it: !!true needs no parentheses because the second ! is worked out first anyway, while !(3 < 5) does");

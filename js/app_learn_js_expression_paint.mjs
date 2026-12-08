@@ -12,11 +12,12 @@ import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_operators_called_two } from "./app_learn_js_operators_called_two.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
+import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
+import { app_learn_js_expression_paint_side } from "./app_learn_js_expression_paint_side.mjs";
+import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_expression_paint_before_side } from "./app_learn_js_expression_paint_before_side.mjs";
 import { app_learn_js_operator_rank_least_left } from "./app_learn_js_operator_rank_least_left.mjs";
-import { app_learn_js_expression_paint_side } from "./app_learn_js_expression_paint_side.mjs";
 import { app_learn_js_operator_rank_least_right } from "./app_learn_js_operator_rank_least_right.mjs";
 export function app_learn_js_expression_paint(parent, item, on_operator) {
   arguments_assert(arguments, 3);
@@ -96,6 +97,23 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     app_learn_js_expression_paint(node_span, second_input, on_operator);
     html_span_text(node_span, ")");
     on_operator(item, called_name, node_span);
+    return;
+  }
+  if (app_learn_js_expression_node_property_is(item)) {
+    ("2026-12-08, at the human's asking: a property read by its name is written as the object, then the dot and the name as one piece, the piece pressed, the way ",
+      fn_name("app_learn_js_expression_code"),
+      " writes it: people[1].first is pressed at people[1] first, then at .first");
+    let rank_property = app_learn_js_operator_rank(symbol);
+    let object_read = property_get(item, "left");
+    app_learn_js_expression_paint_side(
+      node_span,
+      object_read,
+      rank_property,
+      on_operator,
+    );
+    let key_read = property_get(item, "right");
+    let property_piece = html_span_text(node_span, symbol + key_read);
+    on_operator(item, property_piece, node_span);
     return;
   }
   let before_is = app_learn_js_expression_node_before_is(item);

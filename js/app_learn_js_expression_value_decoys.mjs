@@ -7,6 +7,8 @@ import { app_learn_js_operator_called_is } from "./app_learn_js_operator_called_
 import { app_learn_js_expression_value_decoys_rounding } from "./app_learn_js_expression_value_decoys_rounding.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_operator_solve } from "./app_learn_js_operator_solve.mjs";
+import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
+import { app_learn_js_expression_node_property_decoys } from "./app_learn_js_expression_node_property_decoys.mjs";
 import { app_learn_js_operator_slice_symbol } from "./app_learn_js_operator_slice_symbol.mjs";
 import { list_take } from "./list_take.mjs";
 import { add } from "./add.mjs";
@@ -80,6 +82,13 @@ export function app_learn_js_expression_value_decoys(current, node) {
   let left = property_get(node, "left");
   let right = property_get(node, "right");
   let value = app_learn_js_operator_solve(left, symbol, right);
+  if (app_learn_js_expression_node_property_is(node)) {
+    let properties_wrong = app_learn_js_expression_node_property_decoys(
+      node,
+      value,
+    );
+    return properties_wrong;
+  }
   ("2026-11-22, at the human's asking, seen on [4, 8, 7, 2].slice(2): slice was offered the whole line's value, which by the last step is the same array, so the two buttons both read [7, 2]. It is offered instead the items BEFORE the index, the mix-up of taking rather than skipping, and the slice one further on, the slip the Slice lesson's wrong programs teach against");
   let right2 = app_learn_js_operator_slice_symbol();
   if (equal(symbol, right2)) {

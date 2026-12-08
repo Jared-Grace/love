@@ -20,6 +20,8 @@ import { app_learn_js_expression_node_index } from "./app_learn_js_expression_no
 import { js_code_length } from "./js_code_length.mjs";
 import { list_size } from "./list_size.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
+import { not } from "./not.mjs";
+import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
 import { error } from "./error.mjs";
 export function app_learn_js_expression_from_js(node, values) {
   arguments_assert(arguments, 2);
@@ -134,6 +136,22 @@ export function app_learn_js_expression_from_js(node, values) {
         let length = app_learn_js_expression_name(length_code, size);
         return length;
       }
+    }
+    ("2026-12-08, at the human's asking: a property read by its name off an item, as .first in people[1].first, is a step of its own after the item is read, the object on its left and the property's name on its right");
+    let property_after_item =
+      equal(held_by_type, "MemberExpression") &&
+      not(property_get(node, "computed"));
+    if (property_after_item) {
+      let object_shape = app_learn_js_expression_from_js(held_by, values);
+      let property_node = property_get(node, "property");
+      let key_read = property_get(property_node, "name");
+      let property_symbol = app_learn_js_operator_property_symbol();
+      let property_read = app_learn_js_expression_node(
+        object_shape,
+        property_symbol,
+        key_read,
+      );
+      return property_read;
     }
   }
   error(
