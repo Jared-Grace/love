@@ -19,6 +19,7 @@ import json
 import os
 import sys
 
+import text_to_speech
 from text_to_speech import (
     COMPRESSION_LEVEL,
     SPEED,
@@ -38,6 +39,19 @@ def main(args_path):
     os.makedirs(folder, exist_ok=True)
     engine = engine_ready(args["threads"])
     g2p = engine["g2p"]
+    # ★ A WORD ALREADY IN THE SAID-ALONE FILE WOULD BE SPOKEN FROM THERE AND
+    # NOT FROM THE CANDIDATE.  Measured 2026-12-08: once "scavenge" was filed,
+    # nine candidates for af_bella all came out as the filed spelling, the
+    # same length to the sample.  So the word is taken out of that file for
+    # this run, and the candidate in the dictionary is what gets said.
+    said_alone_filed = text_to_speech.said_alone
+
+    def said_alone_without_word():
+        filed = said_alone_filed()
+        filed.pop(word, None)
+        return filed
+
+    text_to_speech.said_alone = said_alone_without_word
     sentence = said_text(args["sentence"])
     # A lone word (a word button) is spoken in citation form, by the button
     # cast, at the button speeds; a sentence is spoken as a chapter is.
