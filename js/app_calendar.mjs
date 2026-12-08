@@ -1,3 +1,4 @@
+import { app_calendar_host_key } from "./app_calendar_host_key.mjs";
 import { app_calendar_guest_show } from "./app_calendar_guest_show.mjs";
 import { app_calendar_booked } from "./app_calendar_booked.mjs";
 import { app_calendar_guest_rest_draw } from "./app_calendar_guest_rest_draw.mjs";
@@ -35,10 +36,7 @@ export async function app_calendar(context) {
   let hash = html_hash_object_get();
   let slug = hash.host ?? null;
   let guest_key = hash.key ?? storage_local_get(app_calendar, "guest_key");
-  if (hash.key) {
-    storage_local_set(app_calendar, "guest_key", hash.key);
-  }
-  let host_key = storage_local_get(app_calendar, "host_key");
+  let host_key = app_calendar_host_key(hash);
   ("The guest's meetings sit above the booking screen, so a guest who has booked sees it first and cannot miss it (human: \"if booked, show the meetings at the top, not bottom? so they can't miss it?\").");
   let booked_area = html_div(root);
   let meetings_area = html_div(root);

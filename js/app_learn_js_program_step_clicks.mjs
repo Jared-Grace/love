@@ -11,8 +11,6 @@ import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
 import { not } from "./not.mjs";
 import { property_exists } from "./property_exists.mjs";
-import { app_learn_js_expression_operators_count } from "./app_learn_js_expression_operators_count.mjs";
-import { equal } from "./equal.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
 import { text_trim } from "./text_trim.mjs";
@@ -22,6 +20,7 @@ import { subtract } from "./subtract.mjs";
 import { app_learn_js_program_step_call_code } from "./app_learn_js_program_step_call_code.mjs";
 import { app_learn_js_program_step_call_words } from "./app_learn_js_program_step_call_words.mjs";
 import { app_learn_js_program_step_call_type } from "./app_learn_js_program_step_call_type.mjs";
+import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
 import { equal_not } from "./equal_not.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -87,14 +86,7 @@ export function app_learn_js_program_step_clicks(code) {
       let whole = property_get(action, "whole");
       let v3 = words("Solve ");
       let v4 = code_piece(whole);
-      ("2026-12-08: a name alone is pressed too now, and holds no operator, so it is said to be solved a step at a time");
-      let tree = property_get(action, "tree");
-      let operators_count = app_learn_js_expression_operators_count(tree);
-      let v5 = words(
-        equal(operators_count, 0)
-          ? " one step at a time, until it is "
-          : " one operator at a time, until it is ",
-      );
+      let v5 = words(" one operator at a time, until it is ");
       let v6 = code_piece(said);
       list_add(clicks, [v3, v4, v5, v6]);
       return;
