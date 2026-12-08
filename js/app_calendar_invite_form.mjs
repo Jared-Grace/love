@@ -1,3 +1,4 @@
+import { app_calendar_invite_form_via_show } from "./app_calendar_invite_form_via_show.mjs";
 import { app_calendar_invite_form_link_make } from "./app_calendar_invite_form_link_make.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_container } from "./app_shared_container.mjs";
@@ -8,11 +9,6 @@ import { html_div } from "./html_div.mjs";
 import { app_shared_field } from "./app_shared_field.mjs";
 import { html_input_text } from "./html_input_text.mjs";
 import { app_shared_input_style } from "./app_shared_input_style.mjs";
-import { equal } from "./equal.mjs";
-import { html_clear } from "./html_clear.mjs";
-import { app_shared_choice_row } from "./app_shared_choice_row.mjs";
-import { html_text_content_set } from "./html_text_content_set.mjs";
-import { html_placeholder } from "./html_placeholder.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 export function app_calendar_invite_form(parent, key) {
   arguments_assert(arguments, 2);
@@ -33,36 +29,23 @@ export function app_calendar_invite_form(parent, key) {
   let contact_label = html_div_text(contact_field, "");
   let contact = html_input_text(contact_field, "");
   app_shared_input_style(contact);
-  function via_show() {
-    let messenger = equal(via, "messenger");
-    html_clear(via_area);
-    let choices = [
-      {
-        key: "whatsapp",
-        text: "WhatsApp",
-      },
-      {
-        key: "messenger",
-        text: "Messenger",
-      },
-    ];
-    app_shared_choice_row(via_area, "Their chat is on", choices, via, via_pick);
-    html_text_content_set(
-      contact_label,
-      messenger
-        ? "Their Messenger chat link or Facebook profile link"
-        : "Their WhatsApp number",
-    );
-    html_placeholder(
-      contact,
-      messenger ? "facebook.com/messages/t/..." : "+1 555 123 4567",
-    );
-  }
   function via_pick(value) {
     via = value;
-    via_show();
+    app_calendar_invite_form_via_show(
+      via,
+      via_area,
+      via_pick,
+      contact_label,
+      contact,
+    );
   }
-  via_show();
+  app_calendar_invite_form_via_show(
+    via,
+    via_area,
+    via_pick,
+    contact_label,
+    contact,
+  );
   let status = html_div_text(card, "");
   let result = html_div(card);
   async function link_make() {
