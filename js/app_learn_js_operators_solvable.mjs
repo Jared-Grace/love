@@ -8,6 +8,7 @@ import { app_learn_js_operator_index_symbol } from "./app_learn_js_operator_inde
 import { list_index_read } from "./list_index_read.mjs";
 import { math_max } from "./math_max.mjs";
 import { math_min } from "./math_min.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { app_learn_js_operator_includes_symbol } from "./app_learn_js_operator_includes_symbol.mjs";
 import { list_or_text_includes } from "./list_or_text_includes.mjs";
 import { app_learn_js_operator_index_of_symbol } from "./app_learn_js_operator_index_of_symbol.mjs";
@@ -54,6 +55,11 @@ export function app_learn_js_operators_solvable() {
     operator: "Math.min",
     fn: math_min,
   };
+  ('2026-12-08, at the human\'s asking: Object.hasOwn(counts, "joy") is true when counts has a property named joy, so the lessons on asking whether an object has a property can be stepped through');
+  let owning = {
+    operator: "Object.hasOwn",
+    fn: property_exists,
+  };
   ('2026-11-13, at the human\'s asking: s.includes("e") has the string on its left and the piece on its right, so the string lessons can be stepped through');
   let including = {
     operator: app_learn_js_operator_includes_symbol(),
@@ -99,6 +105,7 @@ export function app_learn_js_operators_solvable() {
     splitting,
     larger,
     smaller,
+    owning,
     including,
     indexing_of,
     joining,

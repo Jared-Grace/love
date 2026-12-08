@@ -47,6 +47,15 @@ export function app_learn_js_program_step_solved_already_words(
     if (property_is) {
       target = name + "." + property_get(action, "property");
     }
+    ("2026-12-08, for items[i].n = i + 1; stepped through: a property of an item is written as both, items[0].n");
+    if (item_is && property_is) {
+      target =
+        name +
+        "[" +
+        property_get(action, "index") +
+        "]." +
+        property_get(action, "property");
+    }
     line_sum = target + " = " + sum + ";";
     if (text_starts_with(line_text, "let ")) {
       line_sum = "let " + line_sum;

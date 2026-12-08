@@ -9,15 +9,18 @@ import { object_copy } from "./object_copy.mjs";
 import { property_set } from "./property_set.mjs";
 import { list_add } from "./list_add.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { subtract } from "./subtract.mjs";
 import { text_size } from "./text_size.mjs";
+import { subtract } from "./subtract.mjs";
 import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
+import { not } from "./not.mjs";
+import { list_is } from "./list_is.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { property_name_internal_not_assert } from "./property_name_internal_not_assert.mjs";
+import { list_get } from "./list_get.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { property_exists_assert } from "./property_exists_assert.mjs";
-import { property_name_internal_not_assert } from "./property_name_internal_not_assert.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { error } from "./error.mjs";
-import { not } from "./not.mjs";
 export function app_learn_js_program_trace_assign(
   expression,
   actions,
@@ -83,6 +86,63 @@ export function app_learn_js_program_trace_assign(
     let expression2 = property_get(long2, "expression");
     let code2 = property_get(long2, "code");
     app_learn_js_program_trace_assign(expression2, actions, code2, values);
+    return;
+  }
+  let item_property_set =
+    equal(target_type, "MemberExpression") &&
+    not(property_get(target, "computed")) &&
+    equal(property_path_get_2(target, "object", "type"), "MemberExpression") &&
+    property_path_get_2(target, "object", "computed") &&
+    equal(
+      property_get(property_path_get_2(target, "object", "object"), "type"),
+      "Identifier",
+    ) &&
+    list_is(
+      property_get_or(
+        values,
+        property_get(property_path_get_2(target, "object", "object"), "name"),
+        null,
+      ),
+    ) &&
+    equal(operator2, "=");
+  if (item_property_set) {
+    ("2026-12-08, at the human's asking, so the lesson on giving each item of an array a property can be stepped through: items[i].n = i + 1; gives one property of the object at an index of the array a new value, or adds it. The index is found without a step of its own, as a[i] = x; finds it; value is the whole array after, the item copied rather than changed, as an object is; index and property together say which item and which of its properties changed");
+    let item_target = property_get(target, "object");
+    let list_name = property_path_get_2(item_target, "object", "name");
+    let index_node = property_get(item_target, "property");
+    let item_index = app_learn_js_program_trace_value(
+      index_node,
+      [],
+      code,
+      values,
+    );
+    let item_key = property_path_get_2(target, "property", "name");
+    let right5 = property_get(expression, "right");
+    let item_property_value = app_learn_js_program_trace_value(
+      right5,
+      actions,
+      code,
+      values,
+    );
+    let items_before = property_get(values, list_name);
+    let items_after = items_before.slice();
+    property_name_internal_not_assert(item_index);
+    let from3 = list_get(items_before, item_index);
+    let item_after = object_copy(from3);
+    property_set(item_after, item_key, item_property_value);
+    items_after[item_index] = item_after;
+    list_add(actions, {
+      kind: "assign",
+      name: list_name,
+      value: items_after,
+      item: item_property_value,
+      index: item_index,
+      property: item_key,
+      from: property_get(right5, "start"),
+      to: property_get(right5, "end"),
+      long: null,
+    });
+    property_set(values, list_name, items_after);
     return;
   }
   let item_set =

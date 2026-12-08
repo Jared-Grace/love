@@ -21,9 +21,16 @@ import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
 import { list_size } from "./list_size.mjs";
 import { object_is } from "./object_is.mjs";
+import { list_is } from "./list_is.mjs";
+import { list_get } from "./list_get.mjs";
+import { js_value_code } from "./js_value_code.mjs";
+import { error } from "./error.mjs";
+import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
+import { app_learn_js_program_trace_name } from "./app_learn_js_program_trace_name.mjs";
+import { list_last } from "./list_last.mjs";
+import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_program_trace_method_is } from "./app_learn_js_program_trace_method_is.mjs";
 import { app_learn_js_program_trace_pop } from "./app_learn_js_program_trace_pop.mjs";
-import { list_last } from "./list_last.mjs";
 import { app_learn_js_program_trace_reverse } from "./app_learn_js_program_trace_reverse.mjs";
 import { app_learn_js_program_trace_case } from "./app_learn_js_program_trace_case.mjs";
 import { list_includes } from "./list_includes.mjs";
@@ -38,13 +45,11 @@ import { list_first } from "./list_first.mjs";
 import { list_second } from "./list_second.mjs";
 import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
 import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
-import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { app_learn_js_expression_stops_early_marked } from "./app_learn_js_expression_stops_early_marked.mjs";
 import { app_learn_js_expression_node_index } from "./app_learn_js_expression_node_index.mjs";
 import { app_learn_js_expression_node_before } from "./app_learn_js_expression_node_before.mjs";
 import { property_list_first } from "./property_list_first.mjs";
-import { error } from "./error.mjs";
 export function app_learn_js_program_trace_piece(state, piece, side) {
   arguments_assert(arguments, 3);
   ("what a piece of the expression comes to, any evaluating it took added to state's actions; side says it stands on a side of an operator rather than being the whole expression");
@@ -238,7 +243,8 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let property_name = property_path_get_2(piece, "property", "name");
     let object_held = property_get(values_held, object_name);
     let read_code = object_name + "." + property_name;
-    let value6 = property_get(object_held, property_name);
+    ("2026-12-08, at the human's asking, so the lesson on a property that is not there can be stepped through: a property the object has no property by that name for reads as undefined, as the computer reads it");
+    let value6 = property_get_or(object_held, property_name, undefined);
     let value_read = app_learn_js_program_trace_piece_named(
       state,
       read_code,
@@ -248,6 +254,105 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       side,
     );
     return value_read;
+  }
+  let item_property_read_is =
+    equal(type, "MemberExpression") &&
+    not(property_get(piece, "computed")) &&
+    equal(property_path_get_2(piece, "object", "type"), "MemberExpression") &&
+    property_path_get_2(piece, "object", "computed") &&
+    equal(
+      property_get(property_path_get_2(piece, "object", "object"), "type"),
+      "Identifier",
+    ) &&
+    list_is(
+      property_get(
+        values_held,
+        property_get(property_path_get_2(piece, "object", "object"), "name"),
+      ),
+    );
+  if (item_property_read_is) {
+    ("2026-12-08, at the human's asking, so the lessons on an array of objects can be stepped through: people[0].last reads as one name holding that property's value, one press, as p.last does; an index that is a name, as i in items[i].n, is looked up first, so the name read is items[0].n. Not picked: reading people[0] first and then its last, which writes the whole object into the line in place of the property the lesson is about");
+    let item_piece = property_get(piece, "object");
+    let list_name = property_path_get_2(item_piece, "object", "name");
+    let index_piece = property_get(item_piece, "property");
+    let index_read = app_learn_js_program_trace_piece(state, index_piece, true);
+    let items_held = property_get(values_held, list_name);
+    let item_held = list_get(items_held, index_read);
+    let item_property_name = property_path_get_2(piece, "property", "name");
+    let item_read_code =
+      list_name + "[" + js_value_code(index_read) + "]." + item_property_name;
+    let value_item_read = property_get_or(
+      item_held,
+      item_property_name,
+      undefined,
+    );
+    let value_item_named = app_learn_js_program_trace_piece_named(
+      state,
+      item_read_code,
+      value_item_read,
+      from,
+      to,
+      side,
+    );
+    return value_item_named;
+  }
+  if (equal(type, "ObjectExpression")) {
+    ("2026-12-08, at the human's asking, so the lessons on building an object from names can be stepped through: an object whose values are names has each name looked up in turn, left to right, as an array's would be, and once every value is written out the object is written out, with nothing left to work out. A property written the short way, { name }, is looked up the same and written into the line the long way, name: \"Peter\", so the line still reads as code. Not picked: asking for the whole object in one press, which skips the looking up the lesson is about");
+    let object_built = {};
+    for (let property_node of property_get(piece, "properties")) {
+      let left5 = property_get(property_node, "type");
+      let property_plain =
+        equal(left5, "Property") &&
+        not(property_get(property_node, "computed")) &&
+        equal(property_path_get_2(property_node, "key", "type"), "Identifier");
+      if (not(property_plain)) {
+        error({
+          message: "only a property with a plain name can be built here",
+          code,
+        });
+      }
+      let key_name = property_path_get_2(property_node, "key", "name");
+      let value_node = property_get(property_node, "value");
+      let value_built = null;
+      if (property_get(property_node, "shorthand")) {
+        let from_short = property_get(value_node, "start");
+        let to_short = property_get(value_node, "end");
+        value_built = property_get(values_held, key_name);
+        let pieces = property_get(state, "pieces");
+        let from6 = property_get(state, "top_from");
+        let to6 = property_get(state, "top_to");
+        let within_short = app_learn_js_line_pieces_text(
+          code,
+          pieces,
+          from6,
+          to6,
+        );
+        let actions_short = property_get(state, "actions");
+        app_learn_js_program_trace_name(
+          key_name,
+          value_built,
+          from_short,
+          to_short,
+          actions_short,
+          within_short,
+        );
+        let lead_short = key_name + ": ";
+        let object2 = list_last(actions_short);
+        property_set(object2, "lead", lead_short);
+        let pieces2 = property_get(state, "pieces");
+        let pieces_short = app_learn_js_line_pieces_add(
+          pieces2,
+          from_short,
+          to_short,
+          lead_short + js_value_code(value_built),
+        );
+        property_set(state, "pieces", pieces_short);
+      } else {
+        value_built = app_learn_js_program_trace_piece(state, value_node, true);
+      }
+      property_set(object_built, key_name, value_built);
+    }
+    return object_built;
   }
   if (
     app_learn_js_program_trace_method_is(piece, "pop") ||
