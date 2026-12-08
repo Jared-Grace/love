@@ -1,6 +1,6 @@
+import { property_list_map } from "./property_list_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
-import { list_map } from "./list_map.mjs";
 import { photo_organizer_folder_path } from "./photo_organizer_folder_path.mjs";
 import { json_to } from "./json_to.mjs";
 import { firebase_upload_text_browser_quiet } from "./firebase_upload_text_browser_quiet.mjs";
@@ -17,8 +17,7 @@ export async function photo_organizer_folder_put(folder) {
     };
     return r;
   }
-  let list = property_get(folder, "photos");
-  let photos = list_map(list, stored);
+  let photos = property_list_map(folder, "photos", stored);
   let kept = {
     key,
     parent: property_get(folder, "parent"),
