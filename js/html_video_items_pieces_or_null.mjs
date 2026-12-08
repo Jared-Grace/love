@@ -1,4 +1,4 @@
-import {Input, BlobSource, ALL_FORMATS} from "mediabunny";
+import {Input, BlobSource, MP4, QTFF, WEBM} from "mediabunny";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -10,9 +10,10 @@ export async function html_video_items_pieces_or_null(items) {
   arguments_assert(arguments, 1);
   let pieces = [];
   for (let item of items) {
+    ("Only the kinds a browser records in - every other kind's reader would more than double the page's size.");
     let input = new Input({
       source: new BlobSource(item.blob),
-      formats: ALL_FORMATS,
+      formats: [MP, QTFF, WEBM],
     });
     let video = await input.getPrimaryVideoTrack();
     let audio = await input.getPrimaryAudioTrack();

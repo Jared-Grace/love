@@ -82,7 +82,7 @@ export async function html_video_pieces_join_copy_or_null(pieces) {
   }
   let video_config = await first.video.getDecoderConfig();
   let audio_config = await first.audio.getDecoderConfig();
-  ("PICTURE AND SOUND GO IN TOGETHER, for the reason ",
+  ("Picture first, then sound, for the reason ",
     fn_name("html_video_pieces_join_encode_or_null"),
     " gives.");
   let v = await html_video_pieces_packets_add(

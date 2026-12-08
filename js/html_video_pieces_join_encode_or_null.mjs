@@ -1,7 +1,7 @@
 import {Output, Mp4OutputFormat, BufferTarget, VideoSampleSink, AudioSampleSink, VideoSampleSource, AudioSampleSource, canEncodeVideo, canEncodeAudio, QUALITY_HIGH} from "mediabunny";
 import { fn_name } from "./fn_name.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { not } from "./not.mjs";
 import { list_first } from "./list_first.mjs";
 import { null_is } from "./null_is.mjs";
 import { html_video_pieces_samples_add } from "./html_video_pieces_samples_add.mjs";
@@ -86,7 +86,7 @@ export async function html_video_pieces_join_encode_or_null(pieces) {
     let r4 = new AudioSampleSink(track);
     return r4;
   }
-  ("PICTURE AND SOUND GO IN TOGETHER, not one after the other, because the file is written with the two woven through each other and would otherwise hold the whole of one waiting for the other.");
+  ("Picture first, then sound: the file weaves the two together, so it holds all of the picture until the sound arrives. For one download that fits in memory, and was checked not to stall.");
   let v = await html_video_pieces_samples_add(
     pieces,
     video_get,
