@@ -54,7 +54,7 @@ export function app_calendar_guest_times_start(
     list,
     back_box,
     chosen_line,
-    final: app_calendar_guest_book_final_make(
+    final: app_calendar_guest_book_final_make({
       step,
       pick_field,
       proof,
@@ -63,7 +63,7 @@ export function app_calendar_guest_times_start(
       key,
       host,
       on_booked,
-    ),
+    }),
     times_back,
     months,
     weekdays,

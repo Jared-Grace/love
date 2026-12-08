@@ -11,7 +11,7 @@ import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { equal } from "./equal.mjs";
 import { app_calendar_guest_form_problem } from "./app_calendar_guest_form_problem.mjs";
 import { not } from "./not.mjs";
-export function app_calendar_guest_book_final_make(
+export function app_calendar_guest_book_final_make({
   step,
   pick_field,
   proof,
@@ -20,8 +20,8 @@ export function app_calendar_guest_book_final_make(
   key,
   host,
   on_booked,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   ("The last screen of picking a time - where the meeting will be, repeat weekly, and Book - drawn hidden in step. Answers {chosen_clear, chosen_set, show}: the pickers above clear the chosen time when a screen starts, set it when a time is pressed, then show this screen. chosen and marked change as the guest goes, and every reader and writer of them is in here.");
   ("The last screen shows only once a time is picked, so each screen asks one thing.");
   let chosen = null;
