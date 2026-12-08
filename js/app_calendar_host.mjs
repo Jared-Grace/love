@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_summary } from "./app_calendar_host_busy_summary.mjs";
 import { app_calendar_host_hours_summary } from "./app_calendar_host_hours_summary.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -7,7 +8,6 @@ import { date_today_iso } from "./date_today_iso.mjs";
 import { calendar_host_openings_current } from "./calendar_host_openings_current.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { equal } from "./equal.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { calendar_page_url } from "./calendar_page_url.mjs";
 import { app_calendar_host_about } from "./app_calendar_host_about.mjs";
 import { app_calendar_host_hours } from "./app_calendar_host_hours.mjs";
@@ -68,18 +68,8 @@ export async function app_calendar_host(parent, key, signed_out) {
     return r8;
   }
   function busy_summary() {
-    "Busy times are optional, so the screen is never unfinished; home says how many are still to come.";
-    function upcoming(d) {
-      let r = equal(d.open, 0) && greater_than_equal(d.day, today);
-      return r;
-    }
-    let count = settings.dated.filter(upcoming).length;
-    if (equal(count, 0)) {
-      let r2 = "None";
-      return r2;
-    }
-    let r3 = count + " coming up";
-    return r3;
+    let r9 = app_calendar_host_busy_summary(today, settings);
+    return r9;
   }
   function never_unfinished() {
     return null;
