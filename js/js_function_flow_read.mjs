@@ -1022,7 +1022,11 @@ export function js_function_flow_read(f_name, ast, known) {
           });
         }
         ("A call standing alone, its answer thrown away, can only matter by stopping the function or by changing what it was handed - which is how a check reads.");
-        let enclosing = stack.filter(js_node_is);
+        function lambda22(item) {
+          let ni2 = js_node_is(item);
+          return ni2;
+        }
+        let enclosing = stack.filter(lambda22);
         let above = enclosing[subtract(enclosing.length, 1)];
         if (equal(above?.type, "AwaitExpression")) {
           above = enclosing[subtract(enclosing.length, 2)];
