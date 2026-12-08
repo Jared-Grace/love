@@ -1,3 +1,4 @@
+import { app_calendar_host_hours_done } from "./app_calendar_host_hours_done.mjs";
 import { app_calendar_host_rules_done } from "./app_calendar_host_rules_done.mjs";
 import { app_calendar_host_about_summary } from "./app_calendar_host_about_summary.mjs";
 import { app_calendar_host_busy_summary } from "./app_calendar_host_busy_summary.mjs";
@@ -7,8 +8,6 @@ import { calendar_api_call } from "./calendar_api_call.mjs";
 import { not } from "./not.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
-import { calendar_host_openings_current } from "./calendar_host_openings_current.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_page_url } from "./calendar_page_url.mjs";
 import { app_calendar_host_about } from "./app_calendar_host_about.mjs";
@@ -52,9 +51,8 @@ export async function app_calendar_host(parent, key, signed_out) {
     return r10;
   }
   function hours_done() {
-    let openings = calendar_host_openings_current(settings, today);
-    let r = greater_than(openings.length, 0);
-    return r;
+    let r12 = app_calendar_host_hours_done(settings, today);
+    return r12;
   }
   function hours_summary() {
     let r8 = app_calendar_host_hours_summary(settings, today);
