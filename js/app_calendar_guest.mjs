@@ -1,3 +1,4 @@
+import { app_calendar_guest_days_open } from "./app_calendar_guest_days_open.mjs";
 import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { app_calendar_guest_draw_done } from "./app_calendar_guest_draw_done.mjs";
 import { app_calendar_guest_week_text } from "./app_calendar_guest_week_text.mjs";
@@ -337,14 +338,6 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
       booking_window.notice_hours,
       booking_window.days_ahead,
     );
-    function days_open(days) {
-      function lambda(d) {
-        let g = greater_than(d.times.length, 0);
-        return g;
-      }
-      let r = days.some(lambda);
-      return r;
-    }
     function unavailable_show(words, tail) {
       let line = app_shared_unavailable_box(
         list,
@@ -405,7 +398,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
         greater_than(months.length, 1) ? first_show : null,
       );
       for (let weekday of weekdays) {
-        let b = days_open(weekday.days);
+        let b = app_calendar_guest_days_open(weekday.days);
         if (not(b)) {
           ('"right now" because a weekday comes again: it is only full or closed inside the next two weeks.');
           let closed_line = unavailable_show(
@@ -441,7 +434,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     function months_show() {
       screen_start("Pick a month:", first_show);
       for (let month of months) {
-        let b2 = days_open(month.days);
+        let b2 = app_calendar_guest_days_open(month.days);
         if (not(b2)) {
           unavailable_show(month.label + " is", "");
           continue;
