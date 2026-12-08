@@ -23,8 +23,8 @@ export function app_calendar_host_busy_confirm_show(
     end_show(day, start_minute);
   }
   let field = app_calendar_host_busy_screen("Save this busy time?", back, area);
-  let text3 = range_text(day, start_minute, end_minute);
-  let chosen = html_div_text(field, text3);
+  let text = range_text(day, start_minute, end_minute);
+  let chosen = html_div_text(field, text);
   html_style_assign(chosen, {
     "font-size": "1.3em",
     "font-weight": "bold",
@@ -43,10 +43,10 @@ export function app_calendar_host_busy_confirm_show(
         key,
       );
       if (not(saved.body.ok)) {
-        let r10 = equal(saved.body.reason, "no_host")
+        let r = equal(saved.body.reason, "no_host")
           ? "Save your booking link name in About you first."
           : "Could not save. Try again.";
-        return r10;
+        return r;
       }
       function other(d) {
         let r7 = not(equal(d.day, day) && equal(d.start_minute, start_minute));
