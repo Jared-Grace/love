@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_remove } from "./app_calendar_host_busy_remove.mjs";
 import { app_calendar_host_busy_start_show } from "./app_calendar_host_busy_start_show.mjs";
 import { app_calendar_host_busy_confirm_show } from "./app_calendar_host_busy_confirm_show.mjs";
 import { app_calendar_host_busy_problem_line } from "./app_calendar_host_busy_problem_line.mjs";
@@ -16,8 +17,6 @@ import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
 import { html_div } from "./html_div.mjs";
-import { calendar_api_call } from "./calendar_api_call.mjs";
-import { app_shared_toast_saving } from "./app_shared_toast_saving.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { app_shared_input_date } from "./app_shared_input_date.mjs";
 import { app_shared_input_style } from "./app_shared_input_style.mjs";
@@ -73,35 +72,13 @@ export function app_calendar_host_busy(area, key, settings) {
       let text = range_text(item.day, item.start_minute, item.end_minute);
       html_div_text(row, text);
       async function remove() {
-        async function busy_remove() {
-          let deleted = await calendar_api_call(
-            "POST",
-            "dated_delete",
-            {
-              day: item.day,
-              start_minute: item.start_minute,
-            },
-            key,
-          );
-          if (not(deleted.body.ok)) {
-            let r8 = "Could not remove. Try again.";
-            return r8;
-          }
-          function other(d) {
-            let r6 = not(
-              equal(d.day, item.day) &&
-                equal(d.start_minute, item.start_minute),
-            );
-            return r6;
-          }
-          settings.dated = settings.dated.filter(other);
-          let r9 = "Removed.";
-          return r9;
-        }
-        let told = await app_shared_toast_saving(busy_remove);
-        if (equal(told, "Removed.")) {
-          list_show();
-        }
+        let r5 = await app_calendar_host_busy_remove(
+          item,
+          key,
+          settings,
+          list_show,
+        );
+        return r5;
       }
       app_shared_button_uncolored(row, "Remove", remove);
     }
