@@ -54,7 +54,7 @@ export function app_calendar_meetings_meeting(
           empty_shown,
         });
       } else if (meeting.hosting) {
-        app_calendar_meeting_number_confirm_draw(
+        app_calendar_meeting_number_confirm_draw({
           card,
           meeting,
           status,
@@ -63,7 +63,7 @@ export function app_calendar_meetings_meeting(
           link,
           on_change,
           empty_shown,
-        );
+        });
       } else {
         html_a_href_text_new_tab(
           card,

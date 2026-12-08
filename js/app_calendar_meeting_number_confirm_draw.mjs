@@ -10,7 +10,7 @@ import { property_get_or } from "./property_get_or.mjs";
 import { html_text_content_set } from "./html_text_content_set.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
-export function app_calendar_meeting_number_confirm_draw(
+export function app_calendar_meeting_number_confirm_draw({
   card,
   meeting,
   status,
@@ -19,8 +19,8 @@ export function app_calendar_meeting_number_confirm_draw(
   link,
   on_change,
   empty_shown,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   ("A WhatsApp meeting the host is waiting on: the host types the number the code came from, and Confirm checks it against the guest who booked.");
   let number_hint = html_div_text(
     card,
