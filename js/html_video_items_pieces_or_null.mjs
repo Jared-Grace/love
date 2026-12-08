@@ -1,4 +1,4 @@
-import {Input, BlobSource, MP4, QTFF, WEBM} from "mediabunny";
+import {Input, BlobSource, Mp4InputFormat, QuickTimeInputFormat, WebMInputFormat} from "mediabunny";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -13,7 +13,11 @@ export async function html_video_items_pieces_or_null(items) {
     ("Only the kinds a browser records in - every other kind's reader would more than double the page's size.");
     let input = new Input({
       source: new BlobSource(item.blob),
-      formats: [MP, QTFF, WEBM],
+      formats: [
+        new Mp4InputFormat(),
+        new QuickTimeInputFormat(),
+        new WebMInputFormat(),
+      ],
     });
     let video = await input.getPrimaryVideoTrack();
     let audio = await input.getPrimaryAudioTrack();
