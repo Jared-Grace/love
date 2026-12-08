@@ -1,3 +1,9 @@
+import { not_equal } from "./not_equal.mjs";
+import { equal } from "./equal.mjs";
+import { less_than } from "./less_than.mjs";
+import { subtract } from "./subtract.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { not } from "./not.mjs";
 import { math_max } from "./math_max.mjs";
 export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
   "Each mark in one drawn verse that its draft row asks to be its sibling instead - the eye where the draft says see, the plain ear where it says hear - with the position of the word in the verse.";
@@ -14,63 +20,86 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
     ear: "ear",
     "ear+loudspeaker": "ear",
   };
-  let plain = (t) => t.toLowerCase().replace(/[^a-z']/g, "");
-  let seated = rows.filter((row) => family[row.glyph] !== undefined);
+  let plain = function lambda(t) {
+    let r = t.toLowerCase().replace(/[^a-z']/g, "");
+    return r;
+  };
+  function lambda2(row) {
+    let neq = not_equal(family[row.glyph], undefined);
+    return neq;
+  }
+  let seated = rows.filter(lambda2);
   let found = [];
-  if (seated.length === 0) {
+  if (equal(seated.length, 0)) {
     return found;
   }
   let used = new Set();
   let left = [];
-  for (let index = 0; index < words.length; index++) {
+  for (let index = 0; less_than(index, words.length); index++) {
     let word = words[index];
-    if (typeof word === "string") {
+    if (equal(typeof word, "string")) {
       continue;
     }
-    let marks = word.filter((part) => typeof part !== "string");
-    if (marks.length !== 1) {
+    function lambda3(part) {
+      let neq2 = not_equal(typeof part, "string");
+      return neq2;
+    }
+    let marks = word.filter(lambda3);
+    if (not_equal(marks.length, 1)) {
       continue;
     }
     let drew = marks[0].join("+");
-    if (family[drew] === undefined) {
+    if (equal(family[drew], undefined)) {
       continue;
     }
-    let before = words
-      .slice(math_max(0, index - 4), index)
-      .map((w) => (typeof w === "string" ? plain(w) : null));
+    function lambda4(w) {
+      let r2 = equal(typeof w, "string") ? plain(w) : null;
+      return r2;
+    }
+    let b = subtract(index, 4);
+    let m = math_max(0, b);
+    let before = words.slice(m, index).map(lambda4);
     let best = null;
     let best_score = 0;
     let tie = false;
-    seated.forEach((row, j) => {
-      if (used.has(j) || family[row.glyph] !== family[drew]) {
+    function lambda6(row, j) {
+      if (used.has(j) || not_equal(family[row.glyph], family[drew])) {
         return;
+      }
+      function lambda5(t) {
+        let neq3 = not_equal(t, "");
+        return neq3;
       }
       let gloss = String(row.gloss || "")
         .split(/\s+/)
         .map(plain)
-        .filter((t) => t !== "");
+        .filter(lambda5);
       gloss.pop();
       let score = 0;
       while (
-        score < gloss.length &&
-        score < before.length &&
-        gloss[gloss.length - 1 - score] === before[before.length - 1 - score]
+        less_than(score, gloss.length) &&
+        less_than(score, before.length) &&
+        equal(
+          gloss[subtract(subtract(gloss.length, 1), score)],
+          before[subtract(subtract(before.length, 1), score)],
+        )
       ) {
         score++;
       }
-      if (score > best_score) {
+      if (greater_than(score, best_score)) {
         best = j;
         best_score = score;
         tie = false;
       } else if (
-        score === best_score &&
-        score > 0 &&
-        seated[best].glyph !== row.glyph
+        equal(score, best_score) &&
+        greater_than(score, 0) &&
+        not_equal(seated[best].glyph, row.glyph)
       ) {
         tie = true;
       }
-    });
-    if (best === null || tie) {
+    }
+    seated.forEach(lambda6);
+    if (equal(best, null) || tie) {
       left.push({
         index,
         drew,
@@ -79,7 +108,7 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
     }
     used.add(best);
     let row = seated[best];
-    if (row.glyph !== drew) {
+    if (not_equal(row.glyph, drew)) {
       found.push({
         index,
         drew,
@@ -90,16 +119,25 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
     }
   }
   for (let { index, drew } of left) {
-    let rest = seated.filter(
-      (row, j) => !used.has(j) && family[row.glyph] === family[drew],
-    );
-    let glyphs = new Set(rest.map((row) => row.glyph));
-    if (glyphs.size !== 1) {
+    function lambda7(row, j) {
+      let b2 = used.has(j);
+      let r3 = not(b2) && equal(family[row.glyph], family[drew]);
+      return r3;
+    }
+    let rest = seated.filter(lambda7);
+    function lambda8(row) {
+      let r4 = row.glyph;
+      return r4;
+    }
+    let v = rest.map(lambda8);
+    let glyphs = new Set(v);
+    if (not_equal(glyphs.size, 1)) {
       continue;
     }
     let row = rest[0];
-    used.add(seated.indexOf(row));
-    if (row.glyph !== drew) {
+    let v2 = seated.indexOf(row);
+    used.add(v2);
+    if (not_equal(row.glyph, drew)) {
       found.push({
         index,
         drew,
