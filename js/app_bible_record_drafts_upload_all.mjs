@@ -1,3 +1,4 @@
+import { list_get_property } from "./list_get_property.mjs";
 import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_bible_record_takes_indexeddb_name } from "./app_bible_record_takes_indexeddb_name.mjs";
@@ -58,8 +59,7 @@ export async function app_bible_record_drafts_upload_all(progress) {
   ("A TAKE ALREADY THERE IS SKIPPED (human 2026-12-01: 0 of 351 for minutes - every press sent every take again, and each is a large video). Storage is asked how big its copy is, which costs a moment, and a copy the same size as the take is counted as backed up without sending it. Each take backs itself up when it is recorded, so most are usually there already. Same size, not merely present: a copy cut short by a lost connection is sent again. Every take's size is asked before any is sent, several at a time, so the waits overlap rather than queue (human 2026-12-08).");
   let sizes = await app_bible_record_drafts_stored_sizes(paths);
   for (let index = 0; less_than(index, total); index++) {
-    let record = list_get(takes, index);
-    let taken = property_get(record, "value");
+    let taken = list_get_property(takes, index, "value");
     let path = list_get(paths, index);
     let answer = list_get(sizes, index);
     async function upload() {
