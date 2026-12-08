@@ -1,11 +1,10 @@
+import { app_calendar_guest_proof_waiting_warning_draw } from "./app_calendar_guest_proof_waiting_warning_draw.mjs";
 import { app_shared_button_border_width } from "./app_shared_button_border_width.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_div_text } from "./html_div_text.mjs";
-import { app_shared_style_control } from "./app_shared_style_control.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
-import { app_shared_color_yellow_tint } from "./app_shared_color_yellow_tint.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_shared_button_back_text } from "./app_shared_button_back_text.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
@@ -44,22 +43,15 @@ export function app_calendar_guest_proof_waiting(
   let app_name = messenger ? "Messenger" : "WhatsApp";
   let confirmed = messenger ? "Facebook profile" : "WhatsApp phone number";
   let screen = html_div(card);
-  function warning_draw(words, size) {
-    let warning = html_div_text(screen, "⚠️ " + words);
-    app_shared_style_control(warning);
-    html_style_assign(warning, {
-      "box-sizing": "border-box",
-      "background-color": app_shared_color_yellow_tint(),
-      "font-weight": "bold",
-      "text-align": "center",
-      "font-size": size,
-    });
-  }
   function top_draw(go, first) {
     html_clear(screen);
     let text = app_shared_button_back_text();
     app_shared_button_uncolored(screen, text, go);
-    warning_draw(first + ". Then you can pick a time for our meeting.", "");
+    app_calendar_guest_proof_waiting_warning_draw(
+      first + ". Then you can pick a time for our meeting.",
+      "",
+      screen,
+    );
   }
   function code_draw(size) {
     let code_line = html_div_text_content(screen, proof.code);
@@ -116,9 +108,10 @@ export function app_calendar_guest_proof_waiting(
     app_shared_button_uncolored(screen, text, on_back);
     let thanks = html_div_text(screen, "Thank you for sending the code!");
     html_centered(thanks);
-    warning_draw(
+    app_calendar_guest_proof_waiting_warning_draw(
       "Please wait until I reply to your message on " + app_name + ".",
       "1.4em",
+      screen,
     );
     html_div_text(
       screen,
