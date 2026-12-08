@@ -167,8 +167,7 @@ export function app_learn_js_program_trace(code) {
       called: false,
     };
     for (let call of calls) {
-      let callee_called = property_get(call, "callee");
-      let name_called = property_get(callee_called, "name");
+      let name_called = property_path_get_2(call, "callee", "name");
       let called = property_get(functions, name_called);
       function called_run() {
         let ran = call_run(called, call, line, running);
