@@ -32,8 +32,9 @@ export function app_shared_steps_step(
     await refresh();
     await draw(step);
   }
-  return {
+  let r2 = {
     draw,
     go,
   };
+  return r2;
 }
