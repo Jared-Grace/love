@@ -1,3 +1,4 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
@@ -22,8 +23,7 @@ export function app_learn_js_program_trace_calls_inside(node, functions) {
     let part_type = property_get(part, "type");
     if (equal(part_type, "CallExpression")) {
       let callee = property_get(part, "callee");
-      let left = property_get(callee, "type");
-      let named = equal(left, "Identifier");
+      let named = property_equals(callee, "type", "Identifier");
       if (named && property_exists(functions, property_get(callee, "name"))) {
         ("a call standing in this one's ( ) runs before it");
         for (let arg_called of property_get(part, "arguments")) {
