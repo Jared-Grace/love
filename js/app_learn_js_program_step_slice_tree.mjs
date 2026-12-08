@@ -1,3 +1,4 @@
+import { properties_size } from "./properties_size.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { object_copy } from "./object_copy.mjs";
 import { property_get } from "./property_get.mjs";
@@ -5,8 +6,6 @@ import { app_learn_js_expression_called_is } from "./app_learn_js_expression_cal
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
-import { properties_get } from "./properties_get.mjs";
-import { list_size } from "./list_size.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
 import { not } from "./not.mjs";
 import { error } from "./error.mjs";
@@ -44,8 +43,7 @@ export function app_learn_js_program_step_slice_tree(
   );
   let calleds = app_learn_js_expression_calleds(apart);
   ("a call in the slice that is not among operators is one the line never reached: every call operators holds starts at a place of its own inside the slice, so there is one such call exactly when the shape holds more calls than operators gave back. Such a line is left asked as before rather than pressed");
-  let list = properties_get(calls_given);
-  let given_count = list_size(list);
+  let given_count = properties_size(calls_given);
   let b = list_size_equal(calleds, given_count);
   if (not(b)) {
     error("a call in this line was never reached");
