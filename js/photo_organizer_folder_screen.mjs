@@ -1,3 +1,4 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { html_loading } from "./html_loading.mjs";
@@ -88,8 +89,7 @@ export async function photo_organizer_folder_screen(root, key) {
   }
   ("Then the folders inside this one, in the order they were made.");
   function inside_is(f) {
-    let left = property_get(f, "parent");
-    let eq = equal(left, folder_key);
+    let eq = property_equals(f, "parent", folder_key);
     return eq;
   }
   let children = list_filter(folders, inside_is);
