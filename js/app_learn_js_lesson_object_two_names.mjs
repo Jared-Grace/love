@@ -21,7 +21,7 @@ export function app_learn_js_lesson_object_two_names() {
   ("Both names are written out, q first, so the answer is two lines and every way of getting it wrong is a different two lines: the old name twice (setting changed nothing), the new name then the old (q was a copy), and the old name then the new.");
   ("A set is four questions, each person of Setting a property once, shuffled.");
   ("Reading backwards, the wrong programs are q made as a second object with the same properties (its own braces, so setting q leaves p as it was) and the program without the setting line. Making q a copy from p's properties is not offered, since putting a variable in braces is taught later, in An object from variables.");
-  ("No stepping: the tracer cannot yet read an object.");
+  ('No stepping: setting a property makes the tracer copy the object for the name set, so p would keep its old value and the steps would show the opposite of what this lesson teaches. Seen 2026-12-08: the tracer reads let q = p; q.name = "Paul"; console.log(p.name); as Saul. Steps here wait until every name holding the object is given the new one, and its note drawn again with it');
   ("The writing is a first draft by Claude 2026-11-26.");
   let people = app_learn_js_object_people_renamed();
   function object_code(person) {
