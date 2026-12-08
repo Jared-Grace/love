@@ -1,9 +1,9 @@
+import { app_calendar_guest_redraw_on } from "./app_calendar_guest_redraw_on.mjs";
 import { app_calendar_guest_via_proven } from "./app_calendar_guest_via_proven.mjs";
 import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
 import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
 import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
-import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
 import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -202,10 +202,13 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     );
   }
   ("After a code is asked for or confirmed the page is drawn again from the server; it opens on the app the guest was on, not back on the app choice, so nothing is asked twice.");
-  async function redraw_on(v) {
-    storage_local_set(app_calendar, "guest_resume", v);
-    await app_calendar_guest_redraw(parent, slug, key, on_key, on_booked);
-  }
+  let redraw_on = app_calendar_guest_redraw_on(
+    parent,
+    slug,
+    key,
+    on_key,
+    on_booked,
+  );
   function waiting_show(p) {
     html_clear(step);
     app_calendar_guest_proof_waiting(step, slug, key, p, apps_show);
