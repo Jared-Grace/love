@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_via_draw } from "./app_calendar_guest_proof_form_via_draw.mjs";
 import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
 import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
 import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
@@ -9,8 +10,6 @@ import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_field } from "./app_shared_field.mjs";
 import { storage_local_get } from "./storage_local_get.mjs";
 import { app_calendar } from "./app_calendar.mjs";
-import { html_clear } from "./html_clear.mjs";
-import { app_shared_choice_row } from "./app_shared_choice_row.mjs";
 import { html_text_content_set } from "./html_text_content_set.mjs";
 import { app_shared_button_disabled_set } from "./app_shared_button_disabled_set.mjs";
 import { calendar_turnstile_widget } from "./calendar_turnstile_widget.mjs";
@@ -60,44 +59,27 @@ export async function app_calendar_guest_proof_form(
   if (not(b5)) {
     via = via_fixed;
   }
-  function via_draw() {
-    html_clear(via_area);
-    if (not(host.messenger)) {
-      return;
-    }
-    let b6 = equal(via_fixed, null);
-    if (not(b6)) {
-      return;
-    }
-    ('MARKED THE SHARED WAY (human, 2026-11-21: "DRY with buttons that are like radio buttons?"): the host\'s invite card asks the same question, so both draw it with one row.');
-    ("CONFIRMING, NOT YET CHOOSING A MEETING (human, 2026-11-24: \"they shouldn't choose how to meet yet they're just confirming\"): this row picks only which app the code is sent from, so it is asked that way. Read as words, not as dropping the row: the code still has to come from one app. The other reading - no row at all, both fields asked, a code per field filled - was not built.");
-    let choices = [
-      {
-        key: "whatsapp",
-        text: "WhatsApp",
-      },
-      {
-        key: "messenger",
-        text: "Facebook Messenger",
-      },
-    ];
-    app_shared_choice_row(
-      via_area,
-      "Send your code from:",
-      choices,
-      via,
-      choice_pick,
-    );
-  }
   function choice_pick(value) {
     via = value;
     problems_recheck();
     app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
-    via_draw();
+    app_calendar_guest_proof_form_via_draw(
+      via_area,
+      host,
+      via_fixed,
+      via,
+      choice_pick,
+    );
     button_refresh();
   }
   app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
-  via_draw();
+  app_calendar_guest_proof_form_via_draw(
+    via_area,
+    host,
+    via_fixed,
+    via,
+    choice_pick,
+  );
   let zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   ('THE BUTTON WAITS FOR THE CHECK (human, 2026-11-26: "while cloudflare is verifying ... should the green button be disabled" ... "Waiting for Cloudflare check..."): faded and naming what it waits for, so a press before the check passes is not met by a small line under it. Named after Cloudflare, whose name the box above shows. code_button is null until drawn, below the check, since the check may answer before then.');
   let check_ready = false;
@@ -166,7 +148,7 @@ export async function app_calendar_guest_proof_form(
     );
     return r2;
   }
-  let text2 = app_calendar_guest_proof_form_code_text(via);
-  code_button = app_shared_button_green(card, text2, code_get);
+  let text = app_calendar_guest_proof_form_code_text(via);
+  code_button = app_shared_button_green(card, text, code_get);
   button_refresh();
 }
