@@ -1,3 +1,4 @@
+import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_includes_not } from "./list_includes_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { photo_organizer_store } from "./photo_organizer_store.mjs";
@@ -7,7 +8,6 @@ import { property_get } from "./property_get.mjs";
 import { property_set } from "./property_set.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
-import { list_map_property } from "./list_map_property.mjs";
 import { not } from "./not.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { equal } from "./equal.mjs";
@@ -38,8 +38,7 @@ export async function photo_organizer_phone_send_plan(folders) {
         photos: [],
       };
     }
-    let list = property_get(folder, "photos");
-    let names = list_map_property(list, "name");
+    let names = property_list_map_property(folder, "photos", "name");
     function unsent_is(photo) {
       let name = property_get(photo, "name");
       let unsent = list_includes_not(names, name);
