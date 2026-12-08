@@ -1,3 +1,4 @@
+import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
 import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
 import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
@@ -26,7 +27,6 @@ import { app_shared_field_title } from "./app_shared_field_title.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_shared_choice_cards } from "./app_shared_choice_cards.mjs";
 import { app_calendar_guest_proof_waiting } from "./app_calendar_guest_proof_waiting.mjs";
-import { app_calendar_guest_proof_form } from "./app_calendar_guest_proof_form.mjs";
 export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   arguments_assert(arguments, 5);
   ("on_booked(draw) runs once a booking is written; draw(box) draws what was booked and the guest's link into box. The page draws it at its top and goes back to its home screen, the guest's meetings with the hours under them (human, 2026-11-24: \"when booked meeting should take back to home screen that says your meetings but the info should be at the top\").");
@@ -221,23 +221,17 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     app_calendar_guest_proof_waiting(step, slug, key, p, apps_show);
   }
   async function form_show(v) {
-    html_clear(step);
-    async function started() {
-      await redraw_on(v);
-    }
-    ('A guest can leave the form unchanged (human, 2026-11-25: "if change wa# should be able to go back or cancel").');
-    back_button(step);
-    await app_calendar_guest_proof_form(
+    let r3 = await app_calendar_guest_form_show(
+      v,
       step,
+      redraw_on,
+      back_button,
       slug,
       host,
       key,
-      {
-        on_key: key_keep,
-        on_started: started,
-      },
-      v,
+      key_keep,
     );
+    return r3;
   }
   let resume = storage_local_get(app_calendar, "guest_resume");
   storage_local_set(app_calendar, "guest_resume", null);
