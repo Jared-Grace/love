@@ -1,9 +1,8 @@
+import { integer_even_is } from "./integer_even_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
-import { modulo } from "./modulo.mjs";
-import { equal } from "./equal.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -51,8 +50,7 @@ export function app_learn_js_lesson_function_even_or_odd() {
     "the other word; and what is_even returns";
     let code4 = program_with(n4, "odd", "even");
     let wrong = eval_console_log_lines(code4);
-    let left = modulo(n4, 2);
-    let even = equal(left, 0);
+    let even = integer_even_is(n4);
     let v2 = String(even);
     let outputs = [wrong, v2];
     return outputs;
