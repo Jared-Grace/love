@@ -1,11 +1,10 @@
+import { multiply_floor } from "./multiply_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { less_than } from "./less_than.mjs";
 import { equal } from "./equal.mjs";
-import { multiply } from "./multiply.mjs";
 import { list_get } from "./list_get.mjs";
-import { floor } from "./floor.mjs";
 import { not } from "./not.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { list_set } from "./list_set.mjs";
@@ -75,8 +74,7 @@ export function app_learn_js_lesson_array_for_at_each() {
     let first = shape[2];
     function lambda2() {
       let left = Math.random();
-      let p3 = multiply(left, others.length);
-      let index = floor(p3);
+      let index = multiply_floor(left, others.length);
       let r2 = list_get(others, index);
       return r2;
     }
@@ -88,8 +86,7 @@ export function app_learn_js_lesson_array_for_at_each() {
     }
     while (less_than(places2.length, joys)) {
       let left2 = Math.random();
-      let p4 = multiply(left2, count);
-      let p = floor(p4);
+      let p = multiply_floor(left2, count);
       let b = places2.includes(p);
       if (not(b) && (first || not_equal(p, 0))) {
         places2.push(p);
