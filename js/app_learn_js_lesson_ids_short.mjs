@@ -978,6 +978,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_is_positive: text_frozen("fn_is_positive"),
       app_learn_js_lesson_function_is_negative: text_frozen("fn_is_negative"),
       app_learn_js_lesson_function_sign_named: text_frozen("fn_sign_named"),
+      app_learn_js_lesson_function_even_or_odd: text_frozen("fn_even_or_odd"),
     };
     return ids;
   }

@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_even_or_odd } from "./app_learn_js_lesson_function_even_or_odd.mjs";
 import { app_learn_js_lesson_function_sign_named } from "./app_learn_js_lesson_function_sign_named.mjs";
 import { app_learn_js_lesson_function_is_negative } from "./app_learn_js_lesson_function_is_negative.mjs";
 import { app_learn_js_lesson_function_is_positive } from "./app_learn_js_lesson_function_is_positive.mjs";
@@ -1419,6 +1420,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_is_positive,
     app_learn_js_lesson_function_is_negative,
     app_learn_js_lesson_function_sign_named,
+    app_learn_js_lesson_function_even_or_odd,
   ];
   return fns;
 }
