@@ -8,7 +8,7 @@ import { app_calendar_guest_book_send } from "./app_calendar_guest_book_send.mjs
 import { app_calendar_guest_book_refusal } from "./app_calendar_guest_book_refusal.mjs";
 import { app_shared_problem_words_set } from "./app_shared_problem_words_set.mjs";
 import { app_calendar_guest_booked_draw_done_of } from "./app_calendar_guest_booked_draw_done_of.mjs";
-export async function app_calendar_guest_book_press(
+export async function app_calendar_guest_book_press({
   chosen,
   weekly,
   pick_field,
@@ -21,8 +21,8 @@ export async function app_calendar_guest_book_press(
   key,
   host,
   on_booked,
-) {
-  arguments_assert(arguments, 12);
+}) {
+  arguments_assert(arguments, 1);
   ("A press of Book: rings what is missing, else books chosen (weekly or once) and hands the Booked box to on_booked, or says why the server refused.");
   let problem = app_calendar_guest_form_problem(chosen, pick_field);
   let b = equal(problem, null);

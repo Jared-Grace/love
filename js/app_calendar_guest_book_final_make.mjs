@@ -52,7 +52,7 @@ export function app_calendar_guest_book_final_make(
   }
   async function book_press() {
     let weekly = repeat.weekly_get();
-    await app_calendar_guest_book_press(
+    await app_calendar_guest_book_press({
       chosen,
       weekly,
       pick_field,
@@ -65,7 +65,7 @@ export function app_calendar_guest_book_final_make(
       key,
       host,
       on_booked,
-    );
+    });
   }
   let book_button = app_shared_button_green(final_area, "Book", book_press);
   function chosen_clear() {
