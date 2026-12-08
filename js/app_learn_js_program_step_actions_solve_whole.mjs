@@ -14,6 +14,10 @@ import { greater_than } from "./greater_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { property_set } from "./property_set.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { equal } from "./equal.mjs";
+import { null_not_is } from "./null_not_is.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_step_slice_tree.mjs";
 import { catch_null } from "./catch_null.mjs";
@@ -24,6 +28,8 @@ import { object_copy_assign } from "./object_copy_assign.mjs";
 import { list_get } from "./list_get.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_set } from "./list_set.mjs";
+import { text_size } from "./text_size.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 export function app_learn_js_program_step_actions_solve_whole(code, actions) {
   arguments_assert(arguments, 2);
   ("the actions of one line of a program's trace, as a learner stepping through it is asked them: an expression holding more than one operator is solved whole, as the expression lessons solve a line - one action carrying the expression's shape, whose names and operators the learner presses in the order JavaScript takes them, choosing what each comes to. code is the whole program, since the trace places every action in it");
@@ -31,7 +37,9 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
   ("2026-10-17, at the human's asking: a name is read when JavaScript reaches it and not before, so the names stand in the pressed line as names, each one pressed in its turn among the operators. In a * b + c, c is read after the * is worked out. Reading every name first would teach an order JavaScript does not keep, and one that gives the wrong value once a line changes what it reads, as ++s * s does.");
   ("Not picked: every name first, then the operators, which is how this was first built. Not picked: each name just before the operator that uses it, which reads s + ++s as 6 where JavaScript gets 5.");
   ("2026-11-21, at the human's asking: an expression is solved whole whenever it holds an operator and at least two presses, names and operators counted together, so a + b, with three presses, is pressed in order by the learner rather than asked a, then b, then the sum in the order the computer takes; the learner is then the one learning the order. An expression with one press, as 2 + 3 or a name alone, is still asked for by its value, since its only press cannot be wrong. This replaces: an expression with one operator still asked for by its value, as the step lessons built on it were shown and kept, which held only when the expression had no names.");
-  ("An expression is left as the trace gives it, one operator after another, wherever its shape cannot be read whole: a line written the short way, as a += b * 2, whose operator has no place of its own in the line; a value that is a string, which the pressed line would write without its quotes; or a shape that works out to anything but what the trace says, which would mean the two read the line by different rules.");
+  ("An expression is left as the trace gives it, one operator after another, wherever its shape cannot be read whole: a line written the short way, as a += b * 2, whose operator has no place of its own in the line until it is written the long way; a value that is a string, which the pressed line would write without its quotes; or a shape that works out to anything but what the trace says, which would mean the two read the line by different rules.");
+  ('2026-12-08, seen on the human\'s phone in counts[w]++ stepped through: the line written the long way, counts["love"] = counts["love"] + 1, asked What is 8 + 1? rather than letting the learner press its pieces in order. Every action after a line is written the long way is placed in the program as it then reads, the long line in place of the short one, and the expression was cut from the program as first written, so it read as nothing and the line was asked step by step. So the program is followed as it is written out: after an expand, it reads with the long line in place. A line written the short way is then pressed in order once it is written the long way, as i++ written as i = i + 1 is, since its operator now has a place of its own in the line. Not picked: only lines with a property in them, which would leave i++ asked as questions for no reason the learner can see');
+  let code_now = code;
   let result = [];
   let run = [];
   function evaluate_is(action) {
@@ -123,7 +131,25 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
       let expression_named = app_learn_js_expression_name(name, value);
       property_set(values, name, expression_named);
     }
-    let slice = text_slice(code, root_from, root_to);
+    ('2026-12-08, seen on the human\'s phone in counts[w]++ stepped through: an object or array read with [ ], as counts in counts["love"] + 1 or a in a[i] * 2, is read by the [ ] step itself, so no step names it, and the shape could not be read with no value for it; so it is given the value the [ ] step read it from');
+    for (let operator of operators) {
+      let expression_read = property_get(operator, "expression");
+      let read_name = property_get_or(expression_read, "name", null);
+      let left3 = property_get(expression_read, "operator");
+      let bracket_is =
+        equal(left3, "[]") &&
+        null_not_is(read_name) &&
+        not(property_exists(values, read_name));
+      if (bracket_is) {
+        let read_from = property_get(expression_read, "left");
+        let expression_read_name = app_learn_js_expression_name(
+          read_name,
+          read_from,
+        );
+        property_set(values, read_name, expression_read_name);
+      }
+    }
+    let slice = text_slice(code_now, root_from, root_to);
     function parse() {
       let shape_read = app_learn_js_program_step_slice_tree(
         slice,
@@ -142,7 +168,19 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     if (not(plain)) {
       return false;
     }
-    let worked = app_learn_js_expression_value(tree);
+    ("2026-12-08: a shape that cannot be worked out, as total + item.price once total += item.price is written the long way, is left asked as before, as a shape that cannot be read is");
+    function work() {
+      let worked_out = app_learn_js_expression_value(tree);
+      let r5 = {
+        worked_out,
+      };
+      return r5;
+    }
+    let worked_box = catch_null(work);
+    if (null_is(worked_box)) {
+      return false;
+    }
+    let worked = property_get(worked_box, "worked_out");
     let right = property_get(root, "value");
     if (not_equal(worked, right)) {
       return false;
@@ -238,6 +276,15 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     run_end();
     list_add(result, action);
+    if (property_equals(action, "kind", "expand")) {
+      let expand_from = property_get(action, "from");
+      let expand_to = property_get(action, "to");
+      let code_size = text_size(code_now);
+      let sliced = text_slice(code_now, 0, expand_from);
+      let value2 = property_get(action, "written");
+      let sliced2 = text_slice(code_now, expand_to, code_size);
+      code_now = text_combine_multiple([sliced, value2, sliced2]);
+    }
   }
   run_end();
   return result;

@@ -1,6 +1,7 @@
+import { json_to } from "./json_to.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { path_join } from "./path_join.mjs";
 import { folder_web_dev } from "./folder_web_dev.mjs";
+import { path_join } from "./path_join.mjs";
 import { py_script_speech_json_report } from "./py_script_speech_json_report.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { list_map } from "./list_map.mjs";
@@ -38,9 +39,11 @@ export async function speech_sayings_sound_items(
   );
   function row(w) {
     let r =
-      '<p><button data-src="' +
+      '<p data-file="' +
       w.file +
-      '">Play</button> ' +
+      '"><button data-src="' +
+      w.file +
+      '">Play</button> <button data-verdict="correct">Correct</button> <button data-verdict="incorrect">Incorrect</button> ' +
       w.file +
       " &middot; " +
       w.phonemes +
@@ -66,7 +69,16 @@ export async function speech_sayings_sound_items(
       "<h1>" + folder_name + "</h1>",
       joined,
       joined2,
-      "<script>var s=null;document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(s)s.pause();s=new Audio(b.getAttribute('data-src'));s.play();});</script>",
+      "<script>var folder=" +
+        json_to(folder_name) +
+        ";var add=" +
+        json_to(fn_name("speech_sayings_sound_verdict_add")) +
+        ";var read=" +
+        json_to(fn_name("speech_sayings_sound_verdicts")) +
+        ";function api(f,a){return fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({f_name:f,args:a})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}" +
+        "function mark(p,v){p.querySelectorAll('[data-verdict]').forEach(function(x){x.style.background=x.getAttribute('data-verdict')!==v?'':(v==='correct'?'#8d8':'#e88');});}" +
+        "api(read,[folder]).then(function(o){var m=o.result||{};document.querySelectorAll('p[data-file]').forEach(function(p){var v=m[p.getAttribute('data-file')];if(v)mark(p,v);});}).catch(function(){});" +
+        "var s=null;document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-verdict');if(v){var p=b.closest('p');b.style.background='#ccc';api(add,[folder,p.getAttribute('data-file'),v]).then(function(){mark(p,v);}).catch(function(){b.style.background='';b.textContent+=' (not saved)';});return;}if(s)s.pause();s=new Audio(b.getAttribute('data-src'));s.play();});</script>",
       "</body></html>",
     ],
     "\n",
