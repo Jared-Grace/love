@@ -1,3 +1,4 @@
+import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
@@ -73,10 +74,15 @@ import { app_shared_color_code_font } from "./app_shared_color_code_font.mjs";
 import { html_font_color_set } from "./html_font_color_set.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
 import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
+import { text_nonspace_align } from "./text_nonspace_align.mjs";
 import { list_first } from "./list_first.mjs";
-import { html_client_rect_first } from "./html_client_rect_first.mjs";
+import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
+import { list_wait } from "./list_wait.mjs";
 import { html_visibility_visible } from "./html_visibility_visible.mjs";
+import { html_client_rect_first } from "./html_client_rect_first.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 import { list_last } from "./list_last.mjs";
 import { integer_even_is } from "./integer_even_is.mjs";
@@ -721,6 +727,84 @@ export function app_learn_js_program_step_through_generic(
     let left8 = text_size(now);
     let right_to = subtract(left8, after_size);
     await piece_send(line_index, right_from, right_to, hidden, duration);
+  }
+  async function value_lines_send(
+    line_index,
+    span,
+    value_code,
+    hidden,
+    duration,
+  ) {
+    "a value written over several lines, as let people = [ … ]; writes one, goes up into its note a line at a time, every line at once, each landing on the letter its own text starts at in the note, and the note shows once all have arrived";
+    '2026-12-08, the human, on sending the whole value: "there\'s a line difference because of formatting and where the first char is on the first line" - the note writes the value on one line and wraps it where it fits, so the lines as written match nothing there as a block. Not picked: one copy of all the lines together, whose shape is the code\'s and not the note\'s; and a fade with nothing going up, which loses the value being seen going from the line into the note';
+    let value_from = property_get(span, "from");
+    let value_to = property_get(span, "to");
+    let line_from = list_get(starts, line_index);
+    let lines_count = list_size(starts);
+    let line = line_index;
+    let value_lines = [];
+    while (
+      less_than(line, lines_count) &&
+      less_than(list_get(starts, line), value_to)
+    ) {
+      list_add(value_lines, line);
+      line = line + 1;
+    }
+    function lambda2(index) {
+      let item3 = list_get(bases, index);
+      return item3;
+    }
+    let texts = list_map(value_lines, lambda2);
+    let joined = list_join_newline(texts);
+    let from5 = subtract(value_from, line_from);
+    let to10 = subtract(value_to, line_from);
+    let code_value = text_slice(joined, from5, to10);
+    let aligned = text_nonspace_align(code_value, value_code);
+    let hidden_from = property_get(state, "note_hidden_from");
+    let value_at = list_first(hidden_from);
+    let flights = [];
+    for (let index of value_lines) {
+      let start = list_get(starts, index);
+      let s3 = list_get(bases, index);
+      let end = start + text_size(s3);
+      let piece_from = subtract(
+        greater_than(value_from, start) ? value_from : start,
+        start,
+      );
+      let piece_to = subtract(less_than(value_to, end) ? value_to : end, start);
+      let first = null;
+      let note_at = null;
+      for (let c = piece_from; less_than(c, piece_to); c = c + 1) {
+        let index7 = subtract(start + c, value_from);
+        let matched = list_get(aligned, index7);
+        if (greater_than_equal(matched, 0)) {
+          first = c;
+          note_at = value_at + matched;
+          break;
+        }
+      }
+      if (null_is(first)) {
+        continue;
+      }
+      let span_index = 0;
+      for (let k = 0; less_than(k, list_size(hidden_from)); k = k + 1) {
+        let a2 = list_get(hidden_from, k);
+        if (less_than_equal(a2, note_at)) {
+          span_index = k;
+        }
+      }
+      let component6 = list_get(hidden, span_index);
+      let right13 = list_get(hidden_from, span_index);
+      let offset = subtract(note_at, right13);
+      let rect = html_text_offset_rect(component6, offset);
+      let piece = row_piece(index, first, piece_to);
+      let item6 = await html_copy_fly_text_rect(piece, rect, duration);
+      list_add(flights, item6);
+    }
+    await list_wait(flights);
+    for (let span_shown of hidden) {
+      html_visibility_visible(span_shown);
+    }
   }
   async function piece_send(line_index, from, to, hidden, duration) {
     "a copy of the line from to to goes up into the note, where the part it fills is waiting hidden, and the part shows once it has arrived; asked for by the human 2026-10-14, so the name and the value are seen going from the line into the note";
@@ -1729,6 +1813,19 @@ export function app_learn_js_program_step_through_generic(
           from: property_get(action, "value_from"),
           to: property_get(action, "value_to"),
         };
+        let s4 = list_get(bases, line_index);
+        let line_end_valued = list_get(starts, line_index) + text_size(s4);
+        let a3 = property_get(value_span, "to");
+        if (greater_than(a3, line_end_valued)) {
+          await value_lines_send(
+            line_index,
+            value_span,
+            valued_code,
+            value_hidden,
+            duration_valued,
+          );
+          return;
+        }
         await action_piece_send(
           line_index,
           value_span,

@@ -1,18 +1,14 @@
-import { week_calendar_slot } from "./week_calendar_slot.mjs";
-import { week_calendar_summary_line } from "./week_calendar_summary_line.mjs";
 import { numbers_up_to } from "./numbers_up_to.mjs";
+import { week_calendar_slot } from "./week_calendar_slot.mjs";
 import { property_get } from "./property_get.mjs";
-import { week_calendar_paint } from "./week_calendar_paint.mjs";
 import { week_calendar_record_color } from "./week_calendar_record_color.mjs";
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
-import { math_min } from "./math_min.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
-import { math_max } from "./math_max.mjs";
-import { week_calendar_range_add } from "./week_calendar_range_add.mjs";
-import { list_get_or } from "./list_get_or.mjs";
+import { week_calendar_summary_line } from "./week_calendar_summary_line.mjs";
+import { week_calendar_ranges_add_days } from "./week_calendar_ranges_add_days.mjs";
 import { week_calendar_endpoint_back_up } from "./week_calendar_endpoint_back_up.mjs";
 import { week_calendar_far_anchor_set } from "./week_calendar_far_anchor_set.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { week_calendar_paint } from "./week_calendar_paint.mjs";
 import { week_calendar_anchor_click } from "./week_calendar_anchor_click.mjs";
 import { week_calendar_selected_is } from "./week_calendar_selected_is.mjs";
 export function week_calendar(
@@ -48,18 +44,7 @@ export function week_calendar(
     return r3;
   }
   function range_add(day_a, day_b, a, b) {
-    let i = dates.indexOf(day_a);
-    let j = dates.indexOf(day_b);
-    for (let k = math_min(i, j); less_than_equal(k, math_max(i, j)); k++) {
-      let day2 = list_get_or(dates, k, undefined);
-      let week_calendar_range_add_answer = week_calendar_range_add(
-        day2,
-        a,
-        b,
-        ranges,
-      );
-      ranges = property_get(week_calendar_range_add_answer, "ranges");
-    }
+    ranges = week_calendar_ranges_add_days(dates, day_a, day_b, a, b, ranges);
   }
   function endpoint_back_up(day, slot) {
     let week_calendar_endpoint_back_up_answer = week_calendar_endpoint_back_up(

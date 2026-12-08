@@ -1,20 +1,19 @@
-import { app_calendar_guest_proof_form_problems_recheck } from "./app_calendar_guest_proof_form_problems_recheck.mjs";
-import { app_calendar_guest_proof_form_button_refresh } from "./app_calendar_guest_proof_form_button_refresh.mjs";
-import { app_calendar_guest_proof_form_via_draw } from "./app_calendar_guest_proof_form_via_draw.mjs";
-import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
-import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
-import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { equal } from "./equal.mjs";
-import { not } from "./not.mjs";
+import { app_calendar_guest_proof_form_intro_text } from "./app_calendar_guest_proof_form_intro_text.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
 import { app_shared_field } from "./app_shared_field.mjs";
-import { storage_local_get } from "./storage_local_get.mjs";
-import { app_calendar } from "./app_calendar.mjs";
+import { app_calendar_guest_proof_form_via_initial } from "./app_calendar_guest_proof_form_via_initial.mjs";
+import { app_calendar_guest_proof_form_problems_recheck } from "./app_calendar_guest_proof_form_problems_recheck.mjs";
+import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
+import { app_calendar_guest_proof_form_via_draw } from "./app_calendar_guest_proof_form_via_draw.mjs";
+import { app_calendar_guest_proof_form_button_refresh } from "./app_calendar_guest_proof_form_button_refresh.mjs";
 import { calendar_turnstile_widget } from "./calendar_turnstile_widget.mjs";
+import { app_calendar_guest_proof_form_problem } from "./app_calendar_guest_proof_form_problem.mjs";
 import { app_shared_problem_show } from "./app_shared_problem_show.mjs";
-import { app_shared_problem_clear } from "./app_shared_problem_clear.mjs";
+import { app_shared_problem_clear_marked } from "./app_shared_problem_clear_marked.mjs";
+import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
+import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 export async function app_calendar_guest_proof_form(
   card,
@@ -30,14 +29,7 @@ export async function app_calendar_guest_proof_form(
   ('★ PROVE FIRST, THEN BOOK (human, 2026-11-20: "100% knowing their FB url/wa# so they don\'t book, enter something wrong, expect me to show up"). Many guests do not read English well, so the words are short and the screen asks for one thing: the code.');
   ("key is the guest's session key, or null; a first code answers a new key, handed to on_key. on_started is called once the code is made, to draw the page again.");
   ("The app the guest picked last time on this device is picked again.");
-  let b = equal(via_fixed, null);
-  let intro_first = not(b)
-    ? "Before you pick a time, send me a code from your " +
-      (equal(via_fixed, "messenger") ? "Facebook Messenger" : "WhatsApp") +
-      ". Then I know I can reach you."
-    : host.messenger
-      ? "Before you pick a time, send me a code from your WhatsApp or Facebook Messenger. Then I know I can reach you."
-      : "Before you pick a time, send me a code from your WhatsApp. Then I know I can reach you.";
+  let intro_first = app_calendar_guest_proof_form_intro_text(via_fixed, host);
   let intro = html_div_text(card, intro_first);
   html_style_assign(intro, {
     "font-weight": "bold",
@@ -48,17 +40,7 @@ export async function app_calendar_guest_proof_form(
   ('NO NAME IS ASKED (human, 2026-11-24: "FB name could be to find the profile by name - goal is collect less info to have less PIN or PII"): the number or profile link already reaches the guest, and the app shows their name when the code arrives, so a name would be personal data stored for nothing. The host\'s lists show the contact instead.');
   ('★ NO WHATSAPP NUMBER IS ASKED (human, 2026-11-27: "Do they need to enter their wa#? I receive their wa# with the code from whatever # they\'re logged into"): the number the code arrives from is the one proven, typed by the host on Confirm, so a typed number could only disagree with it.');
   ('★ NO PROFILE LINK IS ASKED EITHER (human, 2026-11-28, chose "Treat Messenger the same as WhatsApp" over keeping the typed link): the host pastes the profile the code came from on Confirm. So the form asks only which app, when there is a choice.');
-  let via = host.messenger ? null : "whatsapp";
-  let last = storage_local_get(app_calendar, "guest_details");
-  if (last) {
-    if (host.messenger) {
-      via = last.via;
-    }
-  }
-  let b5 = equal(via_fixed, null);
-  if (not(b5)) {
-    via = via_fixed;
-  }
+  let via = app_calendar_guest_proof_form_via_initial(host, via_fixed);
   function choice_pick(value) {
     via = value;
     app_calendar_guest_proof_form_problems_recheck(
@@ -95,14 +77,8 @@ export async function app_calendar_guest_proof_form(
   let check = await calendar_turnstile_widget(card, check_ready_set);
   let status = html_div_text(card, "");
   function form_problem() {
-    if (equal(via, null)) {
-      let r = {
-        field: via_area,
-        words: "Pick WhatsApp or Messenger first.",
-      };
-      return r;
-    }
-    return null;
+    let r = app_calendar_guest_proof_form_problem(via, via_area);
+    return r;
   }
   function problem_show(problem) {
     problem_clear();
@@ -110,11 +86,7 @@ export async function app_calendar_guest_proof_form(
     app_shared_problem_show(problem.field, problem.words, status, code_button);
   }
   function problem_clear() {
-    if (equal(marked, null)) {
-      return;
-    }
-    app_shared_problem_clear(marked.field, status, code_button);
-    marked = null;
+    marked = app_shared_problem_clear_marked(marked, status, code_button);
   }
   async function code_get() {
     let r2 = await app_calendar_guest_proof_form_code_get(

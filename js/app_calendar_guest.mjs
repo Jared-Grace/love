@@ -8,27 +8,12 @@ import { calendar_host_window } from "./calendar_host_window.mjs";
 import { app_shared_heading_big } from "./app_shared_heading_big.mjs";
 import { app_shared_heading } from "./app_shared_heading.mjs";
 import { property_get_or } from "./property_get_or.mjs";
-import { storage_local_get } from "./storage_local_get.mjs";
-import { app_calendar } from "./app_calendar.mjs";
-import { storage_local_set } from "./storage_local_set.mjs";
+import { app_calendar_guest_proof_chosen } from "./app_calendar_guest_proof_chosen.mjs";
 import { html_div_text_content } from "./html_div_text_content.mjs";
 import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
 import { html_div } from "./html_div.mjs";
-import { app_shared_button_back_text } from "./app_shared_button_back_text.mjs";
-import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
-import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
-import { app_calendar_guest_via_proven } from "./app_calendar_guest_via_proven.mjs";
-import { html_clear } from "./html_clear.mjs";
-import { app_shared_field_title } from "./app_shared_field_title.mjs";
-import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
-import { list_map } from "./list_map.mjs";
-import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
-import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
-import { app_shared_choice_cards } from "./app_shared_choice_cards.mjs";
-import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
-import { app_calendar_guest_proof_waiting } from "./app_calendar_guest_proof_waiting.mjs";
-import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
+import { app_calendar_guest_steps } from "./app_calendar_guest_steps.mjs";
 export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   arguments_assert(arguments, 5);
   ("on_booked(draw) runs once a booking is written; draw(box) draws what was booked and the guest's link into box. The page draws it at its top and goes back to its home screen, the guest's meetings with the hours under them (human, 2026-11-24: \"when booked meeting should take back to home screen that says your meetings but the info should be at the top\").");
@@ -65,27 +50,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     "guest_proofs",
     free.body.proof ? [free.body.proof] : [],
   );
-  let details = storage_local_get(app_calendar, "guest_details");
-  function via_is_chosen(p) {
-    let r = Boolean(details) && equal(p.via, details.via);
-    return r;
-  }
-  let proof = guest_proofs.find(via_is_chosen) || guest_proofs[0] || null;
-  function via_choose(v) {
-    let kept = storage_local_get(app_calendar, "guest_details") || {
-      name: "",
-      whatsapp: "",
-      profile: "",
-    };
-    storage_local_set(app_calendar, "guest_details", {
-      ...kept,
-      via: v,
-    });
-  }
-  function app_label(v) {
-    let r7 = equal(v, "messenger") ? "Facebook Messenger" : "WhatsApp";
-    return r7;
-  }
+  let proof = app_calendar_guest_proof_chosen(guest_proofs);
   let zone_line = html_div_text_content(
     card,
     app_calendar_guest_app_where_text(proof, host) +
@@ -107,128 +72,19 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     );
     return;
   }
-  ("★ PROVE FIRST, THEN BOOK (human, 2026-11-20). A guest the host has not yet proven sees no times at all: first the form asking how to reach them, then the code to send. Only a proven guest sees the times, and their Book is final at once - no booking is only a request.");
-  function key_keep(k) {
-    key = k;
-    on_key(k);
-  }
-  ('★ ONE CHOICE AT A TIME (human, 2026-11-25: "the screen would clear and you would have one choice at a time"): step holds one screen - which app, then the code form or the times - and each press clears it and draws the next, with ← Back to the one before. First comes which app, each saying whether booking is open now or a code comes first (human: "whatsapp (book now) / Messenger (need to confirm before booking)"). A host without Messenger has one app, so that screen is skipped.');
   let step = html_div(card);
-  function back_button(box) {
-    'Back wears the words and arrow every app\'s way out wears (human, 2026-11-25: "can Back button be DRY with other back buttons? same emoji?"), kept in the calendar\'s plain button dress so it sits like the buttons beside it.';
-    'BACK IS AT THE TOP of every screen (human, 2026-11-26: "Back should be at the top of all step by step UI\'s for consistency?"), so it is found in one place whatever the screen holds. Callers draw it first.';
-    let text = app_shared_button_back_text();
-    app_shared_button_uncolored(box, text, apps_show);
-  }
-  function apps_show() {
-    let r2 = app_calendar_guest_apps_show(
-      step,
-      free,
-      booking_window,
-      host,
-      via_proven,
-      meet_on_show,
-      guest_proofs,
-      app_label,
-      app_show,
-      form_show,
-      back_button,
-      slug,
-    );
-    return r2;
-  }
-  function via_proven(v) {
-    let r5 = app_calendar_guest_via_proven(v, guest_proofs);
-    return r5;
-  }
-  ("times_back is where Back on the first day screen goes: the app screen when the guest came through it, else the main choices.");
-  let times_back = apps_show;
-  function meet_on_show() {
-    html_clear(step);
-    back_button(step);
-    app_shared_field_title(step, "Which app do you want to meet on?");
-    function card_of(v) {
-      let r4 = app_calendar_guest_card_of(v, guest_proofs, app_label);
-      return r4;
-    }
-    let vias = host.messenger ? ["whatsapp", "messenger"] : ["whatsapp"];
-    let list = vias.filter(via_proven);
-    let cards = list_map(list, card_of);
-    function meet_on_choose(v) {
-      via_choose(v);
-      proof = app_calendar_guest_proof_for(v, guest_proofs);
-      times_back = meet_on_show;
-      app_calendar_guest_times_start(
-        step,
-        free,
-        back_button,
-        booking_window,
-        times_back,
-        proof,
-        key,
-        slug,
-        zone,
-        host,
-        on_booked,
-      );
-    }
-    app_shared_choice_cards(step, cards, null, meet_on_choose);
-  }
-  async function app_show(v) {
-    times_back = apps_show;
-    via_choose(v);
-    let p = app_calendar_guest_proof_for(v, guest_proofs);
-    if (equal(p, null)) {
-      await form_show(v);
-      return;
-    }
-    if (not(p.proven)) {
-      waiting_show(p);
-      return;
-    }
-    proof = p;
-    app_calendar_guest_times_start(
-      step,
-      free,
-      back_button,
-      booking_window,
-      times_back,
-      proof,
-      key,
-      slug,
-      zone,
-      host,
-      on_booked,
-    );
-  }
-  ("After a code is asked for or confirmed the page is drawn again from the server; it opens on the app the guest was on, not back on the app choice, so nothing is asked twice.");
-  async function redraw_on(v) {
-    "Written here and not handed out, because key_keep writes key after this is made: a copy taken now would redraw a new guest with no key (the guest walk caught exactly that, 2026-12-08).";
-    storage_local_set(app_calendar, "guest_resume", v);
-    await app_calendar_guest_redraw(parent, slug, key, on_key, on_booked);
-  }
-  function waiting_show(p) {
-    html_clear(step);
-    app_calendar_guest_proof_waiting(step, slug, key, p, apps_show);
-  }
-  async function form_show(v) {
-    let r3 = await app_calendar_guest_form_show(
-      v,
-      step,
-      redraw_on,
-      back_button,
-      slug,
-      host,
-      key,
-      key_keep,
-    );
-    return r3;
-  }
-  let resume = storage_local_get(app_calendar, "guest_resume");
-  storage_local_set(app_calendar, "guest_resume", null);
-  if (resume) {
-    await app_show(resume);
-    return;
-  }
-  apps_show();
+  await app_calendar_guest_steps(
+    parent,
+    step,
+    slug,
+    key,
+    on_key,
+    on_booked,
+    free,
+    host,
+    booking_window,
+    zone,
+    guest_proofs,
+    proof,
+  );
 }

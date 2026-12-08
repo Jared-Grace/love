@@ -1,13 +1,13 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_clear } from "./html_clear.mjs";
-import { equal } from "./equal.mjs";
-import { html_div_text } from "./html_div_text.mjs";
-import { html_style_assign } from "./html_style_assign.mjs";
+import { app_calendar_guest_none_open_line } from "./app_calendar_guest_none_open_line.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { not } from "./not.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
+import { equal } from "./equal.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
+import { app_calendar_guest_change_buttons } from "./app_calendar_guest_change_buttons.mjs";
 import { app_calendar_share_link_draw } from "./app_calendar_share_link_draw.mjs";
 export function app_calendar_guest_apps_show(
   step,
@@ -26,19 +26,7 @@ export function app_calendar_guest_apps_show(
   arguments_assert(arguments, 12);
   html_clear(step);
   ('THE MAIN CHOICES ARE ACTIONS (human, 2026-11-25: "Book meeting on WhatsApp / Confirm your Messenger / Change your WA# / Share this website with someone else ... would be the main choices"): each app says what can be done on it now - book, send the code already asked for, or confirm first - then a change for each app already confirmed, then sharing. Host sign in stays its own section under the card.');
-  ('A host with no open time says so at the top of the first screen (human, 2026-11-25: "on the main page, it should say if completely booked/no dates available"), so nobody presses Book only to learn it there. Confirming an app still works: the guest is ready when times open.');
-  if (equal(free.body.slots.length, 0)) {
-    let none_line = html_div_text(
-      step,
-      "No times are open in the next " +
-        booking_window.days_ahead +
-        " days - all booked or closed. Please check back later.",
-    );
-    html_style_assign(none_line, {
-      "font-weight": "bold",
-      "margin-bottom": "0.6em",
-    });
-  }
+  app_calendar_guest_none_open_line(step, free.body.slots, booking_window);
   let vias = host.messenger ? ["whatsapp", "messenger"] : ["whatsapp"];
   ('BOTH APPS CONFIRMED ⇒ ONE BOOK BUTTON (human, 2026-11-25: "if both are confirmed then it has book meeting button and then they choose which later?"); which app is then its own screen. With one app confirmed, its Book button names it and that screen is skipped.');
   let proven_vias = vias.filter(via_proven);
@@ -77,22 +65,7 @@ export function app_calendar_guest_apps_show(
       app_shared_button_uncolored(step, words, pick);
     }
   }
-  for (let v of vias) {
-    let p = app_calendar_guest_proof_for(v, guest_proofs);
-    if (not(p && p.proven)) {
-      continue;
-    }
-    async function change() {
-      await form_show(v);
-    }
-    app_shared_button_uncolored(
-      step,
-      equal(v, "messenger")
-        ? "Change your Facebook profile"
-        : "Change your WhatsApp number",
-      change,
-    );
-  }
+  app_calendar_guest_change_buttons(step, vias, guest_proofs, form_show);
   function share_show() {
     html_clear(step);
     back_button(step);
