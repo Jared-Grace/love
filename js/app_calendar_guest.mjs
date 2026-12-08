@@ -1,3 +1,4 @@
+import { app_calendar_guest_form_problem } from "./app_calendar_guest_form_problem.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
 import { app_calendar_guest_days_open } from "./app_calendar_guest_days_open.mjs";
 import { app_calendar_guest_app_where_text } from "./app_calendar_guest_app_where_text.mjs";
@@ -629,16 +630,6 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     let status = html_div_text(final_area, "");
     ('A press of Book with something missing scrolls to the part that needs it and rings it in red, says what is missing in red, and gives Book a thick red edge; all of it comes off as soon as that part is filled in (human: "should it scroll up to the offending field and circle it in red until satsifies check?").');
     ("Rejected: a red box around the whole form (it says something is wrong without saying where); greying Book until the form is complete (a guest pressing a grey button learns nothing about why).");
-    function form_problem() {
-      if (equal(chosen, null)) {
-        let r2 = {
-          field: pick_field,
-          words: "Pick a time first.",
-        };
-        return r2;
-      }
-      return null;
-    }
     function problem_show(problem) {
       problem_clear();
       marked = problem;
@@ -660,13 +651,13 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
       if (equal(marked, null)) {
         return;
       }
-      let problem = form_problem();
+      let problem = app_calendar_guest_form_problem(chosen, pick_field);
       if (equal(problem, null) || not(equal(problem.words, marked.words))) {
         problem_clear();
       }
     }
     async function lambda2() {
-      let problem = form_problem();
+      let problem = app_calendar_guest_form_problem(chosen, pick_field);
       let b3 = equal(problem, null);
       if (not(b3)) {
         problem_show(problem);
