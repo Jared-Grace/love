@@ -1,3 +1,4 @@
+import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_objects_array_lines } from "./app_learn_js_objects_array_lines.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
@@ -13,7 +14,6 @@ import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
-import { list_join } from "./list_join.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_object_list_total() {
@@ -130,8 +130,7 @@ export function app_learn_js_lesson_object_list_total() {
       let price = item.price;
       return price;
     }
-    let prices = list_map(items, price_of);
-    let joined = list_join(prices, " + ");
+    let joined = list_map_join_separator(items, price_of, " + ");
     app_learn_js_div_cycle_code(box_three, ["", joined, " is ", value, ""]);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
