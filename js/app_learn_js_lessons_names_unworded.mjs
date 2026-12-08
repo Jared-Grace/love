@@ -1,3 +1,4 @@
+import { list_unique_sorted } from "./list_unique_sorted.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -9,8 +10,6 @@ import { list_any } from "./list_any.mjs";
 import { app_learn_js_name_part_unworded_is } from "./app_learn_js_name_part_unworded_is.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_learn_js_lessons_exercises_each } from "./app_learn_js_lessons_exercises_each.mjs";
-import { list_unique } from "./list_unique.mjs";
-import { list_sort_text } from "./list_sort_text.mjs";
 export function app_learn_js_lessons_names_unworded() {
   arguments_assert(arguments, 0);
   ("every name the code lessons declare in a program a learner reads - each function, each variable - that has a piece between its underscores which is not a whole word or a whole number, sorted, each named once");
@@ -37,7 +36,6 @@ export function app_learn_js_lessons_names_unworded() {
     }
   }
   app_learn_js_lessons_exercises_each(rounds, on_exercise);
-  let unique = list_unique(found);
-  let sorted = list_sort_text(unique);
+  let sorted = list_unique_sorted(found);
   return sorted;
 }
