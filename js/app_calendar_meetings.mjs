@@ -1,3 +1,4 @@
+import { app_calendar_meetings_profile_confirm } from "./app_calendar_meetings_profile_confirm.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
 import { html_clear } from "./html_clear.mjs";
@@ -164,30 +165,17 @@ export async function app_calendar_meetings(
           html_value_set(profile, meeting.profile_url);
         }
         async function profile_confirm() {
-          let sent = await calendar_api_call(
-            "POST",
-            "confirm",
-            {
-              via: "messenger",
-              code: meeting.code,
-              profile: html_value_get(profile),
-            },
+          let r = await app_calendar_meetings_profile_confirm(
+            meeting,
+            profile,
             key,
+            status,
+            box,
+            link,
+            on_change,
+            empty_shown,
           );
-          if (not(sent.body.ok)) {
-            let words = {
-              profile: "Paste a Facebook or Messenger profile link.",
-              no_code: "That code is not waiting any more.",
-            };
-            let text = property_get_or(
-              words,
-              sent.body.reason,
-              "Could not confirm. Try again.",
-            );
-            html_text_content_set(status, text);
-            return;
-          }
-          await app_calendar_meetings(box, key, link, on_change, empty_shown);
+          return r;
         }
         app_shared_button_green(card, "Confirm", profile_confirm);
       } else if (meeting.hosting) {
