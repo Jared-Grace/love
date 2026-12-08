@@ -1,3 +1,4 @@
+import { property_list_map } from "./property_list_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
@@ -5,7 +6,6 @@ import { app_learn_js_expression_value_code } from "./app_learn_js_expression_va
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
-import { list_map } from "./list_map.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { js_code_called } from "./js_code_called.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
@@ -37,8 +37,11 @@ export function app_learn_js_expression_code(item) {
   }
   if (app_learn_js_expression_called_is(item)) {
     let function_name = property_get(item, "operator");
-    let inputs = property_get(item, "inputs");
-    let input_codes = list_map(inputs, app_learn_js_expression_code);
+    let input_codes = property_list_map(
+      item,
+      "inputs",
+      app_learn_js_expression_code,
+    );
     let inputs_code = list_join_comma_space(input_codes);
     let called_code = js_code_called(function_name, inputs_code);
     return called_code;
