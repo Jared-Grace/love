@@ -74,7 +74,7 @@ import { html_font_color_set } from "./html_font_color_set.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
 import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
 import { list_first } from "./list_first.mjs";
-import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
+import { html_client_rect_first } from "./html_client_rect_first.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { html_visibility_visible } from "./html_visibility_visible.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
@@ -119,6 +119,7 @@ import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
+import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
@@ -725,7 +726,8 @@ export function app_learn_js_program_step_through_generic(
     "a copy of the line from to to goes up into the note, where the part it fills is waiting hidden, and the part shows once it has arrived; asked for by the human 2026-10-14, so the name and the value are seen going from the line into the note";
     let piece = row_piece(line_index, from, to);
     let target = list_first(hidden);
-    let rect = html_bounding_client_rect(target);
+    ("2026-12-08, the human: \"when declaring first var [ moves to the upper left, but there's already text // ... there\". A value in a note can wrap, and a wrapped span's box starts at the note's left edge, so the copy flew onto the //. It now lands on the first line's own box, where the value starts. Not picked: sending every line of a value written over several lines, as let people = [ … ]; is - only its first line's [ goes up, and the rest shows when it arrives");
+    let rect = html_client_rect_first(target);
     await html_copy_fly_text_rect(piece, rect, duration);
     for (let span of hidden) {
       html_visibility_visible(span);
