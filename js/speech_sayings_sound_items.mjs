@@ -1,3 +1,4 @@
+import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { json_to } from "./json_to.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { folder_web_dev } from "./folder_web_dev.mjs";
@@ -55,8 +56,7 @@ export async function speech_sayings_sound_items(
     let r2 = "<p>&ldquo;" + item.sentence + "&rdquo;</p>";
     return r2;
   }
-  let sentences = list_map(items, sentence_of);
-  let joined = list_join(sentences, "\n");
+  let joined = list_map_join_separator(items, sentence_of, "\n");
   let joined2 = list_join(rows, "\n");
   let page = list_join(
     [
