@@ -63,5 +63,19 @@ export function app_learn_js_expression_written_shapes_called() {
   let symbol8 = app_learn_js_operator_at_symbol();
   let read_at = app_learn_js_expression_node(words, symbol8, -1);
   list_add(shapes, read_at);
+  ('2026-12-08: the calls taking two inputs were given a strength when Object.hasOwn(counts, "joy") was first pressed in order, held here so the gate sees each printed, alone and inside other operators: Math.max(2, 3 + 4) * 2, 1 + Math.min(5, 2), and !Object.hasOwn(counts, "love")');
+  let sum = app_learn_js_expression_node(3, plus, 4);
+  let biggest = app_learn_js_expression_node(2, "Math.max", sum);
+  let biggest_times = app_learn_js_expression_node(biggest, times, 2);
+  list_add(shapes, biggest_times);
+  let smallest = app_learn_js_expression_node(5, "Math.min", 2);
+  let smallest_plus = app_learn_js_expression_node(1, plus, smallest);
+  list_add(shapes, smallest_plus);
+  let counts = app_learn_js_expression_name("counts", {
+    joy: 7,
+  });
+  let owning = app_learn_js_expression_node(counts, "Object.hasOwn", "love");
+  let not_owning = app_learn_js_expression_node_before("!", owning);
+  list_add(shapes, not_owning);
   return shapes;
 }

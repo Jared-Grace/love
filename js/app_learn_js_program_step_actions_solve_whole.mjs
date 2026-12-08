@@ -1,4 +1,3 @@
-import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_step_slice_tree.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { property_get } from "./property_get.mjs";
@@ -15,8 +14,9 @@ import { less_than_equal } from "./less_than_equal.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { property_set } from "./property_set.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_step_slice_tree.mjs";
 import { catch_null } from "./catch_null.mjs";
-import { app_learn_js_expression_values_number_boolean_is } from "./app_learn_js_expression_values_number_boolean_is.mjs";
+import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
@@ -111,7 +111,8 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     if (null_is(tree)) {
       return false;
     }
-    let plain = app_learn_js_expression_values_number_boolean_is(tree);
+    ('2026-12-08, at the human\'s asking: a line holding text, an array or an object is pressed in order too, as Object.hasOwn(counts, "joy") is, since the pressed line now writes each of them as code');
+    let plain = app_learn_js_expression_values_written_is(tree);
     if (not(plain)) {
       return false;
     }

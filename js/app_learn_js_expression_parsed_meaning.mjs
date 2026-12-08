@@ -1,4 +1,3 @@
-import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_node_type } from "./js_node_type.mjs";
 import { equal } from "./equal.mjs";
@@ -7,10 +6,12 @@ import { property_get } from "./property_get.mjs";
 import { js_node_type_is } from "./js_node_type_is.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { list_includes } from "./list_includes.mjs";
+import { list_map_join_separator } from "./list_map_join_separator.mjs";
 import { not } from "./not.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
 import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
 import { list_get } from "./list_get.mjs";
+import { app_learn_js_operators_called_two } from "./app_learn_js_operators_called_two.mjs";
 import { js_code_index } from "./js_code_index.mjs";
 export function app_learn_js_expression_parsed_meaning(node) {
   arguments_assert(arguments, 1);
@@ -112,6 +113,42 @@ export function app_learn_js_expression_parsed_meaning(node) {
       let called = text_combine_multiple([name, "(", inside_call, ")"]);
       return called;
     }
+    ('2026-12-08: a call taking two inputs, as Math.max(2, 7) or Object.hasOwn(counts, "love"), means its first input, its name, then its second, inside one pair of brackets, as the shape writer spells an operator with a side either way of it');
+    let two_is = list_size_equal(handed, 2);
+    let callee2 = property_get(node, "callee");
+    let name2 = js_unparse(callee2);
+    let called_two = app_learn_js_operators_called_two();
+    if (two_is && list_includes(called_two, name2)) {
+      let node3 = list_get(handed, 0);
+      let first = app_learn_js_expression_parsed_meaning(node3);
+      let node4 = list_get(handed, 1);
+      let second = app_learn_js_expression_parsed_meaning(node4);
+      let called_both = text_combine_multiple(["(", first, name2, second, ")"]);
+      return called_both;
+    }
+  }
+  if (equal(type, "ObjectExpression")) {
+    ("2026-12-08: an object written out means itself, written as the shape writer writes one, { joy: 7 }, each property name bare and each value by what it means; the spaces are the ones that writer puts there, so they agree");
+    let properties = property_get(node, "properties");
+    if (list_size_equal(properties, 0)) {
+      let r = "{}";
+      return r;
+    }
+    function property_meaning(property) {
+      let key = property_get(property, "key");
+      let key_written = js_unparse(key);
+      let value_node = property_get(property, "value");
+      let value_meaning = app_learn_js_expression_parsed_meaning(value_node);
+      let written2 = text_combine_multiple([key_written, ": ", value_meaning]);
+      return written2;
+    }
+    let inside_object = list_map_join_separator(
+      properties,
+      property_meaning,
+      ", ",
+    );
+    let object_meaning = text_combine_multiple(["{ ", inside_object, " }"]);
+    return object_meaning;
   }
   let member_is = equal(type, "MemberExpression");
   if (member_is) {
