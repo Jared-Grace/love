@@ -1,10 +1,8 @@
+import { week_calendar_slot } from "./week_calendar_slot.mjs";
 import { week_calendar_summary_line } from "./week_calendar_summary_line.mjs";
 import { numbers_up_to } from "./numbers_up_to.mjs";
-import { week_calendar_day } from "./week_calendar_day.mjs";
 import { property_get } from "./property_get.mjs";
-import { each } from "./each.mjs";
 import { week_calendar_paint } from "./week_calendar_paint.mjs";
-import { week_calendar_slot_row } from "./week_calendar_slot_row.mjs";
 import { week_calendar_record_color } from "./week_calendar_record_color.mjs";
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
 import { math_min } from "./math_min.mjs";
@@ -27,23 +25,20 @@ export function week_calendar(
   "weekly is true when the hours come back every week: headings and the list then name only the weekday ('Sundays'), no date. False for one dated week.";
   "weekly availability grid from midnight to midnight in 30-minute pieces across the 7 days; a chosen-windows list sits on top, then the grid; click a piece to start a range then click another piece to select every piece between them - on another day, the same hours on every day between, so a block of days is chosen in two clicks; click a selected piece to back up a step — the range collapses to a fresh anchor on its far end, ready to re-draw — then click that anchor again to clear it; reports the sorted windows to on_ranges after each change";
   let slots = numbers_up_to(48);
-  let ranges = initial_ranges;
-  let anchor = null;
-  let r = week_calendar_day({
+  let r = week_calendar_slot(
+    initial_ranges,
     parent,
-    days: dates,
+    dates,
     weekly,
-  });
-  let grid = property_get(r, "grid");
-  let summary = property_get(r, "summary");
+    slots,
+    paint_record,
+    summary_line,
+    cell_pressed,
+  );
   let records = property_get(r, "records");
-  ("the rows are drawn here, after the frame is handed back, and not inside it: drawing one reads grid and records, which are not set until the frame returns.");
-  each(slots, slot_row);
-  week_calendar_paint(records, paint_record, summary, ranges, summary_line);
-  function slot_row(slot) {
-    let r2 = week_calendar_slot_row(slot, grid, cell_pressed, records, dates);
-    return r2;
-  }
+  let summary = property_get(r, "summary");
+  let anchor = property_get(r, "anchor");
+  let ranges = property_get(r, "ranges");
   function paint_record(record) {
     let color = week_calendar_record_color(record, anchor, ranges);
     html_style_background_color_set(record.element, color);
