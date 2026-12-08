@@ -4,7 +4,8 @@ import { html_audio_buffer_or_null } from "./html_audio_buffer_or_null.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { audio_buffer_window_levels } from "./audio_buffer_window_levels.mjs";
 import { video_speech_span_or_null } from "./video_speech_span_or_null.mjs";
-import { html_video_items_join_fast_or_null } from "./html_video_items_join_fast_or_null.mjs";
+import { property_get } from "./property_get.mjs";
+import { catch_null_async } from "./catch_null_async.mjs";
 import { null_is } from "./null_is.mjs";
 import { html_video_items_record } from "./html_video_items_record.mjs";
 export async function html_video_blobs_speech_trim_join(blobs) {
@@ -31,7 +32,17 @@ export async function html_video_blobs_speech_trim_join(blobs) {
         span,
       });
     }
-    let joined = await html_video_items_join_fast_or_null(items);
+    async function join_fast() {
+      "THE VIDEO TOOLS ARE FETCHED ONLY NOW, when a download is asked for: they weigh about half a megabyte, as much as the rest of the page, and most visits never download. Failing to fetch them, offline say, falls back to playing the recordings like any other failure.";
+      let module = await import("./html_video_items_join_fast_or_null.mjs");
+      let fn = property_get(
+        module,
+        fn_name("html_video_items_join_fast_or_null"),
+      );
+      let r = await fn(items);
+      return r;
+    }
+    let joined = await catch_null_async(join_fast);
     if (null_is(joined)) {
       joined = await html_video_items_record(context, items);
     }
