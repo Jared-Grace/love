@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_problems_recheck } from "./app_calendar_guest_proof_form_problems_recheck.mjs";
 import { app_calendar_guest_proof_form_button_refresh } from "./app_calendar_guest_proof_form_button_refresh.mjs";
 import { app_calendar_guest_proof_form_via_draw } from "./app_calendar_guest_proof_form_via_draw.mjs";
 import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
@@ -60,7 +61,11 @@ export async function app_calendar_guest_proof_form(
   }
   function choice_pick(value) {
     via = value;
-    problems_recheck();
+    app_calendar_guest_proof_form_problems_recheck(
+      marked,
+      form_problem,
+      problem_clear,
+    );
     app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
     app_calendar_guest_proof_form_via_draw(
       via_area,
@@ -110,15 +115,6 @@ export async function app_calendar_guest_proof_form(
     }
     app_shared_problem_clear(marked.field, status, code_button);
     marked = null;
-  }
-  function problems_recheck() {
-    if (equal(marked, null)) {
-      return;
-    }
-    let problem = form_problem();
-    if (equal(problem, null) || not(equal(problem.words, marked.words))) {
-      problem_clear();
-    }
   }
   async function code_get() {
     let r2 = await app_calendar_guest_proof_form_code_get(
