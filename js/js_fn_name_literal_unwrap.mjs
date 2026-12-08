@@ -1,9 +1,9 @@
+import { property_list_first } from "./property_list_first.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { js_call_fn_name_literal_is } from "./js_call_fn_name_literal_is.mjs";
 import { not } from "./not.mjs";
-import { list_first } from "./list_first.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { object_replace } from "./object_replace.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
@@ -19,8 +19,7 @@ export function js_fn_name_literal_unwrap(ast, name) {
     if (not(marked)) {
       return;
     }
-    let list = property_get(node, "arguments");
-    let arg = list_first(list);
+    let arg = property_list_first(node, "arguments");
     let same = property_equals(arg, "value", name);
     if (not(same)) {
       return;
