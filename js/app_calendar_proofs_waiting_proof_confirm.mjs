@@ -17,7 +17,7 @@ import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { calendar_chat_url } from "./calendar_chat_url.mjs";
 import { window_open } from "./window_open.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
-export async function app_calendar_proofs_waiting_proof_confirm(
+export async function app_calendar_proofs_waiting_proof_confirm({
   sender,
   status,
   confirm_button,
@@ -28,8 +28,8 @@ export async function app_calendar_proofs_waiting_proof_confirm(
   link,
   card,
   on_confirmed,
-) {
-  arguments_assert(arguments, 10);
+}) {
+  arguments_assert(arguments, 1);
   app_shared_problem_clear(sender, status, confirm_button);
   let typed = html_value_get(sender);
   let confirm_body = messenger

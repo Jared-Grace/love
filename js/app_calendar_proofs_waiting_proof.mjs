@@ -51,7 +51,7 @@ export function app_calendar_proofs_waiting_proof(
       app_shared_input_style(sender);
     }
     async function proof_confirm() {
-      let r = await app_calendar_proofs_waiting_proof_confirm(
+      let r = await app_calendar_proofs_waiting_proof_confirm({
         sender,
         status,
         confirm_button,
@@ -62,7 +62,7 @@ export function app_calendar_proofs_waiting_proof(
         link,
         card,
         on_confirmed,
-      );
+      });
       return r;
     }
     let confirm_button = app_shared_button_green(
