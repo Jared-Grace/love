@@ -4,7 +4,7 @@ import { property_get } from "./property_get.mjs";
 import { each } from "./each.mjs";
 import { week_calendar_paint } from "./week_calendar_paint.mjs";
 import { week_calendar_slot_row } from "./week_calendar_slot_row.mjs";
-export function week_calendar_slot(
+export function week_calendar_slot({
   initial_ranges,
   parent,
   dates,
@@ -13,8 +13,8 @@ export function week_calendar_slot(
   paint_record,
   summary_line,
   cell_pressed,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   let ranges = initial_ranges;
   let anchor = null;
   let r = week_calendar_day({

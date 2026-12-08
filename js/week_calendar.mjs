@@ -21,7 +21,7 @@ export function week_calendar(
   "weekly is true when the hours come back every week: headings and the list then name only the weekday ('Sundays'), no date. False for one dated week.";
   "weekly availability grid from midnight to midnight in 30-minute pieces across the 7 days; a chosen-windows list sits on top, then the grid; click a piece to start a range then click another piece to select every piece between them - on another day, the same hours on every day between, so a block of days is chosen in two clicks; click a selected piece to back up a step — the range collapses to a fresh anchor on its far end, ready to re-draw — then click that anchor again to clear it; reports the sorted windows to on_ranges after each change";
   let slots = numbers_up_to(48);
-  let r = week_calendar_slot(
+  let r = week_calendar_slot({
     initial_ranges,
     parent,
     dates,
@@ -30,7 +30,7 @@ export function week_calendar(
     paint_record,
     summary_line,
     cell_pressed,
-  );
+  });
   let records = property_get(r, "records");
   let summary = property_get(r, "summary");
   let anchor = property_get(r, "anchor");
