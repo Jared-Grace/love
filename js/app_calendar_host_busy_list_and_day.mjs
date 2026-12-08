@@ -16,7 +16,7 @@ import { not } from "./not.mjs";
 import { html_text_content_set } from "./html_text_content_set.mjs";
 import { less_than } from "./less_than.mjs";
 import { app_calendar_host_busy_start_show } from "./app_calendar_host_busy_start_show.mjs";
-export function app_calendar_host_busy_input(
+export function app_calendar_host_busy_list_and_day(
   area,
   today,
   settings,
