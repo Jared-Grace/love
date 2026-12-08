@@ -1,11 +1,13 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { app_learn_js_lesson_function_calls_line } from "./app_learn_js_lesson_function_calls_line.mjs";
+import { app_learn_js_lesson_function_calls_line_remembers } from "./app_learn_js_lesson_function_calls_line_remembers.mjs";
+import { app_learn_js_lesson_statement_name_clamp } from "./app_learn_js_lesson_statement_name_clamp.mjs";
 import { app_learn_js_lesson_function_smaller } from "./app_learn_js_lesson_function_smaller.mjs";
 export function app_learn_js_lesson_function_clamp() {
   arguments_assert(arguments, 0);
   ("a function calling two functions taught before: clamp(n, low, high) returns smaller(bigger(n, low), high), the number kept from low to high");
   ("2026-12-07, at the human's asking: after is_between. bigger lifts n up to low, then smaller brings it down to high. The wrong program uses smaller twice, giving the smallest of the three; the other wrong output uses bigger twice, giving the biggest. No input is on an edge, so both differ from the right answer, and from each other, for every input. The writing is a first draft by Claude 2026-12-07.");
-  let lesson = app_learn_js_lesson_function_calls_line({
+  ("2026-12-08, at the human's asking: it remembers the lesson it rewrites, the heater's setting, as well as smaller, the helper it calls.");
+  let lesson = app_learn_js_lesson_function_calls_line_remembers({
     title: "Keep a number in a range",
     declared_before: [
       "function bigger(a, b) {",
@@ -39,14 +41,33 @@ export function app_learn_js_lesson_function_clamp() {
       ["8", "5", "20"],
     ],
     example_args: ["12", "3", "9"],
-    remember_lesson: app_learn_js_lesson_function_smaller,
-    remember_parts: [
-      "",
-      "smaller(a, b)",
-      " returns the smaller of ",
-      "a",
-      " and ",
-      "b",
+    remembers: [
+      {
+        lesson: app_learn_js_lesson_statement_name_clamp,
+        parts: [
+          "a heater's setting ",
+          "t",
+          " was kept from ",
+          "10",
+          " to ",
+          "30",
+          " with ",
+          "Math.max",
+          " and then ",
+          "Math.min",
+        ],
+      },
+      {
+        lesson: app_learn_js_lesson_function_smaller,
+        parts: [
+          "",
+          "smaller(a, b)",
+          " returns the smaller of ",
+          "a",
+          " and ",
+          "b",
+        ],
+      },
     ],
     explain_before: [
       [
