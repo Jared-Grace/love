@@ -1,3 +1,4 @@
+import { app_shared_steps_screen_next } from "./app_shared_steps_screen_next.mjs";
 import { app_shared_steps_step_get } from "./app_shared_steps_step_get.mjs";
 import { app_shared_steps_unfinished_first } from "./app_shared_steps_unfinished_first.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -11,8 +12,6 @@ import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { html_div } from "./html_div.mjs";
 import { app_shared_heading } from "./app_shared_heading.mjs";
-import { app_shared_toast } from "./app_shared_toast.mjs";
-import { list_next_try } from "./list_next_try.mjs";
 export async function app_shared_steps(
   parent,
   steps,
@@ -59,16 +58,8 @@ export async function app_shared_steps(
     await step.draw(card);
     app_shared_button_green(parent, "Next", screen_next);
     async function screen_next() {
-      await refresh();
-      let target = app_shared_steps_unfinished_first(steps);
-      if (equal(target, step)) {
-        app_shared_toast("Save this screen first.");
-        return;
-      }
-      if (equal(target, null)) {
-        target = list_next_try(steps, step);
-      }
-      await draw(target);
+      let r = await app_shared_steps_screen_next(refresh, steps, step, draw);
+      return r;
     }
   }
   async function home_next() {
