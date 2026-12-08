@@ -1,3 +1,4 @@
+import { list_get_property } from "./list_get_property.mjs";
 import { list_filter_map_property } from "./list_filter_map_property.mjs";
 import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -97,8 +98,7 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
     let call_values = {};
     for (let part = 0; less_than(part, list_size(parts)); part++) {
       let index3 = list_get(parts, part);
-      let entry = list_get(traced, index3);
-      let list2 = property_get(entry, "actions");
+      let list2 = list_get_property(traced, index3, "actions");
       let pressed = list_filter(list2, press_is);
       list_add(presses, pressed);
       for (let action of pressed) {
