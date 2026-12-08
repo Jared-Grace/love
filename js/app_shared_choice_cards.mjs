@@ -1,3 +1,4 @@
+import { app_shared_choice_cards_on_press } from "./app_shared_choice_cards_on_press.mjs";
 import { app_shared_content_edge_gap } from "./app_shared_content_edge_gap.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
@@ -88,11 +89,8 @@ export function app_shared_choice_cards(parent, choices, chosen, on_choose) {
       continue;
     }
     function on_press(e) {
-      e.preventDefault();
-      if (on) {
-        return;
-      }
-      on_choose(key);
+      let r = app_shared_choice_cards_on_press(e, on, on_choose, key);
+      return r;
     }
     html_on_click(container, on_press);
   }
