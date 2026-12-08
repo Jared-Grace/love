@@ -11,8 +11,8 @@ phoneme string and can still swallow part of it - an unstressed last consonant
 most of all.  So a candidate is judged by ear, never by its string.
 
 ★ A LONE WORD'S CANDIDATE STILL PASSES THROUGH THE BUTTON RULES.  With
-citation on, said_alone_ending_split rewrites a last ʤ as dʒ (unless a
-stressed vowel is just before it), so two candidates differing only there
+citation on, said_alone_ending_split rewrites a last ʤ as dʒ, so two
+candidates differing only there
 come out as one sound.  Measured 2026-12-08 when that rule landed.
 
 The number of samples each saying came out as is printed beside its file.  Two
