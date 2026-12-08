@@ -1,3 +1,4 @@
+import { list_shuffle_take_map } from "./list_shuffle_take_map.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_first_property } from "./list_first_property.mjs";
 import { list_size } from "./list_size.mjs";
@@ -7,8 +8,6 @@ import { list_get } from "./list_get.mjs";
 import { range } from "./range.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
-import { list_map } from "./list_map.mjs";
 import { list_map_concat_multiple } from "./list_map_concat_multiple.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 export function app_learn_js_review_seeds_gather(lessons, kind_is) {
@@ -43,8 +42,7 @@ export function app_learn_js_review_seeds_gather(lessons, kind_is) {
     if (none_asked) {
       asked_positions = positions;
     }
-    let picked = list_shuffle_take(asked_positions, 2);
-    let per_kind = list_map(picked, each_kind);
+    let per_kind = list_shuffle_take_map(asked_positions, 2, each_kind);
     return per_kind;
   }
   let all = list_map_concat_multiple(lessons, each_lesson);
