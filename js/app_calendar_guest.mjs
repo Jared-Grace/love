@@ -1,3 +1,4 @@
+import { app_calendar_guest_clash_text } from "./app_calendar_guest_clash_text.mjs";
 import { app_calendar_guest_form_problem } from "./app_calendar_guest_form_problem.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
 import { app_calendar_guest_days_open } from "./app_calendar_guest_days_open.mjs";
@@ -506,15 +507,6 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
       app_shared_field_title(weekly_row, "How often");
       let clashes = property_get_or(chosen, "weekly_clashes", []);
       ('Every week was first shut when anything was booked at this time on a later week; now only a meeting that itself repeats shuts it (see the plan below). The sentence still names what is in the way: a meeting that itself repeats takes every week from its date, a single one takes its date (human: "this should not be selectable if someone else has already booked every week at this time starting at a future week").');
-      function clash_text(c) {
-        let when = new Date(c.start_utc).toLocaleDateString(undefined, {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-        });
-        let r11 = c.weekly ? "every week from " + when : when;
-        return r11;
-      }
       ('The taken weeks are skipped, not the card shut (human, 2026-11-25: "These mondays will be scheduled: ... And then every week beginning on ..."), by the plan the server books from. With nothing taken the card says only what it gives (human: "or if it\'s open, then don\'t need to explain"); the weeks it cannot give go on a line of their own in dark red (human: "I am not available to meet on these Mondays at ... (and different color or style so it\'s clear unavailable)").');
       let plan = calendar_weekly_series_plan(chosen.day, clashes);
       ("A host day is drawn as the guest's own date by moving the chosen meeting's moment on by whole days; across a clock change that is an hour off, which moves the date only for a meeting within an hour of midnight.");
@@ -538,7 +530,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
           " at " +
           time.label +
           " from " +
-          clash_text({
+          app_calendar_guest_clash_text({
             start_utc: theirs.start_utc,
             weekly: false,
           }) +
