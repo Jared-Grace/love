@@ -1,3 +1,4 @@
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
@@ -41,8 +42,7 @@ export function app_learn_js_program_functions_hidden(code) {
   }
   let hidden = [];
   for (let declaration of declared) {
-    let object = property_get(declaration, "id");
-    let name2 = property_get(object, "name");
+    let name2 = property_path_get_2(declaration, "id", "name");
     let hide =
       list_includes(called_inside, name2) &&
       not(list_includes(called_outside, name2));
