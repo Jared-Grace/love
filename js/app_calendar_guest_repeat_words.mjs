@@ -57,9 +57,10 @@ export function app_calendar_guest_repeat_words(day, time, chosen) {
       list_map(plan.taken, week_text).join(", ") +
       ".";
   }
-  return {
+  let r = {
     every_details,
     unavailable,
     shut: not(plan.open),
   };
+  return r;
 }
