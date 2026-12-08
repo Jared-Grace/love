@@ -1,5 +1,3 @@
-import { property_list_map_property } from "./property_list_map_property.mjs";
-import { list_size_subtract } from "./list_size_subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_get } from "./property_get.mjs";
@@ -26,18 +24,21 @@ import { list_copy } from "./list_copy.mjs";
 import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_pop } from "./list_pop.mjs";
+import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_delete } from "./property_delete.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
 import { object_copy } from "./object_copy.mjs";
+import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
 import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
 import { app_learn_js_program_trace_statement_piece } from "./app_learn_js_program_trace_statement_piece.mjs";
+import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 export function app_learn_js_program_trace(code) {
   arguments_assert(arguments, 1);
@@ -478,6 +479,15 @@ export function app_learn_js_program_trace(code) {
     let piece = app_learn_js_program_trace_statement_piece(node, code);
     if (null_not_is(piece)) {
       property_set(entry, "piece", piece);
+    }
+    ("2026-12-08, at the human's asking: a line that begins a statement written over several lines, as let people = [ does, holds every line down to the ]; ending it, so choosing it chooses them all. Only a statement that is one step, a declaration or an expression; an if, a for or a while keeps its { } lines apart, since each of them runs in its turn");
+    let statement_type = property_get(node, "type");
+    let one_step =
+      equal(statement_type, "VariableDeclaration") ||
+      equal(statement_type, "ExpressionStatement");
+    let line_last = app_learn_js_program_trace_line_last(node, code);
+    if (one_step && null_is(piece) && less_than(line, line_last)) {
+      property_set(entry, "line_last", line_last);
     }
     list_add(trace, entry);
     let type = property_get(node, "type");

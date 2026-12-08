@@ -13,6 +13,8 @@ import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
 import { property_get } from "./property_get.mjs";
+import { null_not_is } from "./null_not_is.mjs";
+import { app_learn_js_program_step_entry_line_holds } from "./app_learn_js_program_step_entry_line_holds.mjs";
 import { app_learn_js_program_step_line_press_words } from "./app_learn_js_program_step_line_press_words.mjs";
 import { null_is } from "./null_is.mjs";
 import { app_learn_js_lessons_exercises_each } from "./app_learn_js_lessons_exercises_each.mjs";
@@ -41,6 +43,7 @@ export function app_learn_js_program_step_presses_unexplained() {
     ("the last step looked at is the one after the program has finished, where no line is due and every press is wrong");
     for (let index = 0; less_than_equal(index, list_size(trace)); index++) {
       let due = -1;
+      let entry_due = null;
       let b2 = list_size(trace);
       if (less_than(index, b2)) {
         let object = list_get(trace, index);
@@ -49,9 +52,14 @@ export function app_learn_js_program_step_presses_unexplained() {
           continue;
         }
         due = property_get(object, "line");
+        entry_due = object;
       }
       for (let i = 0; less_than(i, list_size(lines)); i++) {
-        if (equal(i, due)) {
+        ("2026-12-08: every line of a statement written over several lines is a right press, so none of them needs a reason");
+        let right =
+          null_not_is(entry_due) &&
+          app_learn_js_program_step_entry_line_holds(entry_due, i);
+        if (right) {
           continue;
         }
         walked++;

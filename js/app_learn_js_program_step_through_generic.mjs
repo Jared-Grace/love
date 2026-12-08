@@ -1,15 +1,13 @@
-import { property_in_list_not } from "./property_in_list_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_flat } from "./list_flat.mjs";
-import { property_get } from "./property_get.mjs";
-import { list_includes } from "./list_includes.mjs";
-import { not } from "./not.mjs";
+import { property_in_list_not } from "./property_in_list_not.mjs";
 import { app_learn_js_program_step_trace } from "./app_learn_js_program_step_trace.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_program_step_noun } from "./app_learn_js_program_step_noun.mjs";
+import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_flex_column_stretch } from "./html_flex_column_stretch.mjs";
@@ -27,8 +25,8 @@ import { html_clear } from "./html_clear.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
 import { html_style_bleed_x } from "./html_style_bleed_x.mjs";
-import { list_size } from "./list_size.mjs";
-import { subtract } from "./subtract.mjs";
+import { list_size_subtract } from "./list_size_subtract.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { each } from "./each.mjs";
 import { html_display_none } from "./html_display_none.mjs";
 import { text_size } from "./text_size.mjs";
@@ -36,6 +34,7 @@ import { property_get_or } from "./property_get_or.mjs";
 import { null_is } from "./null_is.mjs";
 import { list_get } from "./list_get.mjs";
 import { property_equals } from "./property_equals.mjs";
+import { not } from "./not.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_set } from "./property_set.mjs";
@@ -50,6 +49,7 @@ import { html_style_background_color_set } from "./html_style_background_color_s
 import { app_shared_glow_clear } from "./app_shared_glow_clear.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { less_than } from "./less_than.mjs";
+import { list_size } from "./list_size.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { html_on_click } from "./html_on_click.mjs";
@@ -57,7 +57,7 @@ import { text_skip } from "./text_skip.mjs";
 import { list_set } from "./list_set.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
 import { list_get_property } from "./list_get_property.mjs";
-import { list_size_subtract } from "./list_size_subtract.mjs";
+import { subtract } from "./subtract.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { app_learn_js_note_name_mark_open } from "./app_learn_js_note_name_mark_open.mjs";
@@ -90,11 +90,13 @@ import { app_learn_js_code_dots_chip_add } from "./app_learn_js_code_dots_chip_a
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_height_change_animate } from "./html_height_change_animate.mjs";
+import { app_learn_js_program_step_entry_line_holds } from "./app_learn_js_program_step_entry_line_holds.mjs";
 import { list_index_past_end_is } from "./list_index_past_end_is.mjs";
 import { app_learn_js_program_step_piece_press_words } from "./app_learn_js_program_step_piece_press_words.mjs";
 import { app_learn_js_program_step_line_press_words } from "./app_learn_js_program_step_line_press_words.mjs";
 import { app_learn_js_step_reasons_told } from "./app_learn_js_step_reasons_told.mjs";
 import { app_shared_color_gray_dark } from "./app_shared_color_gray_dark.mjs";
+import { list_slice } from "./list_slice.mjs";
 import { html_data_set_test_happy_remove } from "./html_data_set_test_happy_remove.mjs";
 import { app_shared_button_background } from "./app_shared_button_background.mjs";
 import { html_font_color_set_white } from "./html_font_color_set_white.mjs";
@@ -817,8 +819,7 @@ export function app_learn_js_program_step_through_generic(
         if (not(b5)) {
           on_wrong();
           let object2 = entry_get();
-          let current = property_get(object2, "line");
-          let b8 = equal(i, current);
+          let b8 = app_learn_js_program_step_entry_line_holds(object2, i);
           if (not(b8)) {
             let component2 = press_target();
             html_style_background_color_set(component2, wrong_color);
@@ -839,7 +840,8 @@ export function app_learn_js_program_step_through_generic(
       }
       let index = property_get(state, "index");
       let done = list_index_past_end_is(trace, index);
-      let line_right = not(done) && equal(i, property_get(entry_get(), "line"));
+      let line_right =
+        not(done) && app_learn_js_program_step_entry_line_holds(entry_get(), i);
       let obj = entry_get();
       let piece_due = line_right ? property_get_or(obj, "piece", null) : null;
       let piece_right =
@@ -883,16 +885,31 @@ export function app_learn_js_program_step_through_generic(
         return;
       }
       property_set(state, "pressing", false);
-      let lit_target = null_is(piece_due) ? row : piece_span(i, piece_due);
+      ("2026-12-08, at the human's asking: a statement written over several lines is lit whole, every line of it from the first down to its ]; whichever of them was pressed");
+      let entry_lit = entry_get();
+      let line_first = property_get(entry_lit, "line");
+      let statement_line_last = property_get_or(
+        entry_lit,
+        "line_last",
+        line_first,
+      );
+      let rows_lit = list_slice(rows, line_first, statement_line_last + 1);
+      let row_first = list_get(rows, line_first);
+      let lit_target = null_is(piece_due)
+        ? row_first
+        : piece_span(i, piece_due);
       html_data_set_test_happy_remove(lit_target);
+      let lit_targets = null_is(piece_due) ? rows_lit : [lit_target];
       on_step();
       rows_plain();
       call_lines_mark();
       ("2026-10-14, at the human's asking: the right line goes green first, for as long as any right answer in this app is, and only then blue - green says it was right, as a right choice does, and blue then says where the computer is. Not picked: blue at once, which was the one right answer here that did not say so");
       ("2026-10-14, at the human's asking again: the next question is asked at once, while the line is still green, so being right costs the learner no wait. Not picked: holding everything until the green is over, which was the first version. The turn to blue is skipped when the learner has already moved on to another line, since the line pressed then is no longer where the computer is");
       let green = app_shared_button_background();
-      html_style_background_color_set(lit_target, green);
-      html_font_color_set_white(lit_target);
+      for (let target_lit of lit_targets) {
+        html_style_background_color_set(target_lit, green);
+        html_font_color_set_white(target_lit);
+      }
       if (null_not_is(piece_due)) {
         ("2026-11-04: only the piece that runs is coloured, and its words are about to be written again, so the colour is noted for them to come back with");
         property_set(state, "lit_line", i);
@@ -907,7 +924,9 @@ export function app_learn_js_program_step_through_generic(
           return;
         }
         if (null_is(piece_due)) {
-          html_style_background_color_set(row, highlight);
+          for (let row_lit of rows_lit) {
+            html_style_background_color_set(row_lit, highlight);
+          }
           return;
         }
         property_set(state, "lit_color", highlight);
