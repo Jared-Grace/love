@@ -1,3 +1,4 @@
+import { app_calendar_host_meetings_draw } from "./app_calendar_host_meetings_draw.mjs";
 import { app_calendar_host_share_summary } from "./app_calendar_host_share_summary.mjs";
 import { app_calendar_host_rules_summary } from "./app_calendar_host_rules_summary.mjs";
 import { app_calendar_host_hours_done } from "./app_calendar_host_hours_done.mjs";
@@ -15,9 +16,6 @@ import { app_calendar_host_hours } from "./app_calendar_host_hours.mjs";
 import { app_calendar_host_busy } from "./app_calendar_host_busy.mjs";
 import { app_calendar_host_rules } from "./app_calendar_host_rules.mjs";
 import { app_calendar_host_share } from "./app_calendar_host_share.mjs";
-import { calendar_host_link } from "./calendar_host_link.mjs";
-import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
-import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_steps } from "./app_shared_steps.mjs";
 export async function app_calendar_host(parent, key, signed_out) {
   arguments_assert(arguments, 3);
@@ -149,11 +147,14 @@ export async function app_calendar_host(parent, key, signed_out) {
     "The host page draws its hours as openings, not as the times left free, so a cancel changes nothing else on it.";
   }
   async function meetings_draw(area) {
-    let host_now = settings.host;
-    let link = host_now ? calendar_host_link(host_now.slug) : null;
-    await app_calendar_meetings(area, key, link, cancelled, true);
-    ('Sign out sits at the foot of home (human, 2026-11-22: "Sign out"); signed_out is the page\'s, since the host key is kept by the page.');
-    app_shared_button_uncolored(area, "Sign out", signed_out);
+    let r2 = await app_calendar_host_meetings_draw(
+      area,
+      settings,
+      key,
+      cancelled,
+      signed_out,
+    );
+    return r2;
   }
   await app_shared_steps(parent, steps, "share", refresh, meetings_draw);
   return true;
