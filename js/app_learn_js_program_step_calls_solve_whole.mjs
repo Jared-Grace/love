@@ -1,3 +1,4 @@
+import { list_filter_map_property } from "./list_filter_map_property.mjs";
 import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_copy } from "./list_copy.mjs";
@@ -36,7 +37,6 @@ import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs
 import { object_copy_assign } from "./object_copy_assign.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_set } from "./list_set.mjs";
-import { list_map_property } from "./list_map_property.mjs";
 import { list_unique } from "./list_unique.mjs";
 export function app_learn_js_program_step_calls_solve_whole(code, traced) {
   arguments_assert(arguments, 2);
@@ -276,8 +276,7 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
     let nn = null_not_is(value7);
     return nn;
   }
-  let grouped = list_filter(traced, lambda3);
-  let list4 = list_map_property(grouped, "group");
+  let list4 = list_filter_map_property(traced, lambda3, "group");
   let groups = list_unique(list4);
   for (let group of groups) {
     group_solve(group);
