@@ -1,8 +1,7 @@
+import { text_includes_not } from "./text_includes_not.mjs";
 import { property_starts_with } from "./property_starts_with.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_empty_not_is_assert } from "./text_empty_not_is_assert.mjs";
-import { text_includes } from "./text_includes.mjs";
-import { not } from "./not.mjs";
 import { assert } from "./assert.mjs";
 import { firebase_bucket } from "./firebase_bucket.mjs";
 import { messages_firebase_path } from "./messages_firebase_path.mjs";
@@ -25,8 +24,7 @@ export async function app_shared_data_delete_device(device_id) {
   ("★ STORAGE FIRST, THEN THE DISK. The disk copy is brought down from storage by a reader that fetches whatever the disk lacks, so a disk deleted first would be filled straight back in by the next reading while storage still held the files.");
   ("The id is refused when empty or when it holds a slash: an empty id or one spanning two steps is not a phone, and a bad id here is the one way this could take away somebody else's words.");
   text_empty_not_is_assert(device_id);
-  let slashed = text_includes(device_id, "/");
-  let b = not(slashed);
+  let b = text_includes_not(device_id, "/");
   assert(b);
   let bucket = await firebase_bucket();
   let prefix = messages_firebase_path();
