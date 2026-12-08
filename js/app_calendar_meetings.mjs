@@ -32,7 +32,7 @@ export async function app_calendar_meetings(
   }
   let meetings = answer.body.meetings;
   ("A host sees first the guests waiting for them to see a code arrive, since each is waiting on the host before they can pick a time. A guest's answer holds none.");
-  let empty = app_calendar_meetings_empty(
+  let empty = app_calendar_meetings_empty({
     box,
     key,
     link,
@@ -40,7 +40,7 @@ export async function app_calendar_meetings(
     empty_shown,
     answer,
     meetings,
-  );
+  });
   if (empty && not(empty_shown)) {
     return;
   }
