@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_start_show } from "./app_calendar_host_busy_start_show.mjs";
 import { app_calendar_host_busy_confirm_show } from "./app_calendar_host_busy_confirm_show.mjs";
 import { app_calendar_host_busy_problem_line } from "./app_calendar_host_busy_problem_line.mjs";
 import { app_calendar_host_busy_minute_read } from "./app_calendar_host_busy_minute_read.mjs";
@@ -125,36 +126,13 @@ export function app_calendar_host_busy(area, key, settings) {
         html_text_content_set(problem, "Pick today or a day after it.");
         return;
       }
-      start_show(day);
-    }
-    app_shared_button_green(field, "Next", next);
-  }
-  function start_show(day) {
-    function back() {
-      day_show();
-    }
-    let field = app_calendar_host_busy_screen(
-      "What time does it start on " + calendar_day_text(day) + "?",
-      back,
-      area,
-    );
-    let input = app_shared_input_time(field, "Starts at");
-    app_shared_input_style(input);
-    let problem = app_calendar_host_busy_problem_line(field);
-    function next() {
-      let value = html_value_get(input);
-      let start_minute = app_calendar_host_busy_minute_read(value);
-      if (equal(start_minute, null)) {
-        html_text_content_set(problem, "Pick a time first.");
-        return;
-      }
-      end_show(day, start_minute);
+      app_calendar_host_busy_start_show(day, day_show, area, end_show);
     }
     app_shared_button_green(field, "Next", next);
   }
   function end_show(day, start_minute) {
     function back() {
-      start_show(day);
+      app_calendar_host_busy_start_show(day, day_show, area, end_show);
     }
     let field = app_calendar_host_busy_screen(
       "What time does it end? It starts at " +
@@ -167,8 +145,8 @@ export function app_calendar_host_busy(area, key, settings) {
     app_shared_input_style(input);
     let problem = app_calendar_host_busy_problem_line(field);
     function next() {
-      let value3 = html_value_get(input);
-      let end_minute = app_calendar_host_busy_minute_read(value3);
+      let value = html_value_get(input);
+      let end_minute = app_calendar_host_busy_minute_read(value);
       if (equal(end_minute, null)) {
         html_text_content_set(problem, "Pick a time first.");
         return;
