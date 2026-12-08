@@ -1,3 +1,4 @@
+import { app_calendar_guest_via_proven } from "./app_calendar_guest_via_proven.mjs";
 import { app_calendar_guest_card_of } from "./app_calendar_guest_card_of.mjs";
 import { app_calendar_guest_form_show } from "./app_calendar_guest_form_show.mjs";
 import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
@@ -137,9 +138,8 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     return r2;
   }
   function via_proven(v) {
-    let p = app_calendar_guest_proof_for(v, guest_proofs);
-    let r12 = Boolean(p) && Boolean(p.proven);
-    return r12;
+    let r5 = app_calendar_guest_via_proven(v, guest_proofs);
+    return r5;
   }
   ("times_back is where Back on the first day screen goes: the app screen when the guest came through it, else the main choices.");
   let times_back = apps_show;
