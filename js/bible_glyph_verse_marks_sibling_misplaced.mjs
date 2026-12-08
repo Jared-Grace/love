@@ -62,15 +62,15 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
     let best = null;
     let best_score = 0;
     let tie = false;
-    function lambda6(row, j) {
-      if (used.has(j) || not_equal(family[row.glyph], family[drew])) {
+    function lambda6(candidate, j) {
+      if (used.has(j) || not_equal(family[candidate.glyph], family[drew])) {
         return;
       }
       function lambda5(t) {
         let neq3 = not_equal(t, "");
         return neq3;
       }
-      let gloss = String(row.gloss || "")
+      let gloss = String(candidate.gloss || "")
         .split(/\s+/)
         .map(plain)
         .filter(lambda5);
@@ -93,7 +93,7 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
       } else if (
         equal(score, best_score) &&
         greater_than(score, 0) &&
-        not_equal(seated[best].glyph, row.glyph)
+        not_equal(seated[best].glyph, candidate.glyph)
       ) {
         tie = true;
       }
@@ -119,14 +119,14 @@ export function bible_glyph_verse_marks_sibling_misplaced(words, rows) {
     }
   }
   for (let { index, drew } of left) {
-    function lambda7(row, j) {
+    function lambda7(unused, j) {
       let b2 = used.has(j);
-      let r3 = not(b2) && equal(family[row.glyph], family[drew]);
+      let r3 = not(b2) && equal(family[unused.glyph], family[drew]);
       return r3;
     }
     let rest = seated.filter(lambda7);
-    function lambda8(row) {
-      let r4 = row.glyph;
+    function lambda8(each_row) {
+      let r4 = each_row.glyph;
       return r4;
     }
     let v = rest.map(lambda8);
