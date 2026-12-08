@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_code_get } from "./app_calendar_guest_proof_form_code_get.mjs";
 import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
 import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -15,11 +16,6 @@ import { app_shared_button_disabled_set } from "./app_shared_button_disabled_set
 import { calendar_turnstile_widget } from "./calendar_turnstile_widget.mjs";
 import { app_shared_problem_show } from "./app_shared_problem_show.mjs";
 import { app_shared_problem_clear } from "./app_shared_problem_clear.mjs";
-import { calendar_api_call } from "./calendar_api_call.mjs";
-import { html_loading } from "./html_loading.mjs";
-import { property_get_or } from "./property_get_or.mjs";
-import { app_shared_problem_words_set } from "./app_shared_problem_words_set.mjs";
-import { storage_local_set } from "./storage_local_set.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 export async function app_calendar_guest_proof_form(
   card,
@@ -35,8 +31,8 @@ export async function app_calendar_guest_proof_form(
   ('★ PROVE FIRST, THEN BOOK (human, 2026-11-20: "100% knowing their FB url/wa# so they don\'t book, enter something wrong, expect me to show up"). Many guests do not read English well, so the words are short and the screen asks for one thing: the code.');
   ("key is the guest's session key, or null; a first code answers a new key, handed to on_key. on_started is called once the code is made, to draw the page again.");
   ("The app the guest picked last time on this device is picked again.");
-  let b4 = equal(via_fixed, null);
-  let intro_first = not(b4)
+  let b = equal(via_fixed, null);
+  let intro_first = not(b)
     ? "Before you pick a time, send me a code from your " +
       (equal(via_fixed, "messenger") ? "Facebook Messenger" : "WhatsApp") +
       ". Then I know I can reach you."
@@ -155,55 +151,20 @@ export async function app_calendar_guest_proof_form(
     }
   }
   async function code_get() {
-    let problem = form_problem();
-    let b = equal(problem, null);
-    if (not(b)) {
-      problem_show(problem);
-      return;
-    }
-    problem_clear();
-    let token = check.token();
-    if (equal(token, "")) {
-      html_text_content_set(status, "Wait for the check above to finish.");
-      return;
-    }
-    let prove_body = {
-      turnstile: token,
-      host: slug,
-      name: "",
-      timezone: zone,
+    let r2 = await app_calendar_guest_proof_form_code_get(
+      form_problem,
+      problem_show,
+      problem_clear,
+      check,
+      status,
+      slug,
+      zone,
       via,
-    };
-    async function prove_send() {
-      let r5 = await calendar_api_call("POST", "prove", prove_body, key);
-      return r5;
-    }
-    let started = await html_loading(prove_send);
-    check.reset();
-    if (not(started.body.ok)) {
-      let words = {
-        messenger:
-          "This host does not take Messenger calls now. Pick WhatsApp.",
-        timezone: "Your time zone could not be read. Try another browser.",
-        rate: "Too many tries. Wait a minute and try again.",
-        turnstile: "The check failed. Try again.",
-        network: "No connection. Try again.",
-      };
-      let text = property_get_or(
-        words,
-        started.body.reason,
-        "Could not get a code. Try again.",
-      );
-      app_shared_problem_words_set(status, text);
-      return;
-    }
-    storage_local_set(app_calendar, "guest_details", {
-      via,
-    });
-    if (started.body.key) {
-      on_key(started.body.key);
-    }
-    await on_started();
+      key,
+      on_key,
+      on_started,
+    );
+    return r2;
   }
   let text2 = app_calendar_guest_proof_form_code_text(via);
   code_button = app_shared_button_green(card, text2, code_get);
