@@ -89,7 +89,7 @@ export async function app_calendar_guest_proof_form(
     marked = app_shared_problem_clear_marked(marked, status, code_button);
   }
   async function code_get() {
-    let r2 = await app_calendar_guest_proof_form_code_get(
+    let r2 = await app_calendar_guest_proof_form_code_get({
       form_problem,
       problem_show,
       problem_clear,
@@ -101,7 +101,7 @@ export async function app_calendar_guest_proof_form(
       key,
       on_key,
       on_started,
-    );
+    });
     return r2;
   }
   let text = app_calendar_guest_proof_form_code_text(via);

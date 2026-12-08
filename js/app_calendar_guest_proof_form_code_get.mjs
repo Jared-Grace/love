@@ -8,7 +8,7 @@ import { property_get_or } from "./property_get_or.mjs";
 import { app_shared_problem_words_set } from "./app_shared_problem_words_set.mjs";
 import { storage_local_set } from "./storage_local_set.mjs";
 import { app_calendar } from "./app_calendar.mjs";
-export async function app_calendar_guest_proof_form_code_get(
+export async function app_calendar_guest_proof_form_code_get({
   form_problem,
   problem_show,
   problem_clear,
@@ -20,8 +20,8 @@ export async function app_calendar_guest_proof_form_code_get(
   key,
   on_key,
   on_started,
-) {
-  arguments_assert(arguments, 11);
+}) {
+  arguments_assert(arguments, 1);
   let problem = form_problem();
   let b = equal(problem, null);
   if (not(b)) {
