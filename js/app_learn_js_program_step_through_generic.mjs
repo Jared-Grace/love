@@ -1,4 +1,4 @@
-import { list_includes_not } from "./list_includes_not.mjs";
+import { property_in_list_not } from "./property_in_list_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
@@ -198,8 +198,7 @@ export function app_learn_js_program_step_through_generic(
   let nested = list_map_property(functions_hidden, "lines");
   let lines_hidden = list_flat(nested);
   function trace_entry_shown_is(trace_entry) {
-    let line_entry = property_get(trace_entry, "line");
-    let n2 = list_includes_not(lines_hidden, line_entry);
+    let n2 = property_in_list_not(trace_entry, "line", lines_hidden);
     return n2;
   }
   let list2 = app_learn_js_program_step_trace(code);
