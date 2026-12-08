@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_code_text } from "./app_calendar_guest_proof_form_code_text.mjs";
 import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
@@ -99,19 +100,6 @@ export async function app_calendar_guest_proof_form(
     via_draw();
     button_refresh();
   }
-  function code_text() {
-    'The button names the code it gets and that the time is picked only after the host confirms it, so pressing it is not read as booking (human, 2026-11-24: "should say \\"get my Messenger code and wait for confirmation before scheduling\\"").';
-    if (equal(via, null)) {
-      let r7 = "Get your code";
-      return r7;
-    }
-    ('ONE VOICE: "your" (human, 2026-11-26, asked "Should first/second person be consistent?" after "Your meetings" over "Cancel my meeting", and chose "your"): the page is the host speaking to the guest, buttons included.');
-    let r6 =
-      "Get your " +
-      (equal(via, "messenger") ? "Messenger" : "WhatsApp") +
-      " code and wait for confirmation before scheduling";
-    return r6;
-  }
   app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
   via_draw();
   let zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -122,7 +110,9 @@ export async function app_calendar_guest_proof_form(
     if (equal(code_button, null)) {
       return;
     }
-    let words = check_ready ? code_text() : "Waiting for Cloudflare check…";
+    let words = check_ready
+      ? app_calendar_guest_proof_form_code_text(via)
+      : "Waiting for Cloudflare check…";
     html_text_content_set(code_button, words);
     let disabled = not(check_ready);
     app_shared_button_disabled_set(code_button, disabled);
@@ -215,7 +205,7 @@ export async function app_calendar_guest_proof_form(
     }
     await on_started();
   }
-  let text2 = code_text();
+  let text2 = app_calendar_guest_proof_form_code_text(via);
   code_button = app_shared_button_green(card, text2, code_get);
   button_refresh();
 }
