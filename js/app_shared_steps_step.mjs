@@ -10,7 +10,7 @@ export function app_shared_steps_step(
   fallback_key,
 ) {
   arguments_assert(arguments, 6);
-  let draw = app_shared_steps_draw(
+  let draw = app_shared_steps_draw({
     parent,
     steps,
     go,
@@ -18,7 +18,7 @@ export function app_shared_steps_step(
     home_draw,
     home_go,
     refresh,
-  );
+  });
   async function home_next() {
     let r = await app_shared_steps_home_next(
       refresh,

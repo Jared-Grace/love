@@ -10,7 +10,7 @@ import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { html_div } from "./html_div.mjs";
 import { app_shared_heading } from "./app_shared_heading.mjs";
 import { app_shared_steps_screen_next } from "./app_shared_steps_screen_next.mjs";
-export function app_shared_steps_draw(
+export function app_shared_steps_draw({
   parent,
   steps,
   go,
@@ -18,8 +18,8 @@ export function app_shared_steps_draw(
   home_draw,
   home_go,
   refresh,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   async function draw(step) {
     html_clear(parent);
     if (equal(step, null)) {
