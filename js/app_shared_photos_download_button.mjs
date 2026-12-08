@@ -1,3 +1,4 @@
+import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_clear } from "./html_clear.mjs";
@@ -36,8 +37,7 @@ export function app_shared_photos_download_button(
       next = 0;
     }
     let number = String(next + 1);
-    let b2 = equal(count, 1);
-    let many = not(b2);
+    let many = equal_not(count, 1);
     let v = String(count);
     let words = many
       ? text_combine_multiple(["Download photo ", number, " of ", v])
