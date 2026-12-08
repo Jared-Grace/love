@@ -73,6 +73,9 @@ import { app_shared_color_code_font } from "./app_shared_color_code_font.mjs";
 import { html_font_color_set } from "./html_font_color_set.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
 import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
+import { html_size } from "./html_size.mjs";
+import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
+import { html_size_animate } from "./html_size_animate.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { text_nonspace_align } from "./text_nonspace_align.mjs";
@@ -95,7 +98,6 @@ import { html_scroll_nearest } from "./html_scroll_nearest.mjs";
 import { app_shared_button_inline_sentence } from "./app_shared_button_inline_sentence.mjs";
 import { app_learn_js_code_dots_chip_add } from "./app_learn_js_code_dots_chip_add.mjs";
 import { html_cursor_pointer } from "./html_cursor_pointer.mjs";
-import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_height_change_animate } from "./html_height_change_animate.mjs";
 import { app_learn_js_program_step_entry_line_holds } from "./app_learn_js_program_step_entry_line_holds.mjs";
 import { list_index_past_end_is } from "./list_index_past_end_is.mjs";
@@ -148,8 +150,6 @@ import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
 import { properties_get } from "./properties_get.mjs";
-import { html_size } from "./html_size.mjs";
-import { html_size_animate } from "./html_size_animate.mjs";
 import { html_reflow_force } from "./html_reflow_force.mjs";
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { sleep } from "./sleep.mjs";
@@ -716,6 +716,40 @@ export function app_learn_js_program_step_through_generic(
     }
     return hidden;
   }
+  async function comment_draw_room(
+    line_index,
+    name,
+    value_text,
+    part,
+    last_text,
+    item_from,
+  ) {
+    "comment_draw, and when the value written makes the note wrap onto more lines or fewer, the room the note takes up then slides to its new height, so the lines below move rather than jump; what is drawn is handed back as comment_draw hands it back";
+    '2026-12-08, the human: "when // ... grows vertically because of an assignment, shouldn\'t that growth be animated?" The room opens before anything goes up into it, as a declared name\'s note opens before it fades in. Not picked: growing while the value flies, which asks the eyes to follow two moves at once';
+    let slot_room = list_get(slots, line_index);
+    let height_from = html_size(slot_room, "height");
+    let hidden_drawn = comment_draw(
+      line_index,
+      name,
+      value_text,
+      part,
+      last_text,
+      item_from,
+    );
+    let height_to = html_size(slot_room, "height");
+    let b29 = equal(height_from, height_to);
+    if (not(b29)) {
+      let duration_room = app_shared_animation_duration();
+      await html_size_animate(
+        slot_room,
+        "height",
+        height_from,
+        height_to,
+        duration_room,
+      );
+    }
+    return hidden_drawn;
+  }
   async function action_piece_send(line_index, action, hidden, duration) {
     "the piece of the line an action's from and to name goes up into the hidden spans. It starts where it was written, and what follows it is untouched, so it ends that far from the end of the line as it now stands - which holds whether or not a name in it was evaluated into a value";
     let line_from3 = list_get(starts, line_index);
@@ -799,14 +833,14 @@ export function app_learn_js_program_step_through_generic(
     let hidden_from = property_get(state, "note_hidden_from");
     let value_at = list_first(hidden_from);
     let count = list_size(pieces);
+    ("where each line's part of the note starts, and after the last a place past every part, so each line's part runs to where the next one starts with no line asking whether it is the last - the auto pass lifts a call out of a ? : and runs it either way, which read past the end of the pieces");
+    let parts_from = list_map_property(pieces, "note_from");
+    list_add(parts_from, Infinity);
     async function piece_go(i) {
       let piece_item = list_get(pieces, i);
-      let own_from = value_at + property_get(piece_item, "note_from");
+      let own_from = value_at + list_get(parts_from, i);
       let next = i + 1;
-      let object5 = list_get(pieces, next);
-      let own_to = less_than(next, count)
-        ? value_at + property_get(object5, "note_from")
-        : Infinity;
+      let own_to = value_at + list_get(parts_from, next);
       let own = [];
       for (let k = 0; less_than(k, list_size(hidden)); k = k + 1) {
         let at = list_get(hidden_from, k);
@@ -1840,7 +1874,7 @@ export function app_learn_js_program_step_through_generic(
           : [];
         let value22 = list_map_property(value_pieces, "note_from");
         property_set(state, "note_value_cuts", value22);
-        let value_hidden = comment_draw(
+        let value_hidden = await comment_draw_room(
           line_index,
           name_valued,
           valued_code,
@@ -2069,7 +2103,7 @@ export function app_learn_js_program_step_through_generic(
         html_opacity_transition(span, "0", duration2);
       }
       await sleep(duration2);
-      let hidden3 = comment_draw(
+      let hidden3 = await comment_draw_room(
         note_line,
         name2,
         t,
@@ -2118,7 +2152,7 @@ export function app_learn_js_program_step_through_generic(
             html_opacity_transition(span5, "0", duration4);
           }
           await sleep(duration4);
-          let hidden6 = comment_draw(
+          let hidden6 = await comment_draw_room(
             note_line3,
             name5,
             code2,
@@ -2190,7 +2224,14 @@ export function app_learn_js_program_step_through_generic(
       let gap_width2 = html_size(gap3, "width");
       await html_size_animate(gap3, "width", gap_width2, 0, duration6);
       let code4 = js_value_code(after2);
-      let shown_spans = comment_draw(note_line4, name6, code4, "value", "", 0);
+      let shown_spans = await comment_draw_room(
+        note_line4,
+        name6,
+        code4,
+        "value",
+        "",
+        0,
+      );
       for (let span4 of shown_spans) {
         html_visibility_visible(span4);
       }
