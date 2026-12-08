@@ -1,3 +1,4 @@
+import { property_list_map } from "./property_list_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { html_span } from "./html_span.mjs";
@@ -13,7 +14,6 @@ import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { html_div } from "./html_div.mjs";
 import { list_get } from "./list_get.mjs";
-import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
 import { html_stop_propagation } from "./html_stop_propagation.mjs";
@@ -88,8 +88,7 @@ export function app_learn_js_program_function_hidden_glass(
       let item = list_get(lines, line_index);
       return item;
     }
-    let list = property_get(hidden_function, "lines");
-    let lines_function = list_map(list, line_text);
+    let lines_function = property_list_map(hidden_function, "lines", line_text);
     let code = list_join_newline(lines_function);
     app_learn_js_code_dark_lines_comments(box, code);
   }
