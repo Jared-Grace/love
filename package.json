@@ -15,6 +15,7 @@
     "franc-all": "^7.2.0",
     "luxon": "^3.7.2",
     "lz-string": "^1.5.0",
+    "mediabunny": "^1.66.5",
     "nearley": "^2.20.1",
     "playwright": "^1.58.2",
     "prettier": "^3.6.2",

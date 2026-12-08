@@ -39,15 +39,30 @@ def main(args_path):
     engine = engine_ready(args["threads"])
     g2p = engine["g2p"]
     sentence = said_text(args["sentence"])
+    # A lone word (a word button) is spoken in citation form, by the button
+    # cast, at the button speeds; a sentence is spoken as a chapter is.
+    citation = args["citation"]
+    voices = args["voices"] or [VOICE]
+    speeds = args["speeds"] or [SPEED]
     written = []
     for index, phonemes in enumerate(args["sayings"]):
         g2p.lexicon.golds[word] = phonemes
-        samples, rate = line_samples(
-            g2p, engine["kokoro"], sentence, SPEED, False, VOICE
-        )
-        name = word + "_" + str(index) + ".mp3"
-        write_mp3(folder + "/" + name, samples, rate, COMPRESSION_LEVEL)
-        written.append({"file": name, "phonemes": phonemes, "samples": len(samples)})
+        for voice in voices:
+            for speed in speeds:
+                samples, rate = line_samples(
+                    g2p, engine["kokoro"], sentence, speed, citation, voice
+                )
+                name = "_".join([word, str(index), voice, str(speed)]) + ".mp3"
+                write_mp3(folder + "/" + name, samples, rate, COMPRESSION_LEVEL)
+                written.append(
+                    {
+                        "file": name,
+                        "phonemes": phonemes,
+                        "voice": voice,
+                        "speed": speed,
+                        "samples": len(samples),
+                    }
+                )
     print(json.dumps({"folder": folder, "written": written}, ensure_ascii=False))
 
 

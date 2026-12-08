@@ -41,6 +41,7 @@ export function app_learn_js_program_trace_assign(
   if (null_not_is(property_key) && equal(operator2, "=")) {
     ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; and p["name"] = "Peter"; give one property of an object a new value, and counts.peace = 8; gives it a property it did not have, as the lessons on setting and adding a property teach. value is the whole object after, so the name still holds its value as for any assign; property says which property changed. The object is copied rather than changed, so a value handed out earlier still says what it said then, as an array is');
     let object_name = property_path_get_2(target, "object", "name");
+    ("2026-12-08, at the human's asking, for counts[w] = 1; stepped through: key_from and key_to say where the property's name is written, the w in counts[w] or the peace in counts.peace, so a property the object had none by that name for can have its name go up from the line into the note before its value does");
     app_learn_js_program_trace_assign_key_read(target, actions, code, values);
     let right3 = property_get(expression, "right");
     let property_value = app_learn_js_program_trace_value(
@@ -58,6 +59,8 @@ export function app_learn_js_program_trace_assign(
       value: object_after,
       item: property_value,
       property: property_key,
+      key_from: property_path_get_2(target, "property", "start"),
+      key_to: property_path_get_2(target, "property", "end"),
       from: property_get(right3, "start"),
       to: property_get(right3, "end"),
       long: null,

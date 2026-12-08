@@ -136,10 +136,11 @@ import { app_learn_js_expression_value_choose_buttons_generic } from "./app_lear
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
-import { html_opacity_transition } from "./html_opacity_transition.mjs";
-import { sleep } from "./sleep.mjs";
+import { properties_get } from "./properties_get.mjs";
 import { html_size } from "./html_size.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
+import { html_opacity_transition } from "./html_opacity_transition.mjs";
+import { sleep } from "./sleep.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { app_learn_js_value_logged_output } from "./app_learn_js_value_logged_output.mjs";
 import { app_learn_js_label_of_code } from "./app_learn_js_label_of_code.mjs";
@@ -148,7 +149,6 @@ import { app_learn_js_style_normal_box } from "./app_learn_js_style_normal_box.m
 import { html_div_text } from "./html_div_text.mjs";
 import { app_learn_js_program_step_complete_words } from "./app_learn_js_program_step_complete_words.mjs";
 import { app_learn_js_program_step_option_words } from "./app_learn_js_program_step_option_words.mjs";
-import { properties_get } from "./properties_get.mjs";
 import { equal_not } from "./equal_not.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
 import { app_learn_js_program_step_guide_action } from "./app_learn_js_program_step_guide_action.mjs";
@@ -636,9 +636,28 @@ export function app_learn_js_program_step_through_generic(
         gap_from = subtract(from, 2);
       }
     }
-    property_set(state, "note_gap", null);
-    html_clear(comment);
+    ("2026-12-08, at the human's asking, for counts[w] = 1; stepped through: part key_new is a property the object had none by that name for, last_text its name and item_from where that name starts in value_text. The name, its colon and space, and its value through to the closing space stand hidden, and in a room of their own with the comma and space before them, or with the spaces around them when the object was {}, so the room can open before the name goes up, the colon then shows, and the value goes up last. The name and the value are cut apart from the colon, which is what the three steps show one at a time");
     let runs = app_learn_js_note_runs(note);
+    if (equal(part, "key_new")) {
+      let key_at = subtract(size, right3);
+      from = add(key_at, item_from);
+      to = subtract(size, 2);
+      let right10 = text_size(last_text);
+      let key_to = add(from, right10);
+      let value_from = add(key_to, 2);
+      let from4 = subtract(from, 2);
+      let key_before = text_slice(note, from4, from);
+      gap_from = from4;
+      gap_to = to;
+      if (equal(key_before, "{ ")) {
+        gap_from = subtract(from, 1);
+        gap_to = add(to, 1);
+      }
+      runs = app_learn_js_note_runs_cut(runs, key_to, value_from);
+    }
+    property_set(state, "note_gap", null);
+    property_set(state, "note_hidden_from", []);
+    html_clear(comment);
     let cut_gap = app_learn_js_note_runs_cut(runs, gap_from, gap_to);
     let cut = app_learn_js_note_runs_cut(cut_gap, from, to);
     let hidden = [];
@@ -646,6 +665,7 @@ export function app_learn_js_program_step_through_generic(
     for (let run of cut) {
       let text2 = list_get(run, 0);
       let parent = comment;
+      let run_from = position;
       let b25 = less_than(position, gap_from);
       let in_gap = not(b25) && less_than(position, gap_to);
       let right7 = text_size(text2);
@@ -675,6 +695,8 @@ export function app_learn_js_program_step_through_generic(
       if (list_get(run, 3)) {
         html_visibility_hidden(span);
         list_add(hidden, span);
+        let hidden_from = property_get(state, "note_hidden_from");
+        list_add(hidden_from, run_from);
       }
     }
     return hidden;
@@ -1793,6 +1815,88 @@ export function app_learn_js_program_step_through_generic(
         old_item = js_value_code(property_old);
         let property_new = property_get(action, "item");
         new_item = js_value_code(property_new);
+      }
+      let key_added = property_get_or(action, "property", null);
+      let key_new_is =
+        not(b30) &&
+        null_not_is(key_added) &&
+        property_exists(action, "key_from") &&
+        not(property_exists(held_before_object, key_added)) &&
+        equal(list_last(properties_get(value2)), key_added);
+      if (key_new_is) {
+        ('2026-12-08, at the human\'s asking, in their words: "it should extend the } to make room for the new pair, then the text of the "..." should animate as the key name, then the : should appear, then the value should move/copy to the right of :". So the object is not written again whole: a room opens before its }, the name goes up into it from the line, its colon shows, and the value goes up last. The name sent is the one the line now shows, "love" with its quotes left on the line when counts[w] has been solved to counts["love"], or peace in counts.peace. Not picked: writing the whole object again, which made it vanish and the value fly to where it had been, and was what the human saw. Only a name added last is shown so, since a name JavaScript puts first, as a number is, has no room at the end');
+        let key_from_object = app_learn_js_object_code_property_from(
+          value2,
+          key_added,
+        );
+        let key_text = key_added;
+        let left30 = text_size(key_text);
+        let right11 = add(left30, 2);
+        let key_from = subtract(key_from_object, right11);
+        let hidden_all = comment_draw(
+          note_line,
+          name2,
+          t,
+          "key_new",
+          key_text,
+          key_from,
+        );
+        let hidden_from = property_get(state, "note_hidden_from");
+        let marked2 = app_learn_js_note_name_mark(name2);
+        let note_text = text_combine_multiple(["// ", marked2, " value: "]);
+        let left31 = text_size(note_text);
+        let key_note_from = add(left31, key_from);
+        let right12 = text_size(key_text);
+        let colon_note_from = add(key_note_from, right12);
+        let value_note_from = add(colon_note_from, 2);
+        let key_spans = [];
+        let colon_spans = [];
+        let value_spans = [];
+        for (let k = 0; less_than(k, list_size(hidden_all)); k++) {
+          let span6 = list_get(hidden_all, k);
+          let span_from = list_get(hidden_from, k);
+          if (less_than(span_from, colon_note_from)) {
+            list_add(key_spans, span6);
+          } else if (less_than(span_from, value_note_from)) {
+            list_add(colon_spans, span6);
+          } else {
+            list_add(value_spans, span6);
+          }
+        }
+        let duration7 = app_shared_animation_duration();
+        let gap3 = property_get(state, "note_gap");
+        let gap_width3 = html_size(gap3, "width");
+        await html_size_animate(gap3, "width", 0, gap_width3, duration7);
+        let source_line2 = property_get_or(action, "from_line", line_index);
+        let line_from4 = list_get(starts, source_line2);
+        let left9 = property_get(action, "key_from");
+        let difference2 = subtract(left9, line_from4);
+        let key_line_from = position_now(source_line2, difference2);
+        let left10 = property_get(action, "key_to");
+        let difference3 = subtract(left10, line_from4);
+        let key_line_to = position_now(source_line2, difference3);
+        let shown_line = list_get(shown, source_line2);
+        let to9 = add(key_line_from, 1);
+        let first_char = text_slice(shown_line, key_line_from, to9);
+        if (equal(first_char, '"') || equal(first_char, "'")) {
+          key_line_from = add(key_line_from, 1);
+          key_line_to = subtract(key_line_to, 1);
+        }
+        await piece_send(
+          source_line2,
+          key_line_from,
+          key_line_to,
+          key_spans,
+          duration7,
+        );
+        for (let span7 of colon_spans) {
+          html_style_opacity(span7, "0");
+          html_visibility_visible(span7);
+          html_opacity_transition(span7, "1", duration7);
+        }
+        await sleep(duration7);
+        await action_piece_send(source_line2, action, value_spans, duration7);
+        return;
       }
       let old_spans = comment_draw(
         note_line,
