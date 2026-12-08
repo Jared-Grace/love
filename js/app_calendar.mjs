@@ -1,3 +1,4 @@
+import { app_calendar_guest_show } from "./app_calendar_guest_show.mjs";
 import { app_calendar_booked } from "./app_calendar_booked.mjs";
 import { app_calendar_guest_rest_draw } from "./app_calendar_guest_rest_draw.mjs";
 import { app_shared_app_fn_set } from "./app_shared_app_fn_set.mjs";
@@ -8,7 +9,6 @@ import { storage_local_get } from "./storage_local_get.mjs";
 import { storage_local_set } from "./storage_local_set.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_clear } from "./html_clear.mjs";
-import { app_calendar_guest } from "./app_calendar_guest.mjs";
 import { app_calendar_meetings } from "./app_calendar_meetings.mjs";
 import { not } from "./not.mjs";
 import { app_shared_calendar_guest_delete } from "./app_shared_calendar_guest_delete.mjs";
@@ -52,10 +52,14 @@ export async function app_calendar(context) {
     storage_local_set(app_calendar, "guest_key", k);
   }
   async function guest_show() {
-    if (slug) {
-      html_clear(guest_area);
-      await app_calendar_guest(guest_area, slug, guest_key, lambda2, booked);
-    }
+    let r2 = await app_calendar_guest_show(
+      slug,
+      guest_area,
+      guest_key,
+      lambda2,
+      booked,
+    );
+    return r2;
   }
   let show_meetings = async function lambda() {
     if (guest_key) {
