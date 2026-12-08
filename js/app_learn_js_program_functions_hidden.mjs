@@ -1,7 +1,7 @@
+import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_get } from "./property_get.mjs";
-import { equal } from "./equal.mjs";
 import { list_add } from "./list_add.mjs";
 import { js_list_type_nodes } from "./js_list_type_nodes.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -20,8 +20,7 @@ export function app_learn_js_program_functions_hidden(code) {
   let called_outside = [];
   let called_inside = [];
   for (let statement of body) {
-    let left = property_get(statement, "type");
-    let inside = equal(left, "FunctionDeclaration");
+    let inside = property_equals(statement, "type", "FunctionDeclaration");
     if (inside) {
       list_add(declared, statement);
     }
