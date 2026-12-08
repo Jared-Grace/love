@@ -1,11 +1,10 @@
+import { multiply_floor } from "./multiply_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
-import { multiply } from "./multiply.mjs";
-import { floor } from "./floor.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
@@ -63,11 +62,9 @@ export function app_learn_js_lesson_object_list_index() {
     for (let k = 0; less_than(k, 4); k++) {
       let drawn = list_shuffle_take(people, 3);
       let left = Math.random();
-      let p2 = multiply(left, 3);
-      let index = floor(p2);
+      let index = multiply_floor(left, 3);
       let left2 = Math.random();
-      let p3 = multiply(left2, 2);
-      let index2 = floor(p3);
+      let index2 = multiply_floor(left2, 2);
       let property = list_get(properties, index2);
       let v = program_with(drawn, index, property);
       codes.push(v);
