@@ -1,8 +1,7 @@
+import { list_filter_map_property } from "./list_filter_map_property.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_equals } from "./property_equals.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { list_map_property } from "./list_map_property.mjs";
 import { list_map } from "./list_map.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
@@ -15,8 +14,7 @@ export function app_learn_js_program_step_entered_call_code(entry) {
     let is = property_equals(action, "kind", "assign");
     return is;
   }
-  let assigns = list_filter(actions, assign_is);
-  let values = list_map_property(assigns, "value");
+  let values = list_filter_map_property(actions, assign_is, "value");
   let codes = list_map(values, js_value_code);
   let inputs = list_join_comma_space(codes);
   let call = name + "(" + inputs + ")";
