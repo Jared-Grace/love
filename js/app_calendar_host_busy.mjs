@@ -1,3 +1,4 @@
+import { app_calendar_host_busy_upcoming } from "./app_calendar_host_busy_upcoming.mjs";
 import { app_calendar_host_busy_remove } from "./app_calendar_host_busy_remove.mjs";
 import { app_calendar_host_busy_start_show } from "./app_calendar_host_busy_start_show.mjs";
 import { app_calendar_host_busy_confirm_show } from "./app_calendar_host_busy_confirm_show.mjs";
@@ -7,8 +8,6 @@ import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.m
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_today_iso } from "./date_today_iso.mjs";
 import { equal } from "./equal.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
-import { subtract } from "./subtract.mjs";
 import { less_than } from "./less_than.mjs";
 import { calendar_day_text } from "./calendar_day_text.mjs";
 import { calendar_minute_text } from "./calendar_minute_text.mjs";
@@ -30,30 +29,14 @@ export function app_calendar_host_busy(area, key, settings) {
   ('★ ONE QUESTION PER SCREEN, like the rest of the page (human, 2026-12-06: "should be like a wizard - only one step at a time like the rest of the ui"): the list, then the day, then the start, then the end, then a last look and Save. Each has Back at its top, to the screen before it.');
   ("A busy time is an openings_dated row with open false, which the free hours already leave out; it is saved and removed through the dated_save and dated_delete routes, keyed by its day and start minute. Meetings already booked in it stay booked.");
   let today = date_today_iso();
-  function busy_upcoming() {
-    function kept(d) {
-      let r = equal(d.open, 0) && greater_than_equal(d.day, today);
-      return r;
-    }
-    function by_time(a, b) {
-      let r2 = equal(a.day, b.day)
-        ? subtract(a.start_minute, b.start_minute)
-        : less_than(a.day, b.day)
-          ? -1
-          : 1;
-      return r2;
-    }
-    let r3 = settings.dated.filter(kept).sort(by_time);
-    return r3;
-  }
   function range_text(day, start_minute, end_minute) {
-    let r4 =
+    let r =
       calendar_day_text(day) +
       " · " +
       calendar_minute_text(start_minute) +
       " – " +
       calendar_minute_text(end_minute);
-    return r4;
+    return r;
   }
   function list_show() {
     let field = app_calendar_host_busy_screen("Times you are busy", null, area);
@@ -62,7 +45,7 @@ export function app_calendar_host_busy(area, key, settings) {
       "Guests can't book a meeting during a busy time. Meetings already booked then stay booked.",
     );
     app_shared_text_deemphasized(about);
-    let items = busy_upcoming();
+    let items = app_calendar_host_busy_upcoming(today, settings);
     if (equal(items.length, 0)) {
       let none = html_div_text(field, "No busy times yet.");
       app_shared_text_deemphasized(none);

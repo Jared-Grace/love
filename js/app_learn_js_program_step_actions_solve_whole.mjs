@@ -7,6 +7,8 @@ import { list_add } from "./list_add.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
+import { equal } from "./equal.mjs";
+import { list_first } from "./list_first.mjs";
 import { list_last } from "./list_last.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
@@ -15,7 +17,6 @@ import { greater_than_equal } from "./greater_than_equal.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { property_set } from "./property_set.mjs";
 import { property_get_or } from "./property_get_or.mjs";
-import { equal } from "./equal.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { text_slice } from "./text_slice.mjs";
@@ -58,16 +59,21 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
   }
   function run_whole() {
+    '2026-12-08, at the human\'s asking, whose words were: is it better to teach that it\'s an operator like the other presses? and not just operators, but steps. Every step is pressed, the last and the only one too, so a line with one press, as 2 + 3 or a name alone, is pressed and then its value chosen, as every other line is: one rule, find the step and press it, then say what it comes to. This replaces: an expression with one press asked for by its value, since its only press cannot be wrong. Not picked: the last press pressed for the learner, which the human asked about first, since a press the learner never made marks the last step out from the rest; nor one-press lines left asked, which keeps two rules where one does';
     let operators = list_filter(run, operator_is);
     let a = list_size(operators);
-    if (less_than(a, 1)) {
-      return false;
-    }
     let presses = list_size(run);
-    if (less_than(presses, 2)) {
+    if (less_than(presses, 1)) {
       return false;
     }
-    let root = list_last(operators);
+    let name_alone =
+      equal(a, 0) &&
+      equal(presses, 1) &&
+      not(null_is(property_get(list_first(run), "from")));
+    if (equal(a, 0) && not(name_alone)) {
+      return false;
+    }
+    let root = name_alone ? list_first(run) : list_last(operators);
     let left = list_last(run);
     if (not_equal(left, root)) {
       return false;
@@ -90,12 +96,18 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     if (greater_than(leading_count, 0)) {
       let leading = run.slice(0, leading_count);
+      let rest = run.slice(leading_count);
+      ("2026-12-08: each name read before the expression is pressed on its own, as a name alone is");
       for (let action of leading) {
-        list_add(result, action);
+        run = [action];
+        let pressed_alone = run_whole();
+        if (not(pressed_alone)) {
+          list_add(result, action);
+        }
       }
-      run = run.slice(leading_count);
+      run = rest;
       let presses_after = list_size(run);
-      if (less_than(presses_after, 2)) {
+      if (less_than(presses_after, 1)) {
         return false;
       }
     }
