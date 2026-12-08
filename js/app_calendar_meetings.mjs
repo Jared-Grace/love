@@ -134,7 +134,7 @@ export async function app_calendar_meetings(
       with_whom +
         calendar_person_label(other.name, other.whatsapp, meeting.profile_url),
     );
-    let digits = String(other.whatsapp).replace(/\D/g, "");
+    let whatsapp_digits = String(other.whatsapp).replace(/\D/g, "");
     let status = html_div_text(card, "");
     let messenger = equal(meeting.via, "messenger");
     let app_name = messenger ? "Messenger" : "WhatsApp";
@@ -249,7 +249,7 @@ export async function app_calendar_meetings(
       } else if (meeting.hosting && not(messenger)) {
         html_a_href_text_new_tab(
           card,
-          "https://wa.me/" + digits,
+          "https://wa.me/" + whatsapp_digits,
           "Message on WhatsApp",
         );
       }

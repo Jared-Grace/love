@@ -6,15 +6,15 @@ export function calendar_ranges_to_openings(ranges, dates) {
   ("The weekly grid's ranges ({day, start, end}, half-hour slots counted inclusive) turned back into weekly free hours as the database keeps them: {weekday, start_minute, end_minute}, weekday 0 = Sunday.");
   ("dates are the seven days the grid shows, Sunday first; a range on a day outside them names no weekday and is left out.");
   let openings = [];
-  for (let range of ranges) {
-    let weekday = dates.indexOf(range.day);
+  for (let range_row of ranges) {
+    let weekday = dates.indexOf(range_row.day);
     if (less_than(weekday, 0)) {
       continue;
     }
     openings.push({
       weekday,
-      start_minute: multiply(range.start, 30),
-      end_minute: multiply(range.end + 1, 30),
+      start_minute: multiply(range_row.start, 30),
+      end_minute: multiply(range_row.end + 1, 30),
     });
   }
   return openings;
