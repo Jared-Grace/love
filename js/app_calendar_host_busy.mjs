@@ -1,22 +1,22 @@
+import { arguments_assert } from "./arguments_assert.mjs";
+import { date_today_iso } from "./date_today_iso.mjs";
 import { equal } from "./equal.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { less_than } from "./less_than.mjs";
-import { multiply } from "./multiply.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
-import { not } from "./not.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { date_today_iso } from "./date_today_iso.mjs";
 import { calendar_day_text } from "./calendar_day_text.mjs";
 import { calendar_minute_text } from "./calendar_minute_text.mjs";
+import { not } from "./not.mjs";
+import { multiply } from "./multiply.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_shared_field } from "./app_shared_field.mjs";
-import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { app_shared_button_back_text } from "./app_shared_button_back_text.mjs";
+import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_field_title } from "./app_shared_field_title.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
+import { app_shared_color_red } from "./app_shared_color_red.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
 import { html_div } from "./html_div.mjs";
 import { calendar_api_call } from "./calendar_api_call.mjs";
@@ -27,6 +27,7 @@ import { app_shared_input_style } from "./app_shared_input_style.mjs";
 import { html_value_get } from "./html_value_get.mjs";
 import { html_text_content_set } from "./html_text_content_set.mjs";
 import { app_shared_input_time } from "./app_shared_input_time.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
 export function app_calendar_host_busy(area, key, settings) {
   arguments_assert(arguments, 3);
   ('Times the host is busy on one date - an appointment, a trip - when no guest may book, though the weekly free hours say they are free (human, 2026-12-06: "host needs to be able to add items to their calendar - these items would make them unavailable at that time").');
@@ -81,7 +82,7 @@ export function app_calendar_host_busy(area, key, settings) {
   function problem_line(field) {
     let line = html_div_text(field, "");
     html_style_assign(line, {
-      color: "#b00020",
+      color: app_shared_color_red(),
     });
     return line;
   }
