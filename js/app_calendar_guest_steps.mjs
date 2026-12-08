@@ -109,7 +109,7 @@ export async function app_calendar_guest_steps(
     app_calendar_guest_waiting_draw(step, slug, key, p, apps_show);
   }
   async function form_show(v) {
-    await app_calendar_guest_form_show(
+    await app_calendar_guest_form_show({
       v,
       step,
       redraw_on,
@@ -118,7 +118,7 @@ export async function app_calendar_guest_steps(
       host,
       key,
       key_keep,
-    );
+    });
   }
   let resume = app_calendar_guest_resume_take();
   if (resume) {

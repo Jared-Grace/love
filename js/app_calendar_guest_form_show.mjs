@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { app_calendar_guest_proof_form } from "./app_calendar_guest_proof_form.mjs";
-export async function app_calendar_guest_form_show(
+export async function app_calendar_guest_form_show({
   v,
   step,
   redraw_on,
@@ -10,8 +10,8 @@ export async function app_calendar_guest_form_show(
   host,
   key,
   key_keep,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   html_clear(step);
   async function started() {
     await redraw_on(v);
