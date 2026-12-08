@@ -7,7 +7,7 @@ import { not } from "./not.mjs";
 import { equal } from "./equal.mjs";
 import { app_shared_toast_saving } from "./app_shared_toast_saving.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
-export function app_calendar_host_busy_confirm_show(
+export function app_calendar_host_busy_confirm_show({
   day,
   start_minute,
   end_minute,
@@ -17,8 +17,8 @@ export function app_calendar_host_busy_confirm_show(
   key,
   settings,
   list_show,
-) {
-  arguments_assert(arguments, 9);
+}) {
+  arguments_assert(arguments, 1);
   function back() {
     end_show(day, start_minute);
   }

@@ -64,7 +64,7 @@ export function app_calendar_host_busy_screens(
         );
         return;
       }
-      app_calendar_host_busy_confirm_show(
+      app_calendar_host_busy_confirm_show({
         day,
         start_minute,
         end_minute,
@@ -74,7 +74,7 @@ export function app_calendar_host_busy_screens(
         key,
         settings,
         list_show,
-      );
+      });
     }
     app_shared_button_green(field, "Next", next);
   }
