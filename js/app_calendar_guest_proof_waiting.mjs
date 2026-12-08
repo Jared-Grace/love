@@ -1,4 +1,4 @@
-import { app_calendar_guest_proof_waiting_send_show } from "./app_calendar_guest_proof_waiting_send_show.mjs";
+import { app_calendar_guest_proof_waiting_copy_then_send } from "./app_calendar_guest_proof_waiting_copy_then_send.mjs";
 import { app_calendar_guest_proof_waiting_warning_draw } from "./app_calendar_guest_proof_waiting_warning_draw.mjs";
 import { app_shared_button_border_width } from "./app_shared_button_border_width.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -70,11 +70,8 @@ export function app_calendar_guest_proof_waiting(
     html_div_text(screen, "Copy this code:");
     code_draw("1.6em");
     async function copy_then_send() {
-      function copy_failed() {
-        return null;
-      }
-      await code_copy().catch(copy_failed);
-      app_calendar_guest_proof_waiting_send_show(
+      let r = await app_calendar_guest_proof_waiting_copy_then_send(
+        code_copy,
         top_draw,
         copy_show,
         confirm_first,
@@ -84,9 +81,9 @@ export function app_calendar_guest_proof_waiting(
         sent_key,
         waiting_show,
         code_draw,
-        code_copy,
         messenger,
       );
+      return r;
     }
     app_shared_button_green(screen, "Copy code", copy_then_send);
   }
