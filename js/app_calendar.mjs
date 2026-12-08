@@ -1,3 +1,4 @@
+import { app_calendar_guest_rest_draw } from "./app_calendar_guest_rest_draw.mjs";
 import { app_shared_app_fn_set } from "./app_shared_app_fn_set.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_shared_mobile_default_font_size } from "./app_shared_mobile_default_font_size.mjs";
@@ -23,8 +24,6 @@ import { calendar_api_call } from "./calendar_api_call.mjs";
 import { equal } from "./equal.mjs";
 import { function_one_at_a_time } from "./function_one_at_a_time.mjs";
 import { firebase_sign_out } from "./firebase_sign_out.mjs";
-import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
-import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_shared_footer } from "./app_shared_footer.mjs";
 export async function app_calendar(context) {
   "the /calendar page. A guest opening a host's link (#host=<name>) sees that host's open hours and books one without signing in; a guest who has booked on this device, or opens their private link (#key=), sees their meetings. A host signs in at the bottom and sees their hours, their booking link and who is waiting for a code.";
@@ -177,24 +176,26 @@ export async function app_calendar(context) {
     ('Signing out draws the guest page again - booking screen, share link, meetings - as a fresh load would, since signing in had cleared it (human, 2026-11-25: "signing out of host just has the link for someone else at the top, but not the other content to book meeting").');
     await guest_show();
     await show_meetings();
-    guest_rest_draw();
+    app_calendar_guest_rest_draw(
+      slug,
+      guest_key,
+      guest_area,
+      host_area,
+      host_open,
+    );
     app_shared_toast("Signed out.");
   }
   let host_sign_out = function_one_at_a_time(sign_out_run);
-  function guest_rest_draw() {
-    if (not(slug) && not(guest_key)) {
-      let hint = html_div_text(
-        guest_area,
-        "To book a meeting, open the booking link you were sent.",
-      );
-      app_shared_text_deemphasized(hint);
-    }
-    app_shared_button_uncolored(host_area, "Host sign in", host_open);
-  }
   if (host_key && not(slug)) {
     await host_open();
   } else {
-    guest_rest_draw();
+    app_calendar_guest_rest_draw(
+      slug,
+      guest_key,
+      guest_area,
+      host_area,
+      host_open,
+    );
   }
   app_shared_footer(root);
 }
