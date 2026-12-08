@@ -803,22 +803,24 @@ export function app_learn_js_program_step_through_generic(
       let piece_item = list_get(pieces, i);
       let own_from = value_at + property_get(piece_item, "note_from");
       let next = i + 1;
+      let object5 = list_get(pieces, next);
       let own_to = less_than(next, count)
-        ? value_at + property_get(list_get(pieces, next), "note_from")
+        ? value_at + property_get(object5, "note_from")
         : Infinity;
       let own = [];
       for (let k = 0; less_than(k, list_size(hidden)); k = k + 1) {
         let at = list_get(hidden_from, k);
         if (less_than_equal(own_from, at) && less_than(at, own_to)) {
-          list_add(own, list_get(hidden, k));
+          let item6 = list_get(hidden, k);
+          list_add(own, item6);
         }
       }
-      let rect = html_client_rect_first(list_first(own));
-      let piece = row_piece(
-        property_get(piece_item, "line"),
-        property_get(piece_item, "from"),
-        property_get(piece_item, "to"),
-      );
+      let component6 = list_first(own);
+      let rect = html_client_rect_first(component6);
+      let value19 = property_get(piece_item, "line");
+      let value20 = property_get(piece_item, "from");
+      let value21 = property_get(piece_item, "to");
+      let piece = row_piece(value19, value20, value21);
       await html_copy_fly_text_rect(piece, rect, duration);
       for (let span_own of own) {
         html_visibility_visible(span_own);
@@ -1836,11 +1838,8 @@ export function app_learn_js_program_step_through_generic(
         let value_pieces = lines_many
           ? value_lines_pieces(line_index, value_span, valued_code)
           : [];
-        property_set(
-          state,
-          "note_value_cuts",
-          list_map_property(value_pieces, "note_from"),
-        );
+        let value22 = list_map_property(value_pieces, "note_from");
+        property_set(state, "note_value_cuts", value22);
         let value_hidden = comment_draw(
           line_index,
           name_valued,
