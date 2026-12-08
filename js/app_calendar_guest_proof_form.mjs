@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_form_intro_set } from "./app_calendar_guest_proof_form_intro_set.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
@@ -94,7 +95,7 @@ export async function app_calendar_guest_proof_form(
   function choice_pick(value) {
     via = value;
     problems_recheck();
-    intro_set();
+    app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
     via_draw();
     button_refresh();
   }
@@ -111,25 +112,7 @@ export async function app_calendar_guest_proof_form(
       " code and wait for confirmation before scheduling";
     return r6;
   }
-  function intro_set() {
-    'MESSENGER, IN THE HOST\'S OWN WORDS (human, 2026-11-25: "First provide a link to your profile. Then I will confirm the link works. After you wait for confirmation, then if God wills you can schedule a meeting."). Set again whenever the app changes. WhatsApp says the same three steps for a number, so both apps read alike (human, 2026-11-25, chose "matching WhatsApp words"). With no app picked yet, the older words stay, as they name both apps.';
-    if (equal(via, "messenger")) {
-      html_text_content_set(
-        intro,
-        "First send me a code from your Facebook Messenger. Then I will confirm I got it. After you wait for confirmation, then if God wills you can schedule a meeting.",
-      );
-      return;
-    }
-    if (equal(via, "whatsapp")) {
-      html_text_content_set(
-        intro,
-        "First send me a code from your WhatsApp. Then I will confirm I got it. After you wait for confirmation, then if God wills you can schedule a meeting.",
-      );
-      return;
-    }
-    html_text_content_set(intro, intro_first);
-  }
-  intro_set();
+  app_calendar_guest_proof_form_intro_set(via, intro, intro_first);
   via_draw();
   let zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   ('THE BUTTON WAITS FOR THE CHECK (human, 2026-11-26: "while cloudflare is verifying ... should the green button be disabled" ... "Waiting for Cloudflare check..."): faded and naming what it waits for, so a press before the check passes is not met by a small line under it. Named after Cloudflare, whose name the box above shows. code_button is null until drawn, below the check, since the check may answer before then.');
