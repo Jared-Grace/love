@@ -22,7 +22,7 @@ export async function bible_gloss_heteronyms_verses_write() {
     folder,
   };
   let reported = await py_script_speech_json_report(
-    fn_name("bible_gloss_heteronyms_verses"),
+    "bible_gloss_heteronyms_verses",
     args,
   );
   let alternates = property_get(reported, "alternates");

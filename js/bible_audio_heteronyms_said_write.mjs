@@ -20,7 +20,7 @@ export async function bible_audio_heteronyms_said_write(bible_folder) {
     root,
   };
   let reported = await py_script_speech_json_report(
-    fn_name("bible_audio_heteronyms_said"),
+    "bible_audio_heteronyms_said",
     args,
   );
   let words = property_get(reported, "words");

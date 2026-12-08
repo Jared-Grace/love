@@ -17,13 +17,13 @@ export async function facebook_messenger_next_passage_send_generic(
     fn_name("facebook_messenger_box_type_send"),
     ".");
   ("It checks afterwards that your last message now begins with the passage's first line, and says sent: false when it does not. Its picture is ",
-    fn_name("facebook_messenger_next_passage_send"),
+    "facebook_messenger_next_passage_send",
     ".png in gitignore.");
   ("BROWSER-SERIALIZED - do NOT auto-canonicalize");
   let main =
     "(function(){var m=document.querySelector('[role=main]');return (m||document.body).innerText})()";
   let name = text_combine_multiple([
-    fn_name("facebook_messenger_next_passage_send"),
+    "facebook_messenger_next_passage_send",
     ".png",
   ]);
   let picture = folder_gitignore_join(name);

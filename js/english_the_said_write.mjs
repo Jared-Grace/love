@@ -18,10 +18,7 @@ export async function english_the_said_write() {
   let args = {
     folder,
   };
-  let reported = await py_script_speech_json_report(
-    fn_name("english_the_said"),
-    args,
-  );
+  let reported = await py_script_speech_json_report("english_the_said", args);
   let thee = property_get(reported, "thee");
   let exceptions = property_get(reported, "exceptions");
   let said = {
