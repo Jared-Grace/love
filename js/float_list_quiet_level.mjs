@@ -1,9 +1,8 @@
+import { divide_floor } from "./divide_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { subtract } from "./subtract.mjs";
 import { equal } from "./equal.mjs";
-import { floor } from "./floor.mjs";
-import { divide } from "./divide.mjs";
 import { list_get } from "./list_get.mjs";
 export function float_list_quiet_level(levels) {
   "The level a fifth of the way up the windows that hold any sound at all, or 0 when none do: a guess at the room's own noise, which speaking stands above.";
@@ -21,8 +20,7 @@ export function float_list_quiet_level(levels) {
     let r = 0;
     return r;
   }
-  let p = divide(heard.length, 5);
-  let index = floor(p);
+  let index = divide_floor(heard.length, 5);
   let level = list_get(heard, index);
   return level;
 }
