@@ -1,3 +1,4 @@
+import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
@@ -25,7 +26,6 @@ import { list_copy } from "./list_copy.mjs";
 import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_pop } from "./list_pop.mjs";
-import { list_map_property } from "./list_map_property.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
@@ -296,8 +296,7 @@ export function app_learn_js_program_trace(code) {
     let returned_now = returning;
     returning = null;
     ("2026-11-27: the parameters are names only while the call runs, so once the last line it runs is complete their note goes, and the name holds nothing outside the function");
-    let list = property_get(called, "params");
-    let param_names = list_map_property(list, "name");
+    let param_names = property_list_map_property(called, "params", "name");
     if (list_empty_not_is(param_names)) {
       let last_entry = list_last(trace);
       property_initialize_list_add(last_entry, "leaves", {
@@ -361,8 +360,7 @@ export function app_learn_js_program_trace(code) {
     let over_called = property_get(functions, over_name);
     let values_before = object_copy(values);
     let size_before = list_size(trace);
-    let params_over = property_get(over_called, "params");
-    let names_over = list_map_property(params_over, "name");
+    let names_over = property_list_map_property(over_called, "params", "name");
     let size = list_size(names_over);
     list_size_assert(inputs, size);
     for (let k = 0; less_than(k, list_size(names_over)); k++) {
