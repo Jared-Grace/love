@@ -7,7 +7,7 @@ import { app_shared_input_style } from "./app_shared_input_style.mjs";
 import { html_value_set } from "./html_value_set.mjs";
 import { app_calendar_meetings_profile_confirm } from "./app_calendar_meetings_profile_confirm.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
-export function app_calendar_meeting_profile_confirm_draw(
+export function app_calendar_meeting_profile_confirm_draw({
   card,
   meeting,
   status,
@@ -16,8 +16,8 @@ export function app_calendar_meeting_profile_confirm_draw(
   link,
   on_change,
   empty_shown,
-) {
-  arguments_assert(arguments, 8);
+}) {
+  arguments_assert(arguments, 1);
   ("The guest typed their own profile link when booking; it is shown to open and filled in below, so the host confirms as it is when the code came from that profile, or pastes the real sender's link when it did not.");
   if (meeting.profile_url) {
     html_a_href_text_new_tab(

@@ -43,7 +43,7 @@ export function app_calendar_meetings_meeting(
         "font-weight": "bold",
       });
       if (meeting.hosting && messenger) {
-        app_calendar_meeting_profile_confirm_draw(
+        app_calendar_meeting_profile_confirm_draw({
           card,
           meeting,
           status,
@@ -52,7 +52,7 @@ export function app_calendar_meetings_meeting(
           link,
           on_change,
           empty_shown,
-        );
+        });
       } else if (meeting.hosting) {
         app_calendar_meeting_number_confirm_draw(
           card,
