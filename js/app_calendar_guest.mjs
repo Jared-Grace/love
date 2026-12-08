@@ -1,3 +1,4 @@
+import { app_calendar_guest_redraw } from "./app_calendar_guest_redraw.mjs";
 import { app_calendar_guest_clash_text } from "./app_calendar_guest_clash_text.mjs";
 import { app_calendar_guest_form_problem } from "./app_calendar_guest_form_problem.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
@@ -126,11 +127,6 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
     return;
   }
   ("★ PROVE FIRST, THEN BOOK (human, 2026-11-20). A guest the host has not yet proven sees no times at all: first the form asking how to reach them, then the code to send. Only a proven guest sees the times, and their Book is final at once - no booking is only a request.");
-  async function redraw() {
-    html_clear(parent);
-    let r3 = await app_calendar_guest(parent, slug, key, on_key, on_booked);
-    return r3;
-  }
   function key_keep(k) {
     key = k;
     on_key(k);
@@ -279,7 +275,7 @@ export async function app_calendar_guest(parent, slug, key, on_key, on_booked) {
   ("After a code is asked for or confirmed the page is drawn again from the server; it opens on the app the guest was on, not back on the app choice, so nothing is asked twice.");
   async function redraw_on(v) {
     storage_local_set(app_calendar, "guest_resume", v);
-    await redraw();
+    await app_calendar_guest_redraw(parent, slug, key, on_key, on_booked);
   }
   function waiting_show(p) {
     html_clear(step);
