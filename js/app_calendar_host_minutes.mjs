@@ -11,6 +11,7 @@ export function app_calendar_host_minutes(area, host) {
   arguments_assert(arguments, 2);
   ('MEETING LENGTH AND HOW OFTEN ONE CAN START ARE THE HOST\'S TO SET, ON RULES (human, 2026-11-24: "should there be a setting to adjust how often meetings are available?"; "skip 45 min for now since no one has asked for it yet"; "should these be in rules?"). They were fixed at 25 and 60. Answers {meeting_minutes, block_minutes}, kept up to date as the host picks, for the Save to send.');
   ('55 minutes is a choice too (human, 2026-11-24: "should be able to pick 55 minutes"). A start every 30 minutes is offered only for a meeting that fits in it, so meetings never overlap.');
+  ("The host picks how long a meeting lasts and how often one can start; answers those two choices, kept current as the host picks.");
   let chosen = {
     meeting_minutes: host ? host.meeting_minutes : 25,
     block_minutes: host ? host.block_minutes : 60,
