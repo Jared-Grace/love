@@ -121,16 +121,15 @@ export function app_calendar_proofs_waiting(
           own
         : "Thank you! I got your code. Open the page again so you can schedule a meeting, if God wills.";
       html_clear(card);
-      let reply_card = card;
-      html_div_text(reply_card, "✅ Confirmed. Send " + who + " this:");
-      html_div_text_content(reply_card, reply);
+      html_div_text(card, "✅ Confirmed. Send " + who + " this:");
+      html_div_text_content(card, reply);
       async function reply_copy() {
         await clipboard_copy_browser(reply);
         app_shared_toast("✅ Copied");
       }
       ('THE BUTTON SAYS WHAT IT COPIES (human, 2026-11-28: "Copy should be Copy their private link?"): it copies the whole reply, the private link inside it, so it says both - the same words as the link for one person.');
       app_shared_button_uncolored(
-        reply_card,
+        card,
         "Copy message with their private link",
         reply_copy,
       );
@@ -138,8 +137,8 @@ export function app_calendar_proofs_waiting(
       function chat_open() {
         window_open(chat);
       }
-      app_shared_button_green(reply_card, "Open the chat", chat_open);
-      app_shared_button_green(reply_card, "Done", on_confirmed);
+      app_shared_button_green(card, "Open the chat", chat_open);
+      app_shared_button_green(card, "Done", on_confirmed);
     }
     let confirm_button = app_shared_button_green(
       card,
