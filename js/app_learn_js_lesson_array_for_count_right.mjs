@@ -1,9 +1,9 @@
+import { multiply_floor } from "./multiply_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { multiply } from "./multiply.mjs";
 import { list_get } from "./list_get.mjs";
-import { floor } from "./floor.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -69,8 +69,7 @@ export function app_learn_js_lesson_array_for_count_right() {
   }
   function letter() {
     let left = Math.random();
-    let p = multiply(left, letters.length);
-    let index = floor(p);
+    let index = multiply_floor(left, letters.length);
     let l = list_get(letters, index);
     return l;
   }
