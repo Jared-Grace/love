@@ -82,11 +82,12 @@ import { text_nonspace_align } from "./text_nonspace_align.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_first } from "./list_first.mjs";
-import { html_client_rect_first } from "./html_client_rect_first.mjs";
+import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
-import { html_visibility_visible } from "./html_visibility_visible.mjs";
 import { range_map } from "./range_map.mjs";
 import { list_wait } from "./list_wait.mjs";
+import { html_visibility_visible } from "./html_visibility_visible.mjs";
+import { html_client_rect_first } from "./html_client_rect_first.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 import { list_last } from "./list_last.mjs";
 import { integer_even_is } from "./integer_even_is.mjs";
@@ -803,28 +804,46 @@ export function app_learn_js_program_step_through_generic(
         start,
       );
       let piece_to = subtract(less_than(value_to, end) ? value_to : end, start);
-      let first = null;
-      let note_from = null;
+      let pairs = [];
       for (let c = piece_from; less_than(c, piece_to); c = c + 1) {
         let index7 = subtract(start + c, value_from);
         let matched = list_get(aligned, index7);
         if (greater_than_equal(matched, 0)) {
-          first = c;
-          note_from = matched;
-          break;
+          list_add(pairs, {
+            col: c,
+            note: matched,
+          });
         }
       }
-      if (null_is(first)) {
+      let left29 = list_size(pairs);
+      if (equal(left29, 0)) {
         continue;
       }
+      let pair_first = list_first(pairs);
       list_add(pieces, {
         line: index,
-        from: first,
+        from: property_get(pair_first, "col"),
         to: piece_to,
-        note_from,
+        note_from: property_get(pair_first, "note"),
+        pairs,
       });
     }
     return pieces;
+  }
+  function note_char_rect(hidden, hidden_from, at) {
+    "the box of the letter at a place in the note, at counted from the note's start, found in whichever hidden span holds it - hidden_from being where each starts";
+    let span_index = 0;
+    for (let k = 0; less_than(k, list_size(hidden_from)); k = k + 1) {
+      let a2 = list_get(hidden_from, k);
+      if (less_than_equal(a2, at)) {
+        span_index = k;
+      }
+    }
+    let span_holding = list_get(hidden, span_index);
+    let right13 = list_get(hidden_from, span_index);
+    let offset = subtract(at, right13);
+    let r6 = html_text_offset_rect(span_holding, offset);
+    return r6;
   }
   async function value_lines_send(pieces, hidden, duration) {
     "the lines of value_lines_pieces go up into the note together, each to the letter its own text starts at there, and each line's own part of the note shows as its copy arrives, so what went up stays";
@@ -849,13 +868,40 @@ export function app_learn_js_program_step_through_generic(
           list_add(own, item6);
         }
       }
-      let component6 = list_first(own);
-      let rect = html_client_rect_first(component6);
-      let value19 = property_get(piece_item, "line");
-      let value20 = property_get(piece_item, "from");
-      let value21 = property_get(piece_item, "to");
-      let piece = row_piece(value19, value20, value21);
-      await html_copy_fly_text_rect(piece, rect, duration);
+      ("2026-12-08, the human: \"when the array is assigned/moved, it isn't its final form - seems maybe that an item that should wrap a line goes off screen instead of wrapping\". A copy is one row of text, and the note may wrap a line's part onto two rows. So the line is cut again wherever its part starts a new row in the note, and each cut goes to its own row, so what flies is laid out as it lands. Not picked: letting the copy wrap as it flies, which would take the width of where it lands and still break at other places than the note does");
+      let line_of = property_get(piece_item, "line");
+      let pairs = property_get(piece_item, "pairs");
+      let row_starts = [];
+      let top_before = -Infinity;
+      for (let pair of pairs) {
+        let note_rect = note_char_rect(
+          hidden,
+          hidden_from,
+          value_at + property_get(pair, "note"),
+        );
+        let top = property_get(note_rect, "top");
+        if (greater_than(top, top_before + 2)) {
+          list_add(row_starts, {
+            col: property_get(pair, "col"),
+            rect: note_rect,
+          });
+        }
+        top_before = top;
+      }
+      let cut_cols = list_map_property(row_starts, "col");
+      let item7 = property_get(piece_item, "to");
+      list_add(cut_cols, item7);
+      async function cut_go(j) {
+        let row_start = list_get(row_starts, j);
+        let cut_from = list_get(cut_cols, j);
+        let cut_to = list_get(cut_cols, j + 1);
+        let piece = row_piece(line_of, cut_from, cut_to);
+        let rect_to = property_get(row_start, "rect");
+        await html_copy_fly_text_rect(piece, rect_to, duration);
+      }
+      let count3 = list_size(row_starts);
+      let cuts_going = range_map(count3, cut_go);
+      await list_wait(cuts_going);
       for (let span_own of own) {
         html_visibility_visible(span_own);
       }
