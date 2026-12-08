@@ -1,3 +1,4 @@
+import { list_last_property } from "./list_last_property.mjs";
 import { list_get_property } from "./list_get_property.mjs";
 import { list_filter_map_property } from "./list_filter_map_property.mjs";
 import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
@@ -85,8 +86,7 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
     if (list_empty_is(returns)) {
       return null;
     }
-    let object = list_last(returns);
-    let value = property_get(object, "value");
+    let value = list_last_property(returns, "value");
     return value;
   }
   function group_solve(group) {
