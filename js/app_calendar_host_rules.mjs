@@ -25,7 +25,7 @@ export function app_calendar_host_rules(area, key, settings) {
   );
   let days_ahead = html_input_text(days_ahead_field, "14");
   app_shared_input_style(days_ahead);
-  let save_press = app_calendar_host_rules_save_press(
+  let save_press = app_calendar_host_rules_save_press({
     days_ahead_field,
     settings,
     area,
@@ -38,6 +38,6 @@ export function app_calendar_host_rules(area, key, settings) {
     max_guest_show,
     notice_show,
     key,
-  );
+  });
   app_shared_button_green(area, "Save rules", save_press);
 }

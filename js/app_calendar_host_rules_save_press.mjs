@@ -9,7 +9,7 @@ import { calendar_api_call } from "./calendar_api_call.mjs";
 import { equal } from "./equal.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { app_shared_toast_saving } from "./app_shared_toast_saving.mjs";
-export function app_calendar_host_rules_save_press(
+export function app_calendar_host_rules_save_press({
   days_ahead_field,
   settings,
   area,
@@ -22,8 +22,8 @@ export function app_calendar_host_rules_save_press(
   max_guest_show,
   notice_show,
   key,
-) {
-  arguments_assert(arguments, 12);
+}) {
+  arguments_assert(arguments, 1);
   let days_ahead_line = html_div_text(days_ahead_field, "");
   app_shared_text_deemphasized(days_ahead_line);
   function days_ahead_show(saved_days) {
