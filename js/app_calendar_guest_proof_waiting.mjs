@@ -1,3 +1,4 @@
+import { app_calendar_guest_proof_waiting_top_draw } from "./app_calendar_guest_proof_waiting_top_draw.mjs";
 import { app_calendar_guest_proof_waiting_copy_then_send } from "./app_calendar_guest_proof_waiting_copy_then_send.mjs";
 import { app_calendar_guest_proof_waiting_warning_draw } from "./app_calendar_guest_proof_waiting_warning_draw.mjs";
 import { app_shared_button_border_width } from "./app_shared_button_border_width.mjs";
@@ -42,14 +43,8 @@ export function app_calendar_guest_proof_waiting(
   let confirmed = messenger ? "Facebook profile" : "WhatsApp phone number";
   let screen = html_div(card);
   function top_draw(go, first) {
-    html_clear(screen);
-    let text = app_shared_button_back_text();
-    app_shared_button_uncolored(screen, text, go);
-    app_calendar_guest_proof_waiting_warning_draw(
-      first + ". Then you can pick a time for our meeting.",
-      "",
-      screen,
-    );
+    let r2 = app_calendar_guest_proof_waiting_top_draw(go, first, screen);
+    return r2;
   }
   function code_draw(size) {
     let code_line = html_div_text_content(screen, proof.code);
