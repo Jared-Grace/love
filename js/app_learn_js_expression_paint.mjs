@@ -10,6 +10,8 @@ import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
+import { app_learn_js_operators_called_two } from "./app_learn_js_operators_called_two.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
 import { app_learn_js_expression_paint_before_side } from "./app_learn_js_expression_paint_before_side.mjs";
@@ -80,6 +82,22 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     return;
   }
   let symbol = property_get(item, "operator");
+  ('2026-12-08, seen on the human\'s phone: a call taking two inputs is written as its name, then both inputs in its brackets with a comma between, Object.hasOwn(counts, "love"), the way ',
+    fn_name("app_learn_js_expression_code"),
+    ' writes it; the name is the piece pressed, as a called operator\'s name is. Before this it was written between its inputs, counts Object.hasOwn "love", which is not code. Each input is written whole, with no gathering, since the brackets and the comma already keep them apart');
+  let called_two = app_learn_js_operators_called_two();
+  if (list_includes(called_two, symbol)) {
+    let called_name = html_span_text(node_span, symbol);
+    html_span_text(node_span, "(");
+    let first_input = property_get(item, "left");
+    app_learn_js_expression_paint(node_span, first_input, on_operator);
+    html_span_text(node_span, ", ");
+    let second_input = property_get(item, "right");
+    app_learn_js_expression_paint(node_span, second_input, on_operator);
+    html_span_text(node_span, ")");
+    on_operator(item, called_name, node_span);
+    return;
+  }
   let before_is = app_learn_js_expression_node_before_is(item);
   if (before_is) {
     ("a one-sided operator is written in front of the one thing it acts on, with no space between them and no side to its left, and how that one thing is gathered depends on how the operator is spelled");
