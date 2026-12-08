@@ -1,3 +1,4 @@
+import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
@@ -147,8 +148,7 @@ export function app_learn_js_program_step_order_words(
   }
   ("where the value is solved: inside the ( ) on a line that logs, right of the = on a line that assigns, and otherwise the condition of an if");
   let solved_in = ["The condition is"];
-  let b3 = equal(declared_valued_at, -1);
-  let let_valued = not(b3);
+  let let_valued = equal_not(declared_valued_at, -1);
   if (assigned || let_valued) {
     solved_in = ["The right of the ", "=", " is"];
   }
