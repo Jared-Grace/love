@@ -4,7 +4,9 @@ import { equal } from "./equal.mjs";
 import { list_all } from "./list_all.mjs";
 import { not } from "./not.mjs";
 import { js_value_name_built_in_is } from "./js_value_name_built_in_is.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { property_list_map } from "./property_list_map.mjs";
+import { property_set } from "./property_set.mjs";
 import { js_value_names } from "./js_value_names.mjs";
 import { subtract } from "./subtract.mjs";
 import { text_slice } from "./text_slice.mjs";
@@ -12,17 +14,16 @@ import { property_get_or } from "./property_get_or.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_record.mjs";
 import { list_add } from "./list_add.mjs";
-import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { app_learn_js_program_trace_piece_solved } from "./app_learn_js_program_trace_piece_solved.mjs";
 import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
 import { js_code_length } from "./js_code_length.mjs";
 import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
 import { list_size } from "./list_size.mjs";
+import { object_is } from "./object_is.mjs";
 import { app_learn_js_program_trace_method_is } from "./app_learn_js_program_trace_method_is.mjs";
 import { app_learn_js_program_trace_pop } from "./app_learn_js_program_trace_pop.mjs";
 import { list_last } from "./list_last.mjs";
-import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_trace_reverse } from "./app_learn_js_program_trace_reverse.mjs";
 import { app_learn_js_program_trace_case } from "./app_learn_js_program_trace_case.mjs";
 import { list_includes } from "./list_includes.mjs";
@@ -62,6 +63,12 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       let all_written = list_all(elements, written_is);
       return all_written;
     }
+    if (equal(part_type, "ObjectExpression")) {
+      ("2026-12-08, at the human's asking, so a function can take a square as one object, as in grid_steps({ row: 1, col: 2 }, ...): an object whose values are each written out, under plain names, is itself written out, with nothing to evaluate, as an array whose items are written out is");
+      let properties = property_get(part, "properties");
+      let all_plain = list_all(properties, property_written_is);
+      return all_plain;
+    }
     if (equal(part_type, "UnaryExpression")) {
       ("a minus straight before a value written out is that value's sign, so -1 is a value written out as 5 is, with nothing to evaluate - the minus lesson teaches it as the negative sign; -Infinity reads the same way. Added 2026-10-17 so the programs of Square inside the grid, whose squares one past an edge sit at -1, can be stepped through. Not picked: evaluating it as an operator before its number, as ! is, which would ask the learner to solve a number they can already read. 2026-12-02: read here, so an item of an array can be negative too");
       let left3 = property_get(part, "operator");
@@ -77,6 +84,17 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let built_in_is = js_value_name_built_in_is(values_held, name_read);
     return built_in_is;
   }
+  function property_written_is(property_node) {
+    "a property of an object written out: a plain name, then a colon, then a value written out";
+    let left4 = property_get(property_node, "type");
+    let plain =
+      equal(left4, "Property") &&
+      not(property_get(property_node, "computed")) &&
+      not(property_get(property_node, "shorthand")) &&
+      equal(property_path_get_2(property_node, "key", "type"), "Identifier");
+    let r = plain && written_is(property_get(property_node, "value"));
+    return r;
+  }
   function written_value(part) {
     let part_type = property_get(part, "type");
     if (equal(part_type, "Literal")) {
@@ -86,6 +104,16 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     if (equal(part_type, "ArrayExpression")) {
       let items = property_list_map(part, "elements", written_value);
       return items;
+    }
+    if (equal(part_type, "ObjectExpression")) {
+      let object_written = {};
+      for (let property_node of property_get(part, "properties")) {
+        let key_name = property_path_get_2(property_node, "key", "name");
+        let value_node = property_get(property_node, "value");
+        let value5 = written_value(value_node);
+        property_set(object_written, key_name, value5);
+      }
+      return object_written;
     }
     if (equal(part_type, "UnaryExpression")) {
       let object = property_get(part, "argument");
@@ -196,6 +224,30 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       side,
     );
     return value4;
+  }
+  let property_read_is =
+    equal(type, "MemberExpression") &&
+    not(property_get(piece, "computed")) &&
+    equal(property_get(property_get(piece, "object"), "type"), "Identifier") &&
+    object_is(
+      property_get(values_held, property_path_get_2(piece, "object", "name")),
+    );
+  if (property_read_is) {
+    ("2026-12-08, at the human's asking, so grid_steps(from, to) can be stepped through: from.row, when from holds an object, is read as one name holding that property's value, one press, as a.length is. Not picked: reading from first and then its row, which writes the whole object into the line in place of the name the lesson is about");
+    let object_name = property_path_get_2(piece, "object", "name");
+    let property_name = property_path_get_2(piece, "property", "name");
+    let object_held = property_get(values_held, object_name);
+    let read_code = object_name + "." + property_name;
+    let value6 = property_get(object_held, property_name);
+    let value_read = app_learn_js_program_trace_piece_named(
+      state,
+      read_code,
+      value6,
+      from,
+      to,
+      side,
+    );
+    return value_read;
   }
   if (
     app_learn_js_program_trace_method_is(piece, "pop") ||

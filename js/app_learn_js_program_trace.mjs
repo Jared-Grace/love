@@ -218,13 +218,14 @@ export function app_learn_js_program_trace(code) {
         not_equal(arg2_type, "Identifier") &&
         not_equal(arg2_type, "BinaryExpression") &&
         not_equal(arg2_type, "ArrayExpression") &&
+        not_equal(arg2_type, "ObjectExpression") &&
         not_equal(arg2_type, "UnaryExpression") &&
         not_equal(arg2_type, "MemberExpression")
       ) {
         ("2026-12-02, at the human's asking, for a sum and an array as the input: a sum is solved in the call as a sum is anywhere, and an array whose items are written out stands as it is written. Asked next: a negative number stands as it is written, and an item of an array is solved in the call as it is anywhere");
         error({
           message:
-            "only an input that is a value written out, a name, an operator, an array or an item of an array is followed so far",
+            "only an input that is a value written out, a name, an operator, an array, an object or an item of an array is followed so far",
           code,
         });
       }
