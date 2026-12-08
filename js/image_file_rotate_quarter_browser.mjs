@@ -1,7 +1,7 @@
+import { multiply_divide } from "./multiply_divide.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { modulo } from "./modulo.mjs";
 import { divide } from "./divide.mjs";
-import { multiply } from "./multiply.mjs";
 import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 export async function image_file_rotate_quarter_browser(file, turns) {
@@ -20,8 +20,7 @@ export async function image_file_rotate_quarter_browser(file, turns) {
   let divided = divide(canvas.width, 2);
   let divided2 = divide(canvas.height, 2);
   context.translate(divided, divided2);
-  let top = multiply(turns, Math.PI);
-  let divided3 = divide(top, 2);
+  let divided3 = multiply_divide(turns, Math.PI, 2);
   context.rotate(divided3);
   let divided4 = divide(-bitmap.width, 2);
   let divided5 = divide(-bitmap.height, 2);
