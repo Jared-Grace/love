@@ -1,3 +1,4 @@
+import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_db_named } from "./calendar_db_named.mjs";
 import { not } from "./not.mjs";
@@ -38,8 +39,7 @@ export async function calendar_host_instant_check(database_name) {
     let mine = proofs.results.filter(same_number);
     function count(via, confirmed) {
       function match(row) {
-        let b2 = equal(row.confirmed_at, null);
-        let is_confirmed = not(b2);
+        let is_confirmed = equal_not(row.confirmed_at, null);
         let r = equal(row.via, via) && equal(is_confirmed, confirmed);
         return r;
       }
