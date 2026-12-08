@@ -1,4 +1,4 @@
-"""Speaks one sentence once for each way of saying one word in it.
+"""Speaks, for each word asked, its sentence once per way of saying the word.
 
 bible_pronunciation_choices_sound.py puts exactly two sayings side by side -
 what the recordings said and what the reading says now.  A word the voice
@@ -31,35 +31,23 @@ from text_to_speech import (
 )
 
 
-def main(args_path):
-    with open(args_path, encoding="utf-8") as fh:
-        args = json.load(fh)
-    folder = args["folder"]
-    word = args["word"]
-    os.makedirs(folder, exist_ok=True)
-    engine = engine_ready(args["threads"])
+def item_spoken(engine, folder, item, citation, voices, speeds, written):
+    """Speaks one word's candidates, per voice and speed, appending to written."""
     g2p = engine["g2p"]
+    word = item["word"]
     # ★ A WORD ALREADY IN THE SAID-ALONE FILE WOULD BE SPOKEN FROM THERE AND
     # NOT FROM THE CANDIDATE.  Measured 2026-12-08: once "scavenge" was filed,
     # nine candidates for af_bella all came out as the filed spelling, the
-    # same length to the sample.  So the word is taken out of that file for
-    # this run, and the candidate in the dictionary is what gets said.
-    said_alone_filed = text_to_speech.said_alone
-
+    # same length to the sample.  So the word is taken out of that file while
+    # it is spoken, and the candidate in the dictionary is what gets said.
     def said_alone_without_word():
-        filed = said_alone_filed()
+        filed = SAID_ALONE_FILED()
         filed.pop(word, None)
         return filed
 
     text_to_speech.said_alone = said_alone_without_word
-    sentence = said_text(args["sentence"])
-    # A lone word (a word button) is spoken in citation form, by the button
-    # cast, at the button speeds; a sentence is spoken as a chapter is.
-    citation = args["citation"]
-    voices = args["voices"] or [VOICE]
-    speeds = args["speeds"] or [SPEED]
-    written = []
-    for index, phonemes in enumerate(args["sayings"]):
+    sentence = said_text(item["sentence"])
+    for index, phonemes in enumerate(item["sayings"]):
         g2p.lexicon.golds[word] = phonemes
         for voice in voices:
             for speed in speeds:
@@ -71,12 +59,32 @@ def main(args_path):
                 written.append(
                     {
                         "file": name,
+                        "word": word,
                         "phonemes": phonemes,
                         "voice": voice,
                         "speed": speed,
                         "samples": len(samples),
                     }
                 )
+
+
+SAID_ALONE_FILED = text_to_speech.said_alone
+
+
+def main(args_path):
+    with open(args_path, encoding="utf-8") as fh:
+        args = json.load(fh)
+    folder = args["folder"]
+    os.makedirs(folder, exist_ok=True)
+    engine = engine_ready(args["threads"])
+    # A lone word (a word button) is spoken in citation form, by the button
+    # cast, at the button speeds; a sentence is spoken as a chapter is.
+    citation = args["citation"]
+    voices = args["voices"] or [VOICE]
+    speeds = args["speeds"] or [SPEED]
+    written = []
+    for item in args["items"]:
+        item_spoken(engine, folder, item, citation, voices, speeds, written)
     print(json.dumps({"folder": folder, "written": written}, ensure_ascii=False))
 
 
