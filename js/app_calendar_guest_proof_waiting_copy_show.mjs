@@ -45,7 +45,7 @@ export function app_calendar_guest_proof_waiting_copy_show(
     html_div_text(screen, "Copy this code:");
     code_draw("1.6em");
     async function copy_then_send() {
-      let r = await app_calendar_guest_proof_waiting_copy_then_send(
+      let r = await app_calendar_guest_proof_waiting_copy_then_send({
         code_copy,
         top_draw,
         copy_show,
@@ -57,7 +57,7 @@ export function app_calendar_guest_proof_waiting_copy_show(
         waiting_show,
         code_draw,
         messenger,
-      );
+      });
       return r;
     }
     app_shared_button_green(screen, "Copy code", copy_then_send);
