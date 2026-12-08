@@ -1,23 +1,24 @@
+import { fn_name } from "./fn_name.mjs";
+import { not } from "./not.mjs";
+import { js_return_identifier_name } from "./js_return_identifier_name.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
-import { js_declare_init_get } from "./js_declare_init_get.mjs";
-import { js_node_type_is } from "./js_node_type_is.mjs";
+import { property_get } from "./property_get.mjs";
+import { list_get_end_1 } from "./list_get_end_1.mjs";
 import { list_is } from "./list_is.mjs";
-import { js_imports_missing_add_all } from "./js_imports_missing_add_all.mjs";
-import { list_remove } from "./list_remove.mjs";
-import { js_identifier_unique_ast } from "./js_identifier_unique_ast.mjs";
-import { js_identifier_is } from "./js_identifier_is.mjs";
-import { js_assign_object_property_get } from "./js_assign_object_property_get.mjs";
-import { js_identifier_name } from "./js_identifier_name.mjs";
-import { list_is_assert_json } from "./list_is_assert_json.mjs";
-import { list_get_end } from "./list_get_end.mjs";
+import { js_node_type_is } from "./js_node_type_is.mjs";
 import { js_node_type_is_assert_json } from "./js_node_type_is_assert_json.mjs";
+import { list_get_end } from "./list_get_end.mjs";
+import { js_declare_init_get } from "./js_declare_init_get.mjs";
+import { js_identifier_is } from "./js_identifier_is.mjs";
+import { js_identifier_name } from "./js_identifier_name.mjs";
+import { js_identifier_unique_ast } from "./js_identifier_unique_ast.mjs";
+import { js_assign_object_property_get } from "./js_assign_object_property_get.mjs";
+import { each } from "./each.mjs";
+import { list_remove } from "./list_remove.mjs";
 import { js_parse_expression } from "./js_parse_expression.mjs";
 import { property_set } from "./property_set.mjs";
-import { list_get_end_1 } from "./list_get_end_1.mjs";
-import { each } from "./each.mjs";
-import { property_get } from "./property_get.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
-import { js_return_identifier_name } from "./js_return_identifier_name.mjs";
+import { js_imports_missing_add_all } from "./js_imports_missing_add_all.mjs";
 export async function js_destructure_functionize(ast) {
   "Writes out the shorthand that takes several names out of one object in a single line, as the plain reading it stands for: the object under a name of its own, then one line for each name asking that object for that property.";
   "Whether the object needs a name depends on whether it already has one. If what it was set to is itself just a name, that name is used and the shorthand line goes away altogether; otherwise an unused name is made up, the shorthand is replaced by it, and what it was set to stays where it was.";
@@ -39,6 +40,14 @@ export async function js_destructure_functionize(ast) {
     js_node_type_is_assert_json(e, "VariableDeclarator", {
       hint: "the destructure target should be a variable declarator",
     });
+    ("★ A DECLARATION IN A LOOP HEAD - for (let { a, b } of list) - IS LEFT ALONE TOO, for the same reason as a parameter list: it does not stand in a list of statements, so there is nowhere to put the lines. Measured 2026-12-08: ",
+      fn_name("bible_glyph_verse_marks_sibling_misplaced"),
+      " held one, and every canonicalize of it threw here instead, so it could never be canonicalized at all.");
+    let block_body = list_get_end(stack, 4);
+    let in_statements = list_is(block_body);
+    if (not(in_statements)) {
+      return;
+    }
     let init = js_declare_init_get(e);
     let ii = js_identifier_is(init);
     let result = null;
@@ -50,10 +59,6 @@ export async function js_destructure_functionize(ast) {
       result = on_false;
     }
     let name = result;
-    let block_body = list_get_end(stack, 4);
-    list_is_assert_json(block_body, {
-      hint: "the function block body should be a list of statements",
-    });
     let block_body_item = list_get_end(stack, 3);
     function lambda2(p) {
       let key = property_get(p, "key");
