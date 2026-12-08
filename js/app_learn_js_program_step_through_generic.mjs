@@ -133,6 +133,7 @@ import { promise_wrap } from "./promise_wrap.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
@@ -1630,7 +1631,18 @@ export function app_learn_js_program_step_through_generic(
       let compound_to_now = position_now(line_index, compound_to);
       await piece_rewrite(line_index, compound_from_now, compound_to_now, long);
       list_set(bases, line_index, long_line);
-      let done2 = list_get(replaced, line_index);
+      ('2026-12-08: a name solved inside the shorter line, as w in counts[w]++ solved to "joy", is written into the long line as its value, counts["joy"] = counts["joy"] + 1, so what was solved inside the piece written out is let go rather than written over the long line a second time');
+      let done_before = list_get(replaced, line_index);
+      function outside_compound(piece) {
+        let a = property_get(piece, "from");
+        let inside =
+          greater_than_equal(a, compound_from) &&
+          less_than_equal(property_get(piece, "to"), compound_to);
+        let n3 = not(inside);
+        return n3;
+      }
+      let done2 = list_filter(done_before, outside_compound);
+      list_set(replaced, line_index, done2);
       let size_long = text_size(long_line);
       let long_now = app_learn_js_line_pieces_text(
         long_line,

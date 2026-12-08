@@ -6,6 +6,7 @@ import { not_equal } from "./not_equal.mjs";
 import { not } from "./not.mjs";
 import { error } from "./error.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { app_learn_js_program_trace_property_written_solved } from "./app_learn_js_program_trace_property_written_solved.mjs";
 import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
 import { app_learn_js_program_trace_assign } from "./app_learn_js_program_trace_assign.mjs";
 export function app_learn_js_program_trace_update(
@@ -35,10 +36,13 @@ export function app_learn_js_program_trace_update(
   let operator = property_get(expression, "operator");
   let symbol = text_slice(operator, 0, 1);
   ("2026-10-21, at the human's asking: the line is written the long way first, a = a + 1;, and then run as a line written that way is");
-  let from2 = property_get(target, "start");
-  let to = property_get(target, "end");
   let name = property_is
-    ? text_slice(code, from2, to)
+    ? app_learn_js_program_trace_property_written_solved(
+        target,
+        actions,
+        code,
+        values,
+      )
     : property_get(target, "name");
   let long = app_learn_js_program_trace_long_way(
     expression,

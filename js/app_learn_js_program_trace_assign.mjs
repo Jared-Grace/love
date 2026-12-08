@@ -9,9 +9,10 @@ import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_v
 import { object_copy } from "./object_copy.mjs";
 import { property_set } from "./property_set.mjs";
 import { list_add } from "./list_add.mjs";
-import { text_slice } from "./text_slice.mjs";
+import { app_learn_js_program_trace_property_written_solved } from "./app_learn_js_program_trace_property_written_solved.mjs";
 import { text_size } from "./text_size.mjs";
 import { subtract } from "./subtract.mjs";
+import { text_slice } from "./text_slice.mjs";
 import { app_learn_js_program_trace_long_way } from "./app_learn_js_program_trace_long_way.mjs";
 import { not } from "./not.mjs";
 import { list_is } from "./list_is.mjs";
@@ -70,9 +71,12 @@ export function app_learn_js_program_trace_assign(
   }
   if (null_not_is(property_key)) {
     ("counts.joy += 2; is counts.joy = counts.joy + 2;, written out the long way as a += b; is, with the property as written in place of the name");
-    let target_from = property_get(target, "start");
-    let target_to = property_get(target, "end");
-    let target_text = text_slice(code, target_from, target_to);
+    let target_text = app_learn_js_program_trace_property_written_solved(
+      target,
+      actions,
+      code,
+      values,
+    );
     let left4 = text_size(operator2);
     let to2 = subtract(left4, 1);
     let symbol2 = text_slice(operator2, 0, to2);
