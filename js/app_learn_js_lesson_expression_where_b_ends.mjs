@@ -159,7 +159,7 @@ export function app_learn_js_lesson_expression_where_b_ends() {
     "Where b ends",
     "b - (4 - a)",
   );
-  let lesson = app_learn_js_lesson_code_logged({
+  let lesson = app_learn_js_lesson_code_logged({steps: true,
     above,
     name_id,
     batch_get: batch,
