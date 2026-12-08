@@ -1,11 +1,10 @@
+import { list_includes_not } from "./list_includes_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_flat } from "./list_flat.mjs";
-import { list_includes } from "./list_includes.mjs";
-import { not } from "./not.mjs";
 import { list_indexes } from "./list_indexes.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
@@ -32,8 +31,7 @@ export function app_learn_js_program_complete_hidden_write(box_program, code) {
   let nested = list_map_property(functions_hidden, "lines");
   let lines_hidden = list_flat(nested);
   function line_shown_is(line_index) {
-    let b = list_includes(lines_hidden, line_index);
-    let n = not(b);
+    let n = list_includes_not(lines_hidden, line_index);
     return n;
   }
   let list = list_indexes(lines);
