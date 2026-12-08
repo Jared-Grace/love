@@ -5,7 +5,7 @@ import { calendar_time_range_local_text } from "./calendar_time_range_local_text
 import { html_style_assign } from "./html_style_assign.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { app_calendar_private_link_draw } from "./app_calendar_private_link_draw.mjs";
-export function app_calendar_guest_draw_done(
+export function app_calendar_guest_draw_done({
   box,
   booked,
   host,
@@ -13,8 +13,8 @@ export function app_calendar_guest_draw_done(
   weekly_booked,
   slug,
   key,
-) {
-  arguments_assert(arguments, 7);
+}) {
+  arguments_assert(arguments, 1);
   let done = app_shared_container(box);
   ("The guest was proven before booking, so the meeting is final the moment it is written, and the page says so plainly: booked.");
   let booked_line = html_div_text_content(

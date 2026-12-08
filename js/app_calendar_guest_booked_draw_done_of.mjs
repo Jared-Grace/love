@@ -13,7 +13,7 @@ export function app_calendar_guest_booked_draw_done_of(
   ("Answers the drawing of the Booked box for this booking, to hand to on_booked.");
   let app_name = equal(proof.via, "messenger") ? "Messenger" : "WhatsApp";
   function draw_done(box) {
-    let r = app_calendar_guest_draw_done(
+    let r = app_calendar_guest_draw_done({
       box,
       booked,
       host,
@@ -21,7 +21,7 @@ export function app_calendar_guest_booked_draw_done_of(
       weekly_booked,
       slug,
       key,
-    );
+    });
     return r;
   }
   return draw_done;
