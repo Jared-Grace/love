@@ -574,12 +574,49 @@ def said_alone_phonemes(word, phonemes, voice):
     said = said_alone().get(word.strip().lower())
     if said is not None:
         return said_alone_voice_spelling(said, voice)
+    return said_alone_ending_split(said_alone_stressed(phonemes))
+
+
+def said_alone_stressed(phonemes):
+    """A lone word's phonemes with a stress put before the first vowel if none is marked."""
     if any(mark in phonemes for mark in STRESS_MARKS):
         return phonemes
     for i, sound in enumerate(phonemes):
         if sound in VOWELS:
             return phonemes[:i] + "ˈ" + phonemes[i:]
     return phonemes
+
+
+SAID_ALONE_ENDING_JOINED = "ʤ"
+SAID_ALONE_ENDING_SPLIT = "dʒ"
+
+
+def said_alone_ending_split(phonemes):
+    """A lone word's last j sound written as two sounds, unless a stressed vowel is just before it.
+
+    ★ THE VOICES DROP A LAST ʤ WHEN NOTHING FOLLOWS IT, AND WRITING IT AS dʒ
+    BRINGS IT BACK.  Measured 2026-12-08 by ear, on a page of six words in all
+    four button voices: spelled ʤ, 6 of 24 clips were heard whole ("change"
+    came out "chain"); spelled dʒ, 21 of 24, and none was heard cut off.
+
+    ★ AFTER A STRESSED VOWEL IT IS LEFT ALONE, AND THAT TOO WAS HEARD.  "judge"
+    was the one word the old spelling already served - whole in three voices -
+    and dʒ made those three faint.  Its ʤ follows a stressed vowel directly;
+    in avenge, challenge, change, knowledge and message it follows a consonant
+    or a weak vowel, and there dʒ was heard whole in 20 clips of 20.  So the
+    rule is drawn exactly where the ear drew it.  Whether every word shaped
+    like "judge" (age, edge, huge, stage) behaves like it was NOT listened to:
+    one word stands for that group, and that is a guess still open.
+    """
+    if not phonemes.endswith(SAID_ALONE_ENDING_JOINED):
+        return phonemes
+    before = phonemes[: -len(SAID_ALONE_ENDING_JOINED)]
+    stressed_vowel = (
+        len(before) >= 2 and before[-1] in VOWELS and before[-2] in STRESS_MARKS
+    )
+    if stressed_vowel:
+        return phonemes
+    return before + SAID_ALONE_ENDING_SPLIT
 
 
 GUESS_RATING_MAX = 2
