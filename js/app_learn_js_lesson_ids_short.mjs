@@ -998,6 +998,12 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_row: text_frozen("fn_row"),
       app_learn_js_lesson_function_chair: text_frozen("fn_chair"),
       app_learn_js_lesson_function_append_digit: text_frozen("fn_append_digit"),
+      app_learn_js_lesson_function_next_hour: text_frozen("fn_next_hour"),
+      app_learn_js_lesson_function_pages: text_frozen("fn_pages"),
+      app_learn_js_lesson_function_in_row: text_frozen("fn_in_row"),
+      app_learn_js_lesson_function_inside: text_frozen("fn_inside"),
+      app_learn_js_lesson_function_hour_before: text_frozen("fn_hour_before"),
+      app_learn_js_lesson_function_page_start: text_frozen("fn_page_start"),
     };
     return ids;
   }

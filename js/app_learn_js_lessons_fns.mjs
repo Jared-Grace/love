@@ -1,3 +1,9 @@
+import { app_learn_js_lesson_function_page_start } from "./app_learn_js_lesson_function_page_start.mjs";
+import { app_learn_js_lesson_function_hour_before } from "./app_learn_js_lesson_function_hour_before.mjs";
+import { app_learn_js_lesson_function_inside } from "./app_learn_js_lesson_function_inside.mjs";
+import { app_learn_js_lesson_function_in_row } from "./app_learn_js_lesson_function_in_row.mjs";
+import { app_learn_js_lesson_function_pages } from "./app_learn_js_lesson_function_pages.mjs";
+import { app_learn_js_lesson_function_next_hour } from "./app_learn_js_lesson_function_next_hour.mjs";
 import { app_learn_js_lesson_function_append_digit } from "./app_learn_js_lesson_function_append_digit.mjs";
 import { app_learn_js_lesson_function_chair } from "./app_learn_js_lesson_function_chair.mjs";
 import { app_learn_js_lesson_function_row } from "./app_learn_js_lesson_function_row.mjs";
@@ -1447,6 +1453,12 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_row,
     app_learn_js_lesson_function_chair,
     app_learn_js_lesson_function_append_digit,
+    app_learn_js_lesson_function_next_hour,
+    app_learn_js_lesson_function_pages,
+    app_learn_js_lesson_function_in_row,
+    app_learn_js_lesson_function_inside,
+    app_learn_js_lesson_function_hour_before,
+    app_learn_js_lesson_function_page_start,
   ];
   return fns;
 }
