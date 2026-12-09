@@ -1772,7 +1772,8 @@ export function app_learn_js_program_step_through_generic(
           let pieces = html_descendants_innermost(solver_box);
           await html_move_animate_settle(pieces, value_room, duration5);
           ('2026-12-09, the human: "when 0 is being substituted into i for i + 1, then it moves to the left, should be in the center of the blue". The value is sent to where its own written letters stand, which the blue block\'s padding puts in its middle. Not picked: the blue block itself, whose left edge is where a flight lands, padding and all');
-          let rect2 = html_bounding_client_rect(list_first(written_inner));
+          let component6 = list_first(written_inner);
+          let rect2 = html_bounding_client_rect(component6);
           await html_copy_fly_text_rect(source2, rect2, duration5);
           for (let piece of written_inner) {
             html_style_opacity(piece, "1");
