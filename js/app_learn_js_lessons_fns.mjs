@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_halve_even } from "./app_learn_js_lesson_function_halve_even.mjs";
 import { app_learn_js_lesson_function_page_start } from "./app_learn_js_lesson_function_page_start.mjs";
 import { app_learn_js_lesson_function_hour_before } from "./app_learn_js_lesson_function_hour_before.mjs";
 import { app_learn_js_lesson_function_inside } from "./app_learn_js_lesson_function_inside.mjs";
@@ -1459,6 +1460,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_inside,
     app_learn_js_lesson_function_hour_before,
     app_learn_js_lesson_function_page_start,
+    app_learn_js_lesson_function_halve_even,
   ];
   return fns;
 }
