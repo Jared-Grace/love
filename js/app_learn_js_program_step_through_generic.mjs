@@ -776,15 +776,37 @@ export function app_learn_js_program_step_through_generic(
     item_from,
     width_old,
   ) {
-    "comment_draw_room for part item, the item's room sliding from width_old to its own while the note's room slides to its new height, both at once, since a wider item is what wraps the note onto another line; what is drawn is handed back as comment_draw hands it back";
+    "comment_draw_room_part for part item";
+    let hidden_part = await comment_draw_room_part(
+      line_index,
+      name,
+      value_text,
+      "item",
+      last_text,
+      item_from,
+      width_old,
+    );
+    return hidden_part;
+  }
+  async function comment_draw_room_part(
+    line_index,
+    name,
+    value_text,
+    part,
+    last_text,
+    item_from,
+    width_old,
+  ) {
+    "comment_draw_room for a part drawn in a room of its own, the room sliding from width_old to its own width while the note's room slides to its new height, both at once, since a wider part is what wraps the note onto another line; width_old is 0 for a room opening where nothing stood, as a push or a new property opens one; what is drawn is handed back as comment_draw hands it back";
     "Not picked: the height first and the width after, which drew the item at its new width while the height slid, the very jump the width slide is there to take away";
+    '2026-12-09, the human chose "2": the room a push or a new property opens slides its height with its width, as an item\'s does, rather than the note jumping onto another line partway through the room opening';
     let slot_item = list_get(slots, line_index);
     let height_before = html_size(slot_item, "height");
     let hidden_item = comment_draw(
       line_index,
       name,
       value_text,
-      "item",
+      part,
       last_text,
       item_from,
     );
@@ -2158,13 +2180,14 @@ export function app_learn_js_program_step_through_generic(
         let left30 = text_size(key_text);
         let right11 = add(left30, 2);
         let key_from = subtract(key_from_object, right11);
-        let hidden_all = comment_draw(
+        let hidden_all = await comment_draw_room_part(
           note_line,
           name2,
           t,
           "key_new",
           key_text,
           key_from,
+          0,
         );
         let hidden_from = property_get(state, "note_hidden_from");
         let marked2 = app_learn_js_note_name_mark(name2);
@@ -2189,9 +2212,6 @@ export function app_learn_js_program_step_through_generic(
           }
         }
         let duration7 = app_shared_animation_duration();
-        let gap3 = property_get(state, "note_gap");
-        let gap_width3 = html_size(gap3, "width");
-        await html_size_animate(gap3, "width", 0, gap_width3, duration7);
         let source_line2 = property_get_or(action, "from_line", line_index);
         let line_from4 = list_get(starts, source_line2);
         let left9 = property_get(action, "key_from");
@@ -2306,18 +2326,16 @@ export function app_learn_js_program_step_through_generic(
           return;
         }
       }
-      let hidden5 = comment_draw(
+      ("the room the item will stand in opens first, sliding the ] along, and the item then flies into it");
+      let hidden5 = await comment_draw_room_part(
         note_line3,
         name5,
         code2,
         part2,
         item_text,
         splice_from,
+        0,
       );
-      ("the room the item will stand in opens first, sliding the ] along, and the item then flies into it");
-      let gap2 = property_get(state, "note_gap");
-      let gap_width = html_size(gap2, "width");
-      await html_size_animate(gap2, "width", 0, gap_width, duration4);
       await action_piece_send(line_index, action, hidden5, duration4);
       return;
     }
@@ -2361,8 +2379,8 @@ export function app_learn_js_program_step_through_generic(
       await note_old_fade(last_spans, duration6);
       ("the room the item stood in then closes, sliding the ] back, before the note is written holding the shorter array");
       let gap3 = property_get(state, "note_gap");
-      let gap_width2 = html_size(gap3, "width");
-      await html_size_animate(gap3, "width", gap_width2, 0, duration6);
+      let gap_width = html_size(gap3, "width");
+      await html_size_animate(gap3, "width", gap_width, 0, duration6);
       let code4 = js_value_code(after2);
       let shown_spans = await comment_draw_room(
         note_line4,
