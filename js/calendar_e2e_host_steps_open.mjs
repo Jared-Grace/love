@@ -45,15 +45,19 @@ export async function calendar_e2e_host_steps_open() {
       try {
         await page.goto(page_url);
         await page
-          .getByText(title, {
-            exact: true,
+          .getByRole("button", {
+            name: title,
           })
           .first()
           .click({
             timeout: 30000,
           });
         await page.waitForTimeout(3000);
-        notice = (await page.getByText("didn't finish loading").count()) > 0;
+        ("The notice is always on the page, hidden; only a shown one means the step broke.");
+        notice = await page
+          .getByText("didn't finish loading")
+          .first()
+          .isVisible();
       } catch (e) {
         errored(e);
       }
