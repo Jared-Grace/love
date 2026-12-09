@@ -1,3 +1,4 @@
+import { ebible_folder_chinese } from "./ebible_folder_chinese.mjs";
 import { ebible_folder_hindi } from "./ebible_folder_hindi.mjs";
 import { text_combine } from "./text_combine.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -68,7 +69,7 @@ export function ebible_languages_curated() {
     },
     {
       name: "简体中文 (Simplified Chinese)",
-      bible_folder: "cmn-cu89s",
+      bible_folder: ebible_folder_chinese(),
       language_code: "cmn",
     },
     {
