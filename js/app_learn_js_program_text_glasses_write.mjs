@@ -28,6 +28,7 @@ export function app_learn_js_program_text_glasses_write(
       parent,
       lines,
       hidden_function,
+      functions_hidden,
       write,
     );
     written = from2 + size;

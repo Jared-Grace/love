@@ -1004,6 +1004,8 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_inside: text_frozen("fn_inside"),
       app_learn_js_lesson_function_hour_before: text_frozen("fn_hour_before"),
       app_learn_js_lesson_function_page_start: text_frozen("fn_page_start"),
+      app_learn_js_lesson_function_halve_even: text_frozen("fn_halve_even"),
+      app_learn_js_lesson_function_next_step: text_frozen("fn_next_step"),
     };
     return ids;
   }

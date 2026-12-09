@@ -1,5 +1,5 @@
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
 import { app_learn_js_program_text_calls_hidden } from "./app_learn_js_program_text_calls_hidden.mjs";
 import { app_learn_js_note_runs } from "./app_learn_js_note_runs.mjs";
@@ -45,6 +45,7 @@ export function app_learn_js_code_dark_glasses_write(
         component,
         lines,
         hidden_function,
+        functions_hidden,
         name_write,
       );
       written = from + size;
