@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_value_code } from "./js_value_code.mjs";
+import { html_text_content_get } from "./html_text_content_get.mjs";
 import { equal } from "./equal.mjs";
-import { html_text_get } from "./html_text_get.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
@@ -29,7 +29,8 @@ export async function app_learn_js_expression_replaced_settle(
   function change() {
     '2026-12-09, the human, of 0 flown into i in i + 1: "it shouldn\'t become invisible just to be come visible again?" A value already standing written in the block, as one flown down from its note is, is left showing; only a value written here for the first time is hidden to fade in. Not picked: asking the answerer whether it flew, which the settling is written to never ask';
     let code_text = js_value_code(value);
-    let left = html_text_get(node_span);
+    ('2026-12-09, the human again: "0 still disappeared briefly". The block was first read by its inner HTML, which for a value written in a piece of its own is the wrapping and never equals the value, so the value was written again hidden and faded back in. It is read by its words. Found by reading the 0\'s opacity ten times a second after the press, rather than from pictures.');
+    let left = html_text_content_get(node_span);
     let shown_already = equal(left, code_text);
     if (shown_already) {
       return;
