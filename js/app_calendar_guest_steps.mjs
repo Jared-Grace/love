@@ -38,7 +38,7 @@ export async function app_calendar_guest_steps({
     app_calendar_guest_back_draw(box, apps_show);
   }
   function apps_show() {
-    app_calendar_guest_apps_show(
+    app_calendar_guest_apps_show({
       step,
       free,
       booking_window,
@@ -50,7 +50,7 @@ export async function app_calendar_guest_steps({
       form_show,
       back_button,
       slug,
-    );
+    });
   }
   let via_proven = app_calendar_guest_via_proven_of(guest_proofs);
   ("times_back is where Back on the first day screen goes: the app screen when the guest came through it, else the main choices.");

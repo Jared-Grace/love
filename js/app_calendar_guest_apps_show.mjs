@@ -10,7 +10,7 @@ import { equal } from "./equal.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_calendar_guest_change_buttons } from "./app_calendar_guest_change_buttons.mjs";
 import { app_calendar_share_link_draw } from "./app_calendar_share_link_draw.mjs";
-export function app_calendar_guest_apps_show(
+export function app_calendar_guest_apps_show({
   step,
   free,
   booking_window,
@@ -22,8 +22,8 @@ export function app_calendar_guest_apps_show(
   form_show,
   back_button,
   slug,
-) {
-  arguments_assert(arguments, 11);
+}) {
+  arguments_assert(arguments, 1);
   html_clear(step);
   ('THE MAIN CHOICES ARE ACTIONS (human, 2026-11-25: "Book meeting on WhatsApp / Confirm your Messenger / Change your WA# / Share this website with someone else ... would be the main choices"): each app says what can be done on it now - book, send the code already asked for, or confirm first - then a change for each app already confirmed, then sharing. Host sign in stays its own section under the card.');
   app_calendar_guest_none_open_line(step, free.body.slots, booking_window);
