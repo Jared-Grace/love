@@ -50,32 +50,40 @@ export function app_learn_js_lesson_function_name_value() {
     return order;
   }
   function above(root, context) {
-    "the brackets of a call remembered, then a name without brackets kept in a variable";
+    "a call remembered, then ( and ) as what calls, and a name without them kept in a variable";
     let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       parent,
       context,
       app_learn_js_lesson_function_body,
-      [
-        "",
-        "greet();",
-        " runs the body of ",
-        "greet",
-        ", because of its brackets",
-      ],
+      ["", "greet();", " runs the body of ", "greet"],
     );
     let box = app_learn_js_container_light_blue(root);
+    ("2026-12-09: the box's words are the human's own, pasted in whole");
     app_learn_js_div_cycle_code(box, [
-      "Without brackets, ",
+      "",
+      "(",
+      " and ",
+      ")",
+      " are used to call a function",
+    ]);
+    app_learn_js_div_cycle_code(box, [
+      "Without ",
+      "(",
+      " and ",
+      ")",
+      ", ",
       "console.log",
       " is the function itself, and nothing runs",
     ]);
     app_learn_js_div_cycle_code(box, [
       "",
       "let log = console.log;",
-      " keeps that function in ",
+      " keeps ",
+      "console.log",
+      " in ",
       "log",
-      ", so ",
+      ", so now ",
       'log("Peace");',
       " does what ",
       'console.log("Peace");',

@@ -63,9 +63,14 @@ export function app_learn_js_lesson_function_call_no_input() {
       [
         "",
         "let log = console.log;",
-        " keeps the function in ",
+        " keeps ",
+        "console.log",
+        " in ",
         "log",
-        ", because there are no brackets",
+        ", because there is no ",
+        "(",
+        " and ",
+        ")",
       ],
     );
     let box = app_learn_js_container_light_blue(root);

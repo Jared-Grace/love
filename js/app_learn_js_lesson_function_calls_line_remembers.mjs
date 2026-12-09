@@ -1,5 +1,8 @@
+import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
+import { text_split } from "./text_split.mjs";
+import { text_starts_with } from "./text_starts_with.mjs";
 import { list_join } from "./list_join.mjs";
 import { list_concat_multiple } from "./list_concat_multiple.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
@@ -31,7 +34,20 @@ export function app_learn_js_lesson_function_calls_line_remembers(spec) {
   let inputs_all = property_get(spec, "inputs");
   function program_with(returned_code, args) {
     "the functions taught before, the function declared returning what is written, the lines logged before, then the call inside console.log";
-    let call = called + "(" + list_join(args, ", ") + ")";
+    "2026-12-09: an input written as an object is first kept in a let named as its input, so the call line fits a phone. Found when grid_steps({ row: 1, col: 2 }, { row: 4, col: 7 }) ran past the right edge. Not picked: other names, start and end, which would be a new field typed into every lesson; nor shorter property names, r and c, which the object lessons chose against because from.row reads closer to English";
+    let names = text_split(params, ", ");
+    let lines_lets = [];
+    let args_call = [];
+    for (let index = 0; less_than(index, args.length); index++) {
+      let arg = args[index];
+      if (text_starts_with(arg, "{")) {
+        lines_lets.push("let " + names[index] + " = " + arg + ";");
+        args_call.push(names[index]);
+      } else {
+        args_call.push(arg);
+      }
+    }
+    let call = called + "(" + list_join(args_call, ", ") + ")";
     let lines_new = [
       "function " + called + "(" + params + ") {",
       "  return " + returned_code + ";",
@@ -42,6 +58,7 @@ export function app_learn_js_lesson_function_calls_line_remembers(spec) {
       declared_before,
       lines_new,
       logged_before,
+      lines_lets,
       lines_call,
     ]);
     let code = list_join_newline(lines);
