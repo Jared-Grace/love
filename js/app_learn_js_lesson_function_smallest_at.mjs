@@ -84,8 +84,9 @@ export function app_learn_js_lesson_function_smallest_at() {
   }
   function above(root, context) {
     "the loop that finds where the smallest item is now lives inside a function, and at is returned after the loop";
+    let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
-      app_learn_js_container_light_blue(root),
+      parent,
       context,
       app_learn_js_lesson_array_for_small_at,
       [
