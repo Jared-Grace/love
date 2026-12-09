@@ -1,17 +1,19 @@
-import { fn_name } from "./fn_name.mjs";
-import { each } from "./each.mjs";
-import { subtract } from "./subtract.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { equal } from "./equal.mjs";
-import { not_equal } from "./not_equal.mjs";
+import { divide } from "./divide.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
 import { property_get } from "./property_get.mjs";
+import { less_than } from "./less_than.mjs";
+import { equal } from "./equal.mjs";
+import { not } from "./not.mjs";
 import { list_add } from "./list_add.mjs";
+import { each } from "./each.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_style_assign } from "./html_style_assign.mjs";
+import { subtract } from "./subtract.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
@@ -20,6 +22,7 @@ import { html_component_element_get } from "./html_component_element_get.mjs";
 import { list_get } from "./list_get.mjs";
 import { property_list_map } from "./property_list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_code_dark_glasses_write } from "./app_learn_js_code_dark_glasses_write.mjs";
 export function app_learn_js_program_function_hidden_modal(
@@ -35,9 +38,20 @@ export function app_learn_js_program_function_hidden_modal(
   let r = app_shared_overlay_card_closable();
   let title = property_get(r, "title");
   let body = property_get(r, "body");
+  ("2026-12-09, at the human's asking: the trail works as a browser's back and forward do. Going back to a name keeps the names after it, so the reader can go back and forth along them; opening a function from a glass clears the names after the one showing, unless it is the very function next along the trail, which is then simply gone forward to. Not picked: clearing the names after on every back, built first the same day, which left no way forward again but to find the glass");
   let opened = [hidden_function];
+  let at = 0;
   function open(hidden_function2) {
-    list_add(opened, hidden_function2);
+    let next = at + 1;
+    let name_opened = property_get(hidden_function2, "name");
+    let same =
+      less_than(next, opened.length) &&
+      equal(property_get(opened[next], "name"), name_opened);
+    if (not(same)) {
+      opened.splice(next);
+      list_add(opened, hidden_function2);
+    }
+    at = next;
     draw();
   }
   function draw() {
@@ -46,21 +60,23 @@ export function app_learn_js_program_function_hidden_modal(
     html_style_assign(trail, {
       "white-space": "nowrap",
       "overflow-x": "auto",
+      position: "relative",
     });
     let last = subtract(opened.length, 1);
+    let current = null;
     for (let index = 0; less_than_equal(index, last); index++) {
       let opened_function = opened[index];
       let name = property_get(opened_function, "name");
       if (greater_than(index, 0)) {
         html_span_text(trail, " › ");
       }
-      if (equal(index, last)) {
-        let current = html_span(trail);
+      if (equal(index, at)) {
+        current = html_span(trail);
         app_learn_js_cycle_code(current, ["", name]);
         continue;
       }
       function back() {
-        opened.splice(index + 1);
+        at = index;
         draw();
       }
       let button = app_shared_button(trail, name, back);
@@ -70,9 +86,15 @@ export function app_learn_js_program_function_hidden_modal(
         "font-family": "monospace",
       });
     }
+    ("the trail is scrolled so the name showing stands in its middle, so it is in sight wherever along the trail it is");
     let element = html_component_element_get(trail);
-    element.scrollLeft = element.scrollWidth;
-    let showing = opened[last];
+    let element_current = html_component_element_get(current);
+    let right = divide(element.clientWidth, 2);
+    element.scrollLeft = subtract(
+      element_current.offsetLeft + divide(element_current.offsetWidth, 2),
+      right,
+    );
+    let showing = opened[at];
     function line_text(line_index) {
       let item = list_get(lines, line_index);
       return item;
