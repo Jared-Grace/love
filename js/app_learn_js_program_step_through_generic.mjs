@@ -664,7 +664,10 @@ export function app_learn_js_program_step_through_generic(
     if (equal(part, "key_new")) {
       let key_at = subtract(size, right3);
       from = add(key_at, item_from);
-      to = subtract(size, 2);
+      ("2026-12-09, for items[0].n = 1; stepped through: note_key_after, set only while such a note is drawn, is how much of the value stands after the object the property goes into, when that object is an item of an array rather than the whole value; the new pair ends just before that object's closing } and space");
+      let key_after = property_get_or(state, "note_key_after", 0);
+      let right13 = add(2, key_after);
+      to = subtract(size, right13);
       let right10 = text_size(last_text);
       let key_to = add(from, right10);
       let value_from = add(key_to, 2);
@@ -2176,22 +2179,39 @@ export function app_learn_js_program_step_through_generic(
         new_item = js_value_code(property_new);
       }
       let key_added = property_get_or(action, "property", null);
+      ('2026-12-09, the human, of items[0].n = 1; stepped through: "just the 1 moved (to the wrong place) - it should DRY if possible with another animation that moves the prop and value separately", naming a["prop"] = 0;. So a property an item of an array had none by that name for is added as one the whole value had none for: the item\'s } makes room, the name goes up, the colon shows, the value goes up. Not picked: a second animation for items, which would be the same steps written twice.');
+      let object_before_key = held_before_object;
+      let object_after_key = value2;
+      let object_at = 0;
+      let object_after_at = 0;
+      if (b30 && null_not_is(key_added)) {
+        let index_key = property_get(action, "index");
+        object_before_key = list_get(held_before_object, index_key);
+        object_after_key = list_get(value2, index_key);
+        object_at = app_learn_js_array_code_item_from(value2, index_key);
+        let object_code = js_value_code(object_after_key);
+        let right14 = text_size(object_code);
+        let object_end = add(object_at, right14);
+        let left32 = text_size(t);
+        object_after_at = subtract(left32, object_end);
+      }
       let key_new_is =
-        not(b30) &&
         null_not_is(key_added) &&
         property_exists(action, "key_from") &&
-        not(property_exists(held_before_object, key_added)) &&
-        equal(list_last(properties_get(value2)), key_added);
+        not(property_exists(object_before_key, key_added)) &&
+        equal(list_last(properties_get(object_after_key)), key_added);
       if (key_new_is) {
         ('2026-12-08, at the human\'s asking, in their words: "it should extend the } to make room for the new pair, then the text of the "..." should animate as the key name, then the : should appear, then the value should move/copy to the right of :". So the object is not written again whole: a room opens before its }, the name goes up into it from the line, its colon shows, and the value goes up last. The name sent is the one the line now shows, "love" with its quotes left on the line when counts[w] has been solved to counts["love"], or peace in counts.peace. Not picked: writing the whole object again, which made it vanish and the value fly to where it had been, and was what the human saw. Only a name added last is shown so, since a name JavaScript puts first, as a number is, has no room at the end');
-        let key_from_object = app_learn_js_object_code_property_from(
-          value2,
+        let key_from_inside = app_learn_js_object_code_property_from(
+          object_after_key,
           key_added,
         );
+        let key_from_object = add(object_at, key_from_inside);
         let key_text = key_added;
         let left30 = text_size(key_text);
         let right11 = add(left30, 2);
         let key_from = subtract(key_from_object, right11);
+        property_set(state, "note_key_after", object_after_at);
         let hidden_all = await comment_draw_room_part(
           note_line,
           name2,
@@ -2201,6 +2221,7 @@ export function app_learn_js_program_step_through_generic(
           key_from,
           0,
         );
+        property_set(state, "note_key_after", 0);
         let hidden_from = property_get(state, "note_hidden_from");
         let marked2 = app_learn_js_note_name_mark(name2);
         let note_text = text_combine_multiple(["// ", marked2, " value: "]);

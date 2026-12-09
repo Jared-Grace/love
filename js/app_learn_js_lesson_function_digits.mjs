@@ -1,11 +1,11 @@
-import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
-import { app_learn_js_lesson_else_if_order } from "./app_learn_js_lesson_else_if_order.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { app_learn_js_lesson_else_if_order } from "./app_learn_js_lesson_else_if_order.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
@@ -64,8 +64,9 @@ export function app_learn_js_lesson_function_digits() {
   }
   function above(root, context) {
     "checks in order remembered, then each check returning its count of digits";
+    let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
-      root,
+      parent,
       context,
       app_learn_js_lesson_else_if_order,
       [

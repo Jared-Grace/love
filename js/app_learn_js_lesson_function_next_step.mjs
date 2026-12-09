@@ -1,13 +1,13 @@
-import { equal } from "./equal.mjs";
-import { modulo } from "./modulo.mjs";
-import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { modulo } from "./modulo.mjs";
+import { equal } from "./equal.mjs";
+import { multiply } from "./multiply.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
+import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_lesson_if_halve_or_triple } from "./app_learn_js_lesson_if_halve_or_triple.mjs";
 import { app_learn_js_lesson_function_halve_even } from "./app_learn_js_lesson_function_halve_even.mjs";
-import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -70,14 +70,16 @@ export function app_learn_js_lesson_function_next_step() {
   }
   function above(root, context) {
     "the halve-or-triple if remembered, and halve_even, then the else added inside the function";
+    let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
-      root,
+      parent,
       context,
       app_learn_js_lesson_if_halve_or_triple,
       ["an odd ", "n", " is tripled and then has ", "1", " added"],
     );
+    let parent2 = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
-      root,
+      parent2,
       context,
       app_learn_js_lesson_function_halve_even,
       [

@@ -5,8 +5,8 @@ import { not_equal } from "./not_equal.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
-import { app_learn_js_lesson_for_fizz_buzz } from "./app_learn_js_lesson_for_fizz_buzz.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { app_learn_js_lesson_for_fizz_buzz } from "./app_learn_js_lesson_for_fizz_buzz.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
@@ -68,8 +68,9 @@ export function app_learn_js_lesson_function_fizz_buzz() {
   }
   function above(root, context) {
     "FizzBuzz remembered, then the loop left out so the function answers for one number";
+    let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
-      root,
+      parent,
       context,
       app_learn_js_lesson_for_fizz_buzz,
       [
