@@ -4,10 +4,7 @@ import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
 import { app_learn_js_expression_node_property_decoys } from "./app_learn_js_expression_node_property_decoys.mjs";
 import { app_learn_js_expression_node_index_is } from "./app_learn_js_expression_node_index_is.mjs";
-import { list_concat } from "./list_concat.mjs";
-import { equal_not } from "./equal_not.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { list_unique } from "./list_unique.mjs";
+import { app_learn_js_expression_node_index_decoys } from "./app_learn_js_expression_node_index_decoys.mjs";
 import { boolean_is } from "./boolean_is.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_expression_value_decoys } from "./app_learn_js_expression_value_decoys.mjs";
@@ -29,16 +26,11 @@ export function app_learn_js_program_step_operator_decoys(action) {
   }
   if (app_learn_js_expression_node_index_is(expression0)) {
     ("2026-11-10, at the human's asking: an item read by its index, as a[2], is offered the index itself, the mix-up of answering where rather than what, and every other item of the array, the mix-up of counting from the wrong place. Not picked: only the items on either side, as the lessons on a.length offer, which left a[2] of three items with one wrong choice");
-    let items = property_get(expression0, "left");
-    let index = property_get(expression0, "right");
-    let candidates = list_concat([index], items);
-    function wrong_is(candidate) {
-      let differs = equal_not(candidate, value);
-      return differs;
-    }
-    let wrong = list_filter(candidates, wrong_is);
-    let unique = list_unique(wrong);
-    return unique;
+    let indexes_wrong = app_learn_js_expression_node_index_decoys(
+      expression0,
+      value,
+    );
+    return indexes_wrong;
   }
   if (boolean_is(value)) {
     let other = not(value);
