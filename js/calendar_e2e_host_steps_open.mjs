@@ -42,16 +42,24 @@ export async function calendar_e2e_host_steps_open() {
     for (let title of titles) {
       errors.length = 0;
       let notice = false;
+      let locked = false;
       try {
         await page.goto(page_url);
-        await page
+        let button = page
           .getByRole("button", {
             name: title,
           })
-          .first()
-          .click({
+          .first();
+        await button.waitFor({
+          timeout: 30000,
+        });
+        ("A step a fresh host cannot open yet (Share waits for the steps before it) is drawn disabled; it is noted as locked and not clicked.");
+        locked = await button.isDisabled();
+        if (!locked) {
+          await button.click({
             timeout: 30000,
           });
+        }
         await page.waitForTimeout(3000);
         ("The notice is always on the page, hidden; only a shown one means the step broke.");
         notice = await page
@@ -65,6 +73,7 @@ export async function calendar_e2e_host_steps_open() {
         title,
         errors: errors.slice(),
         notice,
+        locked,
       });
     }
   }

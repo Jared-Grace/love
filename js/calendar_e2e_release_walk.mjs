@@ -3,6 +3,8 @@ import { app_shared_url_dev_local_named } from "./app_shared_url_dev_local_named
 import { calendar_e2e_guest_walk } from "./calendar_e2e_guest_walk.mjs";
 import { property_get } from "./property_get.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
+import { calendar_e2e_host_steps_open } from "./calendar_e2e_host_steps_open.mjs";
+import { calendar_e2e_busy_walk } from "./calendar_e2e_busy_walk.mjs";
 export async function calendar_e2e_release_walk() {
   arguments_assert(arguments, 0);
   ('Walks the calendar\'s dev page on this machine as guests do, and throws, naming every failure, unless every step passed. Run before the calendar is released (human: "this site will need E2E testing to confirm everything still works when releasing new versions").');
@@ -13,5 +15,12 @@ export async function calendar_e2e_release_walk() {
   let walked = await calendar_e2e_guest_walk(url);
   let ok = property_get(walked, "ok");
   true_is_assert_json(ok, walked);
+  ("The guest walk never draws the host's screens, so a host screen that broke on opening shipped past it (human, 2026-12-09: Free hours said it didn't finish loading). Every host step is opened, and a busy time is clicked through, in a browser too.");
+  let steps = await calendar_e2e_host_steps_open();
+  let enabled = property_get(steps, "ok");
+  true_is_assert_json(enabled, steps);
+  let busy = await calendar_e2e_busy_walk();
+  let enabled2 = property_get(busy, "ok");
+  true_is_assert_json(enabled2, busy);
   return walked;
 }
