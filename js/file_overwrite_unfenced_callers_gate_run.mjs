@@ -1,9 +1,11 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { file_overwrite_unfenced_callers_extra } from "./file_overwrite_unfenced_callers_extra.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { error_json } from "./error_json.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
+import { data_identifiers_search_names } from "./data_identifiers_search_names.mjs";
+import { list_size } from "./list_size.mjs";
 export async function file_overwrite_unfenced_callers_gate_run() {
   "QA gate: the writer with no refusal of any path has only the callers it was built for.";
   "That writer can change the files that decide what runs without asking. A third caller would be a road past the refusal, and nothing about it would look wrong from where it was written.";
@@ -23,4 +25,11 @@ export async function file_overwrite_unfenced_callers_gate_run() {
       ]),
     });
   }
+  let callers = await data_identifiers_search_names(
+    fn_name("file_overwrite_unfenced"),
+  );
+  let r = {
+    callers: list_size(callers),
+  };
+  return r;
 }
