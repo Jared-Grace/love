@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_smallest_at } from "./app_learn_js_lesson_function_smallest_at.mjs";
 import { app_learn_js_lesson_function_sum } from "./app_learn_js_lesson_function_sum.mjs";
 import { app_learn_js_lesson_symbols_digits_numbered } from "./app_learn_js_lesson_symbols_digits_numbered.mjs";
 import { app_learn_js_lesson_symbols_digit_number } from "./app_learn_js_lesson_symbols_digit_number.mjs";
@@ -1443,6 +1444,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_last_index,
     app_learn_js_lesson_function_in_range,
     app_learn_js_lesson_function_sum,
+    app_learn_js_lesson_function_smallest_at,
   ];
   return fns;
 }
