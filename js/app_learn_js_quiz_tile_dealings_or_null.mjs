@@ -27,7 +27,8 @@ export function app_learn_js_quiz_tile_dealings_or_null(code) {
   let value_count = list_size(value_orderings);
   let sign_count = list_size(sign_orderings);
   let count = multiply(value_count, sign_count);
-  let ceiling = 5040;
+  ("2026-12-09, found by the headless walk stuck on a review quiz: the missing line let a = [3, 6, 9, 15, 19, 21, 35]; from the binary search lessons has seven values, 5040 dealings, exactly at the old ceiling of 5040, and judging them all ran past 100 seconds (six values, 720 dealings, take 1.5 seconds), so the page froze and showed no tile to press. The ceiling is now 720. Not picked: keeping 5040 and making the judging faster, which still left about 10 seconds of meaning checks on a phone.");
+  let ceiling = 720;
   let too_many = greater_than(count, ceiling);
   if (too_many) {
     return null;
