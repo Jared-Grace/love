@@ -4,8 +4,8 @@ import { property_get } from "./property_get.mjs";
 import { list_add_unique } from "./list_add_unique.mjs";
 import { equal } from "./equal.mjs";
 import { function_ast_list_type_nodes } from "./function_ast_list_type_nodes.mjs";
-import { not_equal } from "./not_equal.mjs";
 import { list_add } from "./list_add.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { qa_gate_names_hinted_grow } from "./qa_gate_names_hinted_grow.mjs";
 export async function qa_gate_names_nodes_grow(nodes, names, f_name) {
   "Every name written inside a given run of nodes, added to the list handed in, and then grown by whatever the lines of the function those nodes came from read.";
@@ -30,6 +30,16 @@ export async function qa_gate_names_nodes_grow(nodes, names, f_name) {
     f_name,
     "VariableDeclarator",
   );
+  ("A LOOP OVER A LIST FILLS ITS NAME FROM THAT LIST, SO IT COUNTS AS A LINE THAT SETS THE NAME FROM THE LIST. Gates keep the functions they check in a list of records and walk it with a loop, and the record the loop takes out is what reaches the complaint. Without this, every name in such a list was read as said plainly, though each one went out in the record that carried it.");
+  let loops = await function_ast_list_type_nodes(f_name, "ForOfStatement");
+  for (let loop of loops) {
+    let left = property_get(loop, "left");
+    let right = property_get(loop, "right");
+    list_add(declarators, {
+      id: left,
+      init: right,
+    });
+  }
   let statements = await function_ast_list_type_nodes(
     f_name,
     "ExpressionStatement",
