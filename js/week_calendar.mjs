@@ -1,3 +1,4 @@
+import { fn_name } from "./fn_name.mjs";
 import { numbers_up_to } from "./numbers_up_to.mjs";
 import { week_calendar_slot } from "./week_calendar_slot.mjs";
 import { property_get } from "./property_get.mjs";
@@ -33,7 +34,9 @@ export function week_calendar(
   let summary = property_get(r, "summary");
   let anchor = property_get(r, "anchor");
   let ranges = property_get(r, "ranges");
-  ("★ THE FIRST PAINT IS HERE, AFTER THE LINES ABOVE. paint_record and summary_line read anchor, ranges and summary from this function, so painting from inside week_calendar_slot reached them before their let lines had run and threw 'before initialization' — the Free hours screen did not load (human, 2026-12-09).");
+  ("★ THE FIRST PAINT IS HERE, AFTER THE LINES ABOVE. paint_record and summary_line read anchor, ranges and summary from this function, so painting from inside ",
+    fn_name("week_calendar_slot"),
+    " reached them before their let lines had run and threw 'before initialization' — the Free hours screen did not load (human, 2026-12-09).");
   week_calendar_paint(records, paint_record, summary, ranges, summary_line);
   function paint_record(record) {
     let color = week_calendar_record_color(record, anchor, ranges);
