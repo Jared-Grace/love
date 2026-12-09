@@ -72,7 +72,7 @@ export async function youtube_studio_upload_private(channel_id, file_path) {
     await page.waitForFunction(
       "/upload complete|processing|checks complete|checking/i.test((document.querySelector('ytcp-video-upload-progress') || {}).innerText || '')",
       {
-        timeout: 1800000,
+        timeout: 5400000,
       },
     );
     let progress = await page.evaluate(
