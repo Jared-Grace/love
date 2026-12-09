@@ -996,6 +996,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_sum: text_frozen("fn_sum"),
       app_learn_js_lesson_function_smallest_at: text_frozen("fn_smallest_at"),
       app_learn_js_lesson_function_row: text_frozen("fn_row"),
+      app_learn_js_lesson_function_chair: text_frozen("fn_chair"),
     };
     return ids;
   }
