@@ -1,13 +1,15 @@
+import { arguments_assert } from "./arguments_assert.mjs";
+import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
+import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
+import { html_style_opacity } from "./html_style_opacity.mjs";
+import { html_opacity_transition } from "./html_opacity_transition.mjs";
+import { app_learn_js_expression_chosen_room_clear } from "./app_learn_js_expression_chosen_room_clear.mjs";
+import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
+import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 import { app_learn_js_expression_colored_quickly } from "./app_learn_js_expression_colored_quickly.mjs";
+import { app_learn_js_expression_chosen_uncolored } from "./app_learn_js_expression_chosen_uncolored.mjs";
 import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
 import { app_shared_animation_duration_quick } from "./app_shared_animation_duration_quick.mjs";
-import { app_learn_js_expression_chosen_room_clear } from "./app_learn_js_expression_chosen_room_clear.mjs";
-import { app_learn_js_expression_chosen_uncolored } from "./app_learn_js_expression_chosen_uncolored.mjs";
-import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
-import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
-import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 export async function app_learn_js_expression_replaced_settle(
   line,
   node_span,
@@ -19,6 +21,12 @@ export async function app_learn_js_expression_replaced_settle(
   ("Every innermost piece of the line is offered, not only the ones expected to move - the ones that stay put are measured to the same place twice and simply do not move, so nothing here has to work out which side of the swap anything is on.");
   function change() {
     app_learn_js_expression_replaced_set(node_span, value);
+    ('2026-12-09, the human, of { first: "John", last: "Mark" } standing in for people[1]: "when the object is substituted for array[n] it just appears - maybe it should be animated? grow/shrink and fade-in?" So the value fades in over the same while the rest of the line slides to make room for it or close up after it, the slide being the growing and shrinking. Not picked: sliding the blue block\'s own width, which needs the block drawn as one box, and one box cannot break across rows as a long value in a narrow line has to');
+    let value_pieces = html_descendants_innermost(node_span);
+    for (let value_piece of value_pieces) {
+      html_style_opacity(value_piece, 0);
+      html_opacity_transition(value_piece, 1, duration);
+    }
   }
   function room_clear() {
     app_learn_js_expression_chosen_room_clear(node_span);

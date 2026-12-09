@@ -14,7 +14,7 @@ import { list_includes } from "./list_includes.mjs";
 import { list_add } from "./list_add.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
-import { property_text_to } from "./property_text_to.mjs";
+import { undefined_is } from "./undefined_is.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
   arguments_assert(arguments, 3);
@@ -109,7 +109,11 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
         list_add(assigned, name6);
       }
       if (equal(kind, "log")) {
-        let written = property_text_to(action, "value");
+        ("A missing property is written out as the word undefined, as console.log writes it (a lesson on missing properties crashed this, 2026-12-09).");
+        let logged_value = property_get(action, "value");
+        let written = undefined_is(logged_value)
+          ? "undefined"
+          : text_to(logged_value);
         then_add();
         words = words + "it writes out ";
         code_add(written);
