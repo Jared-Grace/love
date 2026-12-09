@@ -1,3 +1,5 @@
+import { js_key_integers_params_add } from "./js_key_integers_params_add.mjs";
+import { js_key_params_numbers } from "./js_key_params_numbers.mjs";
 import { js_key_names_from_fixed_lists } from "./js_key_names_from_fixed_lists.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
@@ -111,7 +113,10 @@ export function js_key_facts(ast) {
     assigns,
     reassigned,
     guarded,
-    integers,
+    integers: js_key_integers_params_add(
+      integers,
+      js_key_params_numbers(ast, reassigned),
+    ),
     listed: js_key_names_from_fixed_lists(ast, reassigned),
     visiting: new Set(),
   };

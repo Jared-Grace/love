@@ -1,9 +1,8 @@
-import { round } from "./round.mjs";
-import { less_than } from "./less_than.mjs";
-import { subtract } from "./subtract.mjs";
 import { url_opened_unasked_assert } from "./url_opened_unasked_assert.mjs";
 import { number_from_text } from "./number_from_text.mjs";
 import { text_split_comma } from "./text_split_comma.mjs";
+import { less_than } from "./less_than.mjs";
+import { subtract } from "./subtract.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
 export async function playwright_url_texts_click_last_text_exact_styles_timed(
   url,
@@ -51,9 +50,9 @@ export async function playwright_url_texts_click_last_text_exact_styles_timed(
           parent_opacity: p ? view.getComputedStyle(p).opacity : null,
           color: s.color,
           visibility: s.visibility,
-          left: round(r.left),
-          top: round(r.top),
-          width: round(r.width),
+          left: r.left,
+          top: r.top,
+          width: r.width,
           inline: e.getAttribute("style"),
           parent_inline: p ? p.getAttribute("style") : null,
         });
