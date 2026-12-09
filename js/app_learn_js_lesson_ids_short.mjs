@@ -994,6 +994,7 @@ export function app_learn_js_lesson_ids_short() {
         "fn_king_steps_objects",
       ),
       app_learn_js_lesson_function_sum: text_frozen("fn_sum"),
+      app_learn_js_lesson_function_smallest_at: text_frozen("fn_smallest_at"),
     };
     return ids;
   }
