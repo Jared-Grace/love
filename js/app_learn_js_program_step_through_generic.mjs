@@ -96,7 +96,6 @@ import { html_copy_fly_text_rect_kept } from "./html_copy_fly_text_rect_kept.mjs
 import { range_map } from "./range_map.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { html_client_rect_first } from "./html_client_rect_first.mjs";
-import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 import { list_last } from "./list_last.mjs";
 import { integer_even_is } from "./integer_even_is.mjs";
@@ -138,6 +137,7 @@ import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
+import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
@@ -988,12 +988,21 @@ export function app_learn_js_program_step_through_generic(
     ('2026-12-09, the human: "the pieces turned dark gray at different times, maybe according to their timing of stop moving - should they go gray all at once together?" Yes: the value went up as one, so it settles as one. Every landed copy now stays, in its white, until the last line is in, and then the whole note shows and every copy goes in the same moment. Nothing goes blank while waiting, since each copy stands where it landed. Not picked: each line going grey as its own copies land, which made the lines, paced each by its own distance, settle one after another');
     let going = range_map(count, piece_go);
     let copies_all = await list_wait(going);
-    for (let span_shown of hidden) {
+    let copies_flat = list_flat(copies_all);
+    await note_copies_settle(copies_flat, hidden);
+  }
+  async function note_copies_settle(copies, spans) {
+    "copies that have flown up into the note, standing over spans of it that wait hidden: the spans show under them and the copies fade away, so what landed in the code's white turns into the note's own colours rather than snapping into them";
+    '2026-12-09, the human, asked whether to fade the new value from white to the note\'s grey as it lands: "rec y". The copies fade out over the note already shown beneath them, so every colour in the note - the name in the code\'s colour, the rest grey - is reached by the one fade. Not picked: turning each copy\'s colour to the note\'s, which needs the colour of every letter it stands over';
+    for (let span_shown of spans) {
       html_visibility_visible(span_shown);
     }
-    for (let copies_line of copies_all) {
-      each(copies_line, html_remove);
+    let duration_settle = app_shared_animation_duration_quick();
+    for (let copy of copies) {
+      html_opacity_transition(copy, "0", duration_settle);
     }
+    await app_shared_animation_sleep_quick();
+    each(copies, html_remove);
   }
   async function piece_send(line_index, from, to, hidden, duration) {
     "a copy of the line from to to goes up into the note, where the part it fills is waiting hidden, and the part shows once it has arrived; asked for by the human 2026-10-14, so the name and the value are seen going from the line into the note";
@@ -1001,10 +1010,8 @@ export function app_learn_js_program_step_through_generic(
     let target = list_first(hidden);
     ("2026-12-08, the human: \"when declaring first var [ moves to the upper left, but there's already text // ... there\". A value in a note can wrap, and a wrapped span's box starts at the note's left edge, so the copy flew onto the //. It now lands on the first line's own box, where the value starts. Not picked: sending every line of a value written over several lines, as let people = [ … ]; is - only its first line's [ goes up, and the rest shows when it arrives");
     let rect = html_client_rect_first(target);
-    await html_copy_fly_text_rect(piece, rect, duration);
-    for (let span of hidden) {
-      html_visibility_visible(span);
-    }
+    let copy_landed = await html_copy_fly_text_rect_kept(piece, rect, duration);
+    await note_copies_settle([copy_landed], hidden);
   }
   async function guide_say(sentences, choose) {
     "the guide's sentences written in place of what it said before, when this example guides. choose is null, or what the last sentence tells the learner to choose: its words, whether it is a button or a line of the program, and a function handing back the thing itself, asked for only when it is to glow, since it may not be built yet when the guide speaks";
