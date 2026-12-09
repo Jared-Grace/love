@@ -20,6 +20,9 @@ export async function app_learn_eng_gloss_misaligned_gate_run() {
     return r2;
   }
   let authored = app_learn_eng_gloss_authored();
-  let r = await list_map_async(authored, store_check);
+  let checked = await list_map_async(authored, store_check);
+  let r = {
+    stores: checked,
+  };
   return r;
 }
