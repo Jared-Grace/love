@@ -73,6 +73,14 @@ import { app_shared_color_code_font } from "./app_shared_color_code_font.mjs";
 import { html_font_color_set } from "./html_font_color_set.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
 import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
+import { app_shared_animation_duration_quick } from "./app_shared_animation_duration_quick.mjs";
+import { html_visibility_visible } from "./html_visibility_visible.mjs";
+import { html_transition_set } from "./html_transition_set.mjs";
+import { html_reflow_force } from "./html_reflow_force.mjs";
+import { html_font_color_set_white } from "./html_font_color_set_white.mjs";
+import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
+import { html_opacity_transition } from "./html_opacity_transition.mjs";
+import { sleep } from "./sleep.mjs";
 import { html_size } from "./html_size.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
@@ -86,7 +94,6 @@ import { list_first } from "./list_first.mjs";
 import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
 import { html_copy_fly_text_rect_kept } from "./html_copy_fly_text_rect_kept.mjs";
 import { range_map } from "./range_map.mjs";
-import { html_visibility_visible } from "./html_visibility_visible.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { html_client_rect_first } from "./html_client_rect_first.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
@@ -111,7 +118,6 @@ import { app_shared_color_gray_dark } from "./app_shared_color_gray_dark.mjs";
 import { list_slice } from "./list_slice.mjs";
 import { html_data_set_test_happy_remove } from "./html_data_set_test_happy_remove.mjs";
 import { app_shared_button_background } from "./app_shared_button_background.mjs";
-import { html_font_color_set_white } from "./html_font_color_set_white.mjs";
 import { sleep_success_color } from "./sleep_success_color.mjs";
 import { promise_later_catch_ignore } from "./promise_later_catch_ignore.mjs";
 import { js_value_code } from "./js_value_code.mjs";
@@ -152,9 +158,6 @@ import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
 import { properties_get } from "./properties_get.mjs";
-import { html_reflow_force } from "./html_reflow_force.mjs";
-import { html_opacity_transition } from "./html_opacity_transition.mjs";
-import { sleep } from "./sleep.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { app_learn_js_value_logged_output } from "./app_learn_js_value_logged_output.mjs";
 import { app_learn_js_label_of_code } from "./app_learn_js_label_of_code.mjs";
@@ -718,6 +721,23 @@ export function app_learn_js_program_step_through_generic(
       }
     }
     return hidden;
+  }
+  async function note_old_fade(spans, duration) {
+    "the value a note held, in spans, brightens to white and then fades out over duration, so it is seen going before the new one goes up";
+    '2026-12-09, the human: "the previous value, should it fade away instead of instant invisible?" It was fading, over half a second, but from the note\'s dim grey on black, which is too faint to be seen going. So it first lights up white, the colour the new value flies in, and fades from there. Not picked: a longer fade from the grey, which is still a faint thing going fainter';
+    let duration_light = app_shared_animation_duration_quick();
+    let timing_light = text_combine_multiple(["color ", duration_light, "ms"]);
+    for (let span_lit of spans) {
+      html_visibility_visible(span_lit);
+      html_transition_set(span_lit, timing_light);
+      html_reflow_force(span_lit);
+      html_font_color_set_white(span_lit);
+    }
+    await app_shared_animation_sleep_quick();
+    for (let span_going of spans) {
+      html_opacity_transition(span_going, "0", duration);
+    }
+    await sleep(duration);
   }
   function note_gap_width() {
     "the width of the room the note's last drawing gave its part, or null when that part had no room";
@@ -2208,11 +2228,7 @@ export function app_learn_js_program_step_through_generic(
       );
       let width_old = note_gap_width();
       let duration2 = app_shared_animation_duration();
-      for (let span of old_spans) {
-        html_visibility_visible(span);
-        html_opacity_transition(span, "0", duration2);
-      }
-      await sleep(duration2);
+      await note_old_fade(old_spans, duration2);
       let hidden3 = null;
       if (equal(part4, "item")) {
         hidden3 = await comment_draw_room_item(
@@ -2270,11 +2286,7 @@ export function app_learn_js_program_step_through_generic(
             splice_from,
           );
           let width_replaced = note_gap_width();
-          for (let span5 of old_spans2) {
-            html_visibility_visible(span5);
-            html_opacity_transition(span5, "0", duration4);
-          }
-          await sleep(duration4);
+          await note_old_fade(old_spans2, duration4);
           let hidden6 = await comment_draw_room_item(
             note_line3,
             name5,
