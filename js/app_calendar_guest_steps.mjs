@@ -1,7 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_calendar_guest_back_draw } from "./app_calendar_guest_back_draw.mjs";
 import { app_calendar_guest_apps_show } from "./app_calendar_guest_apps_show.mjs";
-import { app_calendar_guest_app_label } from "./app_calendar_guest_app_label.mjs";
 import { app_calendar_guest_via_proven_of } from "./app_calendar_guest_via_proven_of.mjs";
 import { app_calendar_guest_times_start } from "./app_calendar_guest_times_start.mjs";
 import { app_calendar_guest_meet_on_draw } from "./app_calendar_guest_meet_on_draw.mjs";
@@ -47,7 +46,6 @@ export async function app_calendar_guest_steps({
       via_proven,
       meet_on_show,
       guest_proofs,
-      app_calendar_guest_app_label,
       app_show,
       form_show,
       back_button,

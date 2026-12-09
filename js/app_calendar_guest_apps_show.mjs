@@ -18,13 +18,12 @@ export function app_calendar_guest_apps_show(
   via_proven,
   meet_on_show,
   guest_proofs,
-  app_label,
   app_show,
   form_show,
   back_button,
   slug,
 ) {
-  arguments_assert(arguments, 12);
+  arguments_assert(arguments, 11);
   html_clear(step);
   ('THE MAIN CHOICES ARE ACTIONS (human, 2026-11-25: "Book meeting on WhatsApp / Confirm your Messenger / Change your WA# / Share this website with someone else ... would be the main choices"): each app says what can be done on it now - book, send the code already asked for, or confirm first - then a change for each app already confirmed, then sharing. Host sign in stays its own section under the card.');
   app_calendar_guest_none_open_line(step, free.body.slots, booking_window);
