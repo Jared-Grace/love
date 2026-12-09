@@ -2,14 +2,15 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
-import { html_opacity_transition } from "./html_opacity_transition.mjs";
+import { list_add } from "./list_add.mjs";
 import { app_learn_js_expression_chosen_room_clear } from "./app_learn_js_expression_chosen_room_clear.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
+import { app_shared_animation_duration_quick } from "./app_shared_animation_duration_quick.mjs";
+import { html_opacity_transition } from "./html_opacity_transition.mjs";
+import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
 import { app_learn_js_expression_colored_quickly } from "./app_learn_js_expression_colored_quickly.mjs";
 import { app_learn_js_expression_chosen_uncolored } from "./app_learn_js_expression_chosen_uncolored.mjs";
-import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
-import { app_shared_animation_duration_quick } from "./app_shared_animation_duration_quick.mjs";
 export async function app_learn_js_expression_replaced_settle(
   line,
   node_span,
@@ -21,19 +22,26 @@ export async function app_learn_js_expression_replaced_settle(
   ("Every innermost piece of the line is offered, not only the ones expected to move - the ones that stay put are measured to the same place twice and simply do not move, so nothing here has to work out which side of the swap anything is on.");
   function change() {
     app_learn_js_expression_replaced_set(node_span, value);
-    ('2026-12-09, the human, of { first: "John", last: "Mark" } standing in for people[1]: "when the object is substituted for array[n] it just appears - maybe it should be animated? grow/shrink and fade-in?" So the value fades in over the same while the rest of the line slides to make room for it or close up after it, the slide being the growing and shrinking. Not picked: sliding the blue block\'s own width, which needs the block drawn as one box, and one box cannot break across rows as a long value in a narrow line has to');
-    let value_pieces = html_descendants_innermost(node_span);
-    for (let value_piece of value_pieces) {
+    ('2026-12-09, the human, of { first: "John", last: "Mark" } standing in for people[1]: "when the object is substituted for array[n] it just appears - maybe it should be animated? grow/shrink and fade-in?" So the value is written unseen, the rest of the line slides to make room for it or close up after it - the slide being the growing and shrinking - and the value fades in once that room is made. Not picked: sliding the blue block\'s own width, which needs the block drawn as one box, and one box cannot break across rows as a long value in a narrow line has to');
+    ('2026-12-09, the human, after the value faded in WHILE the line slid: ".first animation was slower, so .first was on top of the obj temporarily". A value wider than its working takes its whole width at once, and what stands after it starts from where it stood and slides out across it, so the fade now waits for the slide. Not picked: fading over the same while, which showed the two on top of each other');
+    let drawn = html_descendants_innermost(node_span);
+    for (let value_piece of drawn) {
       html_style_opacity(value_piece, 0);
-      html_opacity_transition(value_piece, 1, duration);
+      list_add(value_pieces, value_piece);
     }
   }
+  let value_pieces = [];
   function room_clear() {
     app_learn_js_expression_chosen_room_clear(node_span);
   }
   let duration = app_shared_animation_duration();
   let pieces = html_descendants_innermost(line);
   await html_move_animate_settle(pieces, change, duration);
+  let duration_fade = app_shared_animation_duration_quick();
+  for (let value_shown of value_pieces) {
+    html_opacity_transition(value_shown, 1, duration_fade);
+  }
+  await app_shared_animation_sleep_quick();
   ("the value used to be held blue here, standing still, wherever the learner had not followed the swap down - a whole moment in which nothing at all moved. It went because a hold is read as the step having ended, and the step has not ended: the blue still has to go and the line still has to close up. So the learner was made to sit through a stop and then watch two more things happen after it.");
   ("Nothing is lost by dropping it. The blue was already up through the holding before the swap and the whole of the swap itself, so it has had far longer than any other success in the app to be seen; what the hold added was a second look at a colour that was never taken away.");
   ("the blue is let go on its own, with nothing moving under it, and only then the room it needed");
