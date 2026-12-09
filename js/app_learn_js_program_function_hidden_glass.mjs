@@ -1,4 +1,3 @@
-import { property_list_map } from "./property_list_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { html_span } from "./html_span.mjs";
@@ -14,16 +13,20 @@ import { property_get } from "./property_get.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { html_div } from "./html_div.mjs";
 import { list_get } from "./list_get.mjs";
+import { property_list_map } from "./property_list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
-import { app_learn_js_code_dark_lines_comments } from "./app_learn_js_code_dark_lines_comments.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { list_filter } from "./list_filter.mjs";
+import { app_learn_js_code_dark_glasses_write } from "./app_learn_js_code_dark_glasses_write.mjs";
 import { html_stop_propagation } from "./html_stop_propagation.mjs";
 import { html_on_click } from "./html_on_click.mjs";
 export function app_learn_js_program_function_hidden_glass(
   parent,
   lines,
   hidden_function,
+  functions_hidden,
 ) {
-  arguments_assert(arguments, 3);
+  arguments_assert(arguments, 4);
   ("a magnifying glass drawn into parent that, tapped, opens the code of a function taught before over the page, as an editor's go to definition does; lines are the program's lines, and hidden_function names the function and which of those lines are its own, as ",
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
@@ -90,7 +93,14 @@ export function app_learn_js_program_function_hidden_glass(
     }
     let lines_function = property_list_map(hidden_function, "lines", line_text);
     let code = list_join_newline(lines_function);
-    app_learn_js_code_dark_lines_comments(box, code);
+    ("2026-12-09, at the human's asking, seen on fn_inside: a function from before that calls another from before has a glass before that call too, as in_range calling is_between, so the glass opens one function after another. The function's own name, where it is declared, gets none, since it opens what is already open");
+    function other_is(f) {
+      let name = property_get(f, "name");
+      let neq = not_equal(name, text2);
+      return neq;
+    }
+    let functions_other = list_filter(functions_hidden, other_is);
+    app_learn_js_code_dark_glasses_write(box, code, lines, functions_other);
   }
   function on_glass(event) {
     html_stop_propagation(event);
