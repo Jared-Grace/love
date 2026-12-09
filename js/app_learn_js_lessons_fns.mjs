@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_swap } from "./app_learn_js_lesson_function_swap.mjs";
 import { app_learn_js_lesson_function_fizz_buzz } from "./app_learn_js_lesson_function_fizz_buzz.mjs";
 import { app_learn_js_lesson_function_digits } from "./app_learn_js_lesson_function_digits.mjs";
 import { app_learn_js_lesson_function_next_step } from "./app_learn_js_lesson_function_next_step.mjs";
@@ -1467,6 +1468,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_next_step,
     app_learn_js_lesson_function_digits,
     app_learn_js_lesson_function_fizz_buzz,
+    app_learn_js_lesson_function_swap,
   ];
   return fns;
 }
