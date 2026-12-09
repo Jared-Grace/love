@@ -56,7 +56,7 @@ export function app_learn_js_program_trace(code) {
   ("2026-12-09, for a function used as a value: function_values holds, by name, the value each declared function's name was given, so a name holding one of them, as f does inside call(f), can be followed back to the function. console is an object whose log is a function, so let log = console.log; reads it as any property is read");
   let function_values = {};
   property_set(values, "console", {
-    log: app_learn_js_program_trace_function_value("log"),
+    log: app_learn_js_program_trace_function_value("console.log"),
   });
   function function_held_or_null(called_name) {
     "the function declared above that the name holds as a value, as f does once call(hello); has run; null when it holds none";
@@ -69,7 +69,7 @@ export function app_learn_js_program_trace(code) {
     if (not(b6)) {
       return null;
     }
-    let held_name = held.name;
+    let held_name = property_get(held, "code");
     let b7 =
       property_exists(function_values, held_name) &&
       equal(property_get(function_values, held_name), held);
