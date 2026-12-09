@@ -44,7 +44,10 @@ export async function app_learn_js_expression_replaced_settle(
   let width_from = html_size(node_span, "width");
   change();
   let width_to = html_size(node_span, "width");
+  ('2026-12-09, the human, of the blue sliding wider: "vertically the blue temporarily expanded to two lines or something". Held narrower than the value it now holds, the box wrapped that value onto a second row - unseen, but the box grew to hold it. So its lettering is kept on one row while it slides, and given back its wrapping once it has arrived; the width it slides to is measured before that, so a value too long for the row still ends at the width it wraps to');
+  html_style_set(node_span, "white-space", "nowrap");
   await html_size_animate(node_span, "width", width_from, width_to, duration);
+  html_style_set(node_span, "white-space", "");
   let duration_fade = app_shared_animation_duration_quick();
   for (let value_shown of value_pieces) {
     html_opacity_transition(value_shown, 1, duration_fade);
