@@ -173,9 +173,10 @@ export function app_learn_js_program_trace(code) {
       return false;
     }
     let expression_called = property_get(node, "expression");
+    ('2026-12-09, asked through the session writing the function lessons, approved by the human: "On a call line, let the learner press the pieces in order rather than asking in a fixed order." A call alone on its line is a group of its own, as a line holding calls is, so its inputs and the call can be pressed whole. Not picked: asking its inputs first and then the call, as before');
     let running_alone = {
       actions: [],
-      group: null,
+      group: list_size(trace),
       called: false,
     };
     let entry_called = call_run(called, expression_called, line, running_alone);

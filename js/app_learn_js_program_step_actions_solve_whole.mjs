@@ -23,10 +23,12 @@ import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_ste
 import { catch_null } from "./catch_null.mjs";
 import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
+import { undefined_is } from "./undefined_is.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
 import { list_get } from "./list_get.mjs";
 import { subtract } from "./subtract.mjs";
+import { object_copy_assign_undefined_allowed } from "./object_copy_assign_undefined_allowed.mjs";
 import { list_set } from "./list_set.mjs";
 import { text_size } from "./text_size.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
@@ -183,6 +185,10 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     if (not_equal(worked, right)) {
       return false;
     }
+    ("2026-12-09, for a loop reading one past the end of an array, as list[2] is in a wrong program looping while i <= list.length: an expression coming to undefined is asked as before, on its own, since the pressed line has nothing to write undefined as");
+    if (undefined_is(right)) {
+      return false;
+    }
     let whole = app_learn_js_expression_code(tree);
     let solving = object_copy_assign(root, {
       name: whole,
@@ -231,7 +237,8 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
       let action = list_get(result, index);
       let joined = inside_is(before) && inside_is(action);
       if (joined) {
-        let marked = object_copy_assign(action, {
+        ("2026-12-09: copied keeping a value of undefined, which a step reading past the end of an array carries");
+        let marked = object_copy_assign_undefined_allowed(action, {
           continues: true,
         });
         list_set(result, index, marked);

@@ -1,7 +1,3 @@
-import { list_last_property } from "./list_last_property.mjs";
-import { list_get_property } from "./list_get_property.mjs";
-import { list_filter_map_property } from "./list_filter_map_property.mjs";
-import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { property_equals } from "./property_equals.mjs";
@@ -16,29 +12,34 @@ import { subtract } from "./subtract.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
-import { list_last } from "./list_last.mjs";
+import { list_last_property } from "./list_last_property.mjs";
+import { list_get_property } from "./list_get_property.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { null_is } from "./null_is.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { text_slice } from "./text_slice.mjs";
+import { app_learn_js_program_step_slice_shape } from "./app_learn_js_program_step_slice_shape.mjs";
 import { app_learn_js_expression_stops_early_marked } from "./app_learn_js_expression_stops_early_marked.mjs";
-import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
-import { property_exists } from "./property_exists.mjs";
 import { catch_null } from "./catch_null.mjs";
+import { app_learn_js_expression_calleds } from "./app_learn_js_expression_calleds.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { list_size_equal } from "./list_size_equal.mjs";
-import { app_learn_js_expression_values_number_boolean_is } from "./app_learn_js_expression_values_number_boolean_is.mjs";
+import { list_all } from "./list_all.mjs";
+import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { app_learn_js_expression_nodes_ready_first } from "./app_learn_js_expression_nodes_ready_first.mjs";
 import { list_first } from "./list_first.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { json_equal_not } from "./json_equal_not.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
+import { list_last } from "./list_last.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_set } from "./list_set.mjs";
+import { list_filter_map_property } from "./list_filter_map_property.mjs";
 import { list_unique } from "./list_unique.mjs";
 export function app_learn_js_program_step_calls_solve_whole(code, traced) {
   arguments_assert(arguments, 2);
@@ -153,9 +154,25 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
       return null;
     }
     let calleds = app_learn_js_expression_calleds(tree);
+    ('2026-12-09, asked through the session writing the function lessons, approved by the human: "On a call line, let the learner press the pieces in order rather than asking in a fixed order", as swap(a, 0, 1); presses a and then the call. So only a call with nothing else to press, as console.log(f()) or hello();, is called straight away. Not picked: every line whose whole is one call, which asked its inputs first in a fixed order');
+    let presses_count = 0;
+    for (let pressed_part of presses) {
+      presses_count = presses_count + list_size(pressed_part);
+    }
     let alone =
-      app_learn_js_expression_called_is(tree) && list_size_equal(calleds, 1);
-    if (alone || not(app_learn_js_expression_values_number_boolean_is(tree))) {
+      app_learn_js_expression_called_is(tree) &&
+      list_size_equal(calleds, 1) &&
+      equal(presses_count, 1);
+    ("2026-12-09: values are checked as the expression lines check them since 2026-12-08, text, arrays and objects written as code, so a call handed an array, as swap(a, 0, 1) is, can be pressed. Not picked: numbers and true or false only, whose reason stopped holding that day");
+    ("2026-12-09: a call that is the whole line and gives nothing back, as swap(a, 0, 1); is, has nothing written in its place, so only its inputs need writing");
+    let root_gives_nothing =
+      app_learn_js_expression_called_is(tree) &&
+      null_is(property_get(tree, "value"));
+    let list5 = property_get(tree, "inputs");
+    let written_is = root_gives_nothing
+      ? list_all(list5, app_learn_js_expression_values_written_is)
+      : app_learn_js_expression_values_written_is(tree);
+    if (alone || not(written_is)) {
       return null;
     }
     let current = tree;
