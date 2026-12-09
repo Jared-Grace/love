@@ -2,15 +2,13 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { lyric_video_songs_folder } from "./lyric_video_songs_folder.mjs";
 import { path_join } from "./path_join.mjs";
 import { file_read_json } from "./file_read_json.mjs";
-import { equal } from "./equal.mjs";
-import { error } from "./error.mjs";
-import { file_read } from "./file_read.mjs";
-import { ardour_session_tick_seconds } from "./ardour_session_tick_seconds.mjs";
+import { lyric_video_song_quarter_seconds } from "./lyric_video_song_quarter_seconds.mjs";
 import { multiply } from "./multiply.mjs";
 import { add } from "./add.mjs";
 import { number_round_places } from "./number_round_places.mjs";
 import { math_max } from "./math_max.mjs";
 import { less_than } from "./less_than.mjs";
+import { equal } from "./equal.mjs";
 import { file_overwrite_json } from "./file_overwrite_json.mjs";
 export async function lyric_video_song_word_move(
   name,
@@ -34,16 +32,7 @@ export async function lyric_video_song_word_move(
   let file_name = name + ".json";
   let path_document = path_join([folder, file_name]);
   let document = await file_read_json(path_document);
-  let ardour = document.ardour;
-  if (equal(ardour, undefined)) {
-    error(
-      "this song's document names no Ardour session, so there is no tempo to measure a note by: " +
-        name,
-    );
-  }
-  let text = await file_read(ardour.session);
-  let tick_seconds = ardour_session_tick_seconds(text);
-  let quarter_seconds = multiply(tick_seconds, 1920);
+  let quarter_seconds = await lyric_video_song_quarter_seconds(document, name);
   let line = document.lines[line_index];
   let word = line.words[word_index];
   let quarters_number = Number(quarters);
