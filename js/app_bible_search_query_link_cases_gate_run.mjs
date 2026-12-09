@@ -3,6 +3,7 @@ import { app_shared_description } from "./app_shared_description.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
 import { text_includes } from "./text_includes.mjs";
 import { not } from "./not.mjs";
+import { list_add } from "./list_add.mjs";
 import { app_bible_search_query_hash_key } from "./app_bible_search_query_hash_key.mjs";
 import { app_bible_search_query_link_cases } from "./app_bible_search_query_link_cases.mjs";
 import { property_get } from "./property_get.mjs";
@@ -31,7 +32,7 @@ export async function app_bible_search_query_link_cases_gate_run() {
   let promise = "sent as a link";
   let b = text_includes(said, promise);
   if (not(b)) {
-    wrong.push("the card no longer says " + promise + ": " + said);
+    list_add(wrong, "the card no longer says " + promise + ": " + said);
   }
   let key = app_bible_search_query_hash_key();
   let cases = app_bible_search_query_link_cases();
@@ -43,13 +44,14 @@ export async function app_bible_search_query_link_cases_gate_run() {
     let read = hash_text_object(url);
     let carried = property_get_or_null(read, key);
     if (equal(carried, null)) {
-      wrong.push("nothing came back for " + query + " sent as " + url);
+      list_add(wrong, "nothing came back for " + query + " sent as " + url);
       continue;
     }
     let words = app_bible_search_query_link_words(carried);
     let b2 = equal(words, query);
     if (not(b2)) {
-      wrong.push(
+      list_add(
+        wrong,
         "sent " +
           query +
           " as " +
@@ -81,14 +83,15 @@ export async function app_bible_search_query_link_cases_gate_run() {
     let read = hash_text_object(url);
     let carried = property_get_or_null(read, key);
     if (equal(carried, null)) {
-      wrong.push("an address sent before now carries nothing: " + url);
+      list_add(wrong, "an address sent before now carries nothing: " + url);
       continue;
     }
     let words = app_bible_search_query_link_words(carried);
     let wanted = property_get(one, "words");
     let b3 = equal(words, wanted);
     if (not(b3)) {
-      wrong.push(
+      list_add(
+        wrong,
         "an address sent before now opens as " +
           words +
           " rather than " +
@@ -116,7 +119,8 @@ export async function app_bible_search_query_link_cases_gate_run() {
     let imports = await function_imports(page);
     let b4 = list_includes(imports, door);
     if (not(b4)) {
-      wrong.push(
+      list_add(
+        wrong,
         page +
           " no longer goes through " +
           door +
