@@ -1,24 +1,24 @@
-import { less_than } from "./less_than.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { text_lower_to } from "./text_lower_to.mjs";
 import { app_shared_description } from "./app_shared_description.mjs";
+import { text_lower_to } from "./text_lower_to.mjs";
 import { ebible_languages } from "./ebible_languages.mjs";
 import { list_size } from "./list_size.mjs";
+import { less_than } from "./less_than.mjs";
 import { list_add } from "./list_add.mjs";
 import { text_includes_not } from "./text_includes_not.mjs";
 import { app_shared_bible_languages_chosen_default } from "./app_shared_bible_languages_chosen_default.mjs";
-import { list_map_property } from "./list_map_property.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { language_code_key } from "./language_code_key.mjs";
+import { list_map_property } from "./list_map_property.mjs";
 import { ebible_languages_from_codes } from "./ebible_languages_from_codes.mjs";
 import { app_shared_bible_mode_verse } from "./app_shared_bible_mode_verse.mjs";
 import { app_shared_bible_mode_known_is } from "./app_shared_bible_mode_known_is.mjs";
+import { equal } from "./equal.mjs";
 import { app_bible_screens } from "./app_bible_screens.mjs";
 import { list_includes_not } from "./list_includes_not.mjs";
 import { app_shared_bible_offline } from "./app_shared_bible_offline.mjs";
-import { function_imports } from "./function_imports.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { function_imports } from "./function_imports.mjs";
 import { list_empty_is_assert_json } from "./list_empty_is_assert_json.mjs";
 export async function app_bible_card_claims_gate_run() {
   "The bible card makes three promises to somebody who has not opened the app yet: hundreds of languages, two of them read together verse by verse, and a copy kept on their own device so it opens with no connection. Each one is a thing the repo can be asked, and until now nothing asked. The languages are counted, the pair the page opens with is counted and then sent through a link and read back, because a code naming no language is dropped on the way in and two would quietly become one. The screen that keeps a copy is looked for among the screens this app really offers, and then asked whether it still reaches the saving. It needs no Bible and no network, which is the whole reason it can be a gate.";
@@ -83,12 +83,19 @@ export async function app_bible_card_claims_gate_run() {
     );
   }
   ("and that screen has to still reach the saving, or it is a screen that promises and does nothing");
-  let saving = await function_imports(fn_name("app_shared_bible_offline_body"));
-  if (list_includes_not(saving, fn_name("app_shared_bible_offline_save_all"))) {
-    list_add(wrong, "the screen for keeping a copy no longer saves one");
+  let body = fn_name("app_shared_bible_offline_body");
+  let save_all = fn_name("app_shared_bible_offline_save_all");
+  let saving = await function_imports(body);
+  if (list_includes_not(saving, save_all)) {
+    list_add(
+      wrong,
+      body + ", the screen for keeping a copy, no longer saves one",
+    );
   }
   list_empty_is_assert_json(wrong, {
-    hint: "the bible card promises hundreds of languages, two of them together verse by verse, and a copy kept on the reader's own device - leave all three true or say something else on the card",
+    hint:
+      "the bible card promises hundreds of languages, two of them together verse by verse, and a copy kept on the reader's own device - leave all three true or say something else on the card. The saving is done by " +
+      save_all,
     wrong,
   });
   let v = {
