@@ -14,6 +14,7 @@ import { list_add_multiple } from "./list_add_multiple.mjs";
 import { app_learn_js_program_trace_line } from "./app_learn_js_program_trace_line.mjs";
 import { equal } from "./equal.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { list_add } from "./list_add.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
@@ -38,7 +39,6 @@ import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_
 import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
 import { app_learn_js_program_trace_statement_piece } from "./app_learn_js_program_trace_statement_piece.mjs";
-import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
 export function app_learn_js_program_trace(code) {
   arguments_assert(arguments, 1);
@@ -126,7 +126,7 @@ export function app_learn_js_program_trace(code) {
     if (equal(type, "FunctionDeclaration")) {
       let declared_name = property_path_get_2(node, "id", "name");
       property_set(functions, declared_name, node);
-      list_add(trace, {
+      let entry_define = {
         line,
         actions: [
           {
@@ -134,7 +134,13 @@ export function app_learn_js_program_trace(code) {
             name: declared_name,
           },
         ],
-      });
+      };
+      ('2026-12-09, the human, asked through the session writing the function lessons: "for declaring a fn, should it highlight the whole fn? and any part of the fn is selectable to declare it?" Yes to both: the declaration is one statement from function down to its }, taken in at once, so it is lit whole and a press on any of its lines chooses it, as a let written over several lines is. Not picked: lighting only its first line, which made the body lines look as if they were waiting to run; the guide line after it already says the body does not run.');
+      let define_line_last = app_learn_js_program_trace_line_last(node, code);
+      if (less_than(line, define_line_last)) {
+        property_set(entry_define, "line_last", define_line_last);
+      }
+      list_add(trace, entry_define);
       return true;
     }
     let called = function_called_or_null(node);
