@@ -2590,13 +2590,9 @@ export function app_learn_js_program_step_through_generic(
       button: null,
     };
     ("2026-11-14, at the human's asking: Solve an expression stays chosen until the line is solved whole, as it does for an expression with several operators, so once a call inside a call has given back its value, the call it gave it to is asked about straight on rather than chosen again");
-    ('2026-12-09, asked through the session writing the function lessons: "on a line like swap(a, 0, 1);, choosing Solve an expression once covers the whole line, including the call. There\'s no second choice after a is solved." So an input solved before the call keeps Solve chosen too, not only a call inside a call. Call a function stays the answer for a call with nothing solved before it, hello();. Not picked: still offering both choices as right, which asked twice about one line.');
-    let index8 = subtract(k, 1);
-    let action_before = less_than(0, k) ? list_get(actions, index8) : {};
     let solving_on =
       less_than(0, k) &&
-      (property_get_or(action_before, "into", false) ||
-        equal(property_get_or(action_before, "kind", null), "evaluate")) &&
+      property_get_or(list_get(actions, subtract(k, 1)), "into", false) &&
       call_is;
     if (solving_on) {
       call_does_ask();
