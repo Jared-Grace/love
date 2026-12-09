@@ -21,10 +21,10 @@ import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
 import { list_size } from "./list_size.mjs";
 import { object_is } from "./object_is.mjs";
-import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
-import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { list_last } from "./list_last.mjs";
+import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
+import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
 import { list_is } from "./list_is.mjs";
 import { error } from "./error.mjs";
 import { app_learn_js_line_pieces_text } from "./app_learn_js_line_pieces_text.mjs";
@@ -245,6 +245,25 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let object_held = property_get(values_held, object_name);
     ("2026-12-09, at the human's asking, whose words were: should it ask the user to choose the dot operator? should it replace the p first? It now does, as people[1].first already did: p is read as its own step, its object written in its place, and then .name is chosen and read off that object, a step of its own. This replaces the one-name reading above, which asked What is p.name? on the line after the one that gave it a new value. Not picked: keeping one question for a name holding an object while an item of an array was read in two, which taught the same . two ways");
     ("2026-12-08, at the human's asking, so the lesson on a property that is not there can be stepped through: a property the object has no property by that name for reads as undefined, as the computer reads it - which the . reads it as too");
+    ("2026-12-08, at the human's asking: a property the object has none by that name for is marked on its step, so the guide can say it is not there rather than point at a note");
+    let b2 = property_exists(object_held, property_name);
+    if (not(b2)) {
+      ("2026-12-09, seen on the human's phone in prop_missing: the two steps above stopped there, since a step solving to undefined is refused all the way through the stepping. A property that is not there is read as one name again, counts.love, as it was before the two steps, and that step is marked. Not picked: letting undefined through every place a step's value is kept, which reaches far past this lesson");
+      let read_code = object_name + "." + property_name;
+      let value_missing = app_learn_js_program_trace_piece_named(
+        state,
+        read_code,
+        undefined,
+        from,
+        to,
+        side,
+      );
+      let list = property_get(state, "actions");
+      let step_missing = list_last(list);
+      property_set(step_missing, "missing_property", property_name);
+      property_set(step_missing, "missing_object", object_name);
+      return value_missing;
+    }
     let object_piece = property_get(piece, "object");
     let object_read = app_learn_js_program_trace_piece(
       state,
@@ -264,14 +283,6 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       from,
       to,
     );
-    ("2026-12-08, at the human's asking: a property the object has none by that name for is marked on its step, so the guide can say it is not there rather than point at a note");
-    let b2 = property_exists(object_held, property_name);
-    if (not(b2)) {
-      let list = property_get(state, "actions");
-      let step_missing = list_last(list);
-      property_set(step_missing, "missing_property", property_name);
-      property_set(step_missing, "missing_object", object_name);
-    }
     return value_read;
   }
   let item_property_read_is =
