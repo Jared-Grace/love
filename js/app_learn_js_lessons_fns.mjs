@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_each } from "./app_learn_js_lesson_function_each.mjs";
+import { app_learn_js_lesson_function_call_input } from "./app_learn_js_lesson_function_call_input.mjs";
 import { app_learn_js_lesson_function_call_no_input } from "./app_learn_js_lesson_function_call_no_input.mjs";
 import { app_learn_js_lesson_function_name_value } from "./app_learn_js_lesson_function_name_value.mjs";
 import { app_learn_js_lesson_function_swap } from "./app_learn_js_lesson_function_swap.mjs";
@@ -1473,6 +1475,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_swap,
     app_learn_js_lesson_function_name_value,
     app_learn_js_lesson_function_call_no_input,
+    app_learn_js_lesson_function_call_input,
+    app_learn_js_lesson_function_each,
   ];
   return fns;
 }

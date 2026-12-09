@@ -1009,6 +1009,10 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_digits: text_frozen("fn_digits"),
       app_learn_js_lesson_function_fizz_buzz: text_frozen("fn_fizz_buzz"),
       app_learn_js_lesson_function_swap: text_frozen("fn_swap"),
+      app_learn_js_lesson_function_name_value: text_frozen("fn_name_value"),
+      app_learn_js_lesson_function_call_no_input: text_frozen("fn_call"),
+      app_learn_js_lesson_function_call_input: text_frozen("fn_call_input"),
+      app_learn_js_lesson_function_each: text_frozen("fn_each"),
     };
     return ids;
   }

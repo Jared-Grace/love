@@ -12,11 +12,10 @@ import { list_size_assert } from "./list_size_assert.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
 import { error } from "./error.mjs";
-import { list_add_multiple } from "./list_add_multiple.mjs";
+import { list_add } from "./list_add.mjs";
 import { app_learn_js_program_trace_line } from "./app_learn_js_program_trace_line.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
-import { list_add } from "./list_add.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_trace_statement } from "./app_learn_js_program_trace_statement.mjs";
@@ -125,25 +124,18 @@ export function app_learn_js_program_trace(code) {
       let param_name = property_get(param, "name");
       let value = list_get(arg_values, k);
       property_set(values, param_name, value);
-      list_add_multiple(actions, [
-        {
-          kind: "declare",
-          name: param_name,
-          from: property_get(param, "start"),
-          to: property_get(param, "end"),
-          param: true,
-        },
-        {
-          kind: "assign",
-          name: param_name,
-          value,
-          from: property_get(arg, "start"),
-          to: property_get(arg, "end"),
-          long: null,
-          param: true,
-          from_line: call_line,
-        },
-      ]);
+      ('2026-12-09, asked through the session writing the function lessons, approved by the human: "A parameter takes ONE step, like a let line." It is declared already holding its value, as a let line is since 2026-12-05, and the value still goes up from the call line, which from_line names. Not picked: a declare holding undefined and then an assign.');
+      list_add(actions, {
+        kind: "declare",
+        name: param_name,
+        from: property_get(param, "start"),
+        to: property_get(param, "end"),
+        value,
+        value_from: property_get(arg, "start"),
+        value_to: property_get(arg, "end"),
+        param: true,
+        from_line: call_line,
+      });
     }
     return actions;
   }

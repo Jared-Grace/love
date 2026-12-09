@@ -2036,12 +2036,14 @@ export function app_learn_js_program_step_through_generic(
           from: property_get(action, "value_from"),
           to: property_get(action, "value_to"),
         };
-        let s4 = list_get(bases, line_index);
-        let line_end_valued = list_get(starts, line_index) + text_size(s4);
+        ("2026-12-09: a parameter is declared holding its value in one step, and that value is written in the call, so it goes up from the call line, which from_line names");
+        let value_line = property_get_or(action, "from_line", line_index);
+        let s4 = list_get(bases, value_line);
+        let line_end_valued = list_get(starts, value_line) + text_size(s4);
         let a3 = property_get(value_span, "to");
         let lines_many = greater_than(a3, line_end_valued);
         let value_pieces = lines_many
-          ? value_lines_pieces(line_index, value_span, valued_code)
+          ? value_lines_pieces(value_line, value_span, valued_code)
           : [];
         let value22 = list_map_property(value_pieces, "note_from");
         property_set(state, "note_value_cuts", value22);
@@ -2059,7 +2061,7 @@ export function app_learn_js_program_step_through_generic(
           return;
         }
         await action_piece_send(
-          line_index,
+          value_line,
           value_span,
           value_hidden,
           duration_valued,

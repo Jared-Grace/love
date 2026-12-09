@@ -291,25 +291,20 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   }
   ("2026-11-27, for the inputs lessons: a function's own line, pressed as the function called, declares its parameter and assigns it the value written in the call");
   if (property_get_or(action, "param", false)) {
+    ('2026-12-09, asked through the session writing the function lessons, approved by the human: "A parameter takes ONE step, like a let line." A parameter is declared already holding the value from the call, since every call in a lesson hands every value, so it never holds undefined. Not picked: declaring it holding undefined and then assigning it, which asked two choices for each parameter.');
     let param_name = property_get(action, "name");
-    if (equal(kind, "declare")) {
-      let r42 = [
-        [
-          "The function is called, so its parameter ",
-          param_name,
-          " is declared",
-        ],
-        ["First, choose: Declare a variable"],
-      ];
-      return r42;
-    }
     let param_value = property_get(action, "value");
     let param_code = js_value_code(param_value);
-    let r43 = [
-      ["", param_name, " is given the value from the call: ", param_code],
-      ["So choose: Assign a value"],
+    let r42 = [
+      [
+        "The function is called, so its parameter ",
+        param_name,
+        " is declared holding the value from the call: ",
+        param_code,
+      ],
+      ["So choose: Declare a variable"],
     ];
-    return r43;
+    return r42;
   }
   if (equal(kind, "declare") && property_exists(action, "value")) {
     ("2026-12-05: a let line's declare comes once the right of the = is one value, so it is said the way its assign was");
