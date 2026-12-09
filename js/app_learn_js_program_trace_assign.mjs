@@ -132,6 +132,7 @@ export function app_learn_js_program_trace_assign(
       code,
       values,
     );
+    ('2026-12-09, at the human\'s asking, of items[0].n = 1; stepped through: "just the 1 moved (to the wrong place) - it should DRY if possible with another animation that moves the prop and value separately", as a["prop"] = 0; does. So the action says where the property\'s name is written, the n in items[0].n, as counts[w] = 1; says where w is.');
     let item_key = property_path_get_2(target, "property", "name");
     let right5 = property_get(expression, "right");
     let item_property_value = app_learn_js_program_trace_value(
@@ -154,6 +155,8 @@ export function app_learn_js_program_trace_assign(
       item: item_property_value,
       index: item_index,
       property: item_key,
+      key_from: property_path_get_2(target, "property", "start"),
+      key_to: property_path_get_2(target, "property", "end"),
       from: property_get(right5, "start"),
       to: property_get(right5, "end"),
       long: null,
