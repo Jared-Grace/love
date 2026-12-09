@@ -1,3 +1,4 @@
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -675,6 +676,30 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       solve,
     ]);
     return r16;
+  }
+  ('2026-12-09, found stepping through counts[w]++; in the lesson counting from an empty object: the name inside the [ ] is solved first, and the guide called it "the expression on the right" and opened with "This is an assign (=) statement", on a line with no =. The step solving it is marked key_of by ',
+    fn_name("app_learn_js_program_trace_property_written_solved"),
+    ", and it is said as what it is. A line written with ++ or += is not opened as an assign, since its = only comes in when it is written the long way. Not picked: dropping the opening on counts[w] = 0; too, where the = is there to read.");
+  if (property_exists(action, "key_of")) {
+    let intro_key = intro;
+    if (list_includes(kinds, "expand")) {
+      intro_key = [];
+    }
+    let object_named = property_get(action, "key_of");
+    let r50 = [
+      [
+        "Inside the ",
+        "[ ]",
+        " after ",
+        object_named,
+        " is the name ",
+        name,
+        ", so it needs solving first to know which property",
+      ],
+      solve,
+    ];
+    let concated_key = list_concat(intro_key, r50);
+    return concated_key;
   }
   if (return_is) {
     let r49 = list_concat(lead_return, [

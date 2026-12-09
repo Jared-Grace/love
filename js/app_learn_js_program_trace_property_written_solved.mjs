@@ -1,10 +1,12 @@
-import { property_equals } from "./property_equals.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { not } from "./not.mjs";
+import { property_equals } from "./property_equals.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { list_last } from "./list_last.mjs";
+import { property_set } from "./property_set.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 export function app_learn_js_program_trace_property_written_solved(
@@ -35,6 +37,9 @@ export function app_learn_js_program_trace_property_written_solved(
   );
   let object_to = property_path_get_2(target, "object", "end");
   let object_text = text_slice(code, target_from, object_to);
+  ("2026-12-09: the step that solved the name inside the [ ] is marked with the object it picks a property of, so the guide says it is the name in the brackets, not the expression on the right of an = the line may not have.");
+  let step_key = list_last(actions);
+  property_set(step_key, "key_of", object_text);
   let key_code = js_value_code(key_value);
   let solved = text_combine_multiple([object_text, "[", key_code, "]"]);
   return solved;
