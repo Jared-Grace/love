@@ -5,12 +5,15 @@ import { html_style_opacity } from "./html_style_opacity.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_learn_js_expression_chosen_room_clear } from "./app_learn_js_expression_chosen_room_clear.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
-import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
+import { html_style_set } from "./html_style_set.mjs";
+import { html_size } from "./html_size.mjs";
+import { html_size_animate } from "./html_size_animate.mjs";
 import { app_shared_animation_duration_quick } from "./app_shared_animation_duration_quick.mjs";
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
 import { app_learn_js_expression_colored_quickly } from "./app_learn_js_expression_colored_quickly.mjs";
 import { app_learn_js_expression_chosen_uncolored } from "./app_learn_js_expression_chosen_uncolored.mjs";
+import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 export async function app_learn_js_expression_replaced_settle(
   line,
   node_span,
@@ -35,8 +38,13 @@ export async function app_learn_js_expression_replaced_settle(
     app_learn_js_expression_chosen_room_clear(node_span);
   }
   let duration = app_shared_animation_duration();
-  let pieces = html_descendants_innermost(line);
-  await html_move_animate_settle(pieces, change, duration);
+  ("2026-12-09, the human: \"the blue wide appears first, then .first follows - should .first always be outisde the blue? does the blue animate to get wider?\" Yes to both. The blue block is already one box while chosen, so its own width slides from the working's to the value's, and what stands after it rides its edge by the page's own layout, never inside it. Not picked: the blue taking its new width at once with the rest sliding after it, which slid the rest out from inside the blue");
+  ("held to the top of its row while it slides, because a box that hides what overflows sits on the line by its bottom edge rather than by its lettering, and would rise for as long as the slide lasted");
+  html_style_set(node_span, "vertical-align", "top");
+  let width_from = html_size(node_span, "width");
+  change();
+  let width_to = html_size(node_span, "width");
+  await html_size_animate(node_span, "width", width_from, width_to, duration);
   let duration_fade = app_shared_animation_duration_quick();
   for (let value_shown of value_pieces) {
     html_opacity_transition(value_shown, 1, duration_fade);
