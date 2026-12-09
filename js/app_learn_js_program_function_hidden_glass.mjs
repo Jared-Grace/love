@@ -8,28 +8,20 @@ import { app_shared_button_style } from "./app_shared_button_style.mjs";
 import { app_shared_style_control_padding } from "./app_shared_style_control_padding.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_attribute_set } from "./html_attribute_set.mjs";
-import { app_shared_overlay_card_closable } from "./app_shared_overlay_card_closable.mjs";
-import { property_get } from "./property_get.mjs";
-import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
-import { html_div } from "./html_div.mjs";
-import { list_get } from "./list_get.mjs";
-import { property_list_map } from "./property_list_map.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { list_filter } from "./list_filter.mjs";
-import { app_learn_js_code_dark_glasses_write } from "./app_learn_js_code_dark_glasses_write.mjs";
 import { html_stop_propagation } from "./html_stop_propagation.mjs";
 import { html_on_click } from "./html_on_click.mjs";
 export function app_learn_js_program_function_hidden_glass(
   parent,
-  lines,
+  open,
   hidden_function,
-  functions_hidden,
 ) {
-  arguments_assert(arguments, 4);
-  ("a magnifying glass drawn into parent that, tapped, opens the code of a function taught before over the page, as an editor's go to definition does; lines are the program's lines, and hidden_function names the function and which of those lines are its own, as ",
+  arguments_assert(arguments, 3);
+  ("a magnifying glass drawn into parent that, tapped, opens the code of a function taught before, by handing open the function; hidden_function names the function and which of the program's lines are its own, as ",
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
+  ("2026-12-09, at the human's asking: the glass only asks for the function to be opened, so a glass on the page opens a card and a glass inside that card opens the function in the same card, as ",
+    fn_name("app_learn_js_program_function_hidden_modal"),
+    " does");
   ("2026-12-07, at the human's asking. A tap on the glass goes no further, so a line it stands in that is pressed for an answer is not pressed by it");
   ("2026-12-07, at the human's asking: the glass takes exactly the width of two characters of the code, so every character stays on the code's grid, and the button in it is no taller than the letters reach above the line they stand on, so every line keeps the height of a line of code. Not picked: one character wide, as first asked - a code character is about 8px wide on a phone and a button's border takes 2px of it, so the glass could not be made out; a terminal gives an emoji two characters for the same reason. Not picked: two no-break spaces for the width - measured, they came out about 5px narrower than two characters of the code's font");
   let glass = html_span(parent);
@@ -79,32 +71,9 @@ export function app_learn_js_program_function_hidden_glass(
   ("2026-12-07: the outline and white layers are drawing only, so a screen reader meets one glass, not three");
   html_attribute_set(outline, "aria-hidden", "true");
   html_attribute_set(white, "aria-hidden", "true");
-  function hidden_open() {
-    let r = app_shared_overlay_card_closable();
-    let component = property_get(r, "title");
-    let text2 = property_get(hidden_function, "name");
-    ("2026-12-07, at the human's asking: the title is the function's name written as code, as every name of code in a lesson is");
-    app_learn_js_cycle_code(component, ["", text2]);
-    let parent2 = property_get(r, "body");
-    let box = html_div(parent2);
-    function line_text(line_index) {
-      let item = list_get(lines, line_index);
-      return item;
-    }
-    let lines_function = property_list_map(hidden_function, "lines", line_text);
-    let code = list_join_newline(lines_function);
-    ("2026-12-09, at the human's asking, seen on fn_inside: a function from before that calls another from before has a glass before that call too, as in_range calling is_between, so the glass opens one function after another. The function's own name, where it is declared, gets none, since it opens what is already open");
-    function other_is(f) {
-      let name = property_get(f, "name");
-      let neq = not_equal(name, text2);
-      return neq;
-    }
-    let functions_other = list_filter(functions_hidden, other_is);
-    app_learn_js_code_dark_glasses_write(box, code, lines, functions_other);
-  }
   function on_glass(event) {
     html_stop_propagation(event);
-    hidden_open();
+    open(hidden_function);
   }
   html_on_click(glass, on_glass);
   return glass;

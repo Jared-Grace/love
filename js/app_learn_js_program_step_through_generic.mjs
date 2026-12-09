@@ -21,6 +21,7 @@ import { html_text_hyphen_runs_write } from "./html_text_hyphen_runs_write.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
 import { app_learn_js_program_text_glasses_write } from "./app_learn_js_program_text_glasses_write.mjs";
+import { app_learn_js_program_function_hidden_modal } from "./app_learn_js_program_function_hidden_modal.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
@@ -274,9 +275,16 @@ export function app_learn_js_program_step_through_generic(
     app_learn_js_program_text_glasses_write(
       into,
       text,
-      lines,
+      hidden_open,
       functions_hidden,
       text_write,
+    );
+  }
+  function hidden_open(hidden_function) {
+    app_learn_js_program_function_hidden_modal(
+      lines,
+      functions_hidden,
+      hidden_function,
     );
   }
   function row_span_text(into, text) {

@@ -8,14 +8,14 @@ import { text_skip } from "./text_skip.mjs";
 export function app_learn_js_program_text_glasses_write(
   parent,
   text,
-  lines,
+  open,
   functions_hidden,
   write,
 ) {
   arguments_assert(arguments, 5);
   ("text from a program written into parent by write, with a magnifying glass, as ",
     fn_name("app_learn_js_program_function_hidden_glass"),
-    " draws one, right before each call in it of a function taught before, so a line calling two of them, or one twice, has a glass at each call. lines are the program's lines, which the glass opens the function's own lines from");
+    " draws one, right before each call in it of a function taught before, so a line calling two of them, or one twice, has a glass at each call. open is what a glass hands its function to, to open it");
   ("2026-12-07, at the human's asking: the glass stands right before the name it opens, as return 🔍smaller(🔍smaller(a, b), c); and since it is written with the text, a call solved into its value takes its glass with it. Not picked: one glass for each function at the start of the line, built first the same day, which cannot say which call it opens");
   let at = app_learn_js_program_text_calls_hidden(text, functions_hidden);
   let written = 0;
@@ -26,9 +26,8 @@ export function app_learn_js_program_text_glasses_write(
     let hidden_function = property_get(call, "hidden_function");
     let size = app_learn_js_program_function_hidden_glass_call(
       parent,
-      lines,
+      open,
       hidden_function,
-      functions_hidden,
       write,
     );
     written = from2 + size;

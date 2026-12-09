@@ -13,13 +13,13 @@ import { app_learn_js_program_function_hidden_glass_call } from "./app_learn_js_
 export function app_learn_js_code_dark_glasses_write(
   component,
   code,
-  lines,
+  open,
   functions_hidden,
 ) {
   arguments_assert(arguments, 4);
   ("code written into a code chip, its notes drawn as ",
     fn_name("app_learn_js_code_dark_lines_comments"),
-    " draws them, with a magnifying glass right before each call in it of a function taught before; lines are the program's lines, which a glass opens the function's own lines from, and functions_hidden is as ",
+    " draws them, with a magnifying glass right before each call in it of a function taught before; open is what a glass hands its function to, to open it, and functions_hidden is as ",
     fn_name("app_learn_js_program_functions_hidden"),
     " gives it");
   ("the code is painted whole, since how a note is coloured is read from the whole code; the calls of functions from before are found in the whole code too, and each run is cut where one starts, so its glass goes in right before it, as the step-through draws it");
@@ -43,9 +43,8 @@ export function app_learn_js_code_dark_glasses_write(
       }
       let size = app_learn_js_program_function_hidden_glass_call(
         component,
-        lines,
+        open,
         hidden_function,
-        functions_hidden,
         name_write,
       );
       written = from + size;

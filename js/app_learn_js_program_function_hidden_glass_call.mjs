@@ -6,22 +6,16 @@ import { property_get } from "./property_get.mjs";
 import { text_size } from "./text_size.mjs";
 export function app_learn_js_program_function_hidden_glass_call(
   parent,
-  lines,
+  open,
   hidden_function,
-  functions_hidden,
   write,
 ) {
-  arguments_assert(arguments, 5);
+  arguments_assert(arguments, 4);
   ("A glass and the name of the function it opens, drawn together so a line too wide for its room never wraps between them - write draws the name the way the rest of the line is drawn. Answers how many characters of the line it drew, so the caller carries on after the name.");
   ("2026-12-07, at the human's asking: seen on fn_last_two_sum, where the glass ended one line and digit_second_last began the next, and the glass then read as belonging to the plus before it. Not picked: keeping the whole line from wrapping, which would make a long line run off a phone's screen");
   let pair = html_span(parent);
   html_style_white_space(pair, "nowrap");
-  app_learn_js_program_function_hidden_glass(
-    pair,
-    lines,
-    hidden_function,
-    functions_hidden,
-  );
+  app_learn_js_program_function_hidden_glass(pair, open, hidden_function);
   let name = property_get(hidden_function, "name");
   write(pair, name);
   let size = text_size(name);

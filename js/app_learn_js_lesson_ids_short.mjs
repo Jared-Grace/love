@@ -1007,6 +1007,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_halve_even: text_frozen("fn_halve_even"),
       app_learn_js_lesson_function_next_step: text_frozen("fn_next_step"),
       app_learn_js_lesson_function_digits: text_frozen("fn_digits"),
+      app_learn_js_lesson_function_fizz_buzz: text_frozen("fn_fizz_buzz"),
     };
     return ids;
   }

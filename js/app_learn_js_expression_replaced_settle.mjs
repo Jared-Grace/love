@@ -1,4 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { js_value_code } from "./js_value_code.mjs";
+import { equal } from "./equal.mjs";
+import { html_text_get } from "./html_text_get.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
@@ -24,6 +27,13 @@ export async function app_learn_js_expression_replaced_settle(
   ("A value is nearly always shorter than the working it replaces, so everything standing to the right of it has to close up by the difference. Closed up at once, the learner looks back at a line whose pieces are all somewhere else and has to find their place in it again; slid, they watch the same pieces arrive.");
   ("Every innermost piece of the line is offered, not only the ones expected to move - the ones that stay put are measured to the same place twice and simply do not move, so nothing here has to work out which side of the swap anything is on.");
   function change() {
+    '2026-12-09, the human, of 0 flown into i in i + 1: "it shouldn\'t become invisible just to be come visible again?" A value already standing written in the block, as one flown down from its note is, is left showing; only a value written here for the first time is hidden to fade in. Not picked: asking the answerer whether it flew, which the settling is written to never ask';
+    let code_text = js_value_code(value);
+    let left = html_text_get(node_span);
+    let shown_already = equal(left, code_text);
+    if (shown_already) {
+      return;
+    }
     app_learn_js_expression_replaced_set(node_span, value);
     ('2026-12-09, the human, of { first: "John", last: "Mark" } standing in for people[1]: "when the object is substituted for array[n] it just appears - maybe it should be animated? grow/shrink and fade-in?" So the value is written unseen, the rest of the line slides to make room for it or close up after it - the slide being the growing and shrinking - and the value fades in once that room is made. Not picked: sliding the blue block\'s own width, which needs the block drawn as one box, and one box cannot break across rows as a long value in a narrow line has to');
     ('2026-12-09, the human, after the value faded in WHILE the line slid: ".first animation was slower, so .first was on top of the obj temporarily". A value wider than its working takes its whole width at once, and what stands after it starts from where it stood and slides out across it, so the fade now waits for the slide. Not picked: fading over the same while, which showed the two on top of each other');

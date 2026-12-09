@@ -8,6 +8,7 @@ import { list_includes_not } from "./list_includes_not.mjs";
 import { list_indexes } from "./list_indexes.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_code_dark_glasses_write } from "./app_learn_js_code_dark_glasses_write.mjs";
+import { app_learn_js_program_function_hidden_modal } from "./app_learn_js_program_function_hidden_modal.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_code_lines_writes_out_on } from "./app_learn_js_code_lines_writes_out_on.mjs";
@@ -31,8 +32,15 @@ export function app_learn_js_program_complete_hidden_write(box_program, code) {
     app_learn_js_code_dark_glasses_write(
       component,
       code_shown,
+      hidden_open,
+      functions_hidden,
+    );
+  }
+  function hidden_open(hidden_function) {
+    app_learn_js_program_function_hidden_modal(
       lines,
       functions_hidden,
+      hidden_function,
     );
   }
   function line_get(line_index) {
