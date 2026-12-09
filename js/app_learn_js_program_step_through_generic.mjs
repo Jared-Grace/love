@@ -2350,10 +2350,8 @@ export function app_learn_js_program_step_through_generic(
         let source3 = list_first(last_spans);
         await call_value_into(action, line_index, item_text2, source3);
       }
-      for (let span3 of last_spans) {
-        html_opacity_transition(span3, "0", duration6);
-      }
-      await sleep(duration6);
+      ('2026-12-09, the human: "should anything else have the same white highligh (DRY) ?" The old note leaving when an item is taken out of the array is the same thing as the old value leaving on an assign, so it leaves the same way: lit white, then fading. Not given it: the expression pieces that fly away when a part is solved - they move rather than fade, so the eye already follows them');
+      await note_old_fade(last_spans, duration6);
       ("the room the item stood in then closes, sliding the ] back, before the note is written holding the shorter array");
       let gap3 = property_get(state, "note_gap");
       let gap_width2 = html_size(gap3, "width");
