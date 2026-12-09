@@ -4,6 +4,7 @@ import { js_statements_function_declared_names_direct } from "./js_statements_fu
 import { list_difference } from "./list_difference.mjs";
 import { js_statements_referenced_names } from "./js_statements_referenced_names.mjs";
 import { list_intersection } from "./list_intersection.mjs";
+import { js_statements_span_hoisted_late_names } from "./js_statements_span_hoisted_late_names.mjs";
 export function js_statements_span_made_below_names(span, tail) {
   "The names a run of lines reads that only the lines below it bring into being.";
   "In a body read straight down there is only one way that can be true, and it is a function made inside the run and called later: the run writes the name down, nothing reads it yet, and by the time anything does the line below has run and the name holds a value. The read is written inside the run and happens outside it.";
@@ -17,6 +18,8 @@ export function js_statements_span_made_below_names(span, tail) {
   let hoisted = js_statements_function_declared_names_direct(tail);
   let declared = list_difference(declared_all, hoisted);
   let referenced = js_statements_referenced_names(span);
-  let late = list_intersection(declared, referenced);
+  ("A function declared below is let through on its own name only; what it reads when the run calls it is asked separately, and counts as made below too.");
+  let late2 = js_statements_span_hoisted_late_names(span, tail);
+  let late = list_intersection(declared, referenced).concat(late2);
   return late;
 }
