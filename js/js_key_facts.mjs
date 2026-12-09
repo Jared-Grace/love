@@ -108,15 +108,13 @@ export function js_key_facts(ast) {
     }
   }
   js_visit(ast, check_read);
+  let params = js_key_params_numbers(ast, reassigned);
   let facts = {
     inits,
     assigns,
     reassigned,
     guarded,
-    integers: js_key_integers_params_add(
-      integers,
-      js_key_params_numbers(ast, reassigned),
-    ),
+    integers: js_key_integers_params_add(integers, params),
     listed: js_key_names_from_fixed_lists(ast, reassigned),
     visiting: new Set(),
   };
