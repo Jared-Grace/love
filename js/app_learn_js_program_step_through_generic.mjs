@@ -76,6 +76,7 @@ import { html_visibility_hidden } from "./html_visibility_hidden.mjs";
 import { html_size } from "./html_size.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
+import { list_wait } from "./list_wait.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { text_nonspace_align } from "./text_nonspace_align.mjs";
@@ -85,7 +86,6 @@ import { list_first } from "./list_first.mjs";
 import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
 import { html_copy_fly_text_rect_kept } from "./html_copy_fly_text_rect_kept.mjs";
 import { range_map } from "./range_map.mjs";
-import { list_wait } from "./list_wait.mjs";
 import { html_visibility_visible } from "./html_visibility_visible.mjs";
 import { html_remove } from "./html_remove.mjs";
 import { html_client_rect_first } from "./html_client_rect_first.mjs";
@@ -624,8 +624,9 @@ export function app_learn_js_program_step_through_generic(
       from = add(value_at, item_from);
       let right8 = text_size(last_text);
       to = add(from, right8);
+      ('2026-12-09, the human, of p.name = "Abraham"; on a note holding "Abram": "when it\'s assigning new name, should the width adjustment be animated/gradual not instant?" So the item stands in a room of its own as part last does, and its room slides from the old item\'s width to the new one\'s before the new one goes up; see item_room_slide. Not picked: leaving the old and new item to be drawn at their own widths, which made what stands after the item jump');
       gap_from = from;
-      gap_to = from;
+      gap_to = to;
     }
     ("2026-11-22, for the splice lessons: part at is one item inside the array, as part item is, in a room of its own as part first and part last are - with the comma and space after it, or before it when it is the last of several - so a splice can open the room or close it and the items after slide");
     if (equal(part, "at")) {
@@ -717,6 +718,73 @@ export function app_learn_js_program_step_through_generic(
       }
     }
     return hidden;
+  }
+  function note_gap_width() {
+    "the width of the room the note's last drawing gave its part, or null when that part had no room";
+    let gap_now = property_get(state, "note_gap");
+    if (null_is(gap_now)) {
+      return null;
+    }
+    let width_now = html_size(gap_now, "width");
+    return width_now;
+  }
+  async function item_room_slide(width_old) {
+    "the room the note's last drawing gave its item slides from width_old, the width the item it replaces stood in, to its own, so what stands after the item moves rather than jumps; nothing happens when either drawing gave the item no room";
+    let width_new = note_gap_width();
+    if (
+      null_is(width_old) ||
+      null_is(width_new) ||
+      equal(width_old, width_new)
+    ) {
+      return;
+    }
+    let gap_slid = property_get(state, "note_gap");
+    let duration_slide = app_shared_animation_duration();
+    await html_size_animate(
+      gap_slid,
+      "width",
+      width_old,
+      width_new,
+      duration_slide,
+    );
+  }
+  async function comment_draw_room_item(
+    line_index,
+    name,
+    value_text,
+    last_text,
+    item_from,
+    width_old,
+  ) {
+    "comment_draw_room for part item, the item's room sliding from width_old to its own while the note's room slides to its new height, both at once, since a wider item is what wraps the note onto another line; what is drawn is handed back as comment_draw hands it back";
+    "Not picked: the height first and the width after, which drew the item at its new width while the height slid, the very jump the width slide is there to take away";
+    let slot_item = list_get(slots, line_index);
+    let height_before = html_size(slot_item, "height");
+    let hidden_item = comment_draw(
+      line_index,
+      name,
+      value_text,
+      "item",
+      last_text,
+      item_from,
+    );
+    let height_after = html_size(slot_item, "height");
+    let v2 = item_room_slide(width_old);
+    let slides = [v2];
+    let b_same = equal(height_before, height_after);
+    if (not(b_same)) {
+      let duration_height = app_shared_animation_duration();
+      let item8 = await html_size_animate(
+        slot_item,
+        "height",
+        height_before,
+        height_after,
+        duration_height,
+      );
+      list_add(slides, item8);
+    }
+    let slid = await list_wait(slides);
+    return hidden_item;
   }
   async function comment_draw_room(
     line_index,
@@ -2153,20 +2221,33 @@ export function app_learn_js_program_step_through_generic(
         old_item,
         item_from,
       );
+      let width_old = note_gap_width();
       let duration2 = app_shared_animation_duration();
       for (let span of old_spans) {
         html_visibility_visible(span);
         html_opacity_transition(span, "0", duration2);
       }
       await sleep(duration2);
-      let hidden3 = await comment_draw_room(
-        note_line,
-        name2,
-        t,
-        part4,
-        new_item,
-        item_from,
-      );
+      let hidden3 = null;
+      if (equal(part4, "item")) {
+        hidden3 = await comment_draw_room_item(
+          note_line,
+          name2,
+          t,
+          new_item,
+          item_from,
+          width_old,
+        );
+      } else {
+        hidden3 = await comment_draw_room(
+          note_line,
+          name2,
+          t,
+          part4,
+          new_item,
+          item_from,
+        );
+      }
       ("2026-11-27, for the inputs lessons: a parameter's value is written in the call, so it goes up from the call line rather than from the function's own line");
       let source_line = property_get_or(action, "from_line", line_index);
       await action_piece_send(source_line, action, hidden3, duration2);
@@ -2203,18 +2284,19 @@ export function app_learn_js_program_step_through_generic(
             old_item2,
             splice_from,
           );
+          let width_replaced = note_gap_width();
           for (let span5 of old_spans2) {
             html_visibility_visible(span5);
             html_opacity_transition(span5, "0", duration4);
           }
           await sleep(duration4);
-          let hidden6 = await comment_draw_room(
+          let hidden6 = await comment_draw_room_item(
             note_line3,
             name5,
             code2,
-            "item",
             item_text,
             splice_from,
+            width_replaced,
           );
           await action_piece_send(line_index, action, hidden6, duration4);
           return;
