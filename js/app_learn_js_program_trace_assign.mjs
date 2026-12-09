@@ -9,6 +9,7 @@ import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_v
 import { object_copy } from "./object_copy.mjs";
 import { property_set } from "./property_set.mjs";
 import { list_add } from "./list_add.mjs";
+import { app_learn_js_program_trace_values_change } from "./app_learn_js_program_trace_values_change.mjs";
 import { app_learn_js_program_trace_property_written_solved } from "./app_learn_js_program_trace_property_written_solved.mjs";
 import { text_size } from "./text_size.mjs";
 import { subtract } from "./subtract.mjs";
@@ -66,7 +67,7 @@ export function app_learn_js_program_trace_assign(
       to: property_get(right3, "end"),
       long: null,
     });
-    property_set(values, object_name, object_after);
+    app_learn_js_program_trace_values_change(values, object_name, object_after);
     return;
   }
   if (null_not_is(property_key)) {
@@ -161,7 +162,7 @@ export function app_learn_js_program_trace_assign(
       to: property_get(right5, "end"),
       long: null,
     });
-    property_set(values, list_name, items_after);
+    app_learn_js_program_trace_values_change(values, list_name, items_after);
     return;
   }
   let item_set =
@@ -208,7 +209,7 @@ export function app_learn_js_program_trace_assign(
       to: property_get(right2, "end"),
       long: null,
     });
-    property_set(values, array_name, after);
+    app_learn_js_program_trace_values_change(values, array_name, after);
     return;
   }
   if (not_equal(target_type, "Identifier")) {

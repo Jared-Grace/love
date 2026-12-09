@@ -5,7 +5,7 @@ import { list_size_assert } from "./list_size_assert.mjs";
 import { equal } from "./equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_add } from "./list_add.mjs";
-import { property_set } from "./property_set.mjs";
+import { app_learn_js_program_trace_values_change } from "./app_learn_js_program_trace_values_change.mjs";
 export function app_learn_js_program_trace_pop(expression, actions, values) {
   arguments_assert(arguments, 3);
   ("an a.pop() run: the last item of the array the name holds taken off, added to actions, the name given the shorter array in values, and the item taken off answered, since a.pop() gives it back");
@@ -32,6 +32,6 @@ export function app_learn_js_program_trace_pop(expression, actions, values) {
     from: property_get(expression, "start"),
     to: property_get(expression, "end"),
   });
-  property_set(values, name, after);
+  app_learn_js_program_trace_values_change(values, name, after);
   return value;
 }

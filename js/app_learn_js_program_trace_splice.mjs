@@ -7,7 +7,7 @@ import { list_get } from "./list_get.mjs";
 import { equal } from "./equal.mjs";
 import { error } from "./error.mjs";
 import { list_add } from "./list_add.mjs";
-import { property_set } from "./property_set.mjs";
+import { app_learn_js_program_trace_values_change } from "./app_learn_js_program_trace_values_change.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 export function app_learn_js_program_trace_splice(
   expression,
@@ -55,7 +55,7 @@ export function app_learn_js_program_trace_splice(
       from: property_get(expression, "start"),
       to: property_get(expression, "end"),
     });
-    property_set(values, name, after);
+    app_learn_js_program_trace_values_change(values, name, after);
     return value;
   }
   if (equal(size, 3) && (equal(count, 0) || equal(count, 1))) {
@@ -78,7 +78,7 @@ export function app_learn_js_program_trace_splice(
       from: property_get(item_piece, "start"),
       to: property_get(item_piece, "end"),
     });
-    property_set(values, name, after);
+    app_learn_js_program_trace_values_change(values, name, after);
     return null;
   }
   error({
