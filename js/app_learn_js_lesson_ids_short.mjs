@@ -993,6 +993,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_king_steps_objects: text_frozen(
         "fn_king_steps_objects",
       ),
+      app_learn_js_lesson_function_sum: text_frozen("fn_sum"),
     };
     return ids;
   }
