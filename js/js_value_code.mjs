@@ -24,6 +24,11 @@ export function js_value_code(value) {
     return number_code;
   }
   ('2026-11-13, at the human\'s asking: a list is written with a comma and a space between its items, as a lesson\'s own code writes it, so the note beside `let x = ["a", "b"];` reads the same and does not look as if assigning took the spaces out');
+  ("2026-12-09, for a function used as a value, as log holds after let log = console.log;: a function is written as Node writes one, [Function: log]. Not picked: writing the code it names, console.log, which is how it was written and not what the name holds");
+  if (equal(typeof value, "function")) {
+    let function_code = "[Function: " + value.name + "]";
+    return function_code;
+  }
   if (Array.isArray(value)) {
     let items = list_map(value, js_value_code);
     let list_code = "[" + items.join(", ") + "]";

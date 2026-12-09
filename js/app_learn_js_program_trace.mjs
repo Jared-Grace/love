@@ -1,18 +1,19 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
-import { property_get } from "./property_get.mjs";
-import { not_equal } from "./not_equal.mjs";
+import { property_set } from "./property_set.mjs";
+import { app_learn_js_program_trace_function_value } from "./app_learn_js_program_trace_function_value.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { not } from "./not.mjs";
+import { property_get } from "./property_get.mjs";
+import { equal } from "./equal.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
 import { error } from "./error.mjs";
-import { property_set } from "./property_set.mjs";
 import { list_add_multiple } from "./list_add_multiple.mjs";
 import { app_learn_js_program_trace_line } from "./app_learn_js_program_trace_line.mjs";
-import { equal } from "./equal.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { list_add } from "./list_add.mjs";
@@ -53,6 +54,32 @@ export function app_learn_js_program_trace(code) {
   let breaking = false;
   ("2026-11-26, at the human's asking, for the function lessons: a function line run is a step of its own, declaring the function, and its body is not run there, so the program goes on below its }. A line calling a function declared above is a step that calls it; the function's own line comes next, where its parameters will be given their values, then its body, then the program goes on after the call. functions holds each function declared so far, by its name. Only a function with no parameters, called alone on its line, is followed so far; anything else stops");
   let functions = {};
+  ("2026-12-09, for a function used as a value: function_values holds, by name, the value each declared function's name was given, so a name holding one of them, as f does inside call(f), can be followed back to the function. console is an object whose log is a function, so let log = console.log; reads it as any property is read");
+  let function_values = {};
+  property_set(values, "console", {
+    log: app_learn_js_program_trace_function_value("log"),
+  });
+  function function_held_or_null(called_name) {
+    "the function declared above that the name holds as a value, as f does once call(hello); has run; null when it holds none";
+    let b5 = property_exists(values, called_name);
+    if (not(b5)) {
+      return null;
+    }
+    let held = property_get(values, called_name);
+    let b6 = equal(typeof held, "function");
+    if (not(b6)) {
+      return null;
+    }
+    let held_name = held.name;
+    let b7 =
+      property_exists(function_values, held_name) &&
+      equal(property_get(function_values, held_name), held);
+    if (not(b7)) {
+      return null;
+    }
+    let declared_held = property_get(functions, held_name);
+    return declared_held;
+  }
   function function_called_or_null(node) {
     "the function a line calls alone on its line, when it is one declared above; null for any other line";
     let left = property_get(node, "type");
@@ -72,7 +99,8 @@ export function app_learn_js_program_trace(code) {
     let called_name = property_get(callee, "name");
     let b2 = property_exists(functions, called_name);
     if (not(b2)) {
-      return null;
+      let held_declared = function_held_or_null(called_name);
+      return held_declared;
     }
     let declared = property_get(functions, called_name);
     return declared;
@@ -126,6 +154,11 @@ export function app_learn_js_program_trace(code) {
     if (equal(type, "FunctionDeclaration")) {
       let declared_name = property_path_get_2(node, "id", "name");
       property_set(functions, declared_name, node);
+      ("2026-12-09, for a function used as a value: declaring a function gives its name the function as a value, as JavaScript does, so call(hello); hands hello on as any name is handed on");
+      let function_value =
+        app_learn_js_program_trace_function_value(declared_name);
+      property_set(function_values, declared_name, function_value);
+      property_set(values, declared_name, function_value);
       let entry_define = {
         line,
         actions: [

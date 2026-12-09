@@ -16,12 +16,12 @@ import { app_learn_js_program_trace_record } from "./app_learn_js_program_trace_
 import { list_add } from "./list_add.mjs";
 import { app_learn_js_program_trace_piece_solved } from "./app_learn_js_program_trace_piece_solved.mjs";
 import { app_learn_js_program_trace_piece_named } from "./app_learn_js_program_trace_piece_named.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { js_code_length } from "./js_code_length.mjs";
 import { text_is } from "./text_is.mjs";
 import { text_size } from "./text_size.mjs";
 import { list_size } from "./list_size.mjs";
 import { object_is } from "./object_is.mjs";
-import { property_exists } from "./property_exists.mjs";
 import { list_last } from "./list_last.mjs";
 import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
 import { app_learn_js_expression_node } from "./app_learn_js_expression_node.mjs";
@@ -203,6 +203,30 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       side,
     );
     return value2;
+  }
+  ("2026-12-09, for a function used as a value, as in let log = console.log; and call(console.log, 1);: console.log is read as one name holding the function, one press, as a.length is, since console is not a name a lesson has declared and what it holds is not taught");
+  let console_log_is =
+    equal(type, "MemberExpression") &&
+    equal(
+      text_slice(
+        code,
+        property_get(piece, "start"),
+        property_get(piece, "end"),
+      ),
+      "console.log",
+    ) &&
+    property_exists(values_held, "console");
+  if (console_log_is) {
+    let log_held = property_path_get_2(values_held, "console", "log");
+    let value_log = app_learn_js_program_trace_piece_named(
+      state,
+      "console.log",
+      log_held,
+      from,
+      to,
+      side,
+    );
+    return value_log;
   }
   let length_is =
     equal(type, "MemberExpression") &&
