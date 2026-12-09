@@ -8,6 +8,8 @@ import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_set } from "./property_set.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { list_is } from "./list_is.mjs";
 export function app_learn_js_program_trace_assign_key_read(
   target,
   actions,
@@ -35,4 +37,8 @@ export function app_learn_js_program_trace_assign_key_read(
   let object_text = text_slice(code, target_from, object_to);
   let step_key = list_last(actions);
   property_set(step_key, "key_of", object_text);
+  ("2026-12-09: the [ ] of an array picks an item and of an object a property, so the step says which, for the guide to name it");
+  let held = property_get_or(values, object_text, null);
+  let value = list_is(held);
+  property_set(step_key, "key_picks_item", value);
 }

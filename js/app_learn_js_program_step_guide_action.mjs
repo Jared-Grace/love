@@ -1,4 +1,3 @@
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -25,6 +24,7 @@ import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program
 import { list_any } from "./list_any.mjs";
 import { null_is } from "./null_is.mjs";
 import { app_learn_js_expression_operators_count } from "./app_learn_js_expression_operators_count.mjs";
+import { fn_name } from "./fn_name.mjs";
 export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   arguments_assert(arguments, 4);
   ("2026-11-01: lines, the program's lines, is handed in so a loop line is called by the word it starts with, while or for");
@@ -686,6 +686,10 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
       intro_key = [];
     }
     let object_named = property_get(action, "key_of");
+    let picked = ", so it needs solving first to know which property";
+    if (property_get_or(action, "key_picks_item", false)) {
+      picked = ", so it needs solving first to know which item";
+    }
     let r50 = [
       [
         "Inside the ",
@@ -694,7 +698,7 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
         object_named,
         " is the name ",
         name,
-        ", so it needs solving first to know which property",
+        picked,
       ],
       solve,
     ];

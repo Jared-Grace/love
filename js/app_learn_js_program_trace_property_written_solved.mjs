@@ -7,6 +7,8 @@ import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_v
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_set } from "./property_set.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { list_is } from "./list_is.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 export function app_learn_js_program_trace_property_written_solved(
@@ -40,6 +42,9 @@ export function app_learn_js_program_trace_property_written_solved(
   ("2026-12-09: the step that solved the name inside the [ ] is marked with the object it picks a property of, so the guide says it is the name in the brackets, not the expression on the right of an = the line may not have.");
   let step_key = list_last(actions);
   property_set(step_key, "key_of", object_text);
+  let held = property_get_or(values, object_text, null);
+  let value = list_is(held);
+  property_set(step_key, "key_picks_item", value);
   let key_code = js_value_code(key_value);
   let solved = text_combine_multiple([object_text, "[", key_code, "]"]);
   return solved;
