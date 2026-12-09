@@ -1,11 +1,14 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_psalms_boxes_whole_path } from "./giveaway_psalms_boxes_whole_path.mjs";
 import { file_read_json } from "./file_read_json.mjs";
 import { giveaway_psalms_chapters_uploaded } from "./giveaway_psalms_chapters_uploaded.mjs";
 import { list_words_missing } from "./list_words_missing.mjs";
-import { list_empty_not_is } from "./list_empty_not_is.mjs";
+import { property_get } from "./property_get.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_concat } from "./list_concat.mjs";
+import { list_empty_is_assert_json } from "./list_empty_is_assert_json.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 export async function giveaway_psalms_boxes_whole_gate_run() {
   arguments_assert(arguments, 0);
   ("QA gate: the written-down answer about the given-away psalm boxes names no box that is short a file, and no box has gone out since that nothing has ever asked about. Throws so the dispatcher seam exits nonzero.");
@@ -53,22 +56,22 @@ export async function giveaway_psalms_boxes_whole_gate_run() {
       "  never asked about " +
       unaccounted.length,
   );
-  let short_is = list_empty_not_is(found.short);
-  let unaccounted_is = list_empty_not_is(unaccounted);
-  if (short_is || unaccounted_is) {
-    throw new Error(
-      "giveaway psalms boxes whole gate: " +
-        found.short.length +
-        " given-away boxes are short a file and " +
-        unaccounted.length +
-        text_combine_multiple([
-          " have gone out with nothing ever asked about them - the repair for a short box is ",
-          fn_name("giveaway_psalms_boxes_mend"),
-          ", which sends only the gap, and the repair for an unasked one is ",
-          fn_name("giveaway_psalms_boxes_whole_write"),
-        ]),
-    );
+  function identifier_of(one) {
+    let identifier = property_get(one, "identifier");
+    return identifier;
   }
+  let short_names = list_map(found.short, identifier_of);
+  let offenders = list_concat(short_names, unaccounted);
+  list_empty_is_assert_json(offenders, {
+    hint: text_combine_multiple([
+      "given-away boxes are short a file, or have gone out with nothing ever asked about them - the repair for a short box is ",
+      fn_name("giveaway_psalms_boxes_mend"),
+      ", which sends only the gap, and the repair for an unasked one is ",
+      fn_name("giveaway_psalms_boxes_whole_write"),
+    ]),
+    short: short_names,
+    unaccounted,
+  });
   let r = {
     short: 0,
     unaccounted: 0,
