@@ -273,6 +273,25 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
       continue;
     }
     run_end();
+    ('2026-12-09, asked through the session writing the function lessons: "on a line like swap(a, 0, 1);, choosing Solve an expression once covers the whole line, including the call. There\'s no second choice after a is solved." So a function called right after its inputs are solved goes on as the steps of one expression do; Call a function stays the answer for a call with nothing solved first, as hello(); is. Not picked: asking again and taking either Call a function or Solve an expression as right, which asked twice about one line.');
+    let call_after_solved =
+      property_equals(action, "kind", "call_function") &&
+      less_than(0, list_size(result)) &&
+      evaluate_is(list_last(result)) &&
+      null_not_is(property_get_or(list_last(result), "from", null)) &&
+      greater_than_equal(
+        property_get(list_last(result), "from"),
+        property_get(action, "from"),
+      ) &&
+      less_than_equal(
+        property_get(list_last(result), "to"),
+        property_get(action, "to"),
+      );
+    if (call_after_solved) {
+      action = object_copy_assign(action, {
+        continues: true,
+      });
+    }
     list_add(result, action);
     if (property_equals(action, "kind", "expand")) {
       let expand_from = property_get(action, "from");
