@@ -915,28 +915,14 @@ export function app_learn_js_program_step_through_generic(
     return r6;
   }
   async function value_lines_send(pieces, hidden, duration) {
-    "the lines of value_lines_pieces go up into the note together, each to the letter its own text starts at there, and each line's own part of the note shows as its copy arrives, so what went up stays";
+    "the lines of value_lines_pieces go up into the note together, each to the letter its own text starts at there, and each copy stays where it landed until the last is in, when the note shows whole in the copies' place, so what went up stays";
     '2026-12-08, the human: "is it good to show items in a list copy one at a time?" then "because you\'re assigning the value of the list - you\'re doing something with the list - you\'re not reading or doing anything with the items". So every line goes up at once, the list moving as one value. Not picked: one line at a time, which reads as the items being taken one by one';
     '2026-12-08, the human: "after they moved, they didn\'t stay - everything else appeared at the end". Each line\'s part of the note now shows as its own copy arrives; before, every part waited for the last';
     let hidden_from = property_get(state, "note_hidden_from");
     let value_at = list_first(hidden_from);
     let count = list_size(pieces);
-    ("where each line's part of the note starts, and after the last a place past every part, so each line's part runs to where the next one starts with no line asking whether it is the last - the auto pass lifts a call out of a ? : and runs it either way, which read past the end of the pieces");
-    let parts_from = list_map_property(pieces, "note_from");
-    list_add(parts_from, Infinity);
     async function piece_go(i) {
       let piece_item = list_get(pieces, i);
-      let own_from = value_at + list_get(parts_from, i);
-      let next = i + 1;
-      let own_to = value_at + list_get(parts_from, next);
-      let own = [];
-      for (let k = 0; less_than(k, list_size(hidden)); k = k + 1) {
-        let at = list_get(hidden_from, k);
-        if (less_than_equal(own_from, at) && less_than(at, own_to)) {
-          let item6 = list_get(hidden, k);
-          list_add(own, item6);
-        }
-      }
       ("2026-12-08, the human: \"when the array is assigned/moved, it isn't its final form - seems maybe that an item that should wrap a line goes off screen instead of wrapping\". A copy is one row of text, and the note may wrap a line's part onto two rows. So the line is cut again wherever its part starts a new row in the note, and each cut goes to its own row, so what flies is laid out as it lands. Not picked: letting the copy wrap as it flies, which would take the width of where it lands and still break at other places than the note does");
       let line_of = property_get(piece_item, "line");
       let pairs = property_get(piece_item, "pairs");
@@ -977,17 +963,16 @@ export function app_learn_js_program_step_through_generic(
       let cuts_going = range_map(count3, cut_go);
       ("2026-12-08, the human: \"it's got some blank-ness when it should be filled with chars\". Each piece's flight is paced by its own distance, so a line's pieces land at different moments; each landed copy now stays where it landed until the line's last piece is in, then the line's own text shows and the copies go in the same moment, so nothing that arrived goes blank");
       let copies_landed = await list_wait(cuts_going);
-      for (let span_own of own) {
-        html_visibility_visible(span_own);
-      }
-      for (let copy_landed of copies_landed) {
-        html_remove(copy_landed);
-      }
+      return copies_landed;
     }
+    ('2026-12-09, the human: "the pieces turned dark gray at different times, maybe according to their timing of stop moving - should they go gray all at once together?" Yes: the value went up as one, so it settles as one. Every landed copy now stays, in its white, until the last line is in, and then the whole note shows and every copy goes in the same moment. Nothing goes blank while waiting, since each copy stands where it landed. Not picked: each line going grey as its own copies land, which made the lines, paced each by its own distance, settle one after another');
     let going = range_map(count, piece_go);
-    await list_wait(going);
+    let copies_all = await list_wait(going);
     for (let span_shown of hidden) {
       html_visibility_visible(span_shown);
+    }
+    for (let copies_line of copies_all) {
+      each(copies_line, html_remove);
     }
   }
   async function piece_send(line_index, from, to, hidden, duration) {
