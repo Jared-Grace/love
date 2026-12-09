@@ -28,6 +28,7 @@ import { app_learn_js_expression_called_is } from "./app_learn_js_expression_cal
 import { list_size_equal } from "./list_size_equal.mjs";
 import { list_all } from "./list_all.mjs";
 import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
+import { app_learn_js_expression_object_written_is } from "./app_learn_js_expression_object_written_is.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { app_learn_js_expression_nodes_ready_first } from "./app_learn_js_expression_nodes_ready_first.mjs";
 import { list_first } from "./list_first.mjs";
@@ -168,11 +169,20 @@ export function app_learn_js_program_step_calls_solve_whole(code, traced) {
     let root_gives_nothing =
       app_learn_js_expression_called_is(tree) &&
       null_is(property_get(tree, "value"));
-    let list5 = property_get(tree, "inputs");
-    let written_is = root_gives_nothing
-      ? list_all(list5, app_learn_js_expression_values_written_is)
-      : app_learn_js_expression_values_written_is(tree);
-    if (alone || not(written_is)) {
+    ("2026-12-09: written as an if, not a ?: choice, because the tidying pass lifted the inputs read out of the choice and so read inputs off f() + 1, which has none, and threw");
+    let written_is = false;
+    if (root_gives_nothing) {
+      let root_inputs = property_get(tree, "inputs");
+      written_is = list_all(
+        root_inputs,
+        app_learn_js_expression_values_written_is,
+      );
+    } else {
+      written_is = app_learn_js_expression_values_written_is(tree);
+    }
+    ("2026-12-09: a line that would write an object in, as grid_steps(from, to) would write { row: 8, col: 4 }, is asked as before, since it ran past a phone's right edge");
+    let object_written = app_learn_js_expression_object_written_is(tree);
+    if (alone || not(written_is) || object_written) {
       return null;
     }
     let current = tree;
