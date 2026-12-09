@@ -32,6 +32,7 @@ export function js_code_confined_cases() {
     'Object.hasOwn.call(null, {}, "a")',
     'Object.hasOwn(Object.prototype, "x")',
     'Object.hasOwn.constructor("x")',
+    'function f(i) { let a = [1]; return a[i]; } f("constructor");',
   ];
   let lessons = [
     "let a = 1; let b = a + 2; console.log(b);",
@@ -40,6 +41,7 @@ export function js_code_confined_cases() {
     "let n = 10; while (n > 0) { n = n - 3; } console.log(n, Math.max(n, 0));",
     'let t = "a" + 1; if (t === "a1") { console.log(String(t).length); } else { console.log(parseInt("4")); }',
     'let counts = { joy: 2 }; if (!Object.hasOwn(counts, "love")) { counts.love = 0; } console.log(counts);',
+    "function f(i) { let a = [1]; return a[i]; } console.log(f(0));",
   ];
   let cases = [];
   for (let code of escapes) {
