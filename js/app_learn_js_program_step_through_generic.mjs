@@ -2145,6 +2145,7 @@ export function app_learn_js_program_step_through_generic(
         }
       }
       ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; changes one property, so only its value fades and the new one goes up into its place, the rest of the object staying unfaded, as a[1] = x; does for an item. A property the object did not have yet, as counts.peace = 2; adds, has no old value to fade, so the whole object is written again as any assign writes its value. Not picked: opening a room for the new property, as a push does at the end of an array, which needs a part of its own in the note drawing for one lesson');
+      ("2026-12-09, found by the walk crashing at greet(name): a parameter given its value from the call has nothing held before, so what it held is looked up only when a property is set. Not picked: storing an empty history for every parameter, which would make a value that never existed look like one that did");
       let list3 = property_path_get_2(state, "held_before", name2);
       let held_before_object = property_exists(action, "property")
         ? list_last(list3)
