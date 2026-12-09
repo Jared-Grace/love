@@ -1771,7 +1771,8 @@ export function app_learn_js_program_step_through_generic(
           }
           let pieces = html_descendants_innermost(solver_box);
           await html_move_animate_settle(pieces, value_room, duration5);
-          let rect2 = html_bounding_client_rect(node_span);
+          ('2026-12-09, the human: "when 0 is being substituted into i for i + 1, then it moves to the left, should be in the center of the blue". The value is sent to where its own written letters stand, which the blue block\'s padding puts in its middle. Not picked: the blue block itself, whose left edge is where a flight lands, padding and all');
+          let rect2 = html_bounding_client_rect(list_first(written_inner));
           await html_copy_fly_text_rect(source2, rect2, duration5);
           for (let piece of written_inner) {
             html_style_opacity(piece, "1");
@@ -2146,10 +2147,11 @@ export function app_learn_js_program_step_through_generic(
       }
       ('2026-12-08, at the human\'s asking, for the object lessons stepped through: p.name = "Paul"; changes one property, so only its value fades and the new one goes up into its place, the rest of the object staying unfaded, as a[1] = x; does for an item. A property the object did not have yet, as counts.peace = 2; adds, has no old value to fade, so the whole object is written again as any assign writes its value. Not picked: opening a room for the new property, as a push does at the end of an array, which needs a part of its own in the note drawing for one lesson');
       ("2026-12-09, found by the walk crashing at greet(name): a parameter given its value from the call has nothing held before, so what it held is looked up only when a property is set. Not picked: storing an empty history for every parameter, which would make a value that never existed look like one that did");
-      let list3 = property_path_get_2(state, "held_before", name2);
-      let held_before_object = property_exists(action, "property")
-        ? list_last(list3)
-        : null;
+      let held_before_object = null;
+      if (property_exists(action, "property")) {
+        let list3 = property_path_get_2(state, "held_before", name2);
+        held_before_object = list_last(list3);
+      }
       let b30 = property_exists(action, "index");
       if (
         not(b30) &&
