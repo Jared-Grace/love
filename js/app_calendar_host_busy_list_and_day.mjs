@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.mjs";
 import { html_div_text } from "./html_div_text.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
+import { app_calendar_host_busy_groups } from "./app_calendar_host_busy_groups.mjs";
 import { app_calendar_host_busy_upcoming } from "./app_calendar_host_busy_upcoming.mjs";
 import { equal } from "./equal.mjs";
 import { html_div } from "./html_div.mjs";
@@ -22,7 +23,7 @@ export function app_calendar_host_busy_list_and_day(
   settings,
   range_text,
   key,
-  end_show,
+  after_start_show,
 ) {
   arguments_assert(arguments, 6);
   function list_show() {
@@ -32,14 +33,20 @@ export function app_calendar_host_busy_list_and_day(
       "Guests can't book a meeting during a busy time. Meetings already booked then stay booked.",
     );
     app_shared_text_deemphasized(about);
-    let items = app_calendar_host_busy_upcoming(today, settings);
+    let rows = app_calendar_host_busy_upcoming(today, settings);
+    let items = app_calendar_host_busy_groups(rows);
     if (equal(items.length, 0)) {
       let none = html_div_text(field, "No busy times yet.");
       app_shared_text_deemphasized(none);
     }
     for (let item of items) {
       let row = html_div(field);
-      let text = range_text(item.day, item.start_minute, item.end_minute);
+      let text = range_text(
+        item.start_day,
+        item.start_minute,
+        item.end_day,
+        item.end_minute,
+      );
       html_div_text(row, text);
       async function remove() {
         let r5 = await app_calendar_host_busy_remove(
@@ -73,7 +80,7 @@ export function app_calendar_host_busy_list_and_day(
         html_text_content_set(problem, "Pick today or a day after it.");
         return;
       }
-      app_calendar_host_busy_start_show(day, day_show, area, end_show);
+      app_calendar_host_busy_start_show(day, day_show, area, after_start_show);
     }
     app_shared_button_green(field, "Next", next);
   }

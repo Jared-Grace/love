@@ -1,17 +1,16 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { app_calendar_host_busy_groups } from "./app_calendar_host_busy_groups.mjs";
+import { app_calendar_host_busy_upcoming } from "./app_calendar_host_busy_upcoming.mjs";
 import { equal } from "./equal.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 export function app_calendar_host_busy_summary(today, settings) {
   arguments_assert(arguments, 2);
   ("Busy times are optional, so the screen is never unfinished; home says how many are still to come.");
-  function upcoming(d) {
-    let r = equal(d.open, 0) && greater_than_equal(d.day, today);
-    return r;
-  }
-  let count = settings.dated.filter(upcoming).length;
+  ("A busy time over several days counts once, as the list shows it.");
+  let rows = app_calendar_host_busy_upcoming(today, settings);
+  let count = app_calendar_host_busy_groups(rows).length;
   if (equal(count, 0)) {
-    let r2 = "None";
-    return r2;
+    let r = "None";
+    return r;
   }
   let r3 = count + " coming up";
   return r3;
