@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_call_no_input } from "./app_learn_js_lesson_function_call_no_input.mjs";
+import { app_learn_js_lesson_function_name_value } from "./app_learn_js_lesson_function_name_value.mjs";
 import { app_learn_js_lesson_function_swap } from "./app_learn_js_lesson_function_swap.mjs";
 import { app_learn_js_lesson_function_fizz_buzz } from "./app_learn_js_lesson_function_fizz_buzz.mjs";
 import { app_learn_js_lesson_function_digits } from "./app_learn_js_lesson_function_digits.mjs";
@@ -1469,6 +1471,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_digits,
     app_learn_js_lesson_function_fizz_buzz,
     app_learn_js_lesson_function_swap,
+    app_learn_js_lesson_function_name_value,
+    app_learn_js_lesson_function_call_no_input,
   ];
   return fns;
 }
