@@ -10,8 +10,11 @@ export function app_learn_js_lesson_function_inside() {
   let lesson = app_learn_js_lesson_function_calls_line_remembers({
     title: "Inside the grid?",
     declared_before: [
+      "function is_between(n, low, high) {",
+      "  return low <= n && n <= high;",
+      "}",
       "function in_range(n, max) {",
-      "  return 0 <= n && n < max;",
+      "  return is_between(n, 0, max - 1);",
       "}",
     ],
     logged_before: [],
