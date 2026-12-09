@@ -1,10 +1,10 @@
-import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_exists_assert } from "./property_exists_assert.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
 import { list_add } from "./list_add.mjs";
-import { property_set } from "./property_set.mjs";
+import { app_learn_js_program_trace_values_change } from "./app_learn_js_program_trace_values_change.mjs";
 export function app_learn_js_program_trace_reverse(
   expression,
   actions,
@@ -29,6 +29,6 @@ export function app_learn_js_program_trace_reverse(
     from: property_get(expression, "start"),
     to: property_get(expression, "end"),
   });
-  property_set(values, name, after);
+  app_learn_js_program_trace_values_change(values, name, after);
   return after;
 }

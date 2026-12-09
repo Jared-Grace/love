@@ -7,7 +7,7 @@ import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_v
 import { equal } from "./equal.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { list_add } from "./list_add.mjs";
-import { property_set } from "./property_set.mjs";
+import { app_learn_js_program_trace_values_change } from "./app_learn_js_program_trace_values_change.mjs";
 export function app_learn_js_program_trace_push(
   expression,
   actions,
@@ -42,5 +42,5 @@ export function app_learn_js_program_trace_push(
     from: property_get(arg, "start"),
     to: property_get(arg, "end"),
   });
-  property_set(values, name, after);
+  app_learn_js_program_trace_values_change(values, name, after);
 }
