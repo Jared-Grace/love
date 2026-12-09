@@ -125,6 +125,13 @@ export function app_learn_js_program_trace_assign(
       code,
       values,
     );
+    ("2026-12-09, at the human's asking, on items[i].double = items[i].n * 2; in the lesson setting properties in a loop: \"what's solved first? left or right of =? because [...] could have side effects?\". JavaScript reads what is left of the = first, so the i in items[i] is read with a step of its own before the right side, as it already was for a[i] = x; and counts[w] = 8;. The note above, that the index is found without a step, was written before that was so. Not picked: going on finding it silently, which showed the right side solved while the left still read items[i].");
+    app_learn_js_program_trace_assign_key_read(
+      item_target,
+      actions,
+      code,
+      values,
+    );
     let item_key = property_path_get_2(target, "property", "name");
     let right5 = property_get(expression, "right");
     let item_property_value = app_learn_js_program_trace_value(
