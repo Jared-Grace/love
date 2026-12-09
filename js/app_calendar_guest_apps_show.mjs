@@ -5,6 +5,7 @@ import { greater_than } from "./greater_than.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
 import { not } from "./not.mjs";
 import { app_calendar_guest_proof_for } from "./app_calendar_guest_proof_for.mjs";
+import { app_calendar_guest_app_label } from "./app_calendar_guest_app_label.mjs";
 import { equal } from "./equal.mjs";
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_calendar_guest_change_buttons } from "./app_calendar_guest_change_buttons.mjs";
@@ -47,7 +48,7 @@ export function app_calendar_guest_apps_show(
     if (both && p && p.proven) {
       continue;
     }
-    let label = app_label(v);
+    let label = app_calendar_guest_app_label(v);
     ('MESSENGER NAMES WHAT IS CONFIRMED (human, 2026-11-25: "Confirm your Facebook profile to meet on Messenger" ... "instead of \\"Send your FB MSG code\\""): before the guest is proven, code sent or not, the button says it is the profile being checked and what for. WhatsApp keeps its words.');
     ('WHATSAPP NAMES THE NUMBER (human, 2026-11-26: "button should be Confirm your WhatsApp phone number"), code sent or not, as Messenger names the profile. Read as this first-screen button; the form\'s Get your code button was the other reading, and kept its words.');
     let unproven_words = equal(v, "messenger")
