@@ -22,6 +22,7 @@ export function app_shared_bible_licences_fetching_text() {
     ben: "কৃতজ্ঞতা-তালিকা আনা হচ্ছে",
     cmn: "正在获取致谢名单",
     tam: "நன்றிக் குறிப்புகளைப் பெறுகிறோம்",
+    hat: "N ap chache remèsiman yo",
     translated_from: {
       urd: "Fetching the credits",
       tgl: "Fetching the credits",
@@ -41,6 +42,7 @@ export function app_shared_bible_licences_fetching_text() {
       ben: "Fetching the credits",
       cmn: "Fetching the credits",
       tam: "Fetching the credits",
+      hat: "Fetching the credits",
     },
   };
   let text = app_shared_text_reader_language(texts);
