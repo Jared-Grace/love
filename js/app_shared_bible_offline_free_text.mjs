@@ -76,6 +76,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "释放",
       after: "占用的空间",
     },
+    tam: {
+      before: "",
+      after: " பயன்படுத்தும் இடத்தை விடுவியுங்கள்",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -142,6 +146,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       cmn: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      tam: {
         before: "Free the space ",
         after: " uses",
       },
