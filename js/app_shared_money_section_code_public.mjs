@@ -137,6 +137,13 @@ export function app_shared_money_section_code_public() {
         "ஒருவரையொருவர் உலக நீதிபதிகளுக்கு முன்பாக இழுத்துச் செல்ல வேண்டாம் என்று பவுல் சபைக்குச் சொன்னார் (1 கொரிந்தியர் 6:1-8). வேதாகமத்தைப் பகிர்ந்ததற்காக ஒரு சகோதரன்மேல் வழக்குத் தொடர, ஓர் அரசாங்கத்தின் பதிப்புரிமையை நாங்கள் பயன்படுத்த மாட்டோம். தீர்க்க வேண்டியது ஏதாவது இருந்தால், அது ஓர் உலக அரசாங்கத்துக்கு முன்பாக அல்ல, சபைக்கு முன்பாகத் தீர்க்கப்படும்.",
       ],
     },
+    hat: {
+      title: "Kòd sous la ouvè pou tout moun",
+      lines: [
+        "Nenpòt moun ka pran kòd sous la epi itilize l, menm pou fè menm bagay la yon lòt kote. Kòd sous la la: https://github.com/Jared-Grace/love",
+        "Pòl te di legliz la pou yo pa trennen youn lòt devan jij moun ki pa konnen Bondye (1 Korentyen 6:1-8). Nou pa pral sèvi ak dwa otè yon gouvènman pou n rele yon frè nan tribinal paske li pataje Bib la. Si gen yon bagay pou regle, se devan legliz la li regle, pa devan yon gouvènman.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -258,6 +265,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       tam: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      hat: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
