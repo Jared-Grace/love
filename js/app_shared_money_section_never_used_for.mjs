@@ -166,6 +166,15 @@ export function app_shared_money_section_never_used_for() {
         "如果收到的超过工作所需，我们就停止接受奉献，或者让更多参与贡献的人得到报酬。多出来的我们不会留下，也不会把你的钱送到你没有选择的地方。",
       ],
     },
+    tam: {
+      title: "காணிக்கை ஒருபோதும் எதற்குப் பயன்படுத்தப்படாது",
+      lines: [
+        "ஒருபோதும் லாபத்துக்காக அல்ல.",
+        "பண ஆசை கூடாது என்று வேதம் சொல்கிறது (1 தீமோத்தேயு 3:3); ஆகவே எங்களைப் பணக்காரர்களாக்குவது எங்கள் நோக்கம் அல்ல. இன்று பசியோடும் அவசரத் தேவையோடும் இருப்பவர்கள் மிக அதிகம்; எங்களுக்காக லாபத்தைச் சேர்த்து வைக்க முடியாது.",
+        "உங்கள் காணிக்கையைப் பெற்று, உங்கள் சார்பாக வேறொரு நோக்கத்துக்குக் கொடுப்பதும் எங்கள் நோக்கம் அல்ல.",
+        "வேலைக்குத் தேவையானதைவிட அதிகம் வந்தால், காணிக்கை பெறுவதை நிறுத்துவோம், அல்லது பங்களிப்பவர்களில் ஊதியம் பெறுபவர்களை அதிகரிப்போம். மீதியை நாங்கள் வைத்துக்கொள்ள மாட்டோம், நீங்கள் தேர்ந்தெடுக்காத இடத்துக்கு உங்கள் பணத்தை அனுப்பவும் மாட்டோம்.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -312,6 +321,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       cmn: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      tam: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
