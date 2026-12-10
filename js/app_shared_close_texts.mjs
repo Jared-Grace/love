@@ -22,6 +22,7 @@ export function app_shared_close_texts() {
     ben: "বন্ধ করুন",
     cmn: "关闭",
     tam: "மூடு",
+    hat: "Fèmen",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -41,6 +42,7 @@ export function app_shared_close_texts() {
       ben: "Close",
       cmn: "Close",
       tam: "Close",
+      hat: "Close",
     },
   };
   return r;
