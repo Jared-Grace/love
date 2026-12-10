@@ -70,6 +70,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "ये पूरे नहीं हुए: ",
       after: "। क्या आप अपना कनेक्शन जाँचकर इन्हें फिर से आज़माना चाहेंगे?",
     },
+    ben: {
+      before: "এগুলি শেষ হয়নি: ",
+      after: "। আপনি কি সংযোগ পরীক্ষা করে আবার চেষ্টা করতে চান?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -128,6 +132,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       hin: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      ben: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
