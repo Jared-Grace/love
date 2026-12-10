@@ -93,6 +93,12 @@ export function app_shared_money_section_used_for() {
         "Пожертвования идут людям, которые делают работу, — на их оплату и на обеспечение их собственных семей. Писание говорит, что человек должен заботиться о своей семье (1 Тимофею 5:8).",
       ],
     },
+    hin: {
+      title: "दान किस काम में लगता है?",
+      lines: [
+        "दान काम करने वाले लोगों को जाता है - उनकी मज़दूरी, और उनके अपने घरों के भरण-पोषण के लिए। पवित्रशास्त्र कहता है कि मनुष्य को अपने घर की चिंता करनी चाहिए (1 तीमुथियुस 5:8)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -173,6 +179,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       rus: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      hin: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
