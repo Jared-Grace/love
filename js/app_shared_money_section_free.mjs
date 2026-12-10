@@ -156,6 +156,14 @@ export function app_shared_money_section_free() {
         "கொடுக்க உங்களிடம் பணம் இல்லாவிட்டாலும், எல்லாவற்றையும் நீங்கள் பயன்படுத்தலாம்.",
       ],
     },
+    hat: {
+      title: "Tout bagay gratis, e tout bagay ap toujou gratis",
+      lines: [
+        "Pa gen anyen ki mande pou w peye.",
+        "Yo p ap janm fòse w peye pou w itilize anyen.",
+        "Si ou pa gen lajan pou bay, ou toujou ka jwenn tout bagay.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -294,6 +302,14 @@ export function app_shared_money_section_free() {
         ],
       },
       tam: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      hat: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
