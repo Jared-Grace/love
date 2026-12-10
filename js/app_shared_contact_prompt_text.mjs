@@ -24,6 +24,7 @@ export function app_shared_contact_prompt_text() {
     hin: "क्या आप डेवलपर से कुछ कहना चाहेंगे?",
     ben: "আপনি কি ডেভেলপারকে কিছু বলতে চান?",
     cmn: "你有什么想对开发者说的吗？",
+    tam: "உருவாக்குநரிடம் நீங்கள் சொல்ல விரும்புவது ஏதாவது உண்டா?",
     translated_from: {
       urd: "Is there anything you would like to tell the developer?",
       tgl: "Is there anything you would like to tell the developer?",
@@ -42,6 +43,7 @@ export function app_shared_contact_prompt_text() {
       hin: "Is there anything you would like to tell the developer?",
       ben: "Is there anything you would like to tell the developer?",
       cmn: "Is there anything you would like to tell the developer?",
+      tam: "Is there anything you would like to tell the developer?",
     },
   };
   let text = app_shared_text_reader_language(texts);
