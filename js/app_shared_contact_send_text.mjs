@@ -24,6 +24,7 @@ export function app_shared_contact_send_text() {
     ben: " পাঠান",
     cmn: " 发送",
     tam: " அனுப்பு",
+    hat: " Voye",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -43,6 +44,7 @@ export function app_shared_contact_send_text() {
       ben: " Send",
       cmn: " Send",
       tam: " Send",
+      hat: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
