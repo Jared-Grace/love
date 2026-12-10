@@ -21,6 +21,7 @@ export function app_shared_bible_verse_words_none_text() {
     deu: "Diese Bibel hat keine Worte für diesen Vers.",
     rus: "В этой Библии нет слов для этого стиха.",
     hin: "इस बाइबल में इस पद के लिए कोई शब्द नहीं हैं।",
+    ben: "এই বাইবেলে এই পদের জন্য কোনো শব্দ নেই।",
     translated_from: {
       urd: "This Bible has no words for this verse.",
       tgl: "This Bible has no words for this verse.",
@@ -37,6 +38,7 @@ export function app_shared_bible_verse_words_none_text() {
       deu: "This Bible has no words for this verse.",
       rus: "This Bible has no words for this verse.",
       hin: "This Bible has no words for this verse.",
+      ben: "This Bible has no words for this verse.",
     },
   };
   let text = app_shared_text_reader_language(texts);
