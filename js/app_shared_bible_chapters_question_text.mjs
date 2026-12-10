@@ -67,6 +67,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "Какую главу из книги ",
       after: " вы хотите выбрать?",
     },
+    hin: {
+      before: "",
+      after: " पुस्तक का कौन-सा अध्याय आप चुनना चाहते हैं?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -121,6 +125,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       rus: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      hin: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
