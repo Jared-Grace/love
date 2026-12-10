@@ -21,6 +21,7 @@ export function html_button_biblehub_commentary_kind() {
     rus: "Комментарий",
     hin: "टीका",
     ben: "ব্যাখ্যা",
+    cmn: "注释",
     translated_from: {
       urd: "Commentary",
       tgl: "Commentary",
@@ -38,6 +39,7 @@ export function html_button_biblehub_commentary_kind() {
       rus: "Commentary",
       hin: "Commentary",
       ben: "Commentary",
+      cmn: "Commentary",
     },
   };
   let text = app_shared_text_reader_language(texts);
