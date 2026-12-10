@@ -20,6 +20,7 @@ export function app_shared_bible_licences_text() {
     deu: " Die Bibeln hier und wer sie geschenkt hat",
     rus: " Библии здесь и кто их подарил",
     hin: " यहाँ की बाइबलें, और उन्हें किसने दिया",
+    ben: " এখানকার বাইবেলগুলি, এবং কারা সেগুলি দিয়েছেন",
     translated_from: {
       urd: " The Bibles here, and who gave them",
       tgl: " The Bibles here, and who gave them",
@@ -36,6 +37,7 @@ export function app_shared_bible_licences_text() {
       deu: " The Bibles here, and who gave them",
       rus: " The Bibles here, and who gave them",
       hin: " The Bibles here, and who gave them",
+      ben: " The Bibles here, and who gave them",
     },
   };
   let label = app_shared_text_reader_language(texts);
