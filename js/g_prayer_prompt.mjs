@@ -22,6 +22,7 @@ export function g_prayer_prompt() {
     ben: "আপনি ঈশ্বরের কাছে কী প্রার্থনা করতে চান?",
     cmn: "你想向神祷告什么？",
     tam: "தேவனிடம் நீங்கள் என்ன ஜெபிக்க விரும்புகிறீர்கள்?",
+    hat: "Kisa ou ta renmen priye Bondye?",
     translated_from: {
       urd: "What would you like to pray to God?",
       tgl: "What would you like to pray to God?",
@@ -41,6 +42,7 @@ export function g_prayer_prompt() {
       ben: "What would you like to pray to God?",
       cmn: "What would you like to pray to God?",
       tam: "What would you like to pray to God?",
+      hat: "What would you like to pray to God?",
     },
   };
   let v = app_shared_text_reader_language(texts);
