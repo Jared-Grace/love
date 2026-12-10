@@ -19,6 +19,7 @@ export function app_g_prayer_waiting_text() {
     ron: "Așteptând pe Domnul...",
     deu: "Warten auf den Herrn...",
     rus: "Ожидание Господа...",
+    hin: "प्रभु की बाट जोह रहे हैं...",
     translated_from: {
       urd: "Waiting on the Lord...",
       tgl: "Waiting on the Lord...",
@@ -34,6 +35,7 @@ export function app_g_prayer_waiting_text() {
       ron: "Waiting on the Lord...",
       deu: "Waiting on the Lord...",
       rus: "Waiting on the Lord...",
+      hin: "Waiting on the Lord...",
     },
   };
   let text = app_shared_text_reader_language(texts);
