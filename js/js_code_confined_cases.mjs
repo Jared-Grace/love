@@ -33,6 +33,9 @@ export function js_code_confined_cases() {
     'Object.hasOwn(Object.prototype, "x")',
     'Object.hasOwn.constructor("x")',
     'function f(i) { let a = [1]; return a[i]; } f("constructor");',
+    'function g(o, k) { return o[k]; } console.log(g({}, "town")); g({}, "constructor");',
+    'function g(o, k) { return o[k]; } console.log(g({}, "town")); let h = g; h({}, "constructor");',
+    'function g(o, k) { return o[k]; } let w = "constructor"; console.log(g({}, w));',
   ];
   let lessons = [
     "let a = 1; let b = a + 2; console.log(b);",
@@ -42,6 +45,7 @@ export function js_code_confined_cases() {
     'let t = "a" + 1; if (t === "a1") { console.log(String(t).length); } else { console.log(parseInt("4")); }',
     'let counts = { joy: 2 }; if (!Object.hasOwn(counts, "love")) { counts.love = 0; } console.log(counts);',
     "function f(i) { let a = [1]; return a[i]; } console.log(f(0));",
+    'function map_property(list, key) { let result = []; for (let i = 0; i < list.length; i++) { let item = list[i]; result.push(item[key]); } return result; } let people = [{ name: "Mary", town: "Nazareth" }]; console.log(map_property(people, "town"));',
   ];
   let cases = [];
   for (let code of escapes) {

@@ -1,9 +1,13 @@
+import { fn_name } from "./fn_name.mjs";
 export function html_wider_than_window_script() {
   "the browser-side search for the parts of a page that reach past the right edge of the window - the parts that make a reader scroll sideways";
   "It answers three ways, because each finds a different part of the same fault. widest is the one thing reaching furthest. sticking_out is every part that reaches past the edge while the box holding it does not - where the overflow starts - with the styles that decide whether it could have wrapped. wide is the innermost parts past the edge, which is usually the piece of text to fix: every box holding a wide part reaches past the edge too, and naming those would bury it.";
   "kept as a STRING on purpose: it runs inside the page and must not be canonicalized into repo calls the page has never heard of";
   "BROWSER-SERIALIZED - do NOT auto-canonicalize";
   "2026-12-10: wide leaves out whatever is fixed to the window or hangs inside something that is, because such a thing takes no room in the page and so cannot make it scroll sideways. Found when the learn_js walk, measuring a set time after each press, caught a copy of { name: \"Lydia\", town: \"Thyatira\" } partway through its flight into a note, its right edge at 365, 375, 385 and 395 on four presses as it crossed. Not picked: holding the copy to its own width, which changes how every flying copy in every app is drawn in order to quiet a measurement that was wrong about it. widest and sticking_out still count it, so it can still be seen";
+  ('2026-12-10, the same day: that copy was not what the walk had caught. Leaving out what floats changed nothing; the part was { name: "Lydia", town: "Thyatira" } as a button in the guide\'s So choose, laid past the edge while the guide slid to its new size - and ',
+    fn_name("html_size_change_animate"),
+    " hides what overflows the guide, and hides the words themselves, for exactly that slide. A part inside a box that does not let it overflow is cut off at that box and makes nothing scroll, so wide also leaves out a part held inside a box whose overflow is not visible and which itself stays inside the window. The screen once settled measured nothing wide and a page exactly 360 across");
   let script = [
     "(() => {",
     "  const view = document.documentElement.clientWidth;",
@@ -33,7 +37,8 @@ export function html_wider_than_window_script() {
     "    }",
     "  }",
     "  const floating = e => { for (let up = e; up; up = up.parentElement) { if (getComputedStyle(up).position === 'fixed') return true; } return false; };",
-    "  const past = all.filter(e => e.getBoundingClientRect().right > view + 1 && !floating(e));",
+    "  const clipped = e => { for (let up = e.parentElement; up && up !== document.body; up = up.parentElement) { const x = getComputedStyle(up).overflowX; if (x !== 'visible' && up.getBoundingClientRect().right <= view + 1) return true; } return false; };",
+    "  const past = all.filter(e => e.getBoundingClientRect().right > view + 1 && !floating(e) && !clipped(e));",
     "  const innermost = past.filter(e => !past.some(o => o !== e && e.contains(o)));",
     "  const wide = innermost.map(e => ({",
     "    tag: e.tagName,",

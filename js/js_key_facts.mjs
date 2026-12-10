@@ -1,11 +1,12 @@
-import { js_key_integers_params_add } from "./js_key_integers_params_add.mjs";
-import { js_key_params_numbers } from "./js_key_params_numbers.mjs";
-import { js_key_names_from_fixed_lists } from "./js_key_names_from_fixed_lists.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { js_visit } from "./js_visit.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { js_key_params_numbers } from "./js_key_params_numbers.mjs";
+import { js_key_params_words } from "./js_key_params_words.mjs";
+import { js_key_integers_params_add } from "./js_key_integers_params_add.mjs";
+import { js_key_names_from_fixed_lists } from "./js_key_names_from_fixed_lists.mjs";
 export function js_key_facts(ast) {
   "what a body says about its own names, read once so that every key it reaches a record with can be judged against it: the value each name starts with, every later assignment to it, which names are ever given a new value, and where each name is first checked to be a safe word or a whole number";
   "A name given a new value anywhere is never trusted from its check, because the check may have been made on the old value. Taking a name apart into others counts every name inside the pattern as given a new value - more than strictly happens, and the safe side to be wrong on.";
@@ -109,11 +110,15 @@ export function js_key_facts(ast) {
   }
   js_visit(ast, check_read);
   let params = js_key_params_numbers(ast, reassigned);
+  ("2026-12-10: a parameter every call hands a safe written word counts as checked from the start, at -1, before any key, the same way a parameter only ever handed a number counts as a whole number; ",
+    fn_name("js_key_integers_params_add"),
+    " only adds names at -1 to a copy, so it serves both.");
+  let params_words = js_key_params_words(ast, reassigned);
   let facts = {
     inits,
     assigns,
     reassigned,
-    guarded,
+    guarded: js_key_integers_params_add(guarded, params_words),
     integers: js_key_integers_params_add(integers, params),
     listed: js_key_names_from_fixed_lists(ast, reassigned),
     visiting: new Set(),
