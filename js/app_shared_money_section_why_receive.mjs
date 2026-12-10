@@ -139,6 +139,14 @@ export function app_shared_money_section_why_receive() {
         "চেয়ে নেওয়া নয়, স্বেচ্ছায় দেওয়া দান ঈশ্বরের সেবকদের ভরণপোষণ করতে পারে।",
       ],
     },
+    cmn: {
+      title: "那为什么还要接受奉献？",
+      lines: [
+        "牛在场上踹谷的时候，不可笼住它的嘴（申命记 25:4，保罗在提摩太前书 5:18 也用这话说到做工的人）。",
+        "喂牛是为了让它能继续为别人出力。",
+        "甘心乐意的奉献，而不是被索取的，可以供养神的仆人。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -261,6 +269,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       ben: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      cmn: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
