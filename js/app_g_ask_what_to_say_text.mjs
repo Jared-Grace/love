@@ -21,6 +21,7 @@ export function app_g_ask_what_to_say_text() {
     hin: "आप क्या कहना चाहेंगे?",
     ben: "আপনি কী বলতে চান?",
     cmn: "你想说什么？",
+    tam: "நீங்கள் என்ன சொல்ல விரும்புகிறீர்கள்?",
     translated_from: {
       urd: "What would you like to say?",
       tgl: "What would you like to say?",
@@ -39,6 +40,7 @@ export function app_g_ask_what_to_say_text() {
       hin: "What would you like to say?",
       ben: "What would you like to say?",
       cmn: "What would you like to say?",
+      tam: "What would you like to say?",
     },
   };
   let text = app_shared_text_reader_language(texts);
