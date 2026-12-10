@@ -20,6 +20,7 @@ export function app_shared_font_size_larger_text() {
     ron: " Text mai mare",
     deu: " Schrift größer",
     rus: " Шрифт крупнее",
+    hin: " अक्षर बड़े करें",
     translated_from: {
       urd: " Font size larger",
       tgl: " Font size larger",
@@ -35,6 +36,7 @@ export function app_shared_font_size_larger_text() {
       ron: " Font size larger",
       deu: " Font size larger",
       rus: " Font size larger",
+      hin: " Font size larger",
     },
   };
   let label = app_shared_text_reader_language(texts);
