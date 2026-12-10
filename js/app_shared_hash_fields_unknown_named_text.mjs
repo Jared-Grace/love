@@ -66,6 +66,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Эта ссылка запрашивает то, чего у нас нет: ",
       after: "",
     },
+    hin: {
+      before: "यह लिंक ऐसा ",
+      after: " माँगता है जो हमारे पास नहीं है",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -120,6 +124,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       rus: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      hin: {
         before: "This link asks for a ",
         after: " we do not have",
       },
