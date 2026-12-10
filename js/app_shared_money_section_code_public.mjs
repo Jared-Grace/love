@@ -116,6 +116,13 @@ export function app_shared_money_section_code_public() {
         "पौलुस ने कलीसिया से कहा कि एक-दूसरे को संसारी न्यायियों के सामने न घसीटें (1 कुरिन्थियों 6:1-8)। हम बाइबल बाँटने वाले किसी भाई पर मुक़दमा करने के लिए किसी सरकार के कॉपीराइट का उपयोग नहीं करेंगे। अगर कुछ सुलझाना हो, तो वह कलीसिया के सामने सुलझाया जाता है, किसी संसारी सरकार के सामने नहीं।",
       ],
     },
+    ben: {
+      title: "সোর্স কোড সবার জন্য খোলা",
+      lines: [
+        "যে কেউ সোর্স কোড নিয়ে ব্যবহার করতে পারেন, অন্য কোথাও একই জিনিস তৈরি করার জন্যও। সোর্স কোড এখানে আছে: https://github.com/Jared-Grace/love",
+        "পৌল মণ্ডলীকে বলেছিলেন, তারা যেন একে অপরকে জাগতিক বিচারকদের সামনে টেনে না নিয়ে যায় (১ করিন্থীয় ৬:১-৮)। বাইবেল শেয়ার করার জন্য আমরা কোনো ভাইয়ের বিরুদ্ধে মামলা করতে কোনো সরকারের কপিরাইট ব্যবহার করব না। যদি কিছু মীমাংসা করার থাকে, তবে তা মণ্ডলীর সামনে মীমাংসা হয়, কোনো জাগতিক সরকারের সামনে নয়।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -216,6 +223,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       hin: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      ben: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
