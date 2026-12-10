@@ -136,6 +136,13 @@ export function app_shared_money_section_purpose_love() {
         "தேவனுடைய வார்த்தை எங்களுக்கு இலவசமாகக் கொடுக்கப்பட்டது. ஆகவே நாங்களும் உங்களுக்கு இலவசமாகக் கொடுக்கிறோம் (மத்தேயு 10:8).",
       ],
     },
+    hat: {
+      title: "Objektif nou se lanmou, pa benefis",
+      lines: [
+        "Objektif nou se pataje pawòl Bondye a.",
+        "Yo te ban nou pawòl Bondye a gratis. Kidonk nou ba ou li gratis tou (Matye 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -257,6 +264,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       tam: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      hat: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
