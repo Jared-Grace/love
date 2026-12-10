@@ -22,6 +22,7 @@ export function app_shared_search_by_name_text() {
     ben: "নাম দিয়ে খুঁজুন",
     cmn: "按名称搜索",
     tam: "பெயரால் தேடுங்கள்",
+    hat: "Chèche pa non",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -41,6 +42,7 @@ export function app_shared_search_by_name_text() {
       ben: "Search by name",
       cmn: "Search by name",
       tam: "Search by name",
+      hat: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
