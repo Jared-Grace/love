@@ -115,6 +115,13 @@ export function app_shared_money_section_purpose_love() {
         "परमेश्वर का वचन हमें सेंत-मेंत मिला है। इसलिए हम आपको सेंत-मेंत देते हैं (मत्ती 10:8)।",
       ],
     },
+    ben: {
+      title: "আমাদের উদ্দেশ্য ভালবাসা, মুনাফা নয়",
+      lines: [
+        "আমাদের উদ্দেশ্য ঈশ্বরের বাক্য শেয়ার করা।",
+        "ঈশ্বরের বাক্য আমরা বিনামূল্যে পেয়েছি। তাই আমরা আপনাকে বিনামূল্যে দিই (মথি ১০:৮)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -215,6 +222,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       hin: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      ben: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
