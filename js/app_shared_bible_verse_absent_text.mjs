@@ -19,6 +19,7 @@ export function app_shared_bible_verse_absent_text() {
     ron: "Biblia pe care o citiți nu are cuvinte aici. Poate această Biblie nu conține versetul, sau cuvintele nu au sosit. Ar putea o altă Biblie să aibă acest verset?",
     deu: "Die Bibel, die Sie lesen, hat hier keine Worte geliefert. Vielleicht enthält diese Bibel diesen Vers nicht, oder die Worte sind nicht angekommen. Hätte eine andere Bibel diesen Vers?",
     rus: "В Библии, которую вы читаете, здесь нет слов. Возможно, в этой Библии нет этого стиха, или слова не загрузились. Может быть, этот стих есть в другой Библии?",
+    hin: "आप जो बाइबल पढ़ रहे हैं, उसमें यहाँ कोई शब्द नहीं आए। हो सकता है उस बाइबल में यह पद न हो, या शब्द अभी पहुँचे न हों। क्या किसी और बाइबल में यह पद होगा?",
     translated_from: {
       urd: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       tgl: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
@@ -34,6 +35,7 @@ export function app_shared_bible_verse_absent_text() {
       ron: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       deu: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       rus: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
+      hin: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
     },
   };
   let text = app_shared_text_reader_language(texts);
