@@ -23,6 +23,7 @@ export function app_shared_data_delete_request_text() {
     ben: " তথ্য মুছে ফেলার অনুরোধ করুন",
     cmn: " 申请删除数据",
     tam: " தரவை நீக்கக் கோருங்கள்",
+    hat: " Mande pou efase done yo",
     translated_from: {
       urd: " Request data deletion",
       tgl: " Request data deletion",
@@ -42,6 +43,7 @@ export function app_shared_data_delete_request_text() {
       ben: " Request data deletion",
       cmn: " Request data deletion",
       tam: " Request data deletion",
+      hat: " Request data deletion",
     },
   };
   let label = app_shared_text_reader_language(texts);
