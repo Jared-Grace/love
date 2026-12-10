@@ -24,6 +24,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
     deu: "Welchen Vers aus Kapitel {chapter} des Buches {book} möchten Sie wählen?",
     rus: "Какой стих из главы {chapter} книги {book} вы хотите выбрать?",
     hin: "{book} पुस्तक के अध्याय {chapter} का कौन-सा पद आप चुनना चाहते हैं?",
+    ben: "{book} বইয়ের {chapter} অধ্যায়ের কোন পদটি আপনি বেছে নিতে চান?",
     translated_from: {
       urd: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
@@ -40,6 +41,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
       deu: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       rus: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       hin: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
+      ben: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
