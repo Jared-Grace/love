@@ -17,8 +17,9 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_each() {
   arguments_assert(arguments, 0);
-  ("a function run for every item: function each(list, f) { for (let i = 0; i < list.length; i++) { f(list[i]); } } each(a, show); hands every item of a to show in turn");
-  ("2026-12-09, at the human's asking: the first loop written inside a function is each, and it comes after three lessons that hand a function over, since each cannot run without a function handed to it. each is call(f, x) done for every item. The function handed over is a named one the program declares, show; no currying and no closures, so each only does something with every item, and adding them up stays a plain loop.");
+  ("a function run for every item: function each(list, f) { for (let i = 0; i < list.length; i++) { f(list[i]); } } each(a, log); hands every item of a to log in turn");
+  ("2026-12-10, at the human's asking: the function handed over is named log, not show, since all it does is call console.log, and lesson 732 already uses log for console.log with let log = console.log;");
+  ("2026-12-09, at the human's asking: the first loop written inside a function is each, and it comes after three lessons that hand a function over, since each cannot run without a function handed to it. each is call(f, x) done for every item. The function handed over is a named one the program declares, log; no currying and no closures, so each only does something with every item, and adding them up stays a plain loop.");
   ("A set is four arrays of 2, 3, 4 and 3 words, shuffled. Reading backwards, the wrong program writes f(i), handing over the place and not the item, so it writes out 0, 1, 2 and so on. The wrong output is the last item alone, for a learner who thinks the loop keeps only what it handed over last.");
   ("The writing is a first draft by Claude 2026-12-09.");
   let inputs = [
@@ -28,7 +29,7 @@ export function app_learn_js_lesson_function_each() {
     ["faith", "hope", "love"],
   ];
   function program_with(items, line_call) {
-    "each declared with its loop, show declared, then each(a, show)";
+    "each declared with its loop, log declared, then each(a, log)";
     let codes = list_map(items, json_to);
     let joined = list_join_comma_space(codes);
     let lines = [
@@ -37,11 +38,11 @@ export function app_learn_js_lesson_function_each() {
       line_call,
       "  }",
       "}",
-      "function show(item) {",
+      "function log(item) {",
       "  console.log(item);",
       "}",
       "let a = [" + joined + "];",
-      "each(a, show);",
+      "each(a, log);",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -87,18 +88,18 @@ export function app_learn_js_lesson_function_each() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "",
-      "each(a, show)",
+      "each(a, log)",
       " hands the array ",
       "a",
       " and the function ",
-      "show",
+      "log",
       " over",
     ]);
     app_learn_js_div_cycle_code(box, [
       "The loop then runs ",
       "f(list[i]);",
       " for every item, so ",
-      "show",
+      "log",
       " is called once for each item, in order",
     ]);
     let box_program = app_learn_js_container_light_blue(root);

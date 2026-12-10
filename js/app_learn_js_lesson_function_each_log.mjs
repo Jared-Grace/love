@@ -16,8 +16,8 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_each_log() {
   arguments_assert(arguments, 0);
-  ("a function handed to each as it is: each(a, console.log); calls console.log for every item, with no show of its own in between");
-  ("2026-12-09, at the human's asking: right after each(a, show), since show only called console.log; the plan is to hand functions over as they are once each is taught. It joins call(console.log, word) and each(a, show). Not picked: a.forEach(console.log), which hands over the item, its place and the whole array, so it writes out three things on every line.");
+  ("a function handed to each as it is: each(a, console.log); calls console.log for every item, with no log of its own in between");
+  ("2026-12-09, at the human's asking: right after each(a, log), since log only called console.log; the plan is to hand functions over as they are once each is taught. It joins call(console.log, word) and each(a, log). The function before was named show until 2026-12-10, renamed log at the human's asking. Not picked: a.forEach(console.log), which hands over the item, its place and the whole array, so it writes out three things on every line.");
   ("A set is four arrays of 2, 3, 4 and 3 words, shuffled. Reading backwards, the wrong program loops while i <= list.length, one place past the end, so it writes out undefined last. The wrong output is every item on one line, for a learner who thinks console.log is handed the whole array at once.");
   ("The writing is a first draft by Claude 2026-12-09.");
   let inputs = [
@@ -68,13 +68,13 @@ export function app_learn_js_lesson_function_each_log() {
     return order;
   }
   function above(root, context) {
-    "each(a, show) remembered, and call(console.log, word), then show left out";
+    "each(a, log) remembered, and call(console.log, word), then log left out";
     let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       parent,
       context,
       app_learn_js_lesson_function_each,
-      ["", "each(a, show)", " calls ", "show", " once for each item, in order"],
+      ["", "each(a, log)", " calls ", "log", " once for each item, in order"],
     );
     let parent2 = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
@@ -92,7 +92,7 @@ export function app_learn_js_lesson_function_each_log() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "",
-      "show",
+      "log",
       " only called ",
       "console.log",
       ", so ",
