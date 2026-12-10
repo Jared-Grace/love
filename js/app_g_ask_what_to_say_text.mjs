@@ -18,6 +18,7 @@ export function app_g_ask_what_to_say_text() {
     ron: "Ce doriți să spuneți?",
     deu: "Was möchten Sie sagen?",
     rus: "Что вы хотите сказать?",
+    hin: "आप क्या कहना चाहेंगे?",
     translated_from: {
       urd: "What would you like to say?",
       tgl: "What would you like to say?",
@@ -33,6 +34,7 @@ export function app_g_ask_what_to_say_text() {
       ron: "What would you like to say?",
       deu: "What would you like to say?",
       rus: "What would you like to say?",
+      hin: "What would you like to say?",
     },
   };
   let text = app_shared_text_reader_language(texts);
