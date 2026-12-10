@@ -111,6 +111,12 @@ export function app_shared_money_section_used_for() {
         "奉献给做这份工作的人——作为他们的工资，用来养活他们自己的家。圣经说人应当看顾自己的家（提摩太前书 5:8）。",
       ],
     },
+    tam: {
+      title: "காணிக்கை எதற்குப் பயன்படுத்தப்படுகிறது?",
+      lines: [
+        "காணிக்கைகள் வேலை செய்பவர்களுக்குப் போகின்றன - அவர்களின் ஊதியத்துக்கும், அவர்கள் தங்கள் குடும்பத்தைப் பராமரிப்பதற்கும். ஒருவன் தன் குடும்பத்தைப் பராமரிக்க வேண்டும் என்று வேதம் சொல்கிறது (1 தீமோத்தேயு 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -209,6 +215,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       cmn: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      tam: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
