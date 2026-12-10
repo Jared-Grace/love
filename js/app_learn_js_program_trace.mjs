@@ -31,6 +31,7 @@ import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_delete } from "./property_delete.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { object_copy } from "./object_copy.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
@@ -367,6 +368,16 @@ export function app_learn_js_program_trace(code) {
   function calls_over_mark(called) {
     "each call in a function's body of a function the program declares is marked to be stepped over: its value is worked out by running the function out of sight, and nothing it runs is added to the trace";
     let body_node = property_get(called, "body");
+    ("2026-12-10, for map: a call of a parameter holding a function, as f(list[i]) is in let value = f(list[i]), is stepped over as a call of the function it holds, found when the call runs, since what f holds is only known then. A call standing alone on its line, as fn(list[i]); in each, is left to be stepped into as before, so it is not marked");
+    ("Not picked: stepping into f, which would step through double inside map, a function taught before - against the 2026-12-05 rule that only the new function is stepped through");
+    let param_names_over = property_list_map_property(called, "params", "name");
+    let alone_calls = [];
+    function alone_mark(v) {
+      let statement = property_get(v, "node");
+      let item = property_get(statement, "expression");
+      list_add(alone_calls, item);
+    }
+    js_visit_type(body_node, "ExpressionStatement", alone_mark);
     function call_mark(v) {
       let call = property_get(v, "node");
       let callee = property_get(call, "callee");
@@ -376,11 +387,28 @@ export function app_learn_js_program_trace(code) {
       }
       let over_name = property_get(callee, "name");
       let b4 = property_exists(functions, over_name);
-      if (not(b4)) {
+      let param_called =
+        not(b4) &&
+        list_includes(param_names_over, over_name) &&
+        not(list_includes(alone_calls, call));
+      if (not(b4) && not(param_called)) {
         return;
       }
       function over_run(inputs) {
-        let value_over = call_over_value(over_name, inputs);
+        let name_run = over_name;
+        if (param_called) {
+          let held_declared = function_held_or_null(over_name);
+          if (null_is(held_declared)) {
+            error({
+              message:
+                "a parameter called inside a function is followed only when it holds a function the program declares",
+              code,
+            });
+          }
+          let object2 = property_get(held_declared, "id");
+          name_run = property_get(object2, "name");
+        }
+        let value_over = call_over_value(name_run, inputs);
         return value_over;
       }
       property_set(call, "over_run", over_run);
