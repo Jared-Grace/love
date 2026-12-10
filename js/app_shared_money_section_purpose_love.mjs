@@ -129,6 +129,13 @@ export function app_shared_money_section_purpose_love() {
         "神的话语是白白赐给我们的，所以我们也白白地给你（马太福音 10:8）。",
       ],
     },
+    tam: {
+      title: "எங்கள் நோக்கம் அன்பு, லாபம் அல்ல",
+      lines: [
+        "தேவனுடைய வார்த்தையைப் பகிர்வதே எங்கள் நோக்கம்.",
+        "தேவனுடைய வார்த்தை எங்களுக்கு இலவசமாகக் கொடுக்கப்பட்டது. ஆகவே நாங்களும் உங்களுக்கு இலவசமாகக் கொடுக்கிறோம் (மத்தேயு 10:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -243,6 +250,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       cmn: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      tam: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
