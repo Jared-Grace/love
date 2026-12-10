@@ -124,6 +124,12 @@ export function app_shared_money_section_gifts_welcome() {
         "மனமில்லாமலும் கட்டாயத்தினாலும் அல்ல, உங்கள் இருதயத்தில் தீர்மானித்தபடியே கொடுங்கள் (2 கொரிந்தியர் 9:7).",
       ],
     },
+    hat: {
+      title: "Kado yo byenveni, e pa janm gen presyon pou bay",
+      lines: [
+        "Bay jan ou te deside nan kè w, pa ak rechiyans, ni paske yo fòse w (2 Korentyen 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -228,6 +234,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       tam: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      hat: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
