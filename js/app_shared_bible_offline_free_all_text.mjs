@@ -17,6 +17,7 @@ export function app_shared_bible_offline_free_all_text() {
     ron: "Eliberați spațiul ocupat de toate",
     deu: "Den Speicher freigeben, den alle belegen",
     rus: "Освободить место, которое занимают все",
+    hin: "ये सब जितनी जगह लेते हैं, उसे खाली करें",
     translated_from: {
       urd: "Free the space all of them use",
       tgl: "Free the space all of them use",
@@ -32,6 +33,7 @@ export function app_shared_bible_offline_free_all_text() {
       ron: "Free the space all of them use",
       deu: "Free the space all of them use",
       rus: "Free the space all of them use",
+      hin: "Free the space all of them use",
     },
   };
   let text = app_shared_text_reader_language(texts);
