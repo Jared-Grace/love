@@ -20,6 +20,7 @@ export function app_shared_bible_licences_intro_text() {
     hin: "यहाँ की हर बाइबल उसे बनाने वालों ने मुफ़्त दी है। कुछ ने बदले में अपना नाम लिखे जाने को कहा। ये रहे वे, और हर एक जिन शर्तों पर दी गई",
     ben: "এখানকার প্রতিটি বাইবেল যাঁরা তৈরি করেছেন তাঁরাই বিনামূল্যে দিয়েছেন। কেউ কেউ বিনিময়ে নিজেদের নাম উল্লেখ করতে বলেছেন। এই যে তাঁরা, এবং প্রতিটি বাইবেল যে শর্তে দেওয়া হয়েছে",
     cmn: "这里的每一本圣经都是由制作者免费提供的。有些提供者要求署名作为回报。下面列出他们，以及每本圣经所附的条款",
+    tam: "இங்குள்ள ஒவ்வொரு வேதாகமமும் அதை உருவாக்கியவர்களால் இலவசமாகக் கொடுக்கப்பட்டது. சிலர் பதிலுக்குத் தங்கள் பெயர் குறிப்பிடப்பட வேண்டும் என்று கேட்டார்கள். இதோ அவர்கள், ஒவ்வொன்றும் கொடுக்கப்பட்ட விதிமுறைகளுடன்",
     translated_from: {
       urd: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       tgl: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
@@ -38,6 +39,7 @@ export function app_shared_bible_licences_intro_text() {
       hin: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       ben: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       cmn: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
+      tam: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
     },
   };
   let text = app_shared_text_reader_language(texts);
