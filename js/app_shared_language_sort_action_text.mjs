@@ -28,6 +28,7 @@ export function app_shared_language_sort_action_text(mode) {
       hin: "सबसे ज़्यादा बोलने वालों के क्रम में",
       ben: "সবচেয়ে বেশি ভাষাভাষী অনুযায়ী সাজান",
       cmn: "按使用人数排序",
+      tam: "அதிகம் பேசப்படுவதன்படி வரிசைப்படுத்து",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -46,6 +47,7 @@ export function app_shared_language_sort_action_text(mode) {
         hin: "Sort by most speakers",
         ben: "Sort by most speakers",
         cmn: "Sort by most speakers",
+        tam: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -70,6 +72,7 @@ export function app_shared_language_sort_action_text(mode) {
     hin: "वर्णक्रम में",
     ben: "বর্ণানুক্রমে সাজান",
     cmn: "按字母排序",
+    tam: "A முதல் Z வரை வரிசைப்படுத்து",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -88,6 +91,7 @@ export function app_shared_language_sort_action_text(mode) {
       hin: "Sort A to Z",
       ben: "Sort A to Z",
       cmn: "Sort A to Z",
+      tam: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
