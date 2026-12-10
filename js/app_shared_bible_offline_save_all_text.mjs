@@ -78,6 +78,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " 全部保存（",
       after: "个）",
     },
+    tam: {
+      before: " ",
+      after: " அனைத்தையும் சேமியுங்கள்",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -144,6 +148,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       cmn: {
+        before: " Save all ",
+        after: " of them",
+      },
+      tam: {
         before: " Save all ",
         after: " of them",
       },
