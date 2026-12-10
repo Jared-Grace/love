@@ -1,10 +1,10 @@
+import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
 import { less_than } from "./less_than.mjs";
 import { multiply } from "./multiply.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_comma_space } from "./list_join_comma_space.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -29,6 +29,9 @@ export function app_learn_js_lesson_function_map_twice() {
     "), two calls on one line, which a later lesson can show once each step has had its own let.");
   ("A set is four arrays of 2 to 4 numbers, shuffled. Reading backwards, the wrong program adds 1 first and triples after, so every item is 2 more than it should be. The wrong output is every item tripled with nothing added, for a learner who thinks only the first .map counts.");
   ("The writing is a first draft by Claude 2026-12-10.");
+  ("2026-12-10, at the human's asking: the title is Map, then map again, not One .map after another, since a title's words are plain text and .map written there is code without its code look; the code sits in the title's code part, tripled.map(",
+    fn_name("add_1"),
+    ").");
   let inputs = [
     [3, 1, 4],
     [5, 2],
@@ -162,7 +165,7 @@ export function app_learn_js_lesson_function_map_twice() {
   }
   let code4 = text_combine_multiple(["tripled.map(", fn_name("add_1"), ")"]);
   let name_id = app_learn_js_lesson_statement_title_name_id(
-    "One .map after another",
+    "Map, then map again",
     code4,
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(

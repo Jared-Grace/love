@@ -20,6 +20,7 @@ export function app_learn_js_lesson_function_each_log() {
   ("2026-12-09, at the human's asking: right after each(a, log), since log only called console.log; the plan is to hand functions over as they are once each is taught. It joins call(console.log, word) and each(a, log). The function before was named show until 2026-12-10, renamed log at the human's asking. Not picked: a.forEach(console.log), which hands over the item, its place and the whole array, so it writes out three things on every line.");
   ("A set is four arrays of 2, 3, 4 and 3 words, shuffled. Reading backwards, the wrong program loops while i <= list.length, one place past the end, so it writes out undefined last. The wrong output is every item on one line, for a learner who thinks console.log is handed the whole array at once.");
   ("The writing is a first draft by Claude 2026-12-09.");
+  ("2026-12-10: the title is Hand JavaScript's own function to each, not Hand console.log to each, since a title's words are plain text and code there loses its code look; it pairs with the next lesson, Hand your own function to each.");
   let inputs = [
     ["love", "joy"],
     ["peace", "kindness", "goodness"],
@@ -119,7 +120,7 @@ export function app_learn_js_lesson_function_each_log() {
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
-    "Hand console.log to each",
+    "Hand JavaScript's own function to each",
     "each(a, console.log);",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
