@@ -33,6 +33,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       rus: "Условия не прочитаны",
       hin: "शर्तें पढ़ी नहीं जा सकीं",
       ben: "শর্তগুলি পড়া যায়নি",
+      cmn: "未能读取条款",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -50,6 +51,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         rus: "Terms not read",
         hin: "Terms not read",
         ben: "Terms not read",
+        cmn: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
