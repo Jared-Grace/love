@@ -123,6 +123,14 @@ export function app_shared_money_section_why_receive() {
         "Добровольные пожертвования, а не требуемые, могут обеспечивать служителей Божьих.",
       ],
     },
+    hin: {
+      title: "फिर कुछ लेते ही क्यों हैं?",
+      lines: [
+        "दाँवनी करते हुए बैल का मुँह न बाँधना (व्यवस्थाविवरण 25:4, और पौलुस यही बात काम करने वालों के लिए 1 तीमुथियुस 5:18 में फिर कहता है)।",
+        "बैल को खिलाया जाता है ताकि वह दूसरों के लिए काम करता रहे।",
+        "माँगे गए नहीं, बल्कि अपनी इच्छा से दिए गए दान परमेश्वर के सेवकों का भरण-पोषण कर सकते हैं।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -229,6 +237,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       rus: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      hin: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
