@@ -20,6 +20,7 @@ export function app_shared_bible_history_empty_text() {
     rus: "Пока ничего нет. То, что вы читаете, запоминается здесь, чтобы вы могли вернуться к этому, если вкладка закроется.",
     hin: "अभी कुछ नहीं। आप जो भी पढ़ते हैं, वह यहाँ याद रखा जाता है, ताकि टैब बंद हो जाए तो भी आप उस पर लौट सकें।",
     ben: "এখনও কিছু নেই। আপনি যা পড়ছেন তা এখানে মনে রাখা হয়, যাতে ট্যাব বন্ধ হয়ে গেলেও আপনি সেখানে ফিরে আসতে পারেন।",
+    cmn: "还没有内容。你读过的地方都会记在这里，就算标签页关了，你也能回来接着读。",
     translated_from: {
       urd: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       tgl: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
@@ -37,6 +38,7 @@ export function app_shared_bible_history_empty_text() {
       rus: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       hin: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       ben: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
+      cmn: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
     },
   };
   let text = app_shared_text_reader_language(texts);
