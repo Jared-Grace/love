@@ -131,6 +131,14 @@ export function app_shared_money_section_why_receive() {
         "माँगे गए नहीं, बल्कि अपनी इच्छा से दिए गए दान परमेश्वर के सेवकों का भरण-पोषण कर सकते हैं।",
       ],
     },
+    ben: {
+      title: "তাহলে কিছু নেওয়াই বা কেন?",
+      lines: [
+        "শস্য মাড়াই করার সময় বলদের মুখে জালতি বেঁধো না (দ্বিতীয় বিবরণ ২৫:৪, এবং পৌল কর্মীদের বিষয়ে ১ তীমথিয় ৫:১৮ পদে আবার একই কথা বলেন)।",
+        "বলদকে খাওয়ানো হয় যাতে সে অন্যদের জন্য কাজ করে যেতে পারে।",
+        "চেয়ে নেওয়া নয়, স্বেচ্ছায় দেওয়া দান ঈশ্বরের সেবকদের ভরণপোষণ করতে পারে।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -245,6 +253,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       hin: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      ben: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
