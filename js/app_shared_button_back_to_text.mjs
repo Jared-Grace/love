@@ -80,6 +80,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " 返回",
       after: "",
     },
+    tam: {
+      before: " ",
+      after: "-க்குத் திரும்புங்கள்",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -146,6 +150,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       cmn: {
+        before: " Back to ",
+        after: "",
+      },
+      tam: {
         before: " Back to ",
         after: "",
       },
