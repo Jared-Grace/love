@@ -175,6 +175,15 @@ export function app_shared_money_section_never_used_for() {
         "வேலைக்குத் தேவையானதைவிட அதிகம் வந்தால், காணிக்கை பெறுவதை நிறுத்துவோம், அல்லது பங்களிப்பவர்களில் ஊதியம் பெறுபவர்களை அதிகரிப்போம். மீதியை நாங்கள் வைத்துக்கொள்ள மாட்டோம், நீங்கள் தேர்ந்தெடுக்காத இடத்துக்கு உங்கள் பணத்தை அனுப்பவும் மாட்டோம்.",
       ],
     },
+    hat: {
+      title: "Sa yon kado pa janm sèvi pou li",
+      lines: [
+        "Pa janm pou fè benefis.",
+        "Ekriti a di pou nou pa renmen lajan (1 Timote 3:3), kidonk objektif nou se pa fè tèt nou rich. Gen twòp moun ki grangou e ki nan gwo bezwen jodi a pou nou ta sere benefis pou tèt nou.",
+        "Objektif nou tou se pa resevwa kado w epi bay li pou yon lòt rezon nan plas ou.",
+        "Si plis antre pase sa travay la bezwen, nou sispann resevwa kado, oswa nou peye plis nan moun k ap kontribye yo. Nou pa kenbe rès la, e nou pa voye lajan w yon kote ou pa t chwazi.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -330,6 +339,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       tam: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      hat: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
