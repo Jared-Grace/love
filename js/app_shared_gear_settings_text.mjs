@@ -23,6 +23,7 @@ export function app_shared_gear_settings_text() {
     ben: " সেটিংস",
     cmn: " 设置",
     tam: " அமைப்புகள்",
+    hat: " Paramèt",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -42,6 +43,7 @@ export function app_shared_gear_settings_text() {
       ben: " Settings",
       cmn: " Settings",
       tam: " Settings",
+      hat: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
