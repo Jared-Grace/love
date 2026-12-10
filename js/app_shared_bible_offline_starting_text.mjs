@@ -20,6 +20,7 @@ export function app_shared_bible_offline_starting_text() {
     hin: "डाउनलोड शुरू हो रहा है",
     ben: "ডাউনলোড শুরু হচ্ছে",
     cmn: "正在开始下载",
+    tam: "பதிவிறக்கத்தைத் தொடங்குகிறோம்",
     translated_from: {
       urd: "Starting the download",
       tgl: "Starting the download",
@@ -38,6 +39,7 @@ export function app_shared_bible_offline_starting_text() {
       hin: "Starting the download",
       ben: "Starting the download",
       cmn: "Starting the download",
+      tam: "Starting the download",
     },
   };
   let text = app_shared_text_reader_language(texts);
