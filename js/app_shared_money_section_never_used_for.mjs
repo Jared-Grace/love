@@ -148,6 +148,15 @@ export function app_shared_money_section_never_used_for() {
         "अगर काम की ज़रूरत से ज़्यादा आता है, तो हम दान लेना बंद कर देते हैं, या योगदान देने वालों में से और लोगों को मेहनताना देते हैं। हम बचा हुआ अपने पास नहीं रखते, और आपका पैसा ऐसी जगह नहीं भेजते जिसे आपने नहीं चुना।",
       ],
     },
+    ben: {
+      title: "দান কখনো কোন কাজে ব্যবহার করা হয় না",
+      lines: [
+        "কখনো মুনাফার জন্য নয়।",
+        "শাস্ত্র বলে, টাকার লোভী হয়ো না (১ তীমথিয় ৩:৩), তাই নিজেদের ধনী করা আমাদের উদ্দেশ্য নয়। আজ অনেক মানুষ ক্ষুধার্ত ও জরুরি অভাবে আছে, তাই আমরা নিজেদের জন্য মুনাফা জমিয়ে রাখতে পারি না।",
+        "আপনার দান নিয়ে আপনার হয়ে অন্য কোনো উদ্দেশ্যে দিয়ে দেওয়াও আমাদের উদ্দেশ্য নয়।",
+        "কাজের প্রয়োজনের চেয়ে বেশি এলে আমরা দান নেওয়া বন্ধ করি, অথবা যাঁরা অবদান রাখছেন তাঁদের মধ্যে আরও বেশি মানুষকে পারিশ্রমিক দিই। বাড়তি অংশ আমরা নিজেরা রাখি না, এবং আপনার টাকা এমন কোথাও পাঠাই না যা আপনি বেছে নেননি।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -276,6 +285,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       hin: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      ben: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
