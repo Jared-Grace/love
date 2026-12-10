@@ -74,6 +74,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " সবগুলি ",
       after: " সংরক্ষণ করুন",
     },
+    cmn: {
+      before: " 全部保存（",
+      after: "个）",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -136,6 +140,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       ben: {
+        before: " Save all ",
+        after: " of them",
+      },
+      cmn: {
         before: " Save all ",
         after: " of them",
       },
