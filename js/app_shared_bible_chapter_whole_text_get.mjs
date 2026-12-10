@@ -20,6 +20,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     ron: "Tot capitolul",
     deu: "Ganzes Kapitel",
     rus: "Вся глава",
+    hin: "पूरा अध्याय",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -35,6 +36,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       ron: "Whole chapter",
       deu: "Whole chapter",
       rus: "Whole chapter",
+      hin: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
