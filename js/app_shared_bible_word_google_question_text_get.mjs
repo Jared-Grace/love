@@ -29,6 +29,7 @@ export function app_shared_bible_word_google_question_text_get(
     deu: 'Erkläre, was das Wort "{word}" in diesem Vers bedeutet: {reference} "{verse}"',
     rus: "Объясни, что значит слово «{word}» в этом стихе: {reference} «{verse}»",
     hin: 'समझाइए कि इस पद में शब्द "{word}" का क्या अर्थ है: {reference} "{verse}"',
+    ben: 'এই পদে "{word}" শব্দটির অর্থ কী, ব্যাখ্যা করুন: {reference} "{verse}"',
     translated_from: {
       urd: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       tgl: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
@@ -45,6 +46,7 @@ export function app_shared_bible_word_google_question_text_get(
       deu: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       rus: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
       hin: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
+      ben: 'Explain what the word "{word}" means in this verse: {reference} "{verse}"',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
