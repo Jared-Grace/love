@@ -122,6 +122,13 @@ export function app_shared_money_section_purpose_love() {
         "ঈশ্বরের বাক্য আমরা বিনামূল্যে পেয়েছি। তাই আমরা আপনাকে বিনামূল্যে দিই (মথি ১০:৮)।",
       ],
     },
+    cmn: {
+      title: "我们的目的是爱，不是利润",
+      lines: [
+        "我们的目的是分享神的话语。",
+        "神的话语是白白赐给我们的，所以我们也白白地给你（马太福音 10:8）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -229,6 +236,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       ben: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      cmn: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
