@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_map_method } from "./app_learn_js_lesson_function_map_method.mjs";
 import { app_learn_js_lesson_function_each_range } from "./app_learn_js_lesson_function_each_range.mjs";
 import { app_learn_js_lesson_function_map } from "./app_learn_js_lesson_function_map.mjs";
 import { app_learn_js_lesson_function_each_thank } from "./app_learn_js_lesson_function_each_thank.mjs";
@@ -1485,6 +1486,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_each_thank,
     app_learn_js_lesson_function_each_range,
     app_learn_js_lesson_function_map,
+    app_learn_js_lesson_function_map_method,
   ];
   return fns;
 }
