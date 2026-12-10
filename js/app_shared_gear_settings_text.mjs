@@ -21,6 +21,7 @@ export function app_shared_gear_settings_text() {
     rus: " Настройки",
     hin: " सेटिंग्स",
     ben: " সেটিংস",
+    cmn: " 设置",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -38,6 +39,7 @@ export function app_shared_gear_settings_text() {
       rus: " Settings",
       hin: " Settings",
       ben: " Settings",
+      cmn: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
