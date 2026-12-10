@@ -155,6 +155,7 @@ import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_progra
 import { promise_wrap } from "./promise_wrap.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
+import { html_component_past_window_is } from "./html_component_past_window_is.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
@@ -1936,6 +1937,20 @@ export function app_learn_js_program_step_through_generic(
       let line = list_get(bases, line_index);
       let to2 = text_size(line);
       let evaluated = app_learn_js_line_pieces_text(line, done_after, 0, to2);
+      ("2026-12-10, at the human's asking, chosen from three: a value that would push its line past the right edge of the screen is not written in, so the line keeps the name, and the value is read in that name's own note, which the learner has just answered from. Found by the phone width walk on grid_steps(from, to), solved to grid_steps({ row: 5, col: 8 }, { row: 1, col: 6 }). Not picked: letting the line wrap onto a second line, and never writing an object in, which would undo writing in a short one, as counts is in Object.hasOwn(counts, \"joy\") at the human's asking 2026-12-08");
+      let row_tried = list_get(rows, line_index);
+      row_text(row_tried, evaluated);
+      let past_window = html_component_past_window_is(row_tried);
+      let item6 = list_get(shown, line_index);
+      row_text(row_tried, item6);
+      rows_pieces_draw();
+      if (past_window) {
+        let no_room_box = null_is(solved_box);
+        if (not(no_room_box)) {
+          html_remove(solved_box);
+        }
+        return;
+      }
       await piece_arrive(line_index, from_now, to_now, written, source);
       let b15 = null_is(solved_box);
       if (not(b15)) {

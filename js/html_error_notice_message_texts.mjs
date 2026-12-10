@@ -33,9 +33,15 @@ export function html_error_notice_message_texts() {
       por: "Sorry — this didn't finish loading.",
       deu: "Sorry — this didn't finish loading.",
       rus: "Sorry — this didn't finish loading.",
+      hin: "Sorry — this didn't finish loading.",
+      ben: "Sorry — this didn't finish loading.",
+      cmn: "Sorry — this didn't finish loading.",
     },
     deu: "Entschuldigung — die Seite wurde nicht vollständig geladen.",
     rus: "Извините — страница загрузилась не полностью.",
+    hin: "क्षमा करें — यह पूरी तरह लोड नहीं हुआ।",
+    ben: "দুঃখিত — এটি পুরোপুরি লোড হয়নি।",
+    cmn: "抱歉 — 页面没有完全加载。",
   };
   return r;
 }

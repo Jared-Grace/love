@@ -32,9 +32,15 @@ export function html_error_notice_button_texts() {
       por: "Try again",
       deu: "Try again",
       rus: "Try again",
+      hin: "Try again",
+      ben: "Try again",
+      cmn: "Try again",
     },
     deu: "Erneut versuchen",
     rus: "Попробовать снова",
+    hin: "फिर से कोशिश करें",
+    ben: "আবার চেষ্টা করুন",
+    cmn: "重试",
   };
   return r;
 }
