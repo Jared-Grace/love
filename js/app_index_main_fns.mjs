@@ -56,7 +56,7 @@ export function app_index_main_fns(about_opened) {
     },
     {
       app_fn: fn_name("app_learn_eng"),
-      text: "Allows learning English by reading the Bible, with every word explained in the language you speak: French, German, Indonesian, Japanese, Polish, Portuguese, Romanian, Russian, Spanish, Swahili, Tagalog, Ukrainian, Urdu or Vietnamese",
+      text: "Allows learning English by reading the Bible, with every word explained in the language you speak: Bengali, Chinese, French, German, Hindi, Indonesian, Japanese, Polish, Portuguese, Romanian, Russian, Spanish, Swahili, Tagalog, Ukrainian, Urdu or Vietnamese",
       category: languages,
     },
     {
