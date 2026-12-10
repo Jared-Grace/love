@@ -111,6 +111,12 @@ export function app_shared_money_section_gifts_welcome() {
         "নিজের মনে যেমন ঠিক করেছেন তেমনই দিন, অনিচ্ছায় নয় এবং চাপে পড়ে নয় (২ করিন্থীয় ৯:৭)।",
       ],
     },
+    cmn: {
+      title: "欢迎奉献，但绝不施压",
+      lines: [
+        "按你心里所定的去奉献，不要勉强，也不要出于被逼（哥林多后书 9:7）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -203,6 +209,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       ben: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      cmn: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
