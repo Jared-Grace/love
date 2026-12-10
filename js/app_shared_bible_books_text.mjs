@@ -22,6 +22,7 @@ export function app_shared_bible_books_text() {
     ben: "বইগুলি",
     cmn: "书卷",
     tam: "புத்தகங்கள்",
+    hat: "Liv yo",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -41,6 +42,7 @@ export function app_shared_bible_books_text() {
       ben: "Books",
       cmn: "Books",
       tam: "Books",
+      hat: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
