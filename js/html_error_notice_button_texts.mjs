@@ -36,12 +36,15 @@ export function html_error_notice_button_texts() {
       ben: "Try again",
       cmn: "Try again",
       tam: "Try again",
+      hat: "Try again",
     },
     deu: "Erneut versuchen",
     rus: "Попробовать снова",
     hin: "फिर से कोशिश करें",
     ben: "আবার চেষ্টা করুন",
     cmn: "重试",
+    tam: "மீண்டும் முயலுங்கள்",
+    hat: "Eseye ankò",
   };
   return r;
 }

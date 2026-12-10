@@ -44,6 +44,8 @@ export function html_error_notice_message_texts() {
     hin: "क्षमा करें — यह पूरी तरह लोड नहीं हुआ।",
     ben: "দুঃখিত — এটি পুরোপুরি লোড হয়নি।",
     cmn: "抱歉 — 页面没有完全加载。",
+    tam: "மன்னிக்கவும் — இது முழுமையாக ஏற்றப்படவில்லை.",
+    hat: "Padon — sa a pa t fin chaje nèt.",
   };
   return r;
 }
