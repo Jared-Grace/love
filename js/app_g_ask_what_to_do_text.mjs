@@ -22,6 +22,7 @@ export function app_g_ask_what_to_do_text() {
     hin: "आप क्या करना चाहेंगे?",
     ben: "আপনি কী করতে চান?",
     cmn: "你想做什么？",
+    tam: "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?",
     translated_from: {
       urd: "What would you like to do?",
       tgl: "What would you like to do?",
@@ -40,6 +41,7 @@ export function app_g_ask_what_to_do_text() {
       hin: "What would you like to do?",
       ben: "What would you like to do?",
       cmn: "What would you like to do?",
+      tam: "What would you like to do?",
     },
   };
   let text = app_shared_text_reader_language(texts);
