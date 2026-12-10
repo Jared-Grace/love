@@ -27,6 +27,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
     ben: "{book} বইয়ের {chapter} অধ্যায়ের কোন পদটি আপনি বেছে নিতে চান?",
     cmn: "你想选{book}第{chapter}章的哪一节？",
     tam: "{book} புத்தகத்தின் {chapter}-ஆம் அதிகாரத்திலிருந்து எந்த வசனத்தைத் தேர்ந்தெடுக்க விரும்புகிறீர்கள்?",
+    hat: "Ki vèsè nan chapit {chapter} nan liv {book} ou vle chwazi?",
     translated_from: {
       urd: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
@@ -46,6 +47,7 @@ export function app_shared_bible_verses_question_text(book_name, chapter_name) {
       ben: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       cmn: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
       tam: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
+      hat: "Which verse from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
