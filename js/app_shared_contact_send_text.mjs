@@ -22,6 +22,7 @@ export function app_shared_contact_send_text() {
     rus: " Отправить",
     hin: " भेजें",
     ben: " পাঠান",
+    cmn: " 发送",
     translated_from: {
       urd: " Send",
       tgl: " Send",
@@ -39,6 +40,7 @@ export function app_shared_contact_send_text() {
       rus: " Send",
       hin: " Send",
       ben: " Send",
+      cmn: " Send",
     },
   };
   let text = app_shared_text_reader_language(texts);
