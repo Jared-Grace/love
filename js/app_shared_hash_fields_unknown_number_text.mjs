@@ -78,6 +78,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "这个链接里的",
       after: "不是数字",
     },
+    tam: {
+      before: "இந்த இணைப்பில் உள்ள ",
+      after: " ஒரு எண் அல்ல",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -144,6 +148,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       cmn: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      tam: {
         before: "The ",
         after: " in this link is not a number",
       },
