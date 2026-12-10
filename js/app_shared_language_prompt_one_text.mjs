@@ -21,6 +21,7 @@ export function app_shared_language_prompt_one_text() {
     ben: "আপনি বাইবেলের পদগুলি কোন ভাষায় অনুবাদ করাতে চান?",
     cmn: "你想把经文翻译成哪种语言？",
     tam: "வேதாகம வசனங்கள் எந்த மொழியில் மொழிபெயர்க்கப்பட வேண்டும் என்று விரும்புகிறீர்கள்?",
+    hat: "Nan ki lang ou vle yo tradui vèsè Bib yo?",
     translated_from: {
       urd: "Which language do you want the Bible verses to be translated into?",
       tgl: "Which language do you want the Bible verses to be translated into?",
@@ -40,6 +41,7 @@ export function app_shared_language_prompt_one_text() {
       ben: "Which language do you want the Bible verses to be translated into?",
       cmn: "Which language do you want the Bible verses to be translated into?",
       tam: "Which language do you want the Bible verses to be translated into?",
+      hat: "Which language do you want the Bible verses to be translated into?",
     },
   };
   let text = app_shared_text_reader_language(texts);
