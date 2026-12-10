@@ -83,6 +83,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " இந்தச் சாதனத்தில் சேமிக்கப்பட்டுள்ளது",
     },
+    hat: {
+      before: " ",
+      after: " sove sou aparèy sa a",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -153,6 +157,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       tam: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      hat: {
         before: " ",
         after: " is saved on this device",
       },
