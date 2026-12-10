@@ -39,6 +39,7 @@ export function app_shared_bible_testament_name_reading(name) {
       ben: "নতুন নিয়ম",
       cmn: "新约",
       tam: "புதிய ஏற்பாடு",
+      hat: "Nouvo Testaman",
       translated_from: {
         urd: "New Testament",
         tgl: "New Testament",
@@ -58,6 +59,7 @@ export function app_shared_bible_testament_name_reading(name) {
         ben: "New Testament",
         cmn: "New Testament",
         tam: "New Testament",
+        hat: "New Testament",
       },
     };
     let r2 = app_shared_text_reader_language(texts);
