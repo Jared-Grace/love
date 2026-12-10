@@ -141,7 +141,8 @@ import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { object_is } from "./object_is.mjs";
 import { properties_get } from "./properties_get.mjs";
-import { html_text_get } from "./html_text_get.mjs";
+import { html_text_content_get } from "./html_text_content_get.mjs";
+import { html_span_text_content } from "./html_span_text_content.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
@@ -149,6 +150,7 @@ import { app_learn_js_program_step_solve_decoys } from "./app_learn_js_program_s
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { app_learn_js_expression_called_wrong_words } from "./app_learn_js_expression_called_wrong_words.mjs";
+import { html_text_get } from "./html_text_get.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
@@ -1708,7 +1710,8 @@ export function app_learn_js_program_step_through_generic(
     "the piece of a line from from_now to to_now, as it reads now, comes down to the part of it kept_written, which stands kept_from letters into it: everything around that part fades out and the room it took closes up, so the part kept is left standing where it was and slides only as far as what stood before it gives back";
     '2026-12-10, the human, on console.log(p.town) in object_property: "would it be better animation that everything disappears except the property value inside the obj?" So the value read is seen being taken out of the object rather than swapped in from nowhere. Not picked: flying a copy of the value out of the object onto the piece, since the value is already standing in the very line it is solved into; and the same for p["town"] and a[1], whose lines keep the name p or a and never write the object, so there is nothing around the value to fade';
     let piece = row_piece(line_index, from_now, to_now);
-    let piece_text = html_text_get(piece);
+    ("2026-12-10: the piece is read by its words, not its inner HTML. The line writes every run of its words in a span of its own, so the inner HTML began <span> and never held the value where the object put it; every read fell back to the plain fade, unseen until the wrapped line on a phone was looked at mid-fade. Its words are written back the same way, as words, so a string with an angle bracket in it stays as written");
+    let piece_text = html_text_content_get(piece);
     let kept_to = kept_from + text_size(kept_written);
     let found = text_slice(piece_text, kept_from, kept_to);
     let b32 = equal(found, kept_written);
@@ -1719,10 +1722,10 @@ export function app_learn_js_program_step_through_generic(
     }
     html_clear(piece);
     let text11 = text_slice(piece_text, 0, kept_from);
-    let before = html_span_text(piece, text11);
-    html_span_text(piece, kept_written);
+    let before = html_span_text_content(piece, text11);
+    html_span_text_content(piece, kept_written);
     let text12 = text_skip(piece_text, kept_to);
-    let after = html_span_text(piece, text12);
+    let after = html_span_text_content(piece, text12);
     let around = [before, after];
     for (let part of around) {
       html_display_inline_block(part);

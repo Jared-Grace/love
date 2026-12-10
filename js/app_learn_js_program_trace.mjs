@@ -1,4 +1,3 @@
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
@@ -37,6 +36,7 @@ import { object_copy } from "./object_copy.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { property_list_size } from "./property_list_size.mjs";
 import { list_first } from "./list_first.mjs";
 import { list_is } from "./list_is.mjs";
@@ -471,13 +471,18 @@ export function app_learn_js_program_trace(code) {
       let map_is =
         equal(left5, "MemberExpression") &&
         not(property_get(callee, "computed")) &&
-        equal(property_path_get_2(callee, "property", "name"), "map") &&
+        list_includes(
+          ["map", "filter"],
+          property_path_get_2(callee, "property", "name"),
+        ) &&
         equal(property_path_get_2(callee, "object", "type"), "Identifier") &&
         equal(property_list_size(call, "arguments"), 1);
       if (not(map_is)) {
         return;
       }
       let array_name = property_path_get_2(callee, "object", "name");
+      ("2026-12-10, asked through the session writing the function lessons, for JavaScript's own filter after the program's own: a.filter(f) is stepped over the same way, answered with a new array of the items for which f gives back something true, as JavaScript keeps them");
+      let method_name = property_path_get_2(callee, "property", "name");
       function over_run(inputs) {
         let items = property_get(values, array_name);
         let f_held = list_first(inputs);
@@ -491,13 +496,22 @@ export function app_learn_js_program_trace(code) {
         if (not(b8) || not(declared)) {
           error({
             message:
-              "a.map(f) is followed only when a holds an array and f a function the program declares",
+              "a.map(f) and a.filter(f) are followed only when a holds an array and f a function the program declares",
             code,
           });
         }
         function item_mapped(item) {
           let value_mapped = call_over_value(held_name, [item]);
           return value_mapped;
+        }
+        if (equal(method_name, "filter")) {
+          let kept_items = [];
+          for (let item of items) {
+            if (item_mapped(item)) {
+              list_add(kept_items, item);
+            }
+          }
+          return kept_items;
         }
         let mapped = list_map(items, item_mapped);
         return mapped;
