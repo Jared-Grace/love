@@ -22,6 +22,7 @@ export function app_shared_bible_offline_starting_all_text() {
     ben: "ডাউনলোডগুলি শুরু হচ্ছে",
     cmn: "正在开始下载",
     tam: "பதிவிறக்கங்களைத் தொடங்குகிறோம்",
+    hat: "N ap kòmanse telechajman yo",
     translated_from: {
       urd: "Starting the downloads",
       tgl: "Starting the downloads",
@@ -41,6 +42,7 @@ export function app_shared_bible_offline_starting_all_text() {
       ben: "Starting the downloads",
       cmn: "Starting the downloads",
       tam: "Starting the downloads",
+      hat: "Starting the downloads",
     },
   };
   let text = app_shared_text_reader_language(texts);
