@@ -23,6 +23,7 @@ export function app_shared_verses_order_prompt_text() {
     hin: "आप पद किस क्रम में चाहते हैं?",
     ben: "আপনি পদগুলি কোন ক্রমে চান?",
     cmn: "你想让经文按什么顺序排列？",
+    tam: "வசனங்கள் எந்த வரிசையில் இருக்க வேண்டும் என்று விரும்புகிறீர்கள்?",
     translated_from: {
       urd: "What order do you want the verses in?",
       tgl: "What order do you want the verses in?",
@@ -41,6 +42,7 @@ export function app_shared_verses_order_prompt_text() {
       hin: "What order do you want the verses in?",
       ben: "What order do you want the verses in?",
       cmn: "What order do you want the verses in?",
+      tam: "What order do you want the verses in?",
     },
   };
   let text = app_shared_text_reader_language(texts);
