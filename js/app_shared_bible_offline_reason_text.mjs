@@ -20,6 +20,7 @@ export function app_shared_bible_offline_reason_text() {
     hin: "सहेजी गई भाषा बिना इंटरनेट के खुलती है, और जल्दी खुलती है",
     ben: "সংরক্ষিত ভাষা ইন্টারনেট ছাড়াই খোলে, এবং আরও তাড়াতাড়ি খোলে",
     cmn: "已保存的语言不联网也能打开，而且打开得更快",
+    tam: "சேமிக்கப்பட்ட மொழி இணையம் இல்லாமலும் திறக்கும், மேலும் வேகமாகத் திறக்கும்",
     translated_from: {
       urd: "A saved language opens with no internet, and it opens faster",
       tgl: "A saved language opens with no internet, and it opens faster",
@@ -38,6 +39,7 @@ export function app_shared_bible_offline_reason_text() {
       hin: "A saved language opens with no internet, and it opens faster",
       ben: "A saved language opens with no internet, and it opens faster",
       cmn: "A saved language opens with no internet, and it opens faster",
+      tam: "A saved language opens with no internet, and it opens faster",
     },
   };
   let text = app_shared_text_reader_language(texts);
