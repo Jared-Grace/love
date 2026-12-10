@@ -65,6 +65,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Бог говорит в ",
       after: "",
     },
+    hin: {
+      before: "परमेश्वर ",
+      after: " में कहता है",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -119,6 +123,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       rus: {
+        before: "God says in ",
+        after: "",
+      },
+      hin: {
         before: "God says in ",
         after: "",
       },
