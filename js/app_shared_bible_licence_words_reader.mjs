@@ -31,6 +31,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       ron: "Termenii nu au putut fi citiți",
       deu: "Bedingungen nicht gelesen",
       rus: "Условия не прочитаны",
+      hin: "शर्तें पढ़ी नहीं जा सकीं",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -46,6 +47,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         ron: "Terms not read",
         deu: "Terms not read",
         rus: "Terms not read",
+        hin: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
