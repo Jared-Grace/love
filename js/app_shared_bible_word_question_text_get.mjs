@@ -25,6 +25,7 @@ export function app_shared_bible_word_question_text_get(word) {
     hin: 'बाइबल में शब्द "{word}" का क्या अर्थ है?',
     ben: 'বাইবেলে "{word}" শব্দটির অর্থ কী?',
     cmn: "词“{word}”在圣经里是什么意思？",
+    tam: 'வேதாகமத்தில் "{word}" என்ற வார்த்தையின் பொருள் என்ன?',
     translated_from: {
       urd: 'What does the word "{word}" mean in the Bible?',
       tgl: 'What does the word "{word}" mean in the Bible?',
@@ -43,6 +44,7 @@ export function app_shared_bible_word_question_text_get(word) {
       hin: 'What does the word "{word}" mean in the Bible?',
       ben: 'What does the word "{word}" mean in the Bible?',
       cmn: 'What does the word "{word}" mean in the Bible?',
+      tam: 'What does the word "{word}" mean in the Bible?',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
