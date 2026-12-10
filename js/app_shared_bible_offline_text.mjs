@@ -18,6 +18,7 @@ export function app_shared_bible_offline_text() {
     ron: " Descărcați pentru folosire fără internet",
     deu: " Für offline herunterladen",
     rus: " Скачать для работы без интернета",
+    hin: " बिना इंटरनेट के लिए डाउनलोड करें",
     translated_from: {
       urd: " Download for offline",
       tgl: " Download for offline",
@@ -33,6 +34,7 @@ export function app_shared_bible_offline_text() {
       ron: " Download for offline",
       deu: " Download for offline",
       rus: " Download for offline",
+      hin: " Download for offline",
     },
   };
   let label = app_shared_text_reader_language(texts);
