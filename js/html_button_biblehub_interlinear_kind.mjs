@@ -19,6 +19,7 @@ export function html_button_biblehub_interlinear_kind() {
     ron: "Interliniar",
     deu: "Interlinear",
     rus: "Подстрочник",
+    hin: "मूल-भाषा पंक्तिवार",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -34,6 +35,7 @@ export function html_button_biblehub_interlinear_kind() {
       ron: "Interlinear",
       deu: "Interlinear",
       rus: "Interlinear",
+      hin: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
