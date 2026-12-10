@@ -77,6 +77,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "正在开始下载",
       after: "",
     },
+    tam: {
+      before: "",
+      after: " பதிவிறக்கத்தைத் தொடங்குகிறோம்",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -143,6 +147,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       cmn: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      tam: {
         before: "Starting the download of ",
         after: "",
       },
