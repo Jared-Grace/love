@@ -70,6 +70,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " सभी ",
       after: " सहेजें",
     },
+    ben: {
+      before: " সবগুলি ",
+      after: " সংরক্ষণ করুন",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -128,6 +132,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       hin: {
+        before: " Save all ",
+        after: " of them",
+      },
+      ben: {
         before: " Save all ",
         after: " of them",
       },
