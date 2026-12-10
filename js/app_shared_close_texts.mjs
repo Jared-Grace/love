@@ -20,6 +20,7 @@ export function app_shared_close_texts() {
     rus: "Закрыть",
     hin: "बंद करें",
     ben: "বন্ধ করুন",
+    cmn: "关闭",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -37,6 +38,7 @@ export function app_shared_close_texts() {
       rus: "Close",
       hin: "Close",
       ben: "Close",
+      cmn: "Close",
     },
   };
   return r;
