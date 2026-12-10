@@ -21,6 +21,7 @@ export function app_shared_bible_offline_free_all_text() {
     ben: "এগুলি সব মিলিয়ে যে জায়গা নেয় তা খালি করুন",
     cmn: "释放它们全部占用的空间",
     tam: "அவை அனைத்தும் பயன்படுத்தும் இடத்தை விடுவியுங்கள்",
+    hat: "Libere espas yo tout ap itilize a",
     translated_from: {
       urd: "Free the space all of them use",
       tgl: "Free the space all of them use",
@@ -40,6 +41,7 @@ export function app_shared_bible_offline_free_all_text() {
       ben: "Free the space all of them use",
       cmn: "Free the space all of them use",
       tam: "Free the space all of them use",
+      hat: "Free the space all of them use",
     },
   };
   let text = app_shared_text_reader_language(texts);
