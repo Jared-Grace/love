@@ -18,6 +18,7 @@ export function app_shared_bible_licences_intro_text() {
     deu: "Jede Bibel hier wurde von den Menschen verschenkt, die sie gemacht haben. Manche baten darum, dafür genannt zu werden. Hier sind sie, mit den Bedingungen, unter denen jede geschenkt wurde",
     rus: "Каждую Библию здесь подарили люди, которые её создали. Некоторые попросили, чтобы их за это назвали. Вот они, с условиями, на которых подарена каждая",
     hin: "यहाँ की हर बाइबल उसे बनाने वालों ने मुफ़्त दी है। कुछ ने बदले में अपना नाम लिखे जाने को कहा। ये रहे वे, और हर एक जिन शर्तों पर दी गई",
+    ben: "এখানকার প্রতিটি বাইবেল যাঁরা তৈরি করেছেন তাঁরাই বিনামূল্যে দিয়েছেন। কেউ কেউ বিনিময়ে নিজেদের নাম উল্লেখ করতে বলেছেন। এই যে তাঁরা, এবং প্রতিটি বাইবেল যে শর্তে দেওয়া হয়েছে",
     translated_from: {
       urd: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       tgl: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
@@ -34,6 +35,7 @@ export function app_shared_bible_licences_intro_text() {
       deu: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       rus: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
       hin: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
+      ben: "Every Bible here was given away by the people who made it. Some asked to be named in return. Here they are, with the terms each one was given on",
     },
   };
   let text = app_shared_text_reader_language(texts);
