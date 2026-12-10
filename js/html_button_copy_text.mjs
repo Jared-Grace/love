@@ -18,6 +18,7 @@ export function html_button_copy_text() {
     deu: " Kopieren",
     rus: " Копировать",
     hin: " कॉपी करें",
+    ben: " কপি করুন",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -34,6 +35,7 @@ export function html_button_copy_text() {
       deu: " Copy",
       rus: " Copy",
       hin: " Copy",
+      ben: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
