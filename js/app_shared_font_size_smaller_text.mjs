@@ -23,6 +23,7 @@ export function app_shared_font_size_smaller_text() {
     hin: " अक्षर छोटे करें",
     ben: " অক্ষর ছোট করুন",
     cmn: " 字体缩小",
+    tam: " எழுத்தைச் சிறிதாக்கு",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -41,6 +42,7 @@ export function app_shared_font_size_smaller_text() {
       hin: " Font size smaller",
       ben: " Font size smaller",
       cmn: " Font size smaller",
+      tam: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
