@@ -20,6 +20,7 @@ export function app_shared_bible_passage_previous_text_get() {
     hin: "पिछला अंश",
     ben: "আগের অংশ",
     cmn: "上一段",
+    tam: "முந்தைய பகுதி",
     translated_from: {
       urd: "Previous passage",
       tgl: "Previous passage",
@@ -38,6 +39,7 @@ export function app_shared_bible_passage_previous_text_get() {
       hin: "Previous passage",
       ben: "Previous passage",
       cmn: "Previous passage",
+      tam: "Previous passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
