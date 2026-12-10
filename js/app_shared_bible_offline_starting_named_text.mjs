@@ -73,6 +73,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "",
       after: " ডাউনলোড শুরু হচ্ছে",
     },
+    cmn: {
+      before: "正在开始下载",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -135,6 +139,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       ben: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      cmn: {
         before: "Starting the download of ",
         after: "",
       },
