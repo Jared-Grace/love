@@ -22,6 +22,7 @@ export function app_shared_bible_languages_text() {
     hin: " भाषाएँ चुनें",
     ben: " ভাষা বেছে নিন",
     cmn: " 选择语言",
+    tam: " மொழிகளைத் தேர்ந்தெடுங்கள்",
     translated_from: {
       urd: " Choose languages",
       tgl: " Choose languages",
@@ -40,6 +41,7 @@ export function app_shared_bible_languages_text() {
       hin: " Choose languages",
       ben: " Choose languages",
       cmn: " Choose languages",
+      tam: " Choose languages",
     },
   };
   let label = app_shared_text_reader_language(texts);
