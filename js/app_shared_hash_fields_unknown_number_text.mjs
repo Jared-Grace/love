@@ -82,6 +82,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "இந்த இணைப்பில் உள்ள ",
       after: " ஒரு எண் அல்ல",
     },
+    hat: {
+      before: "",
+      after: " ki nan lyen sa a se pa yon nimewo",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -152,6 +156,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       tam: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      hat: {
         before: "The ",
         after: " in this link is not a number",
       },
