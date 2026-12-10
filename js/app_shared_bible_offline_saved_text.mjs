@@ -79,6 +79,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: "已保存在这台设备上",
     },
+    tam: {
+      before: " ",
+      after: " இந்தச் சாதனத்தில் சேமிக்கப்பட்டுள்ளது",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -145,6 +149,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       cmn: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      tam: {
         before: " ",
         after: " is saved on this device",
       },
