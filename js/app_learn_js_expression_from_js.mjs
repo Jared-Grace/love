@@ -20,6 +20,8 @@ import { app_learn_js_expression_node_index } from "./app_learn_js_expression_no
 import { js_code_length } from "./js_code_length.mjs";
 import { list_size } from "./list_size.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
+import { object_is } from "./object_is.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
 import { error } from "./error.mjs";
@@ -135,6 +137,16 @@ export function app_learn_js_expression_from_js(node, values) {
         let size = list_size(items);
         let length = app_learn_js_expression_name(length_code, size);
         return length;
+      }
+      ('2026-12-10, at the human\'s asking, of counts.joy = counts.joy + 1; in prop_increment, asked "What is counts?" one name at a time: "should user click and choose to solve expression? rather than it ask?" So a property read by its name off an object held by a plain name, as counts.joy, is one name holding that property\'s value, one press, as a.length is, and a line holding it is pressed in the order the learner chooses. Not picked: reading counts first and .joy after, two presses for one idea already taught in prop_bracket; and buttons asking which part is solved first, a second way of choosing beside the one the expression lessons teach');
+      if (object_is(items) && property_exists(items, read_name)) {
+        let property_code = text_combine_multiple([array_name, ".", read_name]);
+        let property_value = property_get(items, read_name);
+        let property_read = app_learn_js_expression_name(
+          property_code,
+          property_value,
+        );
+        return property_read;
       }
     }
     ("2026-12-08, at the human's asking: a property read by its name off an item, as .first in people[1].first, is a step of its own after the item is read, the object on its left and the property's name on its right");

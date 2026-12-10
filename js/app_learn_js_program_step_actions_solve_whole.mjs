@@ -21,6 +21,7 @@ import { property_exists } from "./property_exists.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { app_learn_js_program_step_slice_tree } from "./app_learn_js_program_step_slice_tree.mjs";
 import { catch_null } from "./catch_null.mjs";
+import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
 import { undefined_is } from "./undefined_is.mjs";
@@ -161,6 +162,11 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     let tree = catch_null(parse);
     if (null_is(tree)) {
+      return false;
+    }
+    ("2026-12-10: a shape that is one name and nothing else, as p.town alone in console.log(p.town); now reads once a property read off a plain name is one name, has no order to choose, so it is asked as before, p and then its property, which keeps the object seen giving up the value it holds - the fade asked for the same day");
+    let tree_named = app_learn_js_expression_name_is(tree);
+    if (tree_named) {
       return false;
     }
     ('2026-12-08, at the human\'s asking: a line holding text, an array or an object is pressed in order too, as Object.hasOwn(counts, "joy") is, since the pressed line now writes each of them as code');
