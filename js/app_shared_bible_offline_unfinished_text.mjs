@@ -90,6 +90,10 @@ export function app_shared_bible_offline_unfinished_text(name) {
       before: "那次下载没有完成。要检查网络连接后再试一次下载",
       after: "吗？",
     },
+    tam: {
+      before: "அந்தப் பதிவிறக்கம் முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து ",
+      after: " மீண்டும் முயல விரும்புகிறீர்களா?",
+    },
     translated_from: {
       urd: {
         before:
@@ -172,6 +176,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       cmn: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      tam: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
