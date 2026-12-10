@@ -80,6 +80,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "",
       after: " பயன்படுத்தும் இடம் விடுவிக்கப்படுகிறது",
     },
+    hat: {
+      before: "N ap libere espas ",
+      after: " ap itilize a",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -150,6 +154,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       tam: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      hat: {
         before: "Freeing the space ",
         after: " uses",
       },
