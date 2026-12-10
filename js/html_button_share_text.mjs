@@ -20,6 +20,7 @@ export function html_button_share_text() {
     deu: " Teilen",
     rus: " Поделиться",
     hin: " शेयर करें",
+    ben: " শেয়ার করুন",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -36,6 +37,7 @@ export function html_button_share_text() {
       deu: " Share",
       rus: " Share",
       hin: " Share",
+      ben: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
