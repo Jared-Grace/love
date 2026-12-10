@@ -70,6 +70,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "यह लिंक ऐसा ",
       after: " माँगता है जो हमारे पास नहीं है",
     },
+    ben: {
+      before: "এই লিঙ্কটি এমন একটি ",
+      after: " চাইছে যা আমাদের কাছে নেই",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -128,6 +132,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       hin: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      ben: {
         before: "This link asks for a ",
         after: " we do not have",
       },
