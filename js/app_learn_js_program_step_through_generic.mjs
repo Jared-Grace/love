@@ -158,6 +158,7 @@ import { promise_wrap } from "./promise_wrap.mjs";
 import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
 import { html_component_past_window_is } from "./html_component_past_window_is.mjs";
+import { list_is } from "./list_is.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
@@ -2048,6 +2049,16 @@ export function app_learn_js_program_step_through_generic(
       html_display_inline_block(row_tried);
       html_style_white_space(row_tried, "pre");
       let past_window = html_component_past_window_is(row_tried);
+      ("2026-12-10, at the human's asking, whose words were: \"if it's { p: 7 }.p then 7 can stay? even if it's wrapping?\" An object with a property about to be read off it, as counts is in console.log(counts.love), is written in even when its line is wider than the screen, so the line wraps and the value read can then stay where it stands in the object while the rest fades. Only the object itself is held to the screen's width, since it slides in on one line. Not picked: letting every value into a line that wraps, which brings back the grid_steps call running past the edge as its returned value slid in");
+      let value_written = property_get_or(action, "value", null);
+      let read_next =
+        object_is(value_written) &&
+        not(list_is(value_written)) &&
+        equal(text_slice(line, to, to + 1), ".");
+      if (past_window && read_next) {
+        row_text(row_tried, written);
+        past_window = html_component_past_window_is(row_tried);
+      }
       html_style_white_space(row_tried, "");
       html_display_set(row_tried, "");
       let item6 = list_get(shown, line_index);
