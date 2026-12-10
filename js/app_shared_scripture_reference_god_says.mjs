@@ -77,6 +77,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "神在",
       after: "中说",
     },
+    tam: {
+      before: "",
+      after: "-இல் தேவன் சொல்கிறார்",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -143,6 +147,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       cmn: {
+        before: "God says in ",
+        after: "",
+      },
+      tam: {
         before: "God says in ",
         after: "",
       },
