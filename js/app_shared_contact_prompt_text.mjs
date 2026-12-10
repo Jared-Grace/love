@@ -21,6 +21,7 @@ export function app_shared_contact_prompt_text() {
     ron: "Doriți să-i spuneți ceva dezvoltatorului?",
     deu: "Möchten Sie dem Entwickler etwas sagen?",
     rus: "Хотите что-нибудь сказать разработчику?",
+    hin: "क्या आप डेवलपर से कुछ कहना चाहेंगे?",
     translated_from: {
       urd: "Is there anything you would like to tell the developer?",
       tgl: "Is there anything you would like to tell the developer?",
@@ -36,6 +37,7 @@ export function app_shared_contact_prompt_text() {
       ron: "Is there anything you would like to tell the developer?",
       deu: "Is there anything you would like to tell the developer?",
       rus: "Is there anything you would like to tell the developer?",
+      hin: "Is there anything you would like to tell the developer?",
     },
   };
   let text = app_shared_text_reader_language(texts);
