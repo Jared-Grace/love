@@ -140,6 +140,14 @@ export function app_shared_money_section_free() {
         "দেওয়ার মতো টাকা না থাকলেও সবকিছুই আপনার জন্য খোলা।",
       ],
     },
+    cmn: {
+      title: "一切都是免费的，而且永远免费",
+      lines: [
+        "任何东西都不用付钱。",
+        "你永远不会被迫付钱才能使用任何东西。",
+        "就算你没有钱可以奉献，一切也照样向你开放。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -262,6 +270,14 @@ export function app_shared_money_section_free() {
         ],
       },
       ben: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      cmn: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
