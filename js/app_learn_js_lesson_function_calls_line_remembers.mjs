@@ -1,8 +1,9 @@
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
-import { text_split } from "./text_split.mjs";
-import { text_starts_with } from "./text_starts_with.mjs";
+import { app_learn_js_call_args_named } from "./app_learn_js_call_args_named.mjs";
+import { less_than } from "./less_than.mjs";
+import { not } from "./not.mjs";
+import { equal } from "./equal.mjs";
 import { list_join } from "./list_join.mjs";
 import { list_concat_multiple } from "./list_concat_multiple.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
@@ -35,16 +36,14 @@ export function app_learn_js_lesson_function_calls_line_remembers(spec) {
   function program_with(returned_code, args) {
     "the functions taught before, the function declared returning what is written, the lines logged before, then the call inside console.log";
     "2026-12-09: an input written as an object is first kept in a let named as its input, so the call line fits a phone. Found when grid_steps({ row: 1, col: 2 }, { row: 4, col: 7 }) ran past the right edge. Not picked: other names, start and end, which would be a new field typed into every lesson; nor shorter property names, r and c, which the object lessons chose against because from.row reads closer to English";
-    let names = text_split(params, ", ");
+    let args_call = app_learn_js_call_args_named(params, args);
     let lines_lets = [];
-    let args_call = [];
     for (let index = 0; less_than(index, args.length); index++) {
       let arg = args[index];
-      if (text_starts_with(arg, "{")) {
-        lines_lets.push("let " + names[index] + " = " + arg + ";");
-        args_call.push(names[index]);
-      } else {
-        args_call.push(arg);
+      let arg_call = args_call[index];
+      let b = equal(arg, arg_call);
+      if (not(b)) {
+        lines_lets.push("let " + arg_call + " = " + arg + ";");
       }
     }
     let call = called + "(" + list_join(args_call, ", ") + ")";
