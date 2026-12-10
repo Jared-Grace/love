@@ -1940,7 +1940,12 @@ export function app_learn_js_program_step_through_generic(
       ("2026-12-10, at the human's asking, chosen from three: a value that would push its line past the right edge of the screen is not written in, so the line keeps the name, and the value is read in that name's own note, which the learner has just answered from. Found by the phone width walk on grid_steps(from, to), solved to grid_steps({ row: 5, col: 8 }, { row: 1, col: 6 }). Not picked: letting the line wrap onto a second line, and never writing an object in, which would undo writing in a short one, as counts is in Object.hasOwn(counts, \"joy\") at the human's asking 2026-12-08");
       let row_tried = list_get(rows, line_index);
       row_text(row_tried, evaluated);
+      ("2026-12-10: measured as one line, since the program wraps its lines and a wrapped row is never wider than the screen; first written measuring the row as drawn, which never found an edge, so grid_steps({ row: 1, col: 2 }, { row: 4, col: 7 }) was still written in and ran 525 pixels wide on a 360 pixel screen while its returned value slid into it");
+      html_display_inline_block(row_tried);
+      html_style_white_space(row_tried, "pre");
       let past_window = html_component_past_window_is(row_tried);
+      html_style_white_space(row_tried, "");
+      html_display_set(row_tried, "");
       let item6 = list_get(shown, line_index);
       row_text(row_tried, item6);
       rows_pieces_draw();
