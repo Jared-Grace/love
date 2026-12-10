@@ -72,6 +72,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " ",
       after: " पर वापस",
     },
+    ben: {
+      before: " ",
+      after: "-এ ফিরে যান",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -130,6 +134,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       hin: {
+        before: " Back to ",
+        after: "",
+      },
+      ben: {
         before: " Back to ",
         after: "",
       },
