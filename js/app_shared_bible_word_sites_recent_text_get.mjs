@@ -17,6 +17,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
     ron: "Recente:",
     deu: "Zuletzt:",
     rus: "Недавние:",
+    hin: "हाल के:",
     translated_from: {
       urd: "Recent:",
       tgl: "Recent:",
@@ -32,6 +33,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
       ron: "Recent:",
       deu: "Recent:",
       rus: "Recent:",
+      hin: "Recent:",
     },
   };
   let v = app_shared_text_reader_language(texts);
