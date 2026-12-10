@@ -130,6 +130,13 @@ export function app_shared_money_section_code_public() {
         "保罗告诉教会，不要把弟兄拉到世俗的审判官面前（哥林多前书 6:1-8）。我们不会借政府的版权去告一位分享圣经的弟兄。如果有什么要解决的，就在教会面前解决，而不是在世俗政府面前。",
       ],
     },
+    tam: {
+      title: "மூலக் குறியீடு அனைவருக்கும் திறந்திருக்கிறது",
+      lines: [
+        "யார் வேண்டுமானாலும் மூலக் குறியீட்டை எடுத்துப் பயன்படுத்தலாம், இதையே வேறு இடத்தில் உருவாக்குவதற்கும் கூட. மூலக் குறியீடு இங்கே உள்ளது: https://github.com/Jared-Grace/love",
+        "ஒருவரையொருவர் உலக நீதிபதிகளுக்கு முன்பாக இழுத்துச் செல்ல வேண்டாம் என்று பவுல் சபைக்குச் சொன்னார் (1 கொரிந்தியர் 6:1-8). வேதாகமத்தைப் பகிர்ந்ததற்காக ஒரு சகோதரன்மேல் வழக்குத் தொடர, ஓர் அரசாங்கத்தின் பதிப்புரிமையை நாங்கள் பயன்படுத்த மாட்டோம். தீர்க்க வேண்டியது ஏதாவது இருந்தால், அது ஓர் உலக அரசாங்கத்துக்கு முன்பாக அல்ல, சபைக்கு முன்பாகத் தீர்க்கப்படும்.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -244,6 +251,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       cmn: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      tam: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
