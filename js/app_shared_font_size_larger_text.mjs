@@ -23,6 +23,7 @@ export function app_shared_font_size_larger_text() {
     hin: " अक्षर बड़े करें",
     ben: " অক্ষর বড় করুন",
     cmn: " 字体放大",
+    tam: " எழுத்தைப் பெரிதாக்கு",
     translated_from: {
       urd: " Font size larger",
       tgl: " Font size larger",
@@ -41,6 +42,7 @@ export function app_shared_font_size_larger_text() {
       hin: " Font size larger",
       ben: " Font size larger",
       cmn: " Font size larger",
+      tam: " Font size larger",
     },
   };
   let label = app_shared_text_reader_language(texts);
