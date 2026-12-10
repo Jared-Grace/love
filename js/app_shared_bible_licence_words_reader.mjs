@@ -35,6 +35,7 @@ export function app_shared_bible_licence_words_reader(licence) {
       ben: "শর্তগুলি পড়া যায়নি",
       cmn: "未能读取条款",
       tam: "விதிமுறைகள் படிக்கப்படவில்லை",
+      hat: "Kondisyon yo poko li",
       translated_from: {
         urd: "Terms not read",
         tgl: "Terms not read",
@@ -54,6 +55,7 @@ export function app_shared_bible_licence_words_reader(licence) {
         ben: "Terms not read",
         cmn: "Terms not read",
         tam: "Terms not read",
+        hat: "Terms not read",
       },
     };
     let said = app_shared_text_reader_language(texts);
