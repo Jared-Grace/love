@@ -17,6 +17,7 @@ export function app_shared_bible_word_select_text_get() {
     ron: "👆 Selectați",
     deu: "👆 Auswählen",
     rus: "👆 Выбрать",
+    hin: "👆 चुनें",
     translated_from: {
       urd: "👆 Select",
       tgl: "👆 Select",
@@ -32,6 +33,7 @@ export function app_shared_bible_word_select_text_get() {
       ron: "👆 Select",
       deu: "👆 Select",
       rus: "👆 Select",
+      hin: "👆 Select",
     },
   };
   let v = app_shared_text_reader_language(texts);
