@@ -52,8 +52,8 @@ export function app_learn_eng_gloss_authored() {
   let hindi = app_learn_eng_gloss_authored_hindi();
   let bengali = app_learn_eng_gloss_authored_bengali();
   let chinese = app_learn_eng_gloss_authored_chinese();
-  let r2 = app_learn_eng_gloss_authored_tamil();
-  let r3 = app_learn_eng_gloss_authored_haitian();
+  let tamil = app_learn_eng_gloss_authored_tamil();
+  let haitian = app_learn_eng_gloss_authored_haitian();
   let r = [
     tagalog,
     spanish,
@@ -71,8 +71,8 @@ export function app_learn_eng_gloss_authored() {
     hindi,
     bengali,
     chinese,
-    r2,
-    r3,
+    tamil,
+    haitian,
   ];
   return r;
 }
