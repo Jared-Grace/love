@@ -75,6 +75,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " এই ডিভাইসে সংরক্ষিত আছে",
     },
+    cmn: {
+      before: " ",
+      after: "已保存在这台设备上",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -137,6 +141,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       ben: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      cmn: {
         before: " ",
         after: " is saved on this device",
       },
