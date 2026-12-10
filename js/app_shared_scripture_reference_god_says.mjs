@@ -81,6 +81,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "",
       after: "-இல் தேவன் சொல்கிறார்",
     },
+    hat: {
+      before: "Bondye di nan ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -151,6 +155,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       tam: {
+        before: "God says in ",
+        after: "",
+      },
+      hat: {
         before: "God says in ",
         after: "",
       },
