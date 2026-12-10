@@ -74,6 +74,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
       before: "এই লিঙ্কের ",
       after: " কোনো সংখ্যা নয়",
     },
+    cmn: {
+      before: "这个链接里的",
+      after: "不是数字",
+    },
     translated_from: {
       urd: {
         before: "The ",
@@ -136,6 +140,10 @@ export function app_shared_hash_fields_unknown_number_text(name) {
         after: " in this link is not a number",
       },
       ben: {
+        before: "The ",
+        after: " in this link is not a number",
+      },
+      cmn: {
         before: "The ",
         after: " in this link is not a number",
       },
