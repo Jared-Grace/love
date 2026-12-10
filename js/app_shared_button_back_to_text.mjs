@@ -84,6 +84,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " ",
       after: "-க்குத் திரும்புங்கள்",
     },
+    hat: {
+      before: " Retounen nan ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -154,6 +158,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       tam: {
+        before: " Back to ",
+        after: "",
+      },
+      hat: {
         before: " Back to ",
         after: "",
       },
