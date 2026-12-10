@@ -157,6 +157,15 @@ export function app_shared_money_section_never_used_for() {
         "কাজের প্রয়োজনের চেয়ে বেশি এলে আমরা দান নেওয়া বন্ধ করি, অথবা যাঁরা অবদান রাখছেন তাঁদের মধ্যে আরও বেশি মানুষকে পারিশ্রমিক দিই। বাড়তি অংশ আমরা নিজেরা রাখি না, এবং আপনার টাকা এমন কোথাও পাঠাই না যা আপনি বেছে নেননি।",
       ],
     },
+    cmn: {
+      title: "奉献绝不会用在哪里",
+      lines: [
+        "绝不用来牟利。",
+        "圣经说不要贪财（提摩太前书 3:3），所以我们的目的不是让自己富有。今天有太多人在挨饿、急需帮助，我们不能为自己积攒利润。",
+        "我们的目的也不是收下你的奉献，再替你转给别的用途。",
+        "如果收到的超过工作所需，我们就停止接受奉献，或者让更多参与贡献的人得到报酬。多出来的我们不会留下，也不会把你的钱送到你没有选择的地方。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -294,6 +303,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       ben: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      cmn: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
