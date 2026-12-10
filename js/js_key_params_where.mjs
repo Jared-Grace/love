@@ -106,8 +106,8 @@ export function js_key_params_where(ast, reassigned, argument_is) {
         continue;
       }
       function argument_accepted(call) {
-        let is3 = argument_is(call.arguments[p]);
-        return is3;
+        let is = argument_is(call.arguments[p]);
+        return is;
       }
       if (calls.every(argument_accepted)) {
         names.add(param.name);
