@@ -83,6 +83,7 @@ import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_q
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
 import { sleep } from "./sleep.mjs";
 import { html_size } from "./html_size.mjs";
+import { html_display_set } from "./html_display_set.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
 import { html_size_animate } from "./html_size_animate.mjs";
 import { list_wait } from "./list_wait.mjs";
@@ -136,7 +137,6 @@ import { html_opacity_animate } from "./html_opacity_animate.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { html_size_change_animate } from "./html_size_change_animate.mjs";
-import { html_display_set } from "./html_display_set.mjs";
 import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
 import { object_is } from "./object_is.mjs";
@@ -760,6 +760,32 @@ export function app_learn_js_program_step_through_generic(
     }
     let width_now = html_size(gap_now, "width");
     return width_now;
+  }
+  async function note_gap_settle(note_line) {
+    "once an item has arrived in the room the note's last drawing gave it, the room may wrap again like the rest of the note, the room the note takes up sliding to its new height when that wraps it onto more lines";
+    "2026-12-10, measured over the whole course at a phone's width: in push_object the room { name: \"Lydia\", town: \"Thyatira\" } was pushed into stayed unable to wrap after it arrived, and ran 35 past a 360 wide screen. pre-wrap keeps the spaces at the room's ends that the room's pre was there to keep (2026-12-08). Not picked: letting the room wrap while it opens, which breaks the item over several lines inside a box narrower than it and makes the note tall while it moves, the jump piece_arrive's nowrap was put there against";
+    let gap_settled = property_get(state, "note_gap");
+    if (null_is(gap_settled)) {
+      return;
+    }
+    let slot_settled = list_get(slots, note_line);
+    let height_held = html_size(slot_settled, "height");
+    html_style_white_space(gap_settled, "pre-wrap");
+    html_display_set(gap_settled, "");
+    html_style_set(gap_settled, "overflow", "");
+    html_style_set(gap_settled, "width", "");
+    let height_settled = html_size(slot_settled, "height");
+    if (equal(height_held, height_settled)) {
+      return;
+    }
+    let duration_settle = app_shared_animation_duration();
+    await html_size_animate(
+      slot_settled,
+      "height",
+      height_held,
+      height_settled,
+      duration_settle,
+    );
   }
   async function item_room_slide(width_old) {
     "the room the note's last drawing gave its item slides from width_old, the width the item it replaces stood in, to its own, so what stands after the item moves rather than jumps; nothing happens when either drawing gave the item no room";
@@ -2424,6 +2450,7 @@ export function app_learn_js_program_step_through_generic(
       ("2026-11-27, for the inputs lessons: a parameter's value is written in the call, so it goes up from the call line rather than from the function's own line");
       let source_line = property_get_or(action, "from_line", line_index);
       await action_piece_send(source_line, action, hidden3, duration2);
+      await note_gap_settle(note_line);
       return;
     }
     if (equal(kind, "push")) {
@@ -2468,6 +2495,7 @@ export function app_learn_js_program_step_through_generic(
             width_replaced,
           );
           await action_piece_send(line_index, action, hidden6, duration4);
+          await note_gap_settle(note_line3);
           return;
         }
       }
@@ -2482,6 +2510,7 @@ export function app_learn_js_program_step_through_generic(
         0,
       );
       await action_piece_send(line_index, action, hidden5, duration4);
+      await note_gap_settle(note_line3);
       return;
     }
     if (equal(kind, "pop")) {
