@@ -78,6 +78,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "以下未完成：",
       after: "。要检查网络连接后再试一次吗？",
     },
+    tam: {
+      before: "இவை முடியவில்லை: ",
+      after: ". உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயல விரும்புகிறீர்களா?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -144,6 +148,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       cmn: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      tam: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
