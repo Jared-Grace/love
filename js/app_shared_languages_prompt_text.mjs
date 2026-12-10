@@ -20,6 +20,7 @@ export function app_shared_languages_prompt_text() {
     hin: "आप बाइबल के पदों का अनुवाद किस भाषा या भाषाओं में चाहते हैं?",
     ben: "আপনি বাইবেলের পদগুলি কোন ভাষা বা ভাষাগুলিতে অনুবাদ করাতে চান?",
     cmn: "你想把经文翻译成哪一种或哪几种语言？",
+    tam: "வேதாகம வசனங்கள் எந்த மொழியில் அல்லது மொழிகளில் மொழிபெயர்க்கப்பட வேண்டும் என்று விரும்புகிறீர்கள்?",
     translated_from: {
       urd: "What language or languages you want the Bible verses to be translated into?",
       tgl: "What language or languages you want the Bible verses to be translated into?",
@@ -38,6 +39,7 @@ export function app_shared_languages_prompt_text() {
       hin: "What language or languages you want the Bible verses to be translated into?",
       ben: "What language or languages you want the Bible verses to be translated into?",
       cmn: "What language or languages you want the Bible verses to be translated into?",
+      tam: "What language or languages you want the Bible verses to be translated into?",
     },
   };
   let text = app_shared_text_reader_language(texts);
