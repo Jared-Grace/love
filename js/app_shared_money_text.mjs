@@ -22,6 +22,7 @@ export function app_shared_money_text() {
     hin: " यहाँ पैसे का क्या होता है",
     ben: " এখানে টাকার কী হয়",
     cmn: " 这里的钱怎么用",
+    tam: " இங்கே பணம் எப்படிப் பயன்படுத்தப்படுகிறது",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -40,6 +41,7 @@ export function app_shared_money_text() {
       hin: " What happens with money here",
       ben: " What happens with money here",
       cmn: " What happens with money here",
+      tam: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
