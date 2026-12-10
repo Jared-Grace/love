@@ -20,6 +20,7 @@ export function g_prayer_prompt() {
     rus: "О чём вы хотите помолиться Богу?",
     hin: "आप परमेश्वर से क्या प्रार्थना करना चाहेंगे?",
     ben: "আপনি ঈশ্বরের কাছে কী প্রার্থনা করতে চান?",
+    cmn: "你想向神祷告什么？",
     translated_from: {
       urd: "What would you like to pray to God?",
       tgl: "What would you like to pray to God?",
@@ -37,6 +38,7 @@ export function g_prayer_prompt() {
       rus: "What would you like to pray to God?",
       hin: "What would you like to pray to God?",
       ben: "What would you like to pray to God?",
+      cmn: "What would you like to pray to God?",
     },
   };
   let v = app_shared_text_reader_language(texts);
