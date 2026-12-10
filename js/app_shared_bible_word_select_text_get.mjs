@@ -20,6 +20,7 @@ export function app_shared_bible_word_select_text_get() {
     hin: "👆 चुनें",
     ben: "👆 বেছে নিন",
     cmn: "👆 选择",
+    tam: "👆 தேர்ந்தெடுங்கள்",
     translated_from: {
       urd: "👆 Select",
       tgl: "👆 Select",
@@ -38,6 +39,7 @@ export function app_shared_bible_word_select_text_get() {
       hin: "👆 Select",
       ben: "👆 Select",
       cmn: "👆 Select",
+      tam: "👆 Select",
     },
   };
   let v = app_shared_text_reader_language(texts);
