@@ -21,6 +21,7 @@ export function app_shared_bible_phrase_question_text_get(word) {
     ron: 'Ce înseamnă expresia "{word}" în Biblie?',
     deu: 'Was bedeutet der Ausdruck "{word}" in der Bibel?',
     rus: "Что значит выражение «{word}» в Библии?",
+    hin: 'बाइबल में वाक्यांश "{word}" का क्या अर्थ है?',
     translated_from: {
       urd: 'What does the phrase "{word}" mean in the Bible?',
       tgl: 'What does the phrase "{word}" mean in the Bible?',
@@ -36,6 +37,7 @@ export function app_shared_bible_phrase_question_text_get(word) {
       ron: 'What does the phrase "{word}" mean in the Bible?',
       deu: 'What does the phrase "{word}" mean in the Bible?',
       rus: 'What does the phrase "{word}" mean in the Bible?',
+      hin: 'What does the phrase "{word}" mean in the Bible?',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
