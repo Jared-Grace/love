@@ -18,6 +18,7 @@ export function app_shared_all_apps_button_text() {
     deu: " Alle Apps",
     rus: " Все приложения",
     hin: " सभी ऐप",
+    ben: " সব অ্যাপ",
     translated_from: {
       urd: " All apps",
       tgl: " All apps",
@@ -34,6 +35,7 @@ export function app_shared_all_apps_button_text() {
       deu: " All apps",
       rus: " All apps",
       hin: " All apps",
+      ben: " All apps",
     },
   };
   let label = app_shared_text_reader_language(texts);
