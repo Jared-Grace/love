@@ -72,6 +72,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "",
       after: " যে জায়গা নেয় তা খালি করা হচ্ছে",
     },
+    cmn: {
+      before: "正在释放",
+      after: "占用的空间",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -134,6 +138,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       ben: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      cmn: {
         before: "Freeing the space ",
         after: " uses",
       },
