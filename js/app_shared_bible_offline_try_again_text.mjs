@@ -19,6 +19,7 @@ export function app_shared_bible_offline_try_again_text() {
     ron: " Încercați din nou",
     deu: " Erneut versuchen",
     rus: " Попробовать снова",
+    hin: " फिर से कोशिश करें",
     translated_from: {
       urd: " Try again",
       tgl: " Try again",
@@ -34,6 +35,7 @@ export function app_shared_bible_offline_try_again_text() {
       ron: " Try again",
       deu: " Try again",
       rus: " Try again",
+      hin: " Try again",
     },
   };
   let label = app_shared_text_reader_language(texts);
