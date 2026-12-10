@@ -105,6 +105,12 @@ export function app_shared_money_section_gifts_welcome() {
         "जैसा आपने अपने मन में ठाना है वैसा दें, न कुढ़-कुढ़कर और न दबाव में (2 कुरिन्थियों 9:7)।",
       ],
     },
+    ben: {
+      title: "দান সাদরে গ্রহণ করা হয়, কিন্তু দেওয়ার কোনো চাপ কখনো নেই",
+      lines: [
+        "নিজের মনে যেমন ঠিক করেছেন তেমনই দিন, অনিচ্ছায় নয় এবং চাপে পড়ে নয় (২ করিন্থীয় ৯:৭)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -191,6 +197,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       hin: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      ben: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",

@@ -35,6 +35,7 @@ export function app_learn_eng_stores() {
   let russian = app_learn_eng_store_russian();
   let hindi = app_learn_eng_store_hindi();
   let bengali = app_learn_eng_store_bengali();
+  let r2 = app_learn_eng_store_chinese();
   let r = [
     urdu,
     tagalog,
@@ -52,7 +53,7 @@ export function app_learn_eng_stores() {
     russian,
     hindi,
     bengali,
-    app_learn_eng_store_chinese(),
+    r2,
   ];
   return r;
 }
