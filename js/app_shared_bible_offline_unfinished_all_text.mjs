@@ -82,6 +82,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "இவை முடியவில்லை: ",
       after: ". உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயல விரும்புகிறீர்களா?",
     },
+    hat: {
+      before: "Sa yo pa t fini: ",
+      after: ". Èske ou ta renmen tcheke koneksyon w epi eseye yo ankò?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -152,6 +156,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       tam: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      hat: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
