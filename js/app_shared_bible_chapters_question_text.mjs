@@ -83,6 +83,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "",
       after: " புத்தகத்தின் எந்த அதிகாரத்தைத் தேர்ந்தெடுக்க விரும்புகிறீர்கள்?",
     },
+    hat: {
+      before: "Ki chapit nan liv ",
+      after: " ou vle chwazi?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -153,6 +157,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       tam: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      hat: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
