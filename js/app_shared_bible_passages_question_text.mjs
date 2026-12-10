@@ -27,6 +27,7 @@ export function app_shared_bible_passages_question_text(
     rus: "Какой отрывок из главы {chapter} книги {book} вы хотите выбрать?",
     hin: "{book} पुस्तक के अध्याय {chapter} का कौन-सा अंश आप चुनना चाहते हैं?",
     ben: "{book} বইয়ের {chapter} অধ্যায়ের কোন অংশটি আপনি বেছে নিতে চান?",
+    cmn: "你想选{book}第{chapter}章的哪一段？",
     translated_from: {
       urd: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
@@ -44,6 +45,7 @@ export function app_shared_bible_passages_question_text(
       rus: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       hin: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       ben: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
+      cmn: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
