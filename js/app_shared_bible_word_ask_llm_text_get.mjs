@@ -25,6 +25,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
     hin: "🤖 {name} से पूछें",
     ben: "🤖 {name}-কে জিজ্ঞাসা করুন",
     cmn: "🤖 问 {name}",
+    tam: "🤖 {name}-இடம் கேளுங்கள்",
     translated_from: {
       urd: "🤖 Ask {name}",
       tgl: "🤖 Ask {name}",
@@ -43,6 +44,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
       hin: "🤖 Ask {name}",
       ben: "🤖 Ask {name}",
       cmn: "🤖 Ask {name}",
+      tam: "🤖 Ask {name}",
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
