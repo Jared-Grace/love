@@ -21,6 +21,7 @@ export function app_shared_search_books_text() {
     hin: "पुस्तकें खोजें",
     ben: "বই খুঁজুন",
     cmn: "搜索书卷",
+    tam: "புத்தகங்களைத் தேடுங்கள்",
     translated_from: {
       urd: "Search books",
       tgl: "Search books",
@@ -39,6 +40,7 @@ export function app_shared_search_books_text() {
       hin: "Search books",
       ben: "Search books",
       cmn: "Search books",
+      tam: "Search books",
     },
   };
   let text = app_shared_text_reader_language(texts);
