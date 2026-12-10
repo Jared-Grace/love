@@ -27,6 +27,7 @@ export function app_shared_offline_progress_text(name, done, total) {
     deu: "{name} wird gespeichert: {done} von {total} Kapiteln",
     rus: "Сохранение {name}: {done} из {total} глав",
     hin: "{name} सहेजी जा रही है: {total} में से {done} अध्याय",
+    ben: "{name} সংরক্ষণ করা হচ্ছে: {total}টির মধ্যে {done}টি অধ্যায়",
     translated_from: {
       urd: "Saving {name}: {done} of {total} chapters",
       tgl: "Saving {name}: {done} of {total} chapters",
@@ -43,6 +44,7 @@ export function app_shared_offline_progress_text(name, done, total) {
       deu: "Saving {name}: {done} of {total} chapters",
       rus: "Saving {name}: {done} of {total} chapters",
       hin: "Saving {name}: {done} of {total} chapters",
+      ben: "Saving {name}: {done} of {total} chapters",
     },
   };
   let fills = {
