@@ -147,6 +147,14 @@ export function app_shared_money_section_why_receive() {
         "甘心乐意的奉献，而不是被索取的，可以供养神的仆人。",
       ],
     },
+    tam: {
+      title: "அப்படியானால் ஏன் எதையாவது பெற வேண்டும்?",
+      lines: [
+        "போரடிக்கிற மாட்டின் வாயைக் கட்டாதே (உபாகமம் 25:4; வேலையாட்களைக் குறித்து 1 தீமோத்தேயு 5:18-இல் பவுலும் இதையே சொல்கிறார்).",
+        "மாடு மற்றவர்களுக்காகத் தொடர்ந்து உழைக்கும்படி அதற்கு உணவு கொடுக்கப்படுகிறது.",
+        "கேட்டுப் பெறப்பட்டவை அல்ல, மனமுவந்து கொடுக்கப்பட்ட காணிக்கைகள் தேவனுடைய ஊழியர்களைப் பராமரிக்கலாம்.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -277,6 +285,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       cmn: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      tam: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
