@@ -20,6 +20,7 @@ export function app_shared_native_update_text() {
     deu: " App aktualisieren",
     rus: " Обновить приложение",
     hin: " ऐप अपडेट करें",
+    ben: " অ্যাপ আপডেট করুন",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -36,6 +37,7 @@ export function app_shared_native_update_text() {
       deu: " Update app",
       rus: " Update app",
       hin: " Update app",
+      ben: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
