@@ -17,6 +17,7 @@ export function app_shared_bible_passage_next_text_get() {
     ron: "Pasajul următor",
     deu: "Nächster Abschnitt",
     rus: "Следующий отрывок",
+    hin: "अगला अंश",
     translated_from: {
       urd: "Next passage",
       tgl: "Next passage",
@@ -32,6 +33,7 @@ export function app_shared_bible_passage_next_text_get() {
       ron: "Next passage",
       deu: "Next passage",
       rus: "Next passage",
+      hin: "Next passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
