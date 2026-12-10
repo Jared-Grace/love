@@ -123,6 +123,13 @@ export function app_shared_money_section_code_public() {
         "পৌল মণ্ডলীকে বলেছিলেন, তারা যেন একে অপরকে জাগতিক বিচারকদের সামনে টেনে না নিয়ে যায় (১ করিন্থীয় ৬:১-৮)। বাইবেল শেয়ার করার জন্য আমরা কোনো ভাইয়ের বিরুদ্ধে মামলা করতে কোনো সরকারের কপিরাইট ব্যবহার করব না। যদি কিছু মীমাংসা করার থাকে, তবে তা মণ্ডলীর সামনে মীমাংসা হয়, কোনো জাগতিক সরকারের সামনে নয়।",
       ],
     },
+    cmn: {
+      title: "源代码是公开的",
+      lines: [
+        "任何人都可以拿源代码去用，包括在别处做出一样的东西。源代码在这里：https://github.com/Jared-Grace/love",
+        "保罗告诉教会，不要把弟兄拉到世俗的审判官面前（哥林多前书 6:1-8）。我们不会借政府的版权去告一位分享圣经的弟兄。如果有什么要解决的，就在教会面前解决，而不是在世俗政府面前。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -230,6 +237,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       ben: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      cmn: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
