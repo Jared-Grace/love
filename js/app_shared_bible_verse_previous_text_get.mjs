@@ -22,6 +22,7 @@ export function app_shared_bible_verse_previous_text_get() {
     hin: "पिछला पद",
     ben: "আগের পদ",
     cmn: "上一节",
+    tam: "முந்தைய வசனம்",
     translated_from: {
       urd: "Previous verse",
       tgl: "Previous verse",
@@ -40,6 +41,7 @@ export function app_shared_bible_verse_previous_text_get() {
       hin: "Previous verse",
       ben: "Previous verse",
       cmn: "Previous verse",
+      tam: "Previous verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
