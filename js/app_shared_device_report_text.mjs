@@ -21,6 +21,7 @@ export function app_shared_device_report_text() {
     deu: " Geräteinformationen hochladen",
     rus: " Отправить сведения об устройстве",
     hin: " डिवाइस की जानकारी भेजें",
+    ben: " ডিভাইসের তথ্য পাঠান",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -37,6 +38,7 @@ export function app_shared_device_report_text() {
       deu: " Upload device info",
       rus: " Upload device info",
       hin: " Upload device info",
+      ben: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
