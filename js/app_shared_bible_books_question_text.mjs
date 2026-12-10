@@ -24,6 +24,7 @@ export function app_shared_bible_books_question_text() {
     ben: "আপনি বাইবেলের কোন বইটি বেছে নিতে চান?",
     cmn: "你想选圣经的哪一卷书？",
     tam: "வேதாகமத்தின் எந்தப் புத்தகத்தைத் தேர்ந்தெடுக்க விரும்புகிறீர்கள்?",
+    hat: "Ki liv nan Bib la ou vle chwazi?",
     translated_from: {
       urd: "What book of the Bible do you want to choose?",
       tgl: "What book of the Bible do you want to choose?",
@@ -43,6 +44,7 @@ export function app_shared_bible_books_question_text() {
       ben: "What book of the Bible do you want to choose?",
       cmn: "What book of the Bible do you want to choose?",
       tam: "What book of the Bible do you want to choose?",
+      hat: "What book of the Bible do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language(texts);
