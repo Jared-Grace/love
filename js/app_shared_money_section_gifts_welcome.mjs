@@ -99,6 +99,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Давайте так, как решили в своём сердце, не с огорчением и не по принуждению (2 Коринфянам 9:7).",
       ],
     },
+    hin: {
+      title: "दान का स्वागत है, पर देने का कोई दबाव कभी नहीं",
+      lines: [
+        "जैसा आपने अपने मन में ठाना है वैसा दें, न कुढ़-कुढ़कर और न दबाव में (2 कुरिन्थियों 9:7)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -179,6 +185,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       rus: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      hin: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
