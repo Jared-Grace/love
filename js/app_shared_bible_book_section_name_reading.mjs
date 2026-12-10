@@ -129,6 +129,7 @@ export function app_shared_bible_book_section_name_reading(name) {
       deu: "Ohne Kategorie",
       rus: "Без категории",
       hin: "बिना श्रेणी",
+      ben: "বিভাগহীন",
       translated_from: {
         urd: "Uncategorized",
         tgl: "Uncategorized",
@@ -145,6 +146,7 @@ export function app_shared_bible_book_section_name_reading(name) {
         deu: "Uncategorized",
         rus: "Uncategorized",
         hin: "Uncategorized",
+        ben: "Uncategorized",
       },
     };
     let r11 = app_shared_text_reader_language(texts);
