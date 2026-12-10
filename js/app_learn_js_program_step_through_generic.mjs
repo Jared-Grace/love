@@ -139,6 +139,9 @@ import { html_size_change_animate } from "./html_size_change_animate.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { html_bounding_client_rect } from "./html_bounding_client_rect.mjs";
 import { html_copy_fly_text_rect } from "./html_copy_fly_text_rect.mjs";
+import { object_is } from "./object_is.mjs";
+import { properties_get } from "./properties_get.mjs";
+import { html_text_get } from "./html_text_get.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
@@ -146,7 +149,6 @@ import { app_learn_js_program_step_solve_decoys } from "./app_learn_js_program_s
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { app_learn_js_expression_called_wrong_words } from "./app_learn_js_expression_called_wrong_words.mjs";
-import { html_text_get } from "./html_text_get.mjs";
 import { app_learn_js_expression_replaced_set } from "./app_learn_js_expression_replaced_set.mjs";
 import { html_descendants_innermost } from "./html_descendants_innermost.mjs";
 import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
@@ -159,7 +161,6 @@ import { html_component_past_window_is } from "./html_component_past_window_is.m
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
 import { app_learn_js_array_code_item_from } from "./app_learn_js_array_code_item_from.mjs";
 import { app_learn_js_object_code_property_from } from "./app_learn_js_object_code_property_from.mjs";
-import { properties_get } from "./properties_get.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { app_learn_js_value_logged_output } from "./app_learn_js_value_logged_output.mjs";
 import { app_learn_js_label_of_code } from "./app_learn_js_label_of_code.mjs";
@@ -1646,6 +1647,81 @@ export function app_learn_js_program_step_through_generic(
     html_style_opacity(piece, "1");
     piece_settle();
   }
+  function property_kept_from_or_null(expression) {
+    "where, in an object written out with a property read off it, as { name: \"Zacchaeus\", town: \"Jericho\" }.town, the value read stands, counted from the object's first letter: the length of everything written before it; null when the expression is not one property read by its name off an object written out";
+    let operator_read = property_get_or(expression, "operator", null);
+    let object_read = property_get_or(expression, "left", null);
+    let b31 = equal(operator_read, ".");
+    if (not(b31) || not(object_is(object_read))) {
+      return null;
+    }
+    let key_read = property_get(expression, "right");
+    let keys = properties_get(object_read);
+    let before_size = text_size("{ ");
+    for (let key of keys) {
+      if (equal(key, key_read)) {
+        let key_size = text_size(key + ": ");
+        let kept_from = before_size + key_size;
+        return kept_from;
+      }
+      let entry = key + ": " + js_value_code(object_read[key]) + ", ";
+      before_size = before_size + text_size(entry);
+    }
+    return null;
+  }
+  async function piece_keep_arrive(
+    line_index,
+    from_now,
+    to_now,
+    kept_from,
+    kept_written,
+  ) {
+    "the piece of a line from from_now to to_now, as it reads now, comes down to the part of it kept_written, which stands kept_from letters into it: everything around that part fades out and the room it took closes up, so the part kept is left standing where it was and slides only as far as what stood before it gives back";
+    '2026-12-10, the human, on console.log(p.town) in object_property: "would it be better animation that everything disappears except the property value inside the obj?" So the value read is seen being taken out of the object rather than swapped in from nowhere. Not picked: flying a copy of the value out of the object onto the piece, since the value is already standing in the very line it is solved into; and the same for p["town"] and a[1], whose lines keep the name p or a and never write the object, so there is nothing around the value to fade';
+    let piece = row_piece(line_index, from_now, to_now);
+    let piece_text = html_text_get(piece);
+    let kept_to = kept_from + text_size(kept_written);
+    let found = text_slice(piece_text, kept_from, kept_to);
+    let b32 = equal(found, kept_written);
+    if (not(b32)) {
+      ("the place worked out from the object does not hold the value, so the piece is written over the plain way rather than keeping letters that are not the value");
+      await piece_arrive(line_index, from_now, to_now, kept_written, null);
+      return;
+    }
+    html_clear(piece);
+    let text11 = text_slice(piece_text, 0, kept_from);
+    let before = html_span_text(piece, text11);
+    html_span_text(piece, kept_written);
+    let text12 = text_skip(piece_text, kept_to);
+    let after = html_span_text(piece, text12);
+    let around = [before, after];
+    for (let part of around) {
+      html_display_inline_block(part);
+      html_style_set(part, "vertical-align", "top");
+      html_style_white_space(part, "nowrap");
+    }
+    let duration_keep = app_shared_animation_duration();
+    async function part_fade(part) {
+      let faded = await html_opacity_animate(part, "0", duration_keep);
+      return faded;
+    }
+    let mapped = list_map(around, part_fade);
+    await Promise.all(mapped);
+    async function part_close(part) {
+      let width_part = html_size(part, "width");
+      let closed = await html_size_animate(
+        part,
+        "width",
+        width_part,
+        0,
+        duration_keep,
+      );
+      return closed;
+    }
+    let mapped2 = list_map(around, part_close);
+    await Promise.all(mapped2);
+    each(around, html_remove);
+  }
   async function call_value_into(called, called_line, written, source) {
     "a function called inside a line, as console.log(a.pop()) calls one, has what it gives back, written as code, fly into the line in place of the call - from source when it comes from somewhere on the screen, else from nowhere - and the line then reads with it there. One body for every function that does this, pop, reverse and the string functions, so they cannot come to draw it differently";
     let line_from = list_get(starts, called_line);
@@ -1956,7 +2032,21 @@ export function app_learn_js_program_step_through_generic(
         }
         return;
       }
-      await piece_arrive(line_index, from_now, to_now, written, source);
+      let expression_read = property_get_or(action, "expression", null);
+      let kept_from = null_is(expression_read)
+        ? null
+        : property_kept_from_or_null(expression_read);
+      if (null_is(kept_from) || not(equal(lead, ""))) {
+        await piece_arrive(line_index, from_now, to_now, written, source);
+      } else {
+        await piece_keep_arrive(
+          line_index,
+          from_now,
+          to_now,
+          kept_from,
+          written,
+        );
+      }
       let b15 = null_is(solved_box);
       if (not(b15)) {
         html_remove(solved_box);
