@@ -78,6 +78,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "这个链接要的",
       after: "我们没有",
     },
+    tam: {
+      before: "இந்த இணைப்பு எங்களிடம் இல்லாத ஒரு ",
+      after: "-ஐக் கேட்கிறது",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -144,6 +148,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       cmn: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      tam: {
         before: "This link asks for a ",
         after: " we do not have",
       },
