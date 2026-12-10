@@ -22,6 +22,7 @@ export function app_shared_bible_history_empty_text() {
     ben: "এখনও কিছু নেই। আপনি যা পড়ছেন তা এখানে মনে রাখা হয়, যাতে ট্যাব বন্ধ হয়ে গেলেও আপনি সেখানে ফিরে আসতে পারেন।",
     cmn: "还没有内容。你读过的地方都会记在这里，就算标签页关了，你也能回来接着读。",
     tam: "இன்னும் எதுவும் இல்லை. நீங்கள் வாசிப்பது இங்கே நினைவில் வைக்கப்படும்; ஒரு டேப் மூடினாலும் நீங்கள் மீண்டும் அதற்குத் திரும்பலாம்.",
+    hat: "Poko gen anyen. Sa w ap li a ap rete sonje isit la, konsa ou ka retounen sou li si yon onglè fèmen.",
     translated_from: {
       urd: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       tgl: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
@@ -41,6 +42,7 @@ export function app_shared_bible_history_empty_text() {
       ben: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       cmn: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
       tam: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
+      hat: "Nothing yet. Whatever you are reading is remembered here, so you can come back to it if a tab closes.",
     },
   };
   let text = app_shared_text_reader_language(texts);
