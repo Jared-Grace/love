@@ -22,6 +22,7 @@ export function app_shared_bible_offline_text() {
     ben: " ইন্টারনেট ছাড়া ব্যবহারের জন্য ডাউনলোড করুন",
     cmn: " 下载以便离线使用",
     tam: " இணையம் இல்லாமல் பயன்படுத்தப் பதிவிறக்குங்கள்",
+    hat: " Telechaje pou san entènèt",
     translated_from: {
       urd: " Download for offline",
       tgl: " Download for offline",
@@ -41,6 +42,7 @@ export function app_shared_bible_offline_text() {
       ben: " Download for offline",
       cmn: " Download for offline",
       tam: " Download for offline",
+      hat: " Download for offline",
     },
   };
   let label = app_shared_text_reader_language(texts);
