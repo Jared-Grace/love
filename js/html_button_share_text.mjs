@@ -23,6 +23,7 @@ export function html_button_share_text() {
     ben: " শেয়ার করুন",
     cmn: " 分享",
     tam: " பகிர்",
+    hat: " Pataje",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -42,6 +43,7 @@ export function html_button_share_text() {
       ben: " Share",
       cmn: " Share",
       tam: " Share",
+      hat: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
