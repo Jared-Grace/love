@@ -17,6 +17,7 @@ export function app_shared_bible_offline_reason_text() {
     ron: "O limbă salvată se deschide fără internet și se deschide mai repede",
     deu: "Eine gespeicherte Sprache öffnet sich ohne Internet, und sie öffnet sich schneller",
     rus: "Сохранённый язык открывается без интернета и открывается быстрее",
+    hin: "सहेजी गई भाषा बिना इंटरनेट के खुलती है, और जल्दी खुलती है",
     translated_from: {
       urd: "A saved language opens with no internet, and it opens faster",
       tgl: "A saved language opens with no internet, and it opens faster",
@@ -32,6 +33,7 @@ export function app_shared_bible_offline_reason_text() {
       ron: "A saved language opens with no internet, and it opens faster",
       deu: "A saved language opens with no internet, and it opens faster",
       rus: "A saved language opens with no internet, and it opens faster",
+      hin: "A saved language opens with no internet, and it opens faster",
     },
   };
   let text = app_shared_text_reader_language(texts);
