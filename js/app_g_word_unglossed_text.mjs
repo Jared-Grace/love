@@ -21,6 +21,7 @@ export function app_g_word_unglossed_text() {
     deu: "Zu diesem Wort ist noch nichts geschrieben.",
     rus: "Для этого слова пока ничего не написано.",
     hin: "इस शब्द के लिए अभी कुछ नहीं लिखा गया है।",
+    ben: "এই শব্দের জন্য এখনও কিছু লেখা হয়নি।",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -37,6 +38,7 @@ export function app_g_word_unglossed_text() {
       deu: "There is nothing written for this word yet.",
       rus: "There is nothing written for this word yet.",
       hin: "There is nothing written for this word yet.",
+      ben: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
