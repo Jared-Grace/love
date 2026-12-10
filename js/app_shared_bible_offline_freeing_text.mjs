@@ -64,6 +64,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "Освобождается место, которое занимает ",
       after: "",
     },
+    hin: {
+      before: "",
+      after: " जितनी जगह लेती है, उसे खाली किया जा रहा है",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -118,6 +122,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       rus: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      hin: {
         before: "Freeing the space ",
         after: " uses",
       },
