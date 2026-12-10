@@ -81,6 +81,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
       before: "",
       after: " பதிவிறக்கத்தைத் தொடங்குகிறோம்",
     },
+    hat: {
+      before: "N ap kòmanse telechaje ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: "Starting the download of ",
@@ -151,6 +155,10 @@ export function app_shared_bible_offline_starting_named_text(name) {
         after: "",
       },
       tam: {
+        before: "Starting the download of ",
+        after: "",
+      },
+      hat: {
         before: "Starting the download of ",
         after: "",
       },
