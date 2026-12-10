@@ -117,6 +117,12 @@ export function app_shared_money_section_used_for() {
         "காணிக்கைகள் வேலை செய்பவர்களுக்குப் போகின்றன - அவர்களின் ஊதியத்துக்கும், அவர்கள் தங்கள் குடும்பத்தைப் பராமரிப்பதற்கும். ஒருவன் தன் குடும்பத்தைப் பராமரிக்க வேண்டும் என்று வேதம் சொல்கிறது (1 தீமோத்தேயு 5:8).",
       ],
     },
+    hat: {
+      title: "Pou kisa yon kado sèvi?",
+      lines: [
+        "Kado yo ale bay moun k ap fè travay la - pou salè yo, ak pou yo okipe fanmi yo. Ekriti a di yon moun dwe okipe fanmi li (1 Timote 5:8).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -221,6 +227,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       tam: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      hat: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
