@@ -148,6 +148,14 @@ export function app_shared_money_section_free() {
         "就算你没有钱可以奉献，一切也照样向你开放。",
       ],
     },
+    tam: {
+      title: "எல்லாமே இலவசம், எப்போதும் இலவசமாகவே இருக்கும்",
+      lines: [
+        "எதற்கும் பணம் செலுத்த வேண்டியதில்லை.",
+        "எதையும் பயன்படுத்த நீங்கள் ஒருபோதும் பணம் செலுத்தக் கட்டாயப்படுத்தப்பட மாட்டீர்கள்.",
+        "கொடுக்க உங்களிடம் பணம் இல்லாவிட்டாலும், எல்லாவற்றையும் நீங்கள் பயன்படுத்தலாம்.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -278,6 +286,14 @@ export function app_shared_money_section_free() {
         ],
       },
       cmn: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      tam: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
