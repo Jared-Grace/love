@@ -35,6 +35,7 @@ export function html_error_notice_button_texts() {
       hin: "Try again",
       ben: "Try again",
       cmn: "Try again",
+      tam: "Try again",
     },
     deu: "Erneut versuchen",
     rus: "Попробовать снова",

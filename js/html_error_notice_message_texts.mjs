@@ -36,6 +36,8 @@ export function html_error_notice_message_texts() {
       hin: "Sorry — this didn't finish loading.",
       ben: "Sorry — this didn't finish loading.",
       cmn: "Sorry — this didn't finish loading.",
+      tam: "Sorry — this didn't finish loading.",
+      hat: "Sorry — this didn't finish loading.",
     },
     deu: "Entschuldigung — die Seite wurde nicht vollständig geladen.",
     rus: "Извините — страница загрузилась не полностью.",
