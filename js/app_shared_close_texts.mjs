@@ -18,6 +18,7 @@ export function app_shared_close_texts() {
     ron: "Închideți",
     deu: "Schließen",
     rus: "Закрыть",
+    hin: "बंद करें",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -33,6 +34,7 @@ export function app_shared_close_texts() {
       ron: "Close",
       deu: "Close",
       rus: "Close",
+      hin: "Close",
     },
   };
   return r;
