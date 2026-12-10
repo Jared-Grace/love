@@ -29,6 +29,7 @@ export function app_shared_bible_passages_question_text(
     ben: "{book} বইয়ের {chapter} অধ্যায়ের কোন অংশটি আপনি বেছে নিতে চান?",
     cmn: "你想选{book}第{chapter}章的哪一段？",
     tam: "{book} புத்தகத்தின் {chapter}-ஆம் அதிகாரத்திலிருந்து எந்தப் பகுதியைத் தேர்ந்தெடுக்க விரும்புகிறீர்கள்?",
+    hat: "Ki pasaj nan chapit {chapter} nan liv {book} ou vle chwazi?",
     translated_from: {
       urd: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       tgl: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
@@ -48,6 +49,7 @@ export function app_shared_bible_passages_question_text(
       ben: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       cmn: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
       tam: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
+      hat: "Which passage from chapter {chapter} of the book of {book} do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language_filled(texts, {
