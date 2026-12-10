@@ -155,6 +155,14 @@ export function app_shared_money_section_why_receive() {
         "கேட்டுப் பெறப்பட்டவை அல்ல, மனமுவந்து கொடுக்கப்பட்ட காணிக்கைகள் தேவனுடைய ஊழியர்களைப் பராமரிக்கலாம்.",
       ],
     },
+    hat: {
+      title: "Alò poukisa resevwa anyen ditou?",
+      lines: [
+        "Pa mare bouch bèf la pandan l ap bat grenn yo (Detewonòm 25:4, e Pòl di l ankò pou travayè yo nan 1 Timote 5:18).",
+        "Yo bay bèf la manje pou li ka kontinye travay pou lòt moun.",
+        "Kado yo bay ak bon kè, pa kado yo mande, ka okipe sèvitè Bondye yo.",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -293,6 +301,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       tam: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      hat: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
