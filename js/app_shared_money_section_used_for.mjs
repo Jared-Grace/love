@@ -105,6 +105,12 @@ export function app_shared_money_section_used_for() {
         "দান যায় যাঁরা কাজ করছেন তাঁদের কাছে - তাঁদের পারিশ্রমিক, এবং তাঁদের নিজেদের পরিবারের ভরণপোষণের জন্য। শাস্ত্র বলে, মানুষকে নিজের পরিবারের ভরণপোষণ করতে হবে (১ তীমথিয় ৫:৮)।",
       ],
     },
+    cmn: {
+      title: "奉献用在哪里？",
+      lines: [
+        "奉献给做这份工作的人——作为他们的工资，用来养活他们自己的家。圣经说人应当看顾自己的家（提摩太前书 5:8）。",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -197,6 +203,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       ben: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      cmn: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
