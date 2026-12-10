@@ -17,6 +17,7 @@ export function app_shared_languages_selected_text() {
     ron: "Limbi alese:",
     deu: "Gewählte Sprachen:",
     rus: "Выбранные языки:",
+    hin: "चुनी गई भाषाएँ:",
     translated_from: {
       urd: "Selected languages:",
       tgl: "Selected languages:",
@@ -32,6 +33,7 @@ export function app_shared_languages_selected_text() {
       ron: "Selected languages:",
       deu: "Selected languages:",
       rus: "Selected languages:",
+      hin: "Selected languages:",
     },
   };
   let v = app_shared_text_reader_language(texts);
