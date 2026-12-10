@@ -66,6 +66,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Сохранить все (",
       after: ")",
     },
+    hin: {
+      before: " सभी ",
+      after: " सहेजें",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -120,6 +124,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       rus: {
+        before: " Save all ",
+        after: " of them",
+      },
+      hin: {
         before: " Save all ",
         after: " of them",
       },
