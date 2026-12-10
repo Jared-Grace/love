@@ -139,6 +139,15 @@ export function app_shared_money_section_never_used_for() {
         "Если приходит больше, чем нужно для работы, мы перестаём принимать пожертвования или платим большему числу людей, которые участвуют в работе. Мы не оставляем разницу себе и не отправляем ваши деньги туда, куда вы не выбирали.",
       ],
     },
+    hin: {
+      title: "दान किस काम में कभी नहीं लगाया जाता",
+      lines: [
+        "मुनाफ़े में कभी नहीं।",
+        "पवित्रशास्त्र कहता है कि पैसे का लोभी न हो (1 तीमुथियुस 3:3), इसलिए हमारा उद्देश्य खुद को धनी बनाना नहीं है। आज बहुत-से लोग भूखे हैं और बड़ी ज़रूरत में हैं, इसलिए हम अपने लिए मुनाफ़ा जमा नहीं कर सकते।",
+        "हमारा उद्देश्य यह भी नहीं है कि आपका दान लेकर आपकी ओर से किसी और काम में दे दें।",
+        "अगर काम की ज़रूरत से ज़्यादा आता है, तो हम दान लेना बंद कर देते हैं, या योगदान देने वालों में से और लोगों को मेहनताना देते हैं। हम बचा हुआ अपने पास नहीं रखते, और आपका पैसा ऐसी जगह नहीं भेजते जिसे आपने नहीं चुना।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -258,6 +267,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       rus: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      hin: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
