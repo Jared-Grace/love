@@ -19,6 +19,7 @@ export function app_shared_bible_verse_next_text_get() {
     deu: "Nächster Vers",
     rus: "Следующий стих",
     hin: "अगला पद",
+    ben: "পরের পদ",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -35,6 +36,7 @@ export function app_shared_bible_verse_next_text_get() {
       deu: "Next verse",
       rus: "Next verse",
       hin: "Next verse",
+      ben: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
