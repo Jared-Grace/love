@@ -3,6 +3,7 @@ export function html_wider_than_window_script() {
   "It answers three ways, because each finds a different part of the same fault. widest is the one thing reaching furthest. sticking_out is every part that reaches past the edge while the box holding it does not - where the overflow starts - with the styles that decide whether it could have wrapped. wide is the innermost parts past the edge, which is usually the piece of text to fix: every box holding a wide part reaches past the edge too, and naming those would bury it.";
   "kept as a STRING on purpose: it runs inside the page and must not be canonicalized into repo calls the page has never heard of";
   "BROWSER-SERIALIZED - do NOT auto-canonicalize";
+  "2026-12-10: wide leaves out whatever is fixed to the window or hangs inside something that is, because such a thing takes no room in the page and so cannot make it scroll sideways. Found when the learn_js walk, measuring a set time after each press, caught a copy of { name: \"Lydia\", town: \"Thyatira\" } partway through its flight into a note, its right edge at 365, 375, 385 and 395 on four presses as it crossed. Not picked: holding the copy to its own width, which changes how every flying copy in every app is drawn in order to quiet a measurement that was wrong about it. widest and sticking_out still count it, so it can still be seen";
   let script = [
     "(() => {",
     "  const view = document.documentElement.clientWidth;",
@@ -31,7 +32,8 @@ export function html_wider_than_window_script() {
     "      });",
     "    }",
     "  }",
-    "  const past = all.filter(e => e.getBoundingClientRect().right > view + 1);",
+    "  const floating = e => { for (let up = e; up; up = up.parentElement) { if (getComputedStyle(up).position === 'fixed') return true; } return false; };",
+    "  const past = all.filter(e => e.getBoundingClientRect().right > view + 1 && !floating(e));",
     "  const innermost = past.filter(e => !past.some(o => o !== e && e.contains(o)));",
     "  const wide = innermost.map(e => ({",
     "    tag: e.tagName,",

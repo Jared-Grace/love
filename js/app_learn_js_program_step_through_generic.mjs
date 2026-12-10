@@ -763,7 +763,9 @@ export function app_learn_js_program_step_through_generic(
   }
   async function note_gap_settle(note_line) {
     "once an item has arrived in the room the note's last drawing gave it, the room may wrap again like the rest of the note, the room the note takes up sliding to its new height when that wraps it onto more lines";
-    "2026-12-10, measured over the whole course at a phone's width: in push_object the room { name: \"Lydia\", town: \"Thyatira\" } was pushed into stayed unable to wrap after it arrived, and ran 35 past a 360 wide screen. pre-wrap keeps the spaces at the room's ends that the room's pre was there to keep (2026-12-08). Not picked: letting the room wrap while it opens, which breaks the item over several lines inside a box narrower than it and makes the note tall while it moves, the jump piece_arrive's nowrap was put there against";
+    ("2026-12-10: the room an item was pushed into stayed unable to wrap after it arrived, so an item wider than the note would have run past its edge. Written while chasing a measurement in push_object that turned out to be a copy caught in flight (see ",
+      fn_name("html_wider_than_window_script"),
+      "), not this room; kept because a room that cannot wrap is a fault on its own. pre-wrap keeps the spaces at the room's ends that the room's pre was there to keep (2026-12-08). Not picked: letting the room wrap while it opens, which breaks the item over several lines inside a box narrower than it and makes the note tall while it moves, the jump piece_arrive's nowrap was put there against");
     let gap_settled = property_get(state, "note_gap");
     if (null_is(gap_settled)) {
       return;
