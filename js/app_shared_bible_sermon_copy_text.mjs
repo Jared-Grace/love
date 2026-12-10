@@ -18,6 +18,7 @@ export function app_shared_bible_sermon_copy_text() {
     deu: " Predigt kopieren",
     rus: " Копировать проповедь",
     hin: " उपदेश कॉपी करें",
+    ben: " উপদেশ কপি করুন",
     translated_from: {
       urd: " Copy sermon",
       tgl: " Copy sermon",
@@ -34,6 +35,7 @@ export function app_shared_bible_sermon_copy_text() {
       deu: " Copy sermon",
       rus: " Copy sermon",
       hin: " Copy sermon",
+      ben: " Copy sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
