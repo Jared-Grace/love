@@ -20,6 +20,7 @@ export function app_shared_verses_order_prompt_text() {
     ron: "În ce ordine doriți versetele?",
     deu: "In welcher Reihenfolge möchten Sie die Verse?",
     rus: "В каком порядке вы хотите видеть стихи?",
+    hin: "आप पद किस क्रम में चाहते हैं?",
     translated_from: {
       urd: "What order do you want the verses in?",
       tgl: "What order do you want the verses in?",
@@ -35,6 +36,7 @@ export function app_shared_verses_order_prompt_text() {
       ron: "What order do you want the verses in?",
       deu: "What order do you want the verses in?",
       rus: "What order do you want the verses in?",
+      hin: "What order do you want the verses in?",
     },
   };
   let text = app_shared_text_reader_language(texts);
