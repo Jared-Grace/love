@@ -73,6 +73,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "ঈশ্বর ",
       after: " পদে বলেন",
     },
+    cmn: {
+      before: "神在",
+      after: "中说",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -135,6 +139,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       ben: {
+        before: "God says in ",
+        after: "",
+      },
+      cmn: {
         before: "God says in ",
         after: "",
       },
