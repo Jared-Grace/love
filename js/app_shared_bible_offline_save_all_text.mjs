@@ -82,6 +82,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " ",
       after: " அனைத்தையும் சேமியுங்கள்",
     },
+    hat: {
+      before: " Sove tout ",
+      after: " yo",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -152,6 +156,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       tam: {
+        before: " Save all ",
+        after: " of them",
+      },
+      hat: {
         before: " Save all ",
         after: " of them",
       },
