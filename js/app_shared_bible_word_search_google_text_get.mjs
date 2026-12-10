@@ -17,6 +17,7 @@ export function app_shared_bible_word_search_google_text_get() {
     ron: "🔍 Căutați pe Google",
     deu: "🔍 Bei Google suchen",
     rus: "🔍 Искать в Google",
+    hin: "🔍 Google पर खोजें",
     translated_from: {
       urd: "🔍 Search Google",
       tgl: "🔍 Search Google",
@@ -32,6 +33,7 @@ export function app_shared_bible_word_search_google_text_get() {
       ron: "🔍 Search Google",
       deu: "🔍 Search Google",
       rus: "🔍 Search Google",
+      hin: "🔍 Search Google",
     },
   };
   let v = app_shared_text_reader_language(texts);
