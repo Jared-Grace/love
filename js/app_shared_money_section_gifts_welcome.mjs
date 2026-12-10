@@ -117,6 +117,13 @@ export function app_shared_money_section_gifts_welcome() {
         "按你心里所定的去奉献，不要勉强，也不要出于被逼（哥林多后书 9:7）。",
       ],
     },
+    tam: {
+      title:
+        "காணிக்கைகள் வரவேற்கப்படுகின்றன; கொடுக்க ஒருபோதும் வற்புறுத்தல் இல்லை",
+      lines: [
+        "மனமில்லாமலும் கட்டாயத்தினாலும் அல்ல, உங்கள் இருதயத்தில் தீர்மானித்தபடியே கொடுங்கள் (2 கொரிந்தியர் 9:7).",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -215,6 +222,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       cmn: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      tam: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
