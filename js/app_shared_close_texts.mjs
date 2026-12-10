@@ -21,6 +21,7 @@ export function app_shared_close_texts() {
     hin: "बंद करें",
     ben: "বন্ধ করুন",
     cmn: "关闭",
+    tam: "மூடு",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -39,6 +40,7 @@ export function app_shared_close_texts() {
       hin: "Close",
       ben: "Close",
       cmn: "Close",
+      tam: "Close",
     },
   };
   return r;
