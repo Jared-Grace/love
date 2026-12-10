@@ -1015,6 +1015,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_each: text_frozen("fn_each"),
       app_learn_js_lesson_function_each_log: text_frozen("fn_each_log"),
       app_learn_js_lesson_function_each_thank: text_frozen("fn_each_thank"),
+      app_learn_js_lesson_function_map: text_frozen("fn_map"),
     };
     return ids;
   }
