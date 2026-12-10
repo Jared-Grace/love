@@ -75,6 +75,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "",
       after: " বইয়ের কোন অধ্যায়টি আপনি বেছে নিতে চান?",
     },
+    cmn: {
+      before: "你想选",
+      after: "的哪一章？",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -137,6 +141,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       ben: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      cmn: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
