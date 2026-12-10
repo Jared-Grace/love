@@ -1,3 +1,4 @@
+import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
@@ -36,6 +37,10 @@ import { object_copy } from "./object_copy.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
+import { property_list_size } from "./property_list_size.mjs";
+import { list_first } from "./list_first.mjs";
+import { list_is } from "./list_is.mjs";
+import { list_map } from "./list_map.mjs";
 import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
@@ -453,6 +458,54 @@ export function app_learn_js_program_trace(code) {
     let value_returned = property_get(returned_over, "value");
     return value_returned;
   }
+  function maps_mark(node) {
+    ("2026-12-10, for JavaScript's own map, as in let doubled = items.map(double); and return from_0.map(",
+      fn_name("add_1"),
+      ");: a.map(f), with a a name and f handed as one input, is stepped over as a call of a function taught before is - f read first, as any input is, then one press for items.map, answered with a new array of what f gives back for each item, f run out of sight for each one");
+    ("Not picked: stepping into f for each item, against the 2026-12-05 rule that only the new function is stepped through; and reading items first, which a.length and a[i] do not do either - the array's name is kept as written");
+    ("Only a.map with a name before the dot: a.map(f).map(g) is refused where it arrives, as before");
+    function map_mark(v) {
+      let call = property_get(v, "node");
+      let callee = property_get(call, "callee");
+      let left5 = property_get(callee, "type");
+      let map_is =
+        equal(left5, "MemberExpression") &&
+        not(property_get(callee, "computed")) &&
+        equal(property_path_get_2(callee, "property", "name"), "map") &&
+        equal(property_path_get_2(callee, "object", "type"), "Identifier") &&
+        equal(property_list_size(call, "arguments"), 1);
+      if (not(map_is)) {
+        return;
+      }
+      let array_name = property_path_get_2(callee, "object", "name");
+      function over_run(inputs) {
+        let items = property_get(values, array_name);
+        let f_held = list_first(inputs);
+        let function_is = equal(typeof f_held, "function");
+        let held_name = function_is ? property_get(f_held, "code") : null;
+        let declared =
+          function_is &&
+          property_exists(function_values, held_name) &&
+          equal(property_get(function_values, held_name), f_held);
+        let b8 = list_is(items);
+        if (not(b8) || not(declared)) {
+          error({
+            message:
+              "a.map(f) is followed only when a holds an array and f a function the program declares",
+            code,
+          });
+        }
+        function item_mapped(item) {
+          let value_mapped = call_over_value(held_name, [item]);
+          return value_mapped;
+        }
+        let mapped = list_map(items, item_mapped);
+        return mapped;
+      }
+      property_set(call, "over_run", over_run);
+    }
+    js_visit_type(node, "CallExpression", map_mark);
+  }
   function return_run(node) {
     "a return run: what is after it is solved, and then its value goes back to the call";
     let line = app_learn_js_program_trace_line(node, code);
@@ -511,6 +564,7 @@ export function app_learn_js_program_trace(code) {
         code,
       });
     }
+    maps_mark(node);
     if (function_statement_run(node)) {
       return;
     }

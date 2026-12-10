@@ -175,7 +175,11 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       list_add(inputs, input);
     }
     let value_over = over_run(inputs);
-    let over_name = property_path_get_2(piece, "callee", "name");
+    ("2026-12-10, for map: the call is named by its callee as written, so items.map(double) reads items.map, as Math.floor reads; a plain name reads as it did");
+    let callee_over = property_get(piece, "callee");
+    let from7 = property_get(callee_over, "start");
+    let to7 = property_get(callee_over, "end");
+    let over_name = text_slice(code, from7, to7);
     let expression_over = {
       operator: over_name,
       inputs,
