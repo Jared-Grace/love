@@ -23,6 +23,7 @@ export function html_button_biblehub_parallel_kind() {
     ben: "পাশাপাশি অনুবাদ",
     cmn: "译本对照",
     tam: "இணையாக",
+    hat: "Paralèl",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -42,6 +43,7 @@ export function html_button_biblehub_parallel_kind() {
       ben: "Parallel",
       cmn: "Parallel",
       tam: "Parallel",
+      hat: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
