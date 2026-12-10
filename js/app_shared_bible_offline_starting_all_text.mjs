@@ -20,6 +20,7 @@ export function app_shared_bible_offline_starting_all_text() {
     rus: "Начинаем загрузки",
     hin: "डाउनलोड शुरू हो रहे हैं",
     ben: "ডাউনলোডগুলি শুরু হচ্ছে",
+    cmn: "正在开始下载",
     translated_from: {
       urd: "Starting the downloads",
       tgl: "Starting the downloads",
@@ -37,6 +38,7 @@ export function app_shared_bible_offline_starting_all_text() {
       rus: "Starting the downloads",
       hin: "Starting the downloads",
       ben: "Starting the downloads",
+      cmn: "Starting the downloads",
     },
   };
   let text = app_shared_text_reader_language(texts);
