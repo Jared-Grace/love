@@ -81,6 +81,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " ",
       after: " சேமியுங்கள்",
     },
+    hat: {
+      before: " Sove ",
+      after: "",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -151,6 +155,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       tam: {
+        before: " Save ",
+        after: "",
+      },
+      hat: {
         before: " Save ",
         after: "",
       },
