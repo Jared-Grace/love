@@ -20,6 +20,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
     hin: " बाइबल और उपदेश कॉपी करें",
     ben: " বাইবেল ও উপদেশ কপি করুন",
     cmn: " 复制经文和讲道",
+    tam: " வேதாகமத்தையும் பிரசங்கத்தையும் நகலெடுங்கள்",
     translated_from: {
       urd: " Copy Bible and sermon",
       tgl: " Copy Bible and sermon",
@@ -38,6 +39,7 @@ export function app_shared_bible_sermon_and_bible_copy_text() {
       hin: " Copy Bible and sermon",
       ben: " Copy Bible and sermon",
       cmn: " Copy Bible and sermon",
+      tam: " Copy Bible and sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
