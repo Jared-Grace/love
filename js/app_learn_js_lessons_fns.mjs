@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_filter_method } from "./app_learn_js_lesson_function_filter_method.mjs";
 import { app_learn_js_lesson_function_map_property } from "./app_learn_js_lesson_function_map_property.mjs";
 import { app_learn_js_lesson_function_filter } from "./app_learn_js_lesson_function_filter.mjs";
 import { app_learn_js_lesson_function_has_e } from "./app_learn_js_lesson_function_has_e.mjs";
@@ -1500,6 +1501,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_map_twice,
     app_learn_js_lesson_function_has_e,
     app_learn_js_lesson_function_filter,
+    app_learn_js_lesson_function_filter_method,
     app_learn_js_lesson_function_map_property,
   ];
   return fns;
