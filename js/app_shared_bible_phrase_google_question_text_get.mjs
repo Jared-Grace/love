@@ -32,6 +32,7 @@ export function app_shared_bible_phrase_google_question_text_get(
     ben: 'এখানে "{word}" কথাটির অর্থ কী, ব্যাখ্যা করুন: {reference} "{verse}"',
     cmn: "请解释这里的短语“{word}”是什么意思：{reference}“{verse}”",
     tam: '"{word}" என்ற சொற்றொடர் இங்கே என்ன பொருள் தருகிறது என்று விளக்குங்கள்: {reference} "{verse}"',
+    hat: 'Esplike sa fraz "{word}" vle di isit la: {reference} "{verse}"',
     translated_from: {
       urd: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       tgl: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
@@ -51,6 +52,7 @@ export function app_shared_bible_phrase_google_question_text_get(
       ben: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       cmn: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
       tam: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
+      hat: 'Explain what the phrase "{word}" means here: {reference} "{verse}"',
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
