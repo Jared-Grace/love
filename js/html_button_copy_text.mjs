@@ -21,6 +21,7 @@ export function html_button_copy_text() {
     ben: " কপি করুন",
     cmn: " 复制",
     tam: " நகலெடு",
+    hat: " Kopye",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -40,6 +41,7 @@ export function html_button_copy_text() {
       ben: " Copy",
       cmn: " Copy",
       tam: " Copy",
+      hat: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
