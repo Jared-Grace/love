@@ -21,6 +21,7 @@ export function app_shared_languages_selected_text() {
     ben: "বেছে নেওয়া ভাষা:",
     cmn: "已选语言：",
     tam: "தேர்ந்தெடுக்கப்பட்ட மொழிகள்:",
+    hat: "Lang ki chwazi yo:",
     translated_from: {
       urd: "Selected languages:",
       tgl: "Selected languages:",
@@ -40,6 +41,7 @@ export function app_shared_languages_selected_text() {
       ben: "Selected languages:",
       cmn: "Selected languages:",
       tam: "Selected languages:",
+      hat: "Selected languages:",
     },
   };
   let v = app_shared_text_reader_language(texts);
