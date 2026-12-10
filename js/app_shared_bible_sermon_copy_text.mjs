@@ -21,6 +21,7 @@ export function app_shared_bible_sermon_copy_text() {
     ben: " উপদেশ কপি করুন",
     cmn: " 复制讲道",
     tam: " பிரசங்கத்தை நகலெடுங்கள்",
+    hat: " Kopye predikasyon an",
     translated_from: {
       urd: " Copy sermon",
       tgl: " Copy sermon",
@@ -40,6 +41,7 @@ export function app_shared_bible_sermon_copy_text() {
       ben: " Copy sermon",
       cmn: " Copy sermon",
       tam: " Copy sermon",
+      hat: " Copy sermon",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
