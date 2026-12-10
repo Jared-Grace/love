@@ -21,6 +21,7 @@ export function app_shared_loading_wait_texts() {
     rus: "Минутку, пожалуйста",
     hin: "कृपया एक पल रुकें",
     ben: "অনুগ্রহ করে একটু অপেক্ষা করুন",
+    cmn: "请稍等",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -38,6 +39,7 @@ export function app_shared_loading_wait_texts() {
       rus: "One moment, please",
       hin: "One moment, please",
       ben: "One moment, please",
+      cmn: "One moment, please",
     },
   };
   return texts;
