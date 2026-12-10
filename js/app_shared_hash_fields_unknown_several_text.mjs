@@ -19,6 +19,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     deu: "Dieser Link fragt nach Dingen, die wir nicht haben",
     rus: "Эта ссылка запрашивает то, чего у нас нет",
     hin: "यह लिंक ऐसी चीज़ें माँगता है जो हमारे पास नहीं हैं",
+    ben: "এই লিঙ্কটি এমন জিনিস চাইছে যা আমাদের কাছে নেই",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -35,6 +36,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       deu: "This link asks for things we do not have",
       rus: "This link asks for things we do not have",
       hin: "This link asks for things we do not have",
+      ben: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
