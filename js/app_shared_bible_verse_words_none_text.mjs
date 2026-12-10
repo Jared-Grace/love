@@ -24,6 +24,7 @@ export function app_shared_bible_verse_words_none_text() {
     ben: "এই বাইবেলে এই পদের জন্য কোনো শব্দ নেই।",
     cmn: "这本圣经里没有这节经文。",
     tam: "இந்த வேதாகமத்தில் இந்த வசனத்துக்கு வார்த்தைகள் இல்லை.",
+    hat: "Bib sa a pa gen mo pou vèsè sa a.",
     translated_from: {
       urd: "This Bible has no words for this verse.",
       tgl: "This Bible has no words for this verse.",
@@ -43,6 +44,7 @@ export function app_shared_bible_verse_words_none_text() {
       ben: "This Bible has no words for this verse.",
       cmn: "This Bible has no words for this verse.",
       tam: "This Bible has no words for this verse.",
+      hat: "This Bible has no words for this verse.",
     },
   };
   let text = app_shared_text_reader_language(texts);
