@@ -78,6 +78,10 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Эта загрузка не завершилась. Хотите проверить подключение и снова попробовать загрузить ",
       after: "?",
     },
+    hin: {
+      before: "वह डाउनलोड पूरा नहीं हुआ। क्या आप अपना कनेक्शन जाँचकर ",
+      after: " फिर से आज़माना चाहेंगे?",
+    },
     translated_from: {
       urd: {
         before:
@@ -145,6 +149,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       rus: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      hin: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
