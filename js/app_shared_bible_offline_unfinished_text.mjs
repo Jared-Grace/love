@@ -86,6 +86,10 @@ export function app_shared_bible_offline_unfinished_text(name) {
       before: "ওই ডাউনলোডটি শেষ হয়নি। আপনি কি সংযোগ পরীক্ষা করে ",
       after: " আবার চেষ্টা করতে চান?",
     },
+    cmn: {
+      before: "那次下载没有完成。要检查网络连接后再试一次下载",
+      after: "吗？",
+    },
     translated_from: {
       urd: {
         before:
@@ -163,6 +167,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       ben: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      cmn: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
