@@ -108,6 +108,13 @@ export function app_shared_money_section_purpose_love() {
         "Слово Божье было дано нам даром. Поэтому мы даром даём его вам (Матфея 10:8).",
       ],
     },
+    hin: {
+      title: "हमारा उद्देश्य प्रेम है, मुनाफ़ा नहीं",
+      lines: [
+        "हमारा उद्देश्य परमेश्वर का वचन बाँटना है।",
+        "परमेश्वर का वचन हमें सेंत-मेंत मिला है। इसलिए हम आपको सेंत-मेंत देते हैं (मत्ती 10:8)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -201,6 +208,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       rus: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      hin: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
