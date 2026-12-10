@@ -1,8 +1,9 @@
-import { less_than } from "./less_than.mjs";
-import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { less_than } from "./less_than.mjs";
+import { multiply } from "./multiply.mjs";
+import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -16,7 +17,8 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_map_method() {
   arguments_assert(arguments, 0);
-  ("JavaScript's own map: items.map(double) hands back a new array of what double hands back for every item, as map(items, double) did, so the program no longer declares map: let doubled = items.map(double); each(doubled, console.log);");
+  ("JavaScript's own map: items.map(double) hands back a new array of what double hands back for every item, as map(items, double) did, so the program no longer declares map: let doubled = items.map(double); console.log(doubled);");
+  ("2026-12-10, at the human's asking: the arrays are written out by console.log, taught in Writing out a whole array, and each is no longer declared. Until then the program wrote them out by each(doubled, console.log).");
   ("2026-12-10, at the human's asking: right after A new array from each item, so the learner who has just written map sees JavaScript already has it, and later lessons can call .map. The plan had .map and .filter together after the program's own filter; each built-in now comes right after the version the learner wrote. The call shape is known from a.push(x). Only functions taking one input are handed to .map for now, since .map hands over the item, its place and the whole array, so items.map(console.log) would write three things on every line. Not picked: keeping the program's own map declared beside items.map, a longer program on a phone.");
   ("A set is four arrays of 2 to 4 numbers, shuffled. Reading backwards, the wrong program writes out items and not doubled, for a learner who thinks .map changes the array it is called on; it leaves items as they were. The wrong output is every place doubled, 0, 2, 4, for a learner who mixes up the place and the item; not the items unchanged, which the wrong program already writes out.");
   ("The writing is a first draft by Claude 2026-12-10.");
@@ -27,14 +29,9 @@ export function app_learn_js_lesson_function_map_method() {
     [6, 3, 9],
   ];
   function program_with(items, line_each) {
-    "each declared, double declared, then items.map(double) and each";
+    "double declared, then items.map(double), then an array written out";
     let joined = list_join_comma_space(items);
     let lines = [
-      "function each(list, f) {",
-      "  for (let i = 0; i < list.length; i++) {",
-      "    f(list[i]);",
-      "  }",
-      "}",
       "function double(n) {",
       "  return n * 2;",
       "}",
@@ -46,12 +43,12 @@ export function app_learn_js_lesson_function_map_method() {
     return code;
   }
   function program_of(items2) {
-    let code2 = program_with(items2, "each(doubled, console.log);");
+    let code2 = program_with(items2, "console.log(doubled);");
     return code2;
   }
   function wrong_programs_of(items3) {
     "items written out, which .map left as it was";
-    let v = program_with(items3, "each(items, console.log);");
+    let v = program_with(items3, "console.log(items);");
     let programs = [v];
     return programs;
   }
@@ -62,8 +59,8 @@ export function app_learn_js_lesson_function_map_method() {
       let p = multiply(index, 2);
       places.push(p);
     }
-    let lines3 = list_join_newline(places);
-    let outputs = [lines3];
+    let text = js_value_console_text(places);
+    let outputs = [text];
     return outputs;
   }
   function inputs_get() {

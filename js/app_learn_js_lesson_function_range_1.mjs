@@ -1,8 +1,9 @@
+import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
+import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -24,7 +25,7 @@ export function app_learn_js_lesson_function_range_1() {
     fn_name("add_1"),
     "); } let numbers = ",
     fn_name("range_1"),
-    "(3); each(numbers, console.log); writes out 1, 2 and 3");
+    "(3); console.log(numbers); writes out [1, 2, 3]. Until 2026-12-10 the array was written out by each(numbers, console.log); console.log(numbers) is taught in Writing out a whole array.");
   ("2026-12-10, at the human's asking: right after range, while it is fresh, and the first lesson to call .map inside a function of the program's own. ",
     fn_name("range_1"),
     " hands back the same count of numbers as range, from 1 up to count and not from 0 up to one less. ",
@@ -42,13 +43,13 @@ export function app_learn_js_lesson_function_range_1() {
   ("The writing is a first draft by Claude 2026-12-10.");
   let inputs = [2, 4, 5, 6];
   function program_with(count, lines_return) {
-    ("each, range and ",
+    ("range and ",
       fn_name("add_1"),
       " declared, ",
       fn_name("range_1"),
       " declared, then ",
       fn_name("range_1"),
-      "(count) and each");
+      "(count) written out");
     let combined = text_combine_multiple([
       "function ",
       fn_name("add_1"),
@@ -60,11 +61,6 @@ export function app_learn_js_lesson_function_range_1() {
       "(count) {",
     ]);
     let lines_before = [
-      "function each(list, f) {",
-      "  for (let i = 0; i < list.length; i++) {",
-      "    f(list[i]);",
-      "  }",
-      "}",
       "function range(count) {",
       "  let result = [];",
       "  for (let i = 0; i < count; i++) {",
@@ -83,7 +79,7 @@ export function app_learn_js_lesson_function_range_1() {
       text_combine_multiple(["let numbers = ", fn_name("range_1"), "("]) +
         count +
         ");",
-      "each(numbers, console.log);",
+      "console.log(numbers);",
     ];
     let lines = [...lines_before, ...lines_return, ...lines_after];
     let code = list_join_newline(lines);
@@ -115,8 +111,8 @@ export function app_learn_js_lesson_function_range_1() {
     for (let n = 0; less_than_equal(n, count4); n++) {
       numbers.push(n);
     }
-    let lines3 = list_join_newline(numbers);
-    let outputs = [lines3];
+    let text = js_value_console_text(numbers);
+    let outputs = [text];
     return outputs;
   }
   function inputs_get() {

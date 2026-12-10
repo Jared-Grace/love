@@ -1,10 +1,11 @@
-import { fn_name } from "./fn_name.mjs";
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
+import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_function_each_range } from "./app_learn_js_lesson_function_each_range.mjs";
 import { app_learn_js_lesson_function_map } from "./app_learn_js_lesson_function_map.mjs";
@@ -16,7 +17,7 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_range() {
   arguments_assert(arguments, 0);
-  ("a function handing back an array of every number from 0 up to one less than a count: function range(count) { let result = []; for (let i = 0; i < count; i++) { result.push(i); } return result; } let numbers = range(3); each(numbers, console.log); writes out 0, 1 and 2");
+  ("a function handing back an array of every number from 0 up to one less than a count: function range(count) { let result = []; for (let i = 0; i < count; i++) { result.push(i); } return result; } let numbers = range(3); console.log(numbers); writes out [0, 1, 2]");
   ("2026-12-10, at the human's asking: after JavaScript's own map, so the next lesson can build ",
     fn_name("range_1"),
     " as range(count).map(",
@@ -25,18 +26,13 @@ export function app_learn_js_lesson_function_range() {
     fn_name("each_range"),
     ": pushing into result from a function handed to ",
     fn_name("each_range"),
-    " would need that function to reach result, a closure, which the track leaves out. Not picked: console.log(numbers), which no lesson teaches yet.");
+    " would need that function to reach result, a closure, which the track leaves out. The array is written out by console.log(numbers), taught in Writing out a whole array; until 2026-12-10 it was each(numbers, console.log).");
   ("A set is the counts 2, 4, 5 and 6, shuffled; the example is 3. Reading backwards, the wrong program pushes count and not i, so every item is the count. The wrong output is 1 up to the count, for a learner who counts from 1 and not from 0.");
   ("The writing is a first draft by Claude 2026-12-10.");
   let inputs = [2, 4, 5, 6];
   function program_with(count, line_push) {
-    "each declared, range declared, then range(count) and each";
+    "range declared, then range(count) written out";
     let lines = [
-      "function each(list, f) {",
-      "  for (let i = 0; i < list.length; i++) {",
-      "    f(list[i]);",
-      "  }",
-      "}",
       "function range(count) {",
       "  let result = [];",
       "  for (let i = 0; i < count; i++) {",
@@ -45,7 +41,7 @@ export function app_learn_js_lesson_function_range() {
       "  return result;",
       "}",
       "let numbers = range(" + count + ");",
-      "each(numbers, console.log);",
+      "console.log(numbers);",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -66,8 +62,8 @@ export function app_learn_js_lesson_function_range() {
     for (let n = 1; less_than_equal(n, count4); n++) {
       numbers.push(n);
     }
-    let lines3 = list_join_newline(numbers);
-    let outputs = [lines3];
+    let text = js_value_console_text(numbers);
+    let outputs = [text];
     return outputs;
   }
   function inputs_get() {
