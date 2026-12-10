@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_add_1 } from "./app_learn_js_lesson_function_add_1.mjs";
 import { app_learn_js_lesson_function_map_twice } from "./app_learn_js_lesson_function_map_twice.mjs";
 import { app_learn_js_lesson_function_range_1 } from "./app_learn_js_lesson_function_range_1.mjs";
 import { app_learn_js_lesson_function_range } from "./app_learn_js_lesson_function_range.mjs";
@@ -1491,6 +1492,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_map,
     app_learn_js_lesson_function_map_method,
     app_learn_js_lesson_function_range,
+    app_learn_js_lesson_function_add_1,
     app_learn_js_lesson_function_range_1,
     app_learn_js_lesson_function_map_twice,
   ];

@@ -8,6 +8,7 @@ import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_function_range } from "./app_learn_js_lesson_function_range.mjs";
+import { app_learn_js_lesson_function_add_1 } from "./app_learn_js_lesson_function_add_1.mjs";
 import { app_learn_js_lesson_function_map_method } from "./app_learn_js_lesson_function_map_method.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
@@ -30,7 +31,7 @@ export function app_learn_js_lesson_function_range_1() {
     fn_name("range_1"),
     " hands back the same count of numbers as range, from 1 up to count and not from 0 up to one less. ",
     fn_name("add_1"),
-    " wraps one operator only because .map must be handed a function, as double does for map, so it has no lesson of its own. The array inside ",
+    " wraps one operator only because .map must be handed a function, as double does for map. It has a lesson of its own just before, added 2026-12-10 at the human's asking, so this lesson brings in one new thing, .map over range, and not two. The array inside ",
     fn_name("range_1"),
     " is from_0, named for where it starts, a different name from numbers outside. Not picked: return range(count).map(",
     fn_name("add_1"),
@@ -129,6 +130,13 @@ export function app_learn_js_lesson_function_range_1() {
       context,
       app_learn_js_lesson_function_range,
       ["", "range(3)", " hands back the array ", "[0, 1, 2]"],
+    );
+    let parent3 = app_learn_js_container_light_blue(root);
+    app_learn_js_remember_from_lesson(
+      parent3,
+      context,
+      app_learn_js_lesson_function_add_1,
+      ["", "return n + 1;", " gives back one more than the number"],
     );
     let parent2 = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
