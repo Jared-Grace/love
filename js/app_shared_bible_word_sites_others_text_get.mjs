@@ -20,6 +20,7 @@ export function app_shared_bible_word_sites_others_text_get() {
     hin: "अन्य:",
     ben: "অন্যান্য:",
     cmn: "其他：",
+    tam: "மற்றவை:",
     translated_from: {
       urd: "Others:",
       tgl: "Others:",
@@ -38,6 +39,7 @@ export function app_shared_bible_word_sites_others_text_get() {
       hin: "Others:",
       ben: "Others:",
       cmn: "Others:",
+      tam: "Others:",
     },
   };
   let v = app_shared_text_reader_language(texts);
