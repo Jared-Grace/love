@@ -21,6 +21,7 @@ export function html_button_biblehub_parallel_kind() {
     rus: "Параллельно",
     hin: "समानांतर",
     ben: "পাশাপাশি অনুবাদ",
+    cmn: "译本对照",
     translated_from: {
       urd: "Parallel",
       tgl: "Parallel",
@@ -38,6 +39,7 @@ export function html_button_biblehub_parallel_kind() {
       rus: "Parallel",
       hin: "Parallel",
       ben: "Parallel",
+      cmn: "Parallel",
     },
   };
   let text = app_shared_text_reader_language(texts);
