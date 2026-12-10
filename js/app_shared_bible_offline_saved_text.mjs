@@ -71,6 +71,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " इस डिवाइस पर सहेजी गई है",
     },
+    ben: {
+      before: " ",
+      after: " এই ডিভাইসে সংরক্ষিত আছে",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -129,6 +133,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       hin: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      ben: {
         before: " ",
         after: " is saved on this device",
       },
