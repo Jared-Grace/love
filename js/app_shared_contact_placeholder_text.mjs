@@ -23,6 +23,7 @@ export function app_shared_contact_placeholder_text() {
     hin: "कृपया अपना संदेश यहाँ लिखें",
     ben: "অনুগ্রহ করে এখানে আপনার বার্তা লিখুন",
     cmn: "请在这里写下你的留言",
+    tam: "உங்கள் செய்தியை இங்கே எழுதுங்கள்",
     translated_from: {
       urd: "Please write your message here",
       tgl: "Please write your message here",
@@ -41,6 +42,7 @@ export function app_shared_contact_placeholder_text() {
       hin: "Please write your message here",
       ben: "Please write your message here",
       cmn: "Please write your message here",
+      tam: "Please write your message here",
     },
   };
   let text = app_shared_text_reader_language(texts);
