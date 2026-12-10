@@ -21,6 +21,7 @@ export function app_shared_search_by_name_text() {
     hin: "नाम से खोजें",
     ben: "নাম দিয়ে খুঁজুন",
     cmn: "按名称搜索",
+    tam: "பெயரால் தேடுங்கள்",
     translated_from: {
       urd: "Search by name",
       tgl: "Search by name",
@@ -39,6 +40,7 @@ export function app_shared_search_by_name_text() {
       hin: "Search by name",
       ben: "Search by name",
       cmn: "Search by name",
+      tam: "Search by name",
     },
   };
   let text = app_shared_text_reader_language(texts);
