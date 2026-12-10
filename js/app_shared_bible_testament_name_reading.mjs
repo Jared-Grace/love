@@ -36,6 +36,7 @@ export function app_shared_bible_testament_name_reading(name) {
       deu: "Neues Testament",
       rus: "Новый Завет",
       hin: "नया नियम",
+      ben: "নতুন নিয়ম",
       translated_from: {
         urd: "New Testament",
         tgl: "New Testament",
@@ -52,6 +53,7 @@ export function app_shared_bible_testament_name_reading(name) {
         deu: "New Testament",
         rus: "New Testament",
         hin: "New Testament",
+        ben: "New Testament",
       },
     };
     let r2 = app_shared_text_reader_language(texts);
