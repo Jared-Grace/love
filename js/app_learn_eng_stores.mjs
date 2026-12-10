@@ -1,3 +1,4 @@
+import { app_learn_eng_store_chinese } from "./app_learn_eng_store_chinese.mjs";
 import { app_learn_eng_store_bengali } from "./app_learn_eng_store_bengali.mjs";
 import { app_learn_eng_store_hindi } from "./app_learn_eng_store_hindi.mjs";
 import { app_learn_eng_store_russian } from "./app_learn_eng_store_russian.mjs";
@@ -51,6 +52,7 @@ export function app_learn_eng_stores() {
     russian,
     hindi,
     bengali,
+    app_learn_eng_store_chinese(),
   ];
   return r;
 }

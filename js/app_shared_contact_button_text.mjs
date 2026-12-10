@@ -18,6 +18,7 @@ export function app_shared_contact_button_text() {
     deu: " Den Entwickler kontaktieren",
     rus: " Написать разработчику",
     hin: " डेवलपर से संपर्क करें",
+    ben: " ডেভেলপারের সঙ্গে যোগাযোগ করুন",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -34,6 +35,7 @@ export function app_shared_contact_button_text() {
       deu: " Contact the developer",
       rus: " Contact the developer",
       hin: " Contact the developer",
+      ben: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
