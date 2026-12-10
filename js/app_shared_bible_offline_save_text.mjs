@@ -69,6 +69,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " ",
       after: " सहेजें",
     },
+    ben: {
+      before: " ",
+      after: " সংরক্ষণ করুন",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -127,6 +131,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       hin: {
+        before: " Save ",
+        after: "",
+      },
+      ben: {
         before: " Save ",
         after: "",
       },
