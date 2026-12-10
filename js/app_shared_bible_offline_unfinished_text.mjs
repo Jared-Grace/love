@@ -94,6 +94,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
       before: "அந்தப் பதிவிறக்கம் முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து ",
       after: " மீண்டும் முயல விரும்புகிறீர்களா?",
     },
+    hat: {
+      before:
+        "Telechajman sa a pa t fini. Èske ou ta renmen tcheke koneksyon w epi eseye ",
+      after: " ankò?",
+    },
     translated_from: {
       urd: {
         before:
@@ -181,6 +186,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       tam: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      hat: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
