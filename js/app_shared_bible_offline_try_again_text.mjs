@@ -23,6 +23,7 @@ export function app_shared_bible_offline_try_again_text() {
     ben: " আবার চেষ্টা করুন",
     cmn: " 重试",
     tam: " மீண்டும் முயலுங்கள்",
+    hat: " Eseye ankò",
     translated_from: {
       urd: " Try again",
       tgl: " Try again",
@@ -42,6 +43,7 @@ export function app_shared_bible_offline_try_again_text() {
       ben: " Try again",
       cmn: " Try again",
       tam: " Try again",
+      hat: " Try again",
     },
   };
   let label = app_shared_text_reader_language(texts);
