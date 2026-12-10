@@ -19,6 +19,7 @@ export function app_shared_biblehub_word_text_get() {
     rus: "Открыть слово в BibleHub",
     hin: "शब्द को BibleHub में खोलें",
     ben: "শব্দটি BibleHub-এ খুলুন",
+    cmn: "在 BibleHub 中打开这个词",
     translated_from: {
       urd: "Open word in BibleHub",
       tgl: "Open word in BibleHub",
@@ -36,6 +37,7 @@ export function app_shared_biblehub_word_text_get() {
       rus: "Open word in BibleHub",
       hin: "Open word in BibleHub",
       ben: "Open word in BibleHub",
+      cmn: "Open word in BibleHub",
     },
   };
   let v = app_shared_text_reader_language(texts);
