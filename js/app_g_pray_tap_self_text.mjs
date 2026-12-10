@@ -20,6 +20,7 @@ export function app_g_pray_tap_self_text() {
     deu: "Um zu beten, tippen oder klicken Sie auf sich selbst (Sie leuchten weiß)",
     rus: "Чтобы помолиться, нажмите на себя (вы светитесь белым)",
     hin: "प्रार्थना करने के लिए अपने ऊपर टैप या क्लिक करें (आप सफ़ेद रोशनी से चमकते हैं)",
+    ben: "প্রার্থনা করতে নিজের উপর ট্যাপ বা ক্লিক করুন (আপনি সাদা আলোয় জ্বলছেন)",
     translated_from: {
       urd: "To pray, tap or click on yourself (You glow with white)",
       tgl: "To pray, tap or click on yourself (You glow with white)",
@@ -36,6 +37,7 @@ export function app_g_pray_tap_self_text() {
       deu: "To pray, tap or click on yourself (You glow with white)",
       rus: "To pray, tap or click on yourself (You glow with white)",
       hin: "To pray, tap or click on yourself (You glow with white)",
+      ben: "To pray, tap or click on yourself (You glow with white)",
     },
   };
   let text = app_shared_text_reader_language(texts);
