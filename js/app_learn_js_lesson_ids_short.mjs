@@ -1022,6 +1022,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_range_1: text_frozen("fn_range_1"),
       app_learn_js_lesson_function_map_twice: text_frozen("fn_map_twice"),
       app_learn_js_lesson_function_add_1: text_frozen("fn_add_1"),
+      app_learn_js_lesson_function_has_e: text_frozen("fn_has_e"),
     };
     return ids;
   }
