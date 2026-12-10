@@ -20,6 +20,7 @@ export function app_shared_bible_licences_unreachable_text() {
     rus: "Сейчас не удалось загрузить сведения. Для них нужен интернет, и они появятся, когда он вернётся",
     hin: "अभी श्रेय नहीं लाए जा सके। इनके लिए इंटरनेट चाहिए, और इंटरनेट लौटने पर ये यहाँ होंगे",
     ben: "এই মুহূর্তে কৃতজ্ঞতা-তালিকা আনা গেল না। এর জন্য ইন্টারনেট লাগে, ইন্টারনেট ফিরে এলে এটি এখানে থাকবে",
+    cmn: "现在无法获取致谢名单。需要联网，网络恢复后就会显示在这里",
     translated_from: {
       urd: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tgl: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
@@ -37,6 +38,7 @@ export function app_shared_bible_licences_unreachable_text() {
       rus: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       hin: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       ben: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
+      cmn: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
     },
   };
   let text = app_shared_text_reader_language(texts);
