@@ -132,6 +132,7 @@ export function app_shared_bible_book_section_name_reading(name) {
       ben: "বিভাগহীন",
       cmn: "未分类",
       tam: "வகைப்படுத்தப்படாதவை",
+      hat: "San kategori",
       translated_from: {
         urd: "Uncategorized",
         tgl: "Uncategorized",
@@ -151,6 +152,7 @@ export function app_shared_bible_book_section_name_reading(name) {
         ben: "Uncategorized",
         cmn: "Uncategorized",
         tam: "Uncategorized",
+        hat: "Uncategorized",
       },
     };
     let r11 = app_shared_text_reader_language(texts);
