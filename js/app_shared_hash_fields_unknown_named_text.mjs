@@ -82,6 +82,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "இந்த இணைப்பு எங்களிடம் இல்லாத ஒரு ",
       after: "-ஐக் கேட்கிறது",
     },
+    hat: {
+      before: "Lyen sa a mande yon ",
+      after: " nou pa genyen",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -152,6 +156,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       tam: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      hat: {
         before: "This link asks for a ",
         after: " we do not have",
       },
