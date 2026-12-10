@@ -19,6 +19,7 @@ export function app_shared_bible_licences_heading_text() {
     rus: "Библии в этом приложении и кто их подарил",
     hin: "इस ऐप की बाइबलें, और उन्हें किसने दिया",
     ben: "এই অ্যাপের বাইবেলগুলি, এবং কারা সেগুলি দিয়েছেন",
+    cmn: "本应用中的圣经，以及提供者",
     translated_from: {
       urd: "The Bibles in this app, and who gave them",
       tgl: "The Bibles in this app, and who gave them",
@@ -36,6 +37,7 @@ export function app_shared_bible_licences_heading_text() {
       rus: "The Bibles in this app, and who gave them",
       hin: "The Bibles in this app, and who gave them",
       ben: "The Bibles in this app, and who gave them",
+      cmn: "The Bibles in this app, and who gave them",
     },
   };
   let text = app_shared_text_reader_language(texts);
