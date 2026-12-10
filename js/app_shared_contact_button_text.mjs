@@ -20,6 +20,7 @@ export function app_shared_contact_button_text() {
     hin: " डेवलपर से संपर्क करें",
     ben: " ডেভেলপারের সঙ্গে যোগাযোগ করুন",
     cmn: " 联系开发者",
+    tam: " உருவாக்குநரைத் தொடர்புகொள்ளுங்கள்",
     translated_from: {
       urd: " Contact the developer",
       tgl: " Contact the developer",
@@ -38,6 +39,7 @@ export function app_shared_contact_button_text() {
       hin: " Contact the developer",
       ben: " Contact the developer",
       cmn: " Contact the developer",
+      tam: " Contact the developer",
     },
   };
   let label = app_shared_text_reader_language(texts);
