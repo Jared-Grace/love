@@ -99,6 +99,12 @@ export function app_shared_money_section_used_for() {
         "दान काम करने वाले लोगों को जाता है - उनकी मज़दूरी, और उनके अपने घरों के भरण-पोषण के लिए। पवित्रशास्त्र कहता है कि मनुष्य को अपने घर की चिंता करनी चाहिए (1 तीमुथियुस 5:8)।",
       ],
     },
+    ben: {
+      title: "দান কোন কাজে লাগে?",
+      lines: [
+        "দান যায় যাঁরা কাজ করছেন তাঁদের কাছে - তাঁদের পারিশ্রমিক, এবং তাঁদের নিজেদের পরিবারের ভরণপোষণের জন্য। শাস্ত্র বলে, মানুষকে নিজের পরিবারের ভরণপোষণ করতে হবে (১ তীমথিয় ৫:৮)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -185,6 +191,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       hin: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      ben: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
