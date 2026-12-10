@@ -68,6 +68,10 @@ export function app_shared_bible_offline_free_text(name) {
       before: "",
       after: " जितनी जगह लेती है, उसे खाली करें",
     },
+    ben: {
+      before: "",
+      after: " যে জায়গা নেয় তা খালি করুন",
+    },
     translated_from: {
       urd: {
         before: "Free the space ",
@@ -126,6 +130,10 @@ export function app_shared_bible_offline_free_text(name) {
         after: " uses",
       },
       hin: {
+        before: "Free the space ",
+        after: " uses",
+      },
+      ben: {
         before: "Free the space ",
         after: " uses",
       },
