@@ -47,6 +47,7 @@ export function app_shared_bible_share_card_apps(
     hin: "Facebook",
     ben: "Facebook",
     cmn: "Facebook",
+    tam: "Facebook",
     translated_from: {
       urd: "Facebook",
       tgl: "Facebook",
@@ -65,6 +66,7 @@ export function app_shared_bible_share_card_apps(
       hin: "Facebook",
       ben: "Facebook",
       cmn: "Facebook",
+      tam: "Facebook",
     },
   });
   app_shared_button(choices, "📘 " + facebook_label, facebook);
@@ -87,6 +89,7 @@ export function app_shared_bible_share_card_apps(
     hin: "Messenger",
     ben: "Messenger",
     cmn: "Messenger",
+    tam: "Messenger",
     translated_from: {
       urd: "Messenger",
       tgl: "Messenger",
@@ -105,6 +108,7 @@ export function app_shared_bible_share_card_apps(
       hin: "Messenger",
       ben: "Messenger",
       cmn: "Messenger",
+      tam: "Messenger",
     },
   });
   app_shared_button(choices, "💬 " + messenger_label, messenger);
@@ -127,6 +131,7 @@ export function app_shared_bible_share_card_apps(
     hin: "WhatsApp",
     ben: "WhatsApp",
     cmn: "WhatsApp",
+    tam: "WhatsApp",
     translated_from: {
       urd: "WhatsApp",
       tgl: "WhatsApp",
@@ -145,6 +150,7 @@ export function app_shared_bible_share_card_apps(
       hin: "WhatsApp",
       ben: "WhatsApp",
       cmn: "WhatsApp",
+      tam: "WhatsApp",
     },
   });
   app_shared_button(choices, "🟢 " + whatsapp_label, whatsapp);
