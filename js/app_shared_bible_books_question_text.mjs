@@ -20,6 +20,7 @@ export function app_shared_bible_books_question_text() {
     ron: "Ce carte a Bibliei doriți să alegeți?",
     deu: "Welches Buch der Bibel möchten Sie wählen?",
     rus: "Какую книгу Библии вы хотите выбрать?",
+    hin: "आप बाइबल की कौन-सी पुस्तक चुनना चाहते हैं?",
     translated_from: {
       urd: "What book of the Bible do you want to choose?",
       tgl: "What book of the Bible do you want to choose?",
@@ -35,6 +36,7 @@ export function app_shared_bible_books_question_text() {
       ron: "What book of the Bible do you want to choose?",
       deu: "What book of the Bible do you want to choose?",
       rus: "What book of the Bible do you want to choose?",
+      hin: "What book of the Bible do you want to choose?",
     },
   };
   let text = app_shared_text_reader_language(texts);
