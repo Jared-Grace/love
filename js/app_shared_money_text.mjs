@@ -20,6 +20,7 @@ export function app_shared_money_text() {
     deu: " Was hier mit Geld geschieht",
     rus: " Что здесь происходит с деньгами",
     hin: " यहाँ पैसे का क्या होता है",
+    ben: " এখানে টাকার কী হয়",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -36,6 +37,7 @@ export function app_shared_money_text() {
       deu: " What happens with money here",
       rus: " What happens with money here",
       hin: " What happens with money here",
+      ben: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
