@@ -21,6 +21,7 @@ export async function app_calendar_guest_proof_form_code_get({
   on_key,
   on_started,
 }) {
+  "Sends the guest's request for a code that proves their WhatsApp number or Messenger profile, once the form reads right and the bot check has passed, and says in plain words why the server refused when it did.";
   arguments_assert(arguments, 1);
   let problem = form_problem();
   let b = equal(problem, null);
