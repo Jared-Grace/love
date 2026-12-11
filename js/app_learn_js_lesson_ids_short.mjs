@@ -1050,6 +1050,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_map_property_map: text_frozen(
         "fn_map_property_map",
       ),
+      app_learn_js_lesson_function_bubble_sort: text_frozen("fn_bubble_sort"),
     };
     return ids;
   }

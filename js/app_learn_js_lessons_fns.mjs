@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_bubble_sort } from "./app_learn_js_lesson_function_bubble_sort.mjs";
 import { app_learn_js_lesson_function_map_property_map } from "./app_learn_js_lesson_function_map_property_map.mjs";
 import { app_learn_js_lesson_function_map_each } from "./app_learn_js_lesson_function_map_each.mjs";
 import { app_learn_js_lesson_function_largest_to_end } from "./app_learn_js_lesson_function_largest_to_end.mjs";
@@ -1536,6 +1537,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_smallest_at_from,
     app_learn_js_lesson_function_sort,
     app_learn_js_lesson_function_largest_to_end,
+    app_learn_js_lesson_function_bubble_sort,
     app_learn_js_lesson_function_range_each,
     app_learn_js_lesson_function_map_each,
     app_learn_js_lesson_function_map_property_map,
