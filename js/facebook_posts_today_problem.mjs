@@ -1,13 +1,13 @@
-import { equal } from "./equal.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { subtract } from "./subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { date_local_iso } from "./date_local_iso.mjs";
 import { facebook_posted_history_read } from "./facebook_posted_history_read.mjs";
+import { equal } from "./equal.mjs";
 import { facebook_post_timers } from "./facebook_post_timers.mjs";
-import { file_read } from "./file_read.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { facebook_post_log_path } from "./facebook_post_log_path.mjs";
+import { file_read } from "./file_read.mjs";
+import { subtract } from "./subtract.mjs";
 export async function facebook_posts_today_problem() {
   arguments_assert(arguments, 0);
   ("Answers which of today's scheduled facebook posts are not in the history of posts, with the last error the scheduled runs' log holds, as one message for a desktop warning. Answers null when every post that should be up by now is there. Reads only.");
@@ -30,7 +30,12 @@ export async function facebook_posts_today_problem() {
   let missing = [];
   for (let timer of facebook_post_timers()) {
     let due = new Date(now).setHours(timer.hour + 4, 0, 0, 0);
-    if (greater_than(due, now) || kinds_today.includes(timer.kind)) {
+    function lambda2(k) {
+      let eq2 = equal(k, timer.kind);
+      return eq2;
+    }
+    let posted = kinds_today.filter(lambda2).length;
+    if (greater_than(due, now) || greater_than(posted, timer.order)) {
       continue;
     }
     missing.push(timer.kind);
