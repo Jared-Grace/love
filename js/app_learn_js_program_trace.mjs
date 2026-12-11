@@ -1,5 +1,3 @@
-import { less_than_equal } from "./less_than_equal.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
@@ -39,7 +37,9 @@ import { js_visit_type } from "./js_visit_type.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { list_index_of } from "./list_index_of.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
 import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { properties_get } from "./properties_get.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
@@ -629,7 +629,28 @@ export function app_learn_js_program_trace(code) {
     }
     let count2 = list_size_subtract(trace, size_before);
     list_remove_at_count(trace, size_before, count2);
+    ("2026-12-11, at the human's asking, for bubble sort written as list = largest_to_end(list);: an array handed in and changed inside is a new copy by the end, so every name that held the array handed in holds the copy afterwards, as a call stepped into does. Not picked: putting the names back whole, which undid what the function did to the array");
+    let arrays_over_start = [];
+    let arrays_over_end = [];
+    for (let k3 = 0; less_than(k3, list_size(names_over)); k3++) {
+      let start_over = list_get(inputs, k3);
+      let key = list_get(names_over, k3);
+      let end_over = property_get_or(values, key, null);
+      let changeable_over = list_is(start_over) || object_is(start_over);
+      if (changeable_over && not_equal(start_over, end_over)) {
+        list_add(arrays_over_start, start_over);
+        list_add(arrays_over_end, end_over);
+      }
+    }
     object_replace(values, values_before);
+    for (let name_kept of properties_get(values)) {
+      let held_kept = property_get(values, name_kept);
+      if (list_includes(arrays_over_start, held_kept)) {
+        let at_over = list_index_of(arrays_over_start, held_kept);
+        let value5 = list_get(arrays_over_end, at_over);
+        property_set(values, name_kept, value5);
+      }
+    }
     let value_returned = property_get(returned_over, "value");
     return value_returned;
   }
