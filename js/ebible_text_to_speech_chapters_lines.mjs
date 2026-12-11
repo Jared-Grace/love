@@ -1,3 +1,4 @@
+import { ebible_selah_or_null } from "./ebible_selah_or_null.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { ebible_verses } from "./ebible_verses.mjs";
@@ -32,7 +33,8 @@ export async function ebible_text_to_speech_chapters_lines(
     let chapter_code = property_get(chapter, "chapter_code");
     let lines = property_get(chapter, "lines");
     let verses = await ebible_verses(bible_folder, chapter_code);
-    let units = bible_verses_reading_units(verses, await ebible_selah_or_null(bible_folder));
+    let selah_or_null = await ebible_selah_or_null(bible_folder);
+    let units = bible_verses_reading_units(verses, selah_or_null);
     let texts = list_map_property(units, "text");
     let text = texts.join("\n");
     let path_output = bible_audio_folder(bible_folder, chapter_code);
