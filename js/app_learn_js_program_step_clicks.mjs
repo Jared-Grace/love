@@ -22,6 +22,7 @@ import { app_learn_js_program_step_call_words } from "./app_learn_js_program_ste
 import { app_learn_js_program_step_call_type } from "./app_learn_js_program_step_call_type.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_return_words } from "./app_learn_js_program_step_return_words.mjs";
+import { app_learn_js_program_step_kind_chosen } from "./app_learn_js_program_step_kind_chosen.mjs";
 import { equal_not } from "./equal_not.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_includes } from "./list_includes.mjs";
@@ -167,7 +168,8 @@ export function app_learn_js_program_step_clicks(code) {
         let going_on =
           equal(k, 0) && property_get_or(action, "continues", false);
         if (not(going_on)) {
-          let value2 = property_get(options, kind);
+          let property_name = app_learn_js_program_step_kind_chosen(kind);
+          let value2 = property_get(options, property_name);
           choose_add(value2);
         }
       }

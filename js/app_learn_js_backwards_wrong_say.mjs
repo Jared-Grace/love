@@ -1,5 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_with } from "./app_learn_js_code_known_with.mjs";
 import { catch_null } from "./catch_null.mjs";
 import { null_is } from "./null_is.mjs";
 import { equal } from "./equal.mjs";
@@ -11,7 +12,9 @@ export function app_learn_js_backwards_wrong_say(question, answer, choice) {
   ("the reminder every backwards quiz says when a wrong program is picked: the program is run, and what it writes out is set beside what was asked for. Asked for by the human 2026-11-12, after a student picked console.log(a.length - 1) for the last item and was told nothing");
   ("Null when there is nothing honest to say: the choice does not run, or it writes out what was asked for");
   function lambda() {
-    let text = eval_console_log_lines(choice);
+    "2026-12-11: run with the functions taught before that it calls without showing them";
+    let code2 = app_learn_js_code_known_with(choice);
+    let text = eval_console_log_lines(code2);
     return text;
   }
   let out = catch_null(lambda);

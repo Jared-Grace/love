@@ -175,6 +175,7 @@ import { app_learn_js_program_step_complete_words } from "./app_learn_js_program
 import { app_learn_js_program_step_option_words } from "./app_learn_js_program_step_option_words.mjs";
 import { equal_not } from "./equal_not.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
+import { app_learn_js_program_step_kind_chosen } from "./app_learn_js_program_step_kind_chosen.mjs";
 import { app_learn_js_program_step_guide_action } from "./app_learn_js_program_step_guide_action.mjs";
 import { app_learn_js_program_step_call_code } from "./app_learn_js_program_step_call_code.mjs";
 import { text_is } from "./text_is.mjs";
@@ -2318,6 +2319,20 @@ export function app_learn_js_program_step_through_generic(
       await piece_send(line_index, name_from, name_to, value5, duration);
       return;
     }
+    if (equal(kind, "call_over")) {
+      ("2026-12-11, at the human's asking, for bubble sort calling largest_to_end, taught before and not shown: the call runs whole in one step, so each array handed to it that it changed has its note written again whole, as a reverse writes it, and so every other name holding that array too");
+      for (let change of property_get(action, "changes")) {
+        let changed_action = {
+          kind: "reverse",
+          name: property_get(change, "name"),
+          after: property_get(change, "value"),
+          from: property_get(action, "from"),
+          to: property_get(action, "to"),
+        };
+        await action_do(changed_action, line_index);
+      }
+      return;
+    }
     if (equal(kind, "reverse")) {
       ("2026-11-22, at the human's asking, for the reverse lesson: every item moves, so the note is written again whole, as an assign writes it - the old array fading and a copy of a.reverse() going up into its place");
       let reversed_action = {
@@ -2831,7 +2846,7 @@ export function app_learn_js_program_step_through_generic(
     let call_is = app_learn_js_program_step_call_is(kind);
     function option_right_is(offered_kind) {
       "whether the option is the right one: the step's own kind, or Solve an expression for a function called, since a function called is solved as an expression is";
-      if (equal(offered_kind, kind)) {
+      if (equal(offered_kind, app_learn_js_program_step_kind_chosen(kind))) {
         return true;
       }
       let r32 = equal(offered_kind, "evaluate") && call_is;

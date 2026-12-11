@@ -99,8 +99,9 @@ export function app_learn_js_program_trace(code) {
     function known_call_mark(v) {
       let call = property_get(v, "node");
       let callee = property_get(call, "callee");
+      let left8 = property_get(callee, "type");
       let known_is =
-        equal(property_get(callee, "type"), "Identifier") &&
+        equal(left8, "Identifier") &&
         list_includes(known_names, property_get(callee, "name"));
       if (not(known_is)) {
         return;
@@ -133,15 +134,14 @@ export function app_learn_js_program_trace(code) {
     let changes = [];
     let names_changed = [];
     for (let arg_named of property_get(call_expression, "arguments")) {
-      if (not_equal(property_get(arg_named, "type"), "Identifier")) {
+      let left9 = property_get(arg_named, "type");
+      if (not_equal(left9, "Identifier")) {
         continue;
       }
       let name_changed = property_get(arg_named, "name");
       let held_after = property_get_or(values, name_changed, null);
-      let changed_is = not_equal(
-        property_get_or(held_before, name_changed, null),
-        held_after,
-      );
+      let left10 = property_get_or(held_before, name_changed, null);
+      let changed_is = not_equal(left10, held_after);
       if (changed_is && not(list_includes(names_changed, name_changed))) {
         list_add(names_changed, name_changed);
         list_add(changes, {

@@ -1,12 +1,13 @@
+import { arguments_assert } from "./arguments_assert.mjs";
+import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_with } from "./app_learn_js_code_known_with.mjs";
+import { catch_null } from "./catch_null.mjs";
 import { equal } from "./equal.mjs";
+import { null_is } from "./null_is.mjs";
+import { text_split_newline } from "./text_split_newline.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { subtract } from "./subtract.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
-import { catch_null } from "./catch_null.mjs";
-import { null_is } from "./null_is.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
 export function app_learn_js_wrong_programs_wrong_say(
   programs,
   question,
@@ -19,7 +20,9 @@ export function app_learn_js_wrong_programs_wrong_say(
   let found = null;
   for (let program of programs) {
     function output_get() {
-      let out = eval_console_log_lines(program);
+      "2026-12-11: run with the functions taught before that it calls without showing them";
+      let code = app_learn_js_code_known_with(program);
+      let out = eval_console_log_lines(code);
       return out;
     }
     let out = catch_null(output_get);
