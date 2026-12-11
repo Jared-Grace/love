@@ -3,8 +3,8 @@ import { property_get } from "./property_get.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { app_learn_js_code_known_set } from "./app_learn_js_code_known_set.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { app_learn_js_code_known_with } from "./app_learn_js_code_known_with.mjs";
+import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { assert } from "./assert.mjs";
@@ -34,15 +34,17 @@ export function app_learn_js_lesson_code_logged_wrong_programs_stepping(
   let wrong_programs_of = property_get(params, "wrong_programs_of");
   let wrong_outputs_of = property_get(params, "wrong_outputs_of");
   ("2026-12-11, at the human's asking, for bubble sort: known, the functions taught before, as code, that each program calls without showing them; empty for a lesson whose programs show all they call. Every program made here is remembered with them, so wherever it is run they run first, and wherever it is shown they are not");
-  let known = property_get_or(params, "known", "");
+  let known_code = property_get_or(params, "known", "");
   function known_remember(code4) {
-    if (not_equal(known, "")) {
-      app_learn_js_code_known_set(code4, known);
+    if (not_equal(known_code, "")) {
+      app_learn_js_code_known_set(code4, known_code);
     }
   }
   function wrong_programs_known_of(input5) {
     let wrong_programs = wrong_programs_of(input5);
-    list_each(wrong_programs, known_remember);
+    for (let wrong_program of wrong_programs) {
+      known_remember(wrong_program);
+    }
     return wrong_programs;
   }
   function run(code5) {
