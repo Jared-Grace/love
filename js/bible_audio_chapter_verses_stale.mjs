@@ -1,3 +1,4 @@
+import { em_dashes_closed } from "./em_dashes_closed.mjs";
 import { text_apostrophe_straightened } from "./text_apostrophe_straightened.mjs";
 import { bible_audio_recording_translation } from "./bible_audio_recording_translation.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -24,6 +25,7 @@ export async function bible_audio_chapter_verses_stale(
   "★ A RECORDING CUT SOME OTHER WAY CANNOT BE COMPARED AT ALL, AND SAYS SO RATHER THAN REPORTING NOTHING WRONG. Piece three of such a recording holds no particular piece of the chapter, so a comparison against piece three would report a difference on every line. Reporting that it cannot be judged points at re-cutting the chapter, which is the true answer for it.";
   "★ THE SHAPE IS CHECKED AGAIN HERE RATHER THAN TAKEN FROM THE NOTE. The note was written when the recording was, and the chapter may have been revised since in a way that changes how many pieces it gathers into. Trusting the old verdict would then walk off the end of the pieces, so the count is asked of what is on disk right now and the note's verdict is only reported.";
   "★ THE FOLDER OF RECORDINGS IS NOT ALWAYS NAMED FOR A TRANSLATION, SO ITS NAME IS RESOLVED BEFORE THE CHAPTER IS ASKED FOR. A run recorded at full speed sits in a folder called engwebu_full_speed, and asking for a translation by that name is refused, so the comparison could not be made at all for it.";
+  "★ TWO DIFFERENCES THAT NO LISTENER HEARS ARE EVENED OUT FIRST, AND ONLY ON THE SIDE WHERE EVENING THEM HIDES NOTHING, added 2026-12-12. The spaces around a long dash are taken out of both sides, because the translation's own text stopped spacing them and the dash is spoken the same either way. The curly apostrophe is straightened on today's text only: the reading straightens it before speaking, so a recording holding a curly one was spoken before that step existed and cut the word in two, and straightening the recorded side as well would hide exactly that recording. Measured over the BSB and WEB recordings, the two together took the out-of-date count from 2000 chapters to the ones whose words really moved.";
   arguments_assert(arguments, 2);
   let aligned = await bible_audio_chapter_aligned_is(
     bible_folder,
@@ -61,9 +63,10 @@ export async function bible_audio_chapter_verses_stale(
     index = add(index, 1);
     let spoken = property_get(chunk, "text");
     let now = property_get(unit, "text");
-    let message = text_apostrophe_straightened(spoken);
+    let message = em_dashes_closed(spoken);
     let left = text_trim(message);
-    let message2 = text_apostrophe_straightened(now);
+    let text = text_apostrophe_straightened(now);
+    let message2 = em_dashes_closed(text);
     let right = text_trim(message2);
     let same = equal(left, right);
     if (same) {
