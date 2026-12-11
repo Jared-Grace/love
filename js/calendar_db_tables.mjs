@@ -55,6 +55,14 @@ export function calendar_db_tables() {
       ],
     },
     {
+      name: "schedule_starts",
+      columns: [
+        "host_uid TEXT NOT NULL REFERENCES hosts(uid)",
+        "from_day TEXT NOT NULL",
+      ],
+      rules: ["PRIMARY KEY (host_uid, from_day)"],
+    },
+    {
       name: "openings_dated",
       columns: [
         "host_uid TEXT NOT NULL REFERENCES hosts(uid)",
