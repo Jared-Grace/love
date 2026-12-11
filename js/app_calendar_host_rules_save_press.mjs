@@ -23,6 +23,7 @@ export function app_calendar_host_rules_save_press({
   notice_show,
   key,
 }) {
+  "Fills the host's booking rules form from what is saved - meetings a day, meetings per guest, soonest and furthest booking - and answers the press handler for its Save button, which sends all four at once and says what to fix when the server refuses one.";
   arguments_assert(arguments, 1);
   let days_ahead_line = html_div_text(days_ahead_field, "");
   app_shared_text_deemphasized(days_ahead_line);
