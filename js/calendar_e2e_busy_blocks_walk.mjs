@@ -1,10 +1,9 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_e2e_test_hosts_remove } from "./calendar_e2e_test_hosts_remove.mjs";
 import { calendar_e2e_test_host_add } from "./calendar_e2e_test_host_add.mjs";
 import { not } from "./not.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { add } from "./add.mjs";
@@ -80,11 +79,15 @@ export async function calendar_e2e_busy_blocks_walk() {
       confirmed,
     );
     let before = await free_slots(guest_key);
-    let g = greater_than(before.length, 0);
-    check("free_open", g, {
+    ("A soon slot is the test Worker's extra time a few minutes ahead, offered outside every opening and so outside every busy time too; the walk takes the first slot that comes from the host's hours.");
+    function from_hours(s) {
+      let r5 = not(s.soon);
+      return r5;
+    }
+    let slot = before.find(from_hours);
+    check("free_open", slot, {
       slots: before.length,
     });
-    let slot = before[0];
     function is_slot(s) {
       let r3 = same_slot(s, slot);
       return r3;

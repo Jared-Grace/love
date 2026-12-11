@@ -1511,6 +1511,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_shift,
     app_learn_js_lesson_function_shift_value,
     app_learn_js_lesson_function_smallest_at,
+    app_learn_js_lesson_function_swap,
   ];
   return fns;
 }
