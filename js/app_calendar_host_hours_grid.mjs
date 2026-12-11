@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { equal } from "./equal.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
 import { calendar_day_text } from "./calendar_day_text.mjs";
 import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.mjs";
 import { html_div } from "./html_div.mjs";
@@ -15,7 +15,7 @@ export function app_calendar_host_hours_grid(hours, from_day, openings) {
     fn_name("app_calendar_host_hours"),
     " builds it.");
   let dates = hours.dates;
-  let title = equal(from_day, hours.today)
+  let title = less_than_equal(from_day, hours.today)
     ? "Your hours now"
     : "Your hours from " + calendar_day_text(from_day);
   let field = app_calendar_host_busy_screen(title, hours.list_show, hours.area);
