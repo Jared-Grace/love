@@ -1,3 +1,4 @@
+import { text_apostrophe_straightened } from "./text_apostrophe_straightened.mjs";
 import { bible_audio_recording_translation } from "./bible_audio_recording_translation.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { bible_audio_chapter_aligned_is } from "./bible_audio_chapter_aligned_is.mjs";
@@ -60,8 +61,10 @@ export async function bible_audio_chapter_verses_stale(
     index = add(index, 1);
     let spoken = property_get(chunk, "text");
     let now = property_get(unit, "text");
-    let left = text_trim(spoken);
-    let right = text_trim(now);
+    let message = text_apostrophe_straightened(spoken);
+    let left = text_trim(message);
+    let message2 = text_apostrophe_straightened(now);
+    let right = text_trim(message2);
     let same = equal(left, right);
     if (same) {
       return;
