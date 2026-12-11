@@ -37,6 +37,15 @@ export async function calendar_db_host_free(
     )
     .bind(host.uid)
     .all();
+  let starts_read = await db
+    .prepare("SELECT from_day FROM schedule_starts WHERE host_uid = ?")
+    .bind(host.uid)
+    .all();
+  function start_day(s) {
+    let r3 = s.from_day;
+    return r3;
+  }
+  let starts = starts_read.results.map(start_day);
   let dated_read = await db
     .prepare(
       "SELECT day, start_minute, end_minute, open FROM openings_dated WHERE host_uid = ?",
@@ -54,6 +63,7 @@ export async function calendar_db_host_free(
   let open = calendar_openings_free(
     host,
     openings_read.results,
+    starts,
     dated_read.results,
     meetings_read.results,
     now_iso,

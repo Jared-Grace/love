@@ -17,10 +17,13 @@ export async function calendar_db_person_delete(db, uid) {
     .prepare("DELETE FROM openings_dated WHERE host_uid = ?1")
     .bind(uid);
   let v3 = db.prepare("DELETE FROM openings WHERE host_uid = ?1").bind(uid);
+  let v_starts = db
+    .prepare("DELETE FROM schedule_starts WHERE host_uid = ?1")
+    .bind(uid);
   let v4 = db.prepare("DELETE FROM hosts WHERE uid = ?1").bind(uid);
   let v5 = db.prepare("DELETE FROM people WHERE uid = ?1").bind(uid);
   let v6 = db.prepare("DELETE FROM sessions WHERE uid = ?1").bind(uid);
-  let statements = [v6, v, v_proofs, v2, v3, v4, v5];
+  let statements = [v6, v, v_proofs, v2, v3, v_starts, v4, v5];
   let results = await db.batch(statements);
   let person_result = results[subtract(results.length, 1)];
   let eq = equal(person_result.meta.changes, 1);

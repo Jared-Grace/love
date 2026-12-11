@@ -31,6 +31,7 @@ import { calendar_db_host_messenger_save } from "./calendar_db_host_messenger_sa
 import { calendar_db_person_save } from "./calendar_db_person_save.mjs";
 import { calendar_db_host_save } from "./calendar_db_host_save.mjs";
 import { calendar_db_schedule_save } from "./calendar_db_schedule_save.mjs";
+import { calendar_db_schedule_delete } from "./calendar_db_schedule_delete.mjs";
 import { calendar_db_dated_save } from "./calendar_db_dated_save.mjs";
 import { calendar_db_dated_delete } from "./calendar_db_dated_delete.mjs";
 export async function calendar_api_handle(
@@ -72,6 +73,7 @@ export async function calendar_api_handle(
     "host_rules_save",
     "host_messenger_save",
     "schedule_save",
+    "schedule_delete",
     "dated_save",
     "dated_delete",
     "invite",
@@ -470,6 +472,13 @@ export async function calendar_api_handle(
   if (equal(route, "schedule_save")) {
     let from_day2 = String(body.from_day);
     saved = await calendar_db_schedule_save(db, uid, from_day2, body.openings);
+  }
+  if (equal(route, "schedule_delete")) {
+    let from_day3 = String(body.from_day);
+    let removed = await calendar_db_schedule_delete(db, uid, from_day3);
+    saved = {
+      ok: removed,
+    };
   }
   if (equal(route, "dated_save")) {
     let day3 = String(body.day);

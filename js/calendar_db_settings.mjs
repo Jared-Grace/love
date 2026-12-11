@@ -49,7 +49,8 @@ export async function calendar_db_settings(db, uid) {
       let r2 = equal(schedule.from_day, s.from_day);
       return r2;
     }
-    if (not(schedules.some(same_start))) {
+    let b2 = schedules.some(same_start);
+    if (not(b2)) {
       schedules.push({
         from_day: s.from_day,
         openings: [],

@@ -31,6 +31,7 @@ export async function calendar_e2e_hosts_remove_named(database_name) {
     "DELETE FROM meetings WHERE host_uid IN " + host_uids + ";",
     "DELETE FROM proofs WHERE host_uid IN " + host_uids + ";",
     "DELETE FROM openings WHERE host_uid IN " + host_uids + ";",
+    "DELETE FROM schedule_starts WHERE host_uid IN " + host_uids + ";",
     "DELETE FROM openings_dated WHERE host_uid IN " + host_uids + ";",
     "DELETE FROM sessions WHERE uid LIKE 'fb_walk_%';",
     "DELETE FROM hosts WHERE uid LIKE 'fb_walk_%';",

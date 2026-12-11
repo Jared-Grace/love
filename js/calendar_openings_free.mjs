@@ -13,13 +13,15 @@ import { not } from "./not.mjs";
 export function calendar_openings_free(
   host,
   openings,
+  starts,
   openings_dated,
   meetings,
   now_iso,
   hours_ahead,
   days_ahead,
 ) {
-  arguments_assert(arguments, 7);
+  arguments_assert(arguments, 8);
+  ("starts lists the from_day of every schedule, even one with no openings, so a day after an empty schedule's start keeps no weekly hours rather than the hours of the schedule before it.");
   ("The hours a guest may still book with this host: every block inside the host's weekly openings, or inside a stretch added on that date, that starts at least hours_ahead hours after now_iso and less than days_ahead days after it, less the ones a meeting already holds.");
   ("Each day takes its weekly openings from the one schedule in force on it: the rows with the latest from_day not after that day.");
   ("★ A BUSY STRETCH REMOVES EVERY MEETING IT TOUCHES, NOT ONLY THE ONES STARTING INSIDE IT. A doctor's visit from 10:15 to 11:00 takes away the 10:00 meeting too, since that meeting would still be running at 10:15.");
@@ -89,7 +91,10 @@ export function calendar_openings_free(
       let le = less_than_equal(from_day, iso_day);
       return le;
     }
-    let from_days_started = openings.map(lambda7).filter(lambda8);
+    let from_days_started = openings
+      .map(lambda7)
+      .concat(starts)
+      .filter(lambda8);
     function lambda9(a, b) {
       let r4 = greater_than(a, b) ? a : b;
       return r4;
