@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 export function bible_pronunciation_choices() {
-  "The seven Bible names the dictionary now says differently from the way the recordings said them, where which saying is right is a question for an ear rather than for reasoning.";
+  "The Bible names the dictionary now says differently from the way the recordings said them, where which saying is right is a question for an ear rather than for reasoning.";
   "★ THESE ARE THE ONES REASONING RAN OUT ON, NOT THE ONES NOBODY LOOKED AT. Every other name the dictionary moved was settled on paper: a name sounded out letter by letter against a name somebody wrote down, and one of the two was plainly wrong. For these seven both sayings are defensible - one is the English the language has settled on, the other is closer to the Hebrew - and no amount of further reading decides between them.";
   "★ EACH ONE CARRIES ITS OWN VERSE, AND THE VERSE IS REAL SCRIPTURE. A name standing on its own is spoken with the prosody of a whole utterance and is heard wrongly for reasons that have nothing to do with the name. The same verse is spoken on both sides, so everything except the name cancels.";
   "★ THE COUNT IS CARRIED BESIDE EACH NAME BECAUSE THE SEVEN ARE NOT WORTH THE SAME. Israel is spoken two thousand five hundred and sixty-seven times and the other six together are spoken six hundred and four, so Israel on its own decides whether the recordings are worth making again and the rest ride along with whatever it decides.";
@@ -76,6 +76,16 @@ export function bible_pronunciation_choices() {
       now_heard: "BETH-uh-nih",
       sentence:
         "The next day, when they had come out from Bethany, he was hungry.",
+    },
+    {
+      word: "Sinai",
+      times: 43,
+      was: "sˈInI",
+      now: "sˈInˌI",
+      was_heard: "SIGN, the last syllable dropped",
+      now_heard: "SIGH-nigh",
+      sentence:
+        "The LORD came down on Mount Sinai, to the top of the mountain.",
     },
   ];
   return choices;
