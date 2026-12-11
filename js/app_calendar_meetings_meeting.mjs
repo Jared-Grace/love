@@ -21,6 +21,7 @@ export function app_calendar_meetings_meeting(
   on_change,
   empty_shown,
 ) {
+  "Draws one card for each meeting: when it is, who it is with, and, while it waits for its code on WhatsApp or Messenger, the host's way to confirm that the guest sent it.";
   arguments_assert(arguments, 6);
   for (let meeting of meetings) {
     let card = app_shared_container_centered(box);
