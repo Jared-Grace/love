@@ -1,3 +1,5 @@
+import { app_learn_eng_store_haitian } from "./app_learn_eng_store_haitian.mjs";
+import { app_learn_eng_store_tamil } from "./app_learn_eng_store_tamil.mjs";
 import { app_learn_eng_store_chinese } from "./app_learn_eng_store_chinese.mjs";
 import { app_learn_eng_store_bengali } from "./app_learn_eng_store_bengali.mjs";
 import { app_learn_eng_store_hindi } from "./app_learn_eng_store_hindi.mjs";
@@ -36,6 +38,8 @@ export function app_learn_eng_stores() {
   let hindi = app_learn_eng_store_hindi();
   let bengali = app_learn_eng_store_bengali();
   let chinese = app_learn_eng_store_chinese();
+  let tamil = app_learn_eng_store_tamil();
+  let haitian = app_learn_eng_store_haitian();
   let r = [
     urdu,
     tagalog,
@@ -54,6 +58,8 @@ export function app_learn_eng_stores() {
     hindi,
     bengali,
     chinese,
+    tamil,
+    haitian,
   ];
   return r;
 }
