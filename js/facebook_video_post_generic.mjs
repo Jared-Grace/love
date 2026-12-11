@@ -4,10 +4,12 @@ import { folder_gitignore_join } from "./folder_gitignore_join.mjs";
 import { sleep } from "./sleep.mjs";
 import { facebook_composer_open } from "./facebook_composer_open.mjs";
 import { facebook_composer_type } from "./facebook_composer_type.mjs";
+import { facebook_composer_ai_label_on } from "./facebook_composer_ai_label_on.mjs";
 import { facebook_dialog_labels } from "./facebook_dialog_labels.mjs";
-import { facebook_dialog_click } from "./facebook_dialog_click.mjs";
-import { facebook_composer_ai_label_add } from "./facebook_composer_ai_label_add.mjs";
+import { facebook_composer_ai_label_state } from "./facebook_composer_ai_label_state.mjs";
+import { facebook_composer_labels_public_is } from "./facebook_composer_labels_public_is.mjs";
 import { facebook_reel_cover_upload } from "./facebook_reel_cover_upload.mjs";
+import { facebook_dialog_click } from "./facebook_dialog_click.mjs";
 export async function facebook_video_post_generic(
   file_path,
   text,
@@ -66,41 +68,31 @@ export async function facebook_video_post_generic(
     await sleep(2000);
     await picture_take();
     step = "ai label";
-    let labels = await facebook_dialog_labels(page);
-    function lambda(l) {
-      let has_off = l.indexOf("AI label off") >= 0;
-      return has_off;
-    }
-    let ai_off = labels.find(lambda);
-    if (ai && ai_off) {
-      await facebook_dialog_click(page, "AI label off");
-      await facebook_composer_ai_label_add(page);
+    if (ai) {
+      await facebook_composer_ai_label_on(page);
       await picture_take();
     }
-    labels = await facebook_dialog_labels(page);
-    function lambda2(l) {
-      let has_on = l.indexOf("AI label") === 0 && l.indexOf("AI label off") < 0;
-      return has_on;
-    }
-    let ai_on = labels.find(lambda2);
-    ("★ THE LABEL MUST READ WHAT ai SAYS, EITHER WAY. A read-aloud video is a person reading on a phone (asked 2026-12-01), so an AI label on it would be false; one that reads on when ai is false stops the post, the same as one that reads off when ai is true.");
-    if (ai && !ai_on) {
+    let labels = await facebook_dialog_labels(page);
+    let ai_state = await facebook_composer_ai_label_state(page);
+    ("★ THE LABEL MUST READ WHAT ai SAYS, EITHER WAY. A read-aloud video is a person reading on a phone (asked 2026-12-01), so an AI label on it would be false; one that reads on when ai is false stops the post, the same as one that reads off when ai is true. A label that cannot be read at all stops it too.");
+    if (ai && ai_state !== "on") {
       throw new Error(
-        "AI label does not read on; buttons: " + JSON.stringify(labels),
+        "AI label does not read on but " +
+          ai_state +
+          "; buttons: " +
+          JSON.stringify(labels),
       );
     }
-    if (!ai && ai_on) {
+    if (!ai && ai_state !== "off") {
       throw new Error(
-        "AI label reads on for a film not made with AI; buttons: " +
+        "AI label does not read off for a film not made with AI but " +
+          ai_state +
+          "; buttons: " +
           JSON.stringify(labels),
       );
     }
     step = "public";
-    function lambda3(l) {
-      let has_public = l.indexOf("Sharing with Public") >= 0;
-      return has_public;
-    }
-    let is_public = labels.find(lambda3);
+    let is_public = facebook_composer_labels_public_is(labels);
     if (!is_public) {
       throw new Error(
         "privacy does not read public; buttons: " + JSON.stringify(labels),

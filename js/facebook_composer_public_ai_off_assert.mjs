@@ -1,3 +1,4 @@
+import { not_equal } from "./not_equal.mjs";
 import { facebook_dialog_labels } from "./facebook_dialog_labels.mjs";
 import { facebook_composer_labels_public_is } from "./facebook_composer_labels_public_is.mjs";
 import { not } from "./not.mjs";
@@ -15,7 +16,7 @@ export async function facebook_composer_public_ai_off_assert(page) {
     );
   }
   let state = await facebook_composer_ai_label_state(page);
-  if (state !== "off") {
+  if (not_equal(state, "off")) {
     throw new Error(
       "AI label does not read off but " +
         state +
