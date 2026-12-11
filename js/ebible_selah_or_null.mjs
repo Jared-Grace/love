@@ -1,3 +1,4 @@
+import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { ebible_chapter_codes } from "./ebible_chapter_codes.mjs";
 import { ebible_verses } from "./ebible_verses.mjs";
@@ -9,9 +10,11 @@ export async function ebible_selah_or_null(bible_folder) {
   arguments_assert(arguments, 1);
   let chapter_code = "PSA003";
   let codes = await ebible_chapter_codes(bible_folder);
-  if (!codes.includes(chapter_code)) {
+  let b = codes.includes(chapter_code);
+  if (not(b)) {
     return null;
   }
   let verses = await ebible_verses(bible_folder, chapter_code);
-  return bible_verses_selah_or_null(verses);
+  let r = bible_verses_selah_or_null(verses);
+  return r;
 }
