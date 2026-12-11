@@ -19,6 +19,7 @@ export function app_shared_steps_draw({
   home_go,
   refresh,
 }) {
+  "Draws a page made of steps: with no step open, a home card listing every step with a done mark, its summary, and a button that opens it unless it is locked; with one open, that step's own screen.";
   arguments_assert(arguments, 1);
   async function draw(step) {
     html_clear(parent);
