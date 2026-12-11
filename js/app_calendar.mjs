@@ -39,7 +39,7 @@ export async function app_calendar(context) {
   });
   await guest.guest_show();
   await guest.show_meetings();
-  async function guest_back(host_open) {
+  async function guest_back(host_open_given) {
     await guest.guest_show();
     await guest.show_meetings();
     let guest_key2 = guest.guest_key_get();
@@ -48,7 +48,7 @@ export async function app_calendar(context) {
       guest_key2,
       guest_area,
       host_area,
-      host_open,
+      host_open_given,
     );
   }
   let host_open = app_calendar_host_open_make(
