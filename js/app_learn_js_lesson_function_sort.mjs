@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -9,7 +9,7 @@ import { app_learn_js_lesson_function_swap } from "./app_learn_js_lesson_functio
 import { app_learn_js_lesson_function_smallest_at_from } from "./app_learn_js_lesson_function_smallest_at_from.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
@@ -25,26 +25,28 @@ export function app_learn_js_lesson_function_sort() {
     [4, 9, 2, 6],
     [7, 1, 8, 3],
   ];
+  let known = list_join_newline([
+    "function swap(list, i, j) {",
+    "  let temp = list[i];",
+    "  list[i] = list[j];",
+    "  list[j] = temp;",
+    "}",
+    "function smallest_at_from(list, start) {",
+    "  let small = 10;",
+    "  let at = 0;",
+    "  for (let i = start; i < list.length; i++) {",
+    "    if (list[i] < small) {",
+    "      small = list[i];",
+    "      at = i;",
+    "    }",
+    "  }",
+    "  return at;",
+    "}",
+  ]);
   function program_with(items, start_asked) {
-    "swap and smallest_at_from declared, then sort calling them, then numbers sorted and written out";
+    "sort calling swap and smallest_at_from, then numbers sorted and written out; swap and smallest_at_from are known, run but not shown";
     let joined = list_join_comma_space(items);
     let lines = [
-      "function swap(list, i, j) {",
-      "  let temp = list[i];",
-      "  list[i] = list[j];",
-      "  list[j] = temp;",
-      "}",
-      "function smallest_at_from(list, start) {",
-      "  let small = 10;",
-      "  let at = 0;",
-      "  for (let i = start; i < list.length; i++) {",
-      "    if (list[i] < small) {",
-      "      small = list[i];",
-      "      at = i;",
-      "    }",
-      "  }",
-      "  return at;",
-      "}",
       "function sort(list) {",
       "  for (let i = 0; i < list.length; i++) {",
       "    let at = smallest_at_from(list, " + start_asked + ");",
@@ -117,10 +119,16 @@ export function app_learn_js_lesson_function_sort() {
       "So the items end up in order, smallest first",
     ]);
     let box_program = app_learn_js_container_light_blue(root);
-    app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
+    app_learn_js_div_cycle_code(box_program, [
+      "Here is the program, with ",
+      "swap",
+      " and ",
+      "smallest_at_from",
+      " from earlier lessons not shown:",
+    ]);
     let code3 = program_of([3, 8, 1, 5]);
     let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
+    let value = app_learn_js_code_known_run(code3, known);
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
@@ -130,6 +138,7 @@ export function app_learn_js_lesson_function_sort() {
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
       name_id,
+      known,
       above,
       inputs_get,
       program_of,

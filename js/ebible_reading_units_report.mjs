@@ -18,6 +18,7 @@ export async function ebible_reading_units_report(bible_folder) {
   "★ THE FIRST AND LAST VERSE ARE WORKED OUT HERE AND NOT CARRIED BY THE PIECE. A piece names every verse it holds, so a report that wants a range takes the two ends of that list. Storing the range instead would be storing less and claiming more, because a range covers verses no piece ever named.";
   arguments_assert(arguments, 1);
   let chapters = await ebible_version_chapters(bible_folder);
+  let selah_or_null = await ebible_selah_or_null(bible_folder);
   let verses = 0;
   let units = 0;
   let single = 0;
@@ -27,7 +28,7 @@ export async function ebible_reading_units_report(bible_folder) {
     let chapter_code = property_get(chapter, "chapter_code");
     let list = property_get(chapter, "verses");
     verses = add(verses, list.length);
-    let pieces = bible_verses_reading_units(list);
+    let pieces = bible_verses_reading_units(list, selah_or_null);
     units = add(units, pieces.length);
     function piece_each(piece) {
       let numbers = property_get(piece, "verse_numbers");

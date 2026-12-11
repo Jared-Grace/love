@@ -12,7 +12,7 @@ export function bible_verses_reading_units_cases_gate_run() {
   let cases = bible_verses_reading_units_cases();
   function answer(c) {
     let verses = property_get(c, "verses");
-    let units = bible_verses_reading_units(verses);
+    let units = bible_verses_reading_units(verses, null);
     return units;
   }
   let r = cases_gate_run_generic(

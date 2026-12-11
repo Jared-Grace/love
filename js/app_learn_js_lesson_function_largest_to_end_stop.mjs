@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -8,7 +8,7 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_function_largest_to_end } from "./app_learn_js_lesson_function_largest_to_end.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
@@ -37,15 +37,17 @@ export function app_learn_js_lesson_function_largest_to_end_stop() {
       stop: 4,
     },
   ];
+  let known = list_join_newline([
+    "function swap(list, i, j) {",
+    "  let temp = list[i];",
+    "  list[i] = list[j];",
+    "  list[j] = temp;",
+    "}",
+  ]);
   function program_with(input, line_for) {
-    "swap declared, then largest_to_end with a stop, then numbers walked up to the stop and written out";
+    "largest_to_end with a stop, then numbers walked up to the stop and written out; swap is known, run but not shown";
     let joined = list_join_comma_space(input.items);
     let lines = [
-      "function swap(list, i, j) {",
-      "  let temp = list[i];",
-      "  list[i] = list[j];",
-      "  list[j] = temp;",
-      "}",
       "function largest_to_end(list, stop) {",
       line_for,
       "    if (list[i] > list[i + 1]) {",
@@ -115,13 +117,17 @@ export function app_learn_js_lesson_function_largest_to_end_stop() {
       ", and leaves the rest where they are",
     ]);
     let box_program = app_learn_js_container_light_blue(root);
-    app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
+    app_learn_js_div_cycle_code(box_program, [
+      "Here is the program, with ",
+      "swap",
+      " from an earlier lesson not shown:",
+    ]);
     let code3 = program_of({
       items: [6, 9, 2, 5],
       stop: 3,
     });
     let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
+    let value = app_learn_js_code_known_run(code3, known);
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
@@ -131,6 +137,7 @@ export function app_learn_js_lesson_function_largest_to_end_stop() {
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
       name_id,
+      known,
       above,
       inputs_get,
       program_of,
