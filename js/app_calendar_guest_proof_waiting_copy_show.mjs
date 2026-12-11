@@ -17,6 +17,7 @@ export function app_calendar_guest_proof_waiting_copy_show(
   sent_key,
   waiting_show,
 ) {
+  "The screen where a guest waiting to prove their app copies the code they must send the host, then goes on to sending it.";
   arguments_assert(arguments, 5);
   let messenger = equal(proof.via, "messenger");
   let app_name = messenger ? "Messenger" : "WhatsApp";
