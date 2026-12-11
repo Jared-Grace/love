@@ -1,18 +1,19 @@
-import { math_max } from "./math_max.mjs";
-import { subtract } from "./subtract.mjs";
-import { multiply } from "./multiply.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { equal } from "./equal.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { date_now_milliseconds } from "./date_now_milliseconds.mjs";
 import { machine_uptime_seconds } from "./machine_uptime_seconds.mjs";
+import { multiply } from "./multiply.mjs";
+import { subtract } from "./subtract.mjs";
 import { date_local_iso } from "./date_local_iso.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { facebook_posted_history_read } from "./facebook_posted_history_read.mjs";
+import { equal } from "./equal.mjs";
+import { math_max } from "./math_max.mjs";
 import { folder_gitignore_join } from "./folder_gitignore_join.mjs";
 import { file_exists } from "./file_exists.mjs";
 import { file_modified_ms } from "./file_modified_ms.mjs";
+import { facebook_post_timers } from "./facebook_post_timers.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 export async function facebook_posts_owed() {
   arguments_assert(arguments, 0);
   ("Answers which of today's facebook posts a restart of this machine ended or missed: owed lists the kinds to post now, unsure the film kinds that may already be up. Reads only.");
@@ -58,28 +59,7 @@ export async function facebook_posts_owed() {
   if (picture_there) {
     picture_ms = await file_modified_ms(picture);
   }
-  let timers = [
-    {
-      kind: "chapter",
-      hour: 7,
-      film: false,
-    },
-    {
-      kind: "psalm",
-      hour: 11,
-      film: true,
-    },
-    {
-      kind: "sermon",
-      hour: 14,
-      film: false,
-    },
-    {
-      kind: "reading",
-      hour: 16,
-      film: true,
-    },
-  ];
+  let timers = facebook_post_timers();
   for (let timer of timers) {
     let due = new Date(now).setHours(timer.hour, 0, 0, 0);
     if (greater_than(due, started) || kinds_today.includes(timer.kind)) {
