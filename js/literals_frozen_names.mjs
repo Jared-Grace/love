@@ -113,6 +113,7 @@ export function literals_frozen_names() {
     fn_name("gloss_upload_namespace_en_learn_bible_bengali"),
     fn_name("gloss_upload_namespace_en_learn_bible_chinese"),
     fn_name("gloss_upload_namespace_en_learn_bible_tamil"),
+    fn_name("gloss_upload_namespace_en_learn_bible_haitian"),
   ];
   return names;
 }
