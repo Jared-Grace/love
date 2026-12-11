@@ -1,8 +1,9 @@
-import { subtract } from "./subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { less_than } from "./less_than.mjs";
+import { list_get } from "./list_get.mjs";
+import { subtract } from "./subtract.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -73,8 +74,9 @@ export function app_learn_js_lesson_function_smallest_at_from() {
     let small = 10;
     let at = 0;
     for (let i = input4.start; less_than(i, items.length); i++) {
-      if (less_than(items[i], small)) {
-        small = items[i];
+      let item = list_get(items, i);
+      if (less_than(item, small)) {
+        small = item;
         at = i;
       }
     }
