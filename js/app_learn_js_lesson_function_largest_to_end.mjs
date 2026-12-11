@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_sort_number } from "./list_sort_number.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
@@ -9,14 +9,14 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_function_swap } from "./app_learn_js_lesson_function_swap.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_largest_to_end() {
   arguments_assert(arguments, 0);
   ("largest_to_end(list) walks the array handed to it once, swapping each pair of neighbours that are out of order, so the largest item ends up last: function largest_to_end(list) { for (let i = 0; i < list.length - 1; i++) { if (list[i] > list[i + 1]) { swap(list, i, i + 1); } } } on [5, 2, 7, 4] leaves [2, 5, 4, 7]");
-  ("2026-12-11, at the human's asking: a second way to sort, bubble sort, whose inner loop is this function, so that once it is taught it can be hidden and stepping through the sort runs only the outer loop. The one new thing is comparing an item with its neighbour, list[i] and list[i + 1], and swapping them when they are out of order; swap, if and the loop are known.");
+  ("2026-12-11, at the human's asking: a second way to sort, bubble sort, whose inner loop is this function, so that once it is taught it can be hidden and stepping through the sort runs only the outer loop. The one new thing is comparing an item with its neighbour, list[i] and list[i + 1], and swapping them when they are out of order; swap, if and the loop are known. swap is passed as known, run before the program but not shown, so each call of it is one step; the human asked for this 2026-12-11.");
   ("Not picked: the name bubble, which says how it looks rather than what it does; and stopping the loop early once nothing swaps, which is a second idea.");
   ("A set is four arrays of 4 different numbers, shuffled, each one that a single walk does not put in order, so the output is visibly not sorted, only its last item placed. Reading backwards, the wrong program asks list[i] < list[i + 1], so the smallest item ends up last. The wrong output is the array sorted, for a learner who thinks one walk sorts it all.");
   ("The writing is a first draft by Claude 2026-12-11.");
@@ -26,15 +26,17 @@ export function app_learn_js_lesson_function_largest_to_end() {
     [4, 9, 2, 6],
     [7, 1, 8, 3],
   ];
+  let known = list_join_newline([
+    "function swap(list, i, j) {",
+    "  let temp = list[i];",
+    "  list[i] = list[j];",
+    "  list[j] = temp;",
+    "}",
+  ]);
   function program_with(items, line_if) {
-    "swap declared, then largest_to_end calling it, then numbers walked once and written out";
+    "largest_to_end calling swap, then numbers walked once and written out; swap is known, run but not shown";
     let joined = list_join_comma_space(items);
     let lines = [
-      "function swap(list, i, j) {",
-      "  let temp = list[i];",
-      "  list[i] = list[j];",
-      "  list[j] = temp;",
-      "}",
       "function largest_to_end(list) {",
       "  for (let i = 0; i < list.length - 1; i++) {",
       line_if,
@@ -98,10 +100,14 @@ export function app_learn_js_lesson_function_largest_to_end() {
       "The largest item keeps moving right until it is last",
     ]);
     let box_program = app_learn_js_container_light_blue(root);
-    app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
+    app_learn_js_div_cycle_code(box_program, [
+      "Here is the program, with ",
+      "swap",
+      " from an earlier lesson not shown:",
+    ]);
     let code3 = program_of([3, 8, 1, 5]);
     let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
+    let value = app_learn_js_code_known_run(code3, known);
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
@@ -111,6 +117,7 @@ export function app_learn_js_lesson_function_largest_to_end() {
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
       name_id,
+      known,
       above,
       inputs_get,
       program_of,
