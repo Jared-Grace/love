@@ -1,5 +1,5 @@
-import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { equal } from "./equal.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
@@ -64,7 +64,7 @@ export function app_learn_js_lesson_function_map_property() {
     ];
     for (let person of input.people) {
       let line =
-        "  { name: " +
+        "{ name: " +
         json_to(person[0]) +
         ", town: " +
         json_to(person[1]) +
