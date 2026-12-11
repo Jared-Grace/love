@@ -1030,6 +1030,8 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_unshift: text_frozen("fn_unshift"),
       app_learn_js_lesson_function_shift: text_frozen("fn_shift"),
       app_learn_js_lesson_function_shift_value: text_frozen("fn_shift_value"),
+      app_learn_js_lesson_function_smallest_at_from:
+        text_frozen("fn_smallest_from"),
     };
     return ids;
   }
