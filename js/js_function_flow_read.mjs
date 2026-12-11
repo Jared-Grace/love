@@ -12,10 +12,9 @@ import { js_identifiers_referenced_names } from "./js_identifiers_referenced_nam
 import { js_node_is } from "./js_node_is.mjs";
 import { js_visit } from "./js_visit.mjs";
 import { js_names_unbound_mentioned_referenced } from "./js_names_unbound_mentioned_referenced.mjs";
-import { js_key_facts } from "./js_key_facts.mjs";
+import { js_keys_safe_nodes } from "./js_keys_safe_nodes.mjs";
 import { js_flow_methods_plain } from "./js_flow_methods_plain.mjs";
 import { js_flow_key_power_name } from "./js_flow_key_power_name.mjs";
-import { js_key_safe_is } from "./js_key_safe_is.mjs";
 import { js_flow_machine_power_name } from "./js_flow_machine_power_name.mjs";
 import { js_flow_machine_methods_data } from "./js_flow_machine_methods_data.mjs";
 import { js_flow_data_methods_element } from "./js_flow_data_methods_element.mjs";
@@ -169,7 +168,8 @@ export function js_function_flow_read(f_name, ast, known) {
       strange.push("the outside name " + name);
     }
   }
-  let facts = js_key_facts(ast);
+  ("2026-12-11: which bracketed keys are proven safe is judged over a copy in which every binding has its own spelling; before this, a parameter k was judged by some other let k = 0 in the same file.");
+  let safe_keys = js_keys_safe_nodes(ast);
   ("A map, not an object, because a variable may be called anything - constructor included.");
   let index = new Map();
   let calls = [];
@@ -258,7 +258,7 @@ export function js_function_flow_read(f_name, ast, known) {
     if (
       not_equal(x.type, "MemberExpression") ||
       not(x.computed) ||
-      js_key_safe_is(x.property, facts)
+      safe_keys.has(x.property)
     ) {
       return;
     }
