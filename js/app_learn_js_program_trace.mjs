@@ -24,22 +24,25 @@ import { text_slice } from "./text_slice.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
+import { object_copy } from "./object_copy.mjs";
 import { list_pop } from "./list_pop.mjs";
 import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
-import { property_delete } from "./property_delete.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { list_is } from "./list_is.mjs";
+import { object_is } from "./object_is.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
+import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { object_copy } from "./object_copy.mjs";
+import { list_index_of } from "./list_index_of.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { property_list_size } from "./property_list_size.mjs";
 import { list_first } from "./list_first.mjs";
-import { list_is } from "./list_is.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
@@ -308,6 +311,8 @@ export function app_learn_js_program_trace(code) {
       },
       code,
     );
+    ("2026-12-11, asked through the session writing the function lessons, for sort stepping into swap(list, i, at): every name is held in one table, so swap's list and i took the place of sort's own list and i, and deleting them when swap was over left sort with no i, which its next swap threw on. What the table held before the call is kept, and once the call is over each name the function binds - a parameter or a let in its body - goes back to what it held outside, or goes if it held nothing");
+    let values_outside = object_copy(values);
     let entered_actions = param_actions(
       called,
       call_expression,
@@ -341,9 +346,44 @@ export function app_learn_js_program_trace(code) {
         line: function_line,
         names: param_names,
       });
-      for (let param_name2 of param_names) {
-        property_delete(values, param_name2);
+    }
+    ("An array handed in and changed inside, as swap changes list, is a new copy by the end, so a name outside that held the array handed in holds the copy: each parameter's array at the start is matched to what it holds at the end. Not picked: putting the table back whole, which would undo the change the function made to the array; and a table per call, which every line that reads a name would have to be changed to look through. Still wrong: a function giving its parameter a whole new array, as list = [1];, would hand that array to the name outside too; no lesson does so yet");
+    let arrays_start = [];
+    let arrays_end = [];
+    for (let k2 = 0; less_than(k2, list_size(param_names)); k2++) {
+      let start_value = list_get(arg_values, k2);
+      let param_name3 = list_get(param_names, k2);
+      let end_value = property_get_or(values, param_name3, null);
+      let changeable = list_is(start_value) || object_is(start_value);
+      if (changeable && not_equal(start_value, end_value)) {
+        list_add(arrays_start, start_value);
+        list_add(arrays_end, end_value);
       }
+    }
+    let names_bound = list_copy(param_names);
+    function declared_add(v) {
+      let declarator = property_get(v, "node");
+      let id = property_get(declarator, "id");
+      let left6 = property_get(id, "type");
+      if (equal(left6, "Identifier")) {
+        let item2 = property_get(id, "name");
+        list_add(names_bound, item2);
+      }
+    }
+    let ast2 = property_get(called, "body");
+    js_visit_type(ast2, "VariableDeclarator", declared_add);
+    for (let name_bound of names_bound) {
+      let b9 = property_exists(values_outside, name_bound);
+      if (not(b9)) {
+        property_delete_if_exists(values, name_bound);
+        continue;
+      }
+      let value_outside = property_get(values_outside, name_bound);
+      if (list_includes(arrays_start, value_outside)) {
+        let at_start = list_index_of(arrays_start, value_outside);
+        value_outside = list_get(arrays_end, at_start);
+      }
+      property_set(values, name_bound, value_outside);
     }
     if (null_is(returned_now)) {
       let after = list_size(trace);
