@@ -1,9 +1,9 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_e2e_test_hosts_remove } from "./calendar_e2e_test_hosts_remove.mjs";
 import { calendar_e2e_test_host_add } from "./calendar_e2e_test_host_add.mjs";
 import { not } from "./not.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -108,8 +108,9 @@ export async function calendar_e2e_schedule_walk() {
     }
     check(
       "settings_lists_away",
-      equal(settings.status, 200) && settings.body.schedules.some(empty_away),
-      settings.body.schedules,
+      equal(settings.status, 200) &&
+        settings.body.settings.schedules.some(empty_away),
+      settings.body,
     );
     let away = await hours_slots();
     function from_away(s) {
