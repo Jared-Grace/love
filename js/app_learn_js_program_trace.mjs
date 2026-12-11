@@ -1,3 +1,5 @@
+import { less_than_equal } from "./less_than_equal.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
@@ -37,6 +39,8 @@ import { js_visit_type } from "./js_visit_type.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { list_index_of } from "./list_index_of.mjs";
+import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
+import { properties_get } from "./properties_get.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
@@ -313,6 +317,12 @@ export function app_learn_js_program_trace(code) {
     );
     ("2026-12-11, asked through the session writing the function lessons, for sort stepping into swap(list, i, at): every name is held in one table, so swap's list and i took the place of sort's own list and i, and deleting them when swap was over left sort with no i, which its next swap threw on. What the table held before the call is kept, and once the call is over each name the function binds - a parameter or a let in its body - goes back to what it held outside, or goes if it held nothing");
     let values_outside = object_copy(values);
+    let hidden = frames_hide(called);
+    list_add(frames, {
+      fn: called,
+      bound: frame_names_bound(called),
+      outside: values_outside,
+    });
     let entered_actions = param_actions(
       called,
       call_expression,
@@ -385,6 +395,8 @@ export function app_learn_js_program_trace(code) {
       }
       property_set(values, name_bound, value_outside);
     }
+    list_pop(frames);
+    frames_unhide(hidden, arrays_start, arrays_end);
     if (null_is(returned_now)) {
       let after = list_size(trace);
       property_set(returns, after, called_name);
@@ -409,6 +421,122 @@ export function app_learn_js_program_trace(code) {
   ("2026-12-02, for return: calls_running holds the calls whose bodies are running, innermost last; returning holds what a return gives back while it is on its way out of the body, and stops the rest of the body");
   let calls_running = [];
   let returning = null;
+  ("2026-12-11, at the human's asking, from the session writing the function lessons, for map built on each: a function reads the names of the function it is written in, not those of the function calling it, as JavaScript does. Every name is held in one table, so while a call runs, frames holds each call running, innermost last, with the names its own function binds and what the table held as it began. On a call, a name bound by a call running whose function is not written around the one called is put back to what it held before that call began, and the table is set back once the call is over. So in function outer(f) { function inner() { console.log(f); } call(inner); }, inner reads outer's f, not call's. Not picked: a table of names per call, each pointing to the one it was written in, which is how JavaScript holds them but would change every place the trace reads a name. Known limit: a function handed out of the call it was written in, and called after that call is over, is not followed, as no lesson does that");
+  let frames = [];
+  function frame_names_bound(fn_node) {
+    "the names a function binds itself: its parameters, and the names its body declares outside any function written inside it";
+    let bound = property_list_map_property(fn_node, "params", "name");
+    let fn_body = property_get(fn_node, "body");
+    let nested = [];
+    function nested_add(v) {
+      let item3 = property_get(v, "node");
+      list_add(nested, item3);
+    }
+    js_visit_type(fn_body, "FunctionDeclaration", nested_add);
+    function inside_nested(node) {
+      for (let n of nested) {
+        let a = property_get(n, "start");
+        let b10 = property_get(node, "start");
+        if (
+          less_than(a, b10) &&
+          less_than_equal(property_get(node, "end"), property_get(n, "end"))
+        ) {
+          return true;
+        }
+      }
+      return false;
+    }
+    for (let n of nested) {
+      let b11 = inside_nested(n);
+      if (not(b11)) {
+        let item4 = property_path_get_2(n, "id", "name");
+        list_add(bound, item4);
+      }
+    }
+    function own_declared_add(v) {
+      let declarator = property_get(v, "node");
+      let id = property_get(declarator, "id");
+      let left7 = property_get(id, "type");
+      if (equal(left7, "Identifier") && not(inside_nested(declarator))) {
+        let item5 = property_get(id, "name");
+        list_add(bound, item5);
+      }
+    }
+    js_visit_type(fn_body, "VariableDeclarator", own_declared_add);
+    return bound;
+  }
+  function frames_hide(called) {
+    "the names a call running binds, whose function is not written around called, put back to what they held before that call began; what they held is returned, to be set back";
+    let hidden = {};
+    let names_resolved = [];
+    ("only the names called itself mentions are put back: another name a call running binds, as map's result while each runs, is left as the table holds it, so a function written inside map that each calls still finds it");
+    let names_read = [];
+    function name_read_add(v) {
+      let object3 = property_get(v, "node");
+      let item6 = property_get(object3, "name");
+      list_add_if_not_includes(names_read, item6);
+    }
+    js_visit_type(called, "Identifier", name_read_add);
+    for (
+      let k = subtract(list_size(frames), 1);
+      greater_than_equal(k, 0);
+      k--
+    ) {
+      let frame = list_get(frames, k);
+      let frame_fn = property_get(frame, "fn");
+      let a2 = property_get(frame_fn, "start");
+      let b12 = property_get(called, "start");
+      let around =
+        less_than(a2, b12) &&
+        less_than_equal(
+          property_get(called, "end"),
+          property_get(frame_fn, "end"),
+        );
+      let outside = property_get(frame, "outside");
+      for (let n of property_get(frame, "bound")) {
+        if (
+          list_includes(names_resolved, n) ||
+          not(list_includes(names_read, n))
+        ) {
+          continue;
+        }
+        if (around) {
+          list_add(names_resolved, n);
+          continue;
+        }
+        let b13 = property_exists(hidden, n);
+        if (not(b13)) {
+          property_set(hidden, n, {
+            had: property_exists(values, n),
+            value: property_get_or(values, n, null),
+          });
+        }
+        if (property_exists(outside, n)) {
+          let value4 = property_get(outside, n);
+          property_set(values, n, value4);
+        } else {
+          property_delete_if_exists(values, n);
+        }
+      }
+    }
+    return hidden;
+  }
+  function frames_unhide(hidden, arrays_start, arrays_end) {
+    "the names frames_hide put back, set to what they held again; an array handed in and changed inside is the changed copy, as for a name outside the call";
+    for (let n of properties_get(hidden)) {
+      let h = property_get(hidden, n);
+      if (property_get(h, "had")) {
+        let value_held = property_get(h, "value");
+        if (list_includes(arrays_start, value_held)) {
+          let at_start = list_index_of(arrays_start, value_held);
+          value_held = list_get(arrays_end, at_start);
+        }
+        property_set(values, n, value_held);
+      } else {
+        property_delete_if_exists(values, n);
+      }
+    }
+  }
   ("2026-12-05, at the human's asking, for functions calling functions: only the new function is stepped through. A call made inside a function's body is of a function taught before, so it is stepped over - pressed once, as Math.floor is, and answered with the value it gives back - while a call from the program itself, outside every function, is stepped into. Not picked: each lesson naming the functions it steps over, which every lesson would have to keep in step with the course, where the program already says which function is the new one by calling it from outside");
   function calls_over_mark(called) {
     "each call in a function's body of a function the program declares is marked to be stepped over: its value is worked out by running the function out of sight, and nothing it runs is added to the trace";
@@ -464,6 +592,12 @@ export function app_learn_js_program_trace(code) {
     "what a call stepped over gives back: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but its value";
     let over_called = property_get(functions, over_name);
     let values_before = object_copy(values);
+    frames_hide(over_called);
+    list_add(frames, {
+      fn: over_called,
+      bound: frame_names_bound(over_called),
+      outside: values_before,
+    });
     let size_before = list_size(trace);
     let names_over = property_list_map_property(over_called, "params", "name");
     let size = list_size(names_over);
@@ -485,6 +619,7 @@ export function app_learn_js_program_trace(code) {
     list_pop(calls_running);
     let returned_over = returning;
     returning = null;
+    list_pop(frames);
     if (null_is(returned_over)) {
       error({
         message:

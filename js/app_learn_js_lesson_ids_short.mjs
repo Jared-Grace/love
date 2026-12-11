@@ -1044,6 +1044,8 @@ export function app_learn_js_lesson_ids_short() {
         text_frozen("fn_move_left_from"),
       app_learn_js_lesson_function_remove_at: text_frozen("fn_remove_at"),
       app_learn_js_lesson_function_range_each: text_frozen("fn_range_each"),
+      app_learn_js_lesson_function_largest_to_end:
+        text_frozen("fn_largest_to_end"),
     };
     return ids;
   }

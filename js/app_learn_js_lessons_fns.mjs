@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_largest_to_end } from "./app_learn_js_lesson_function_largest_to_end.mjs";
 import { app_learn_js_lesson_function_range_each } from "./app_learn_js_lesson_function_range_each.mjs";
 import { app_learn_js_lesson_function_remove_at } from "./app_learn_js_lesson_function_remove_at.mjs";
 import { app_learn_js_lesson_function_move_left_from } from "./app_learn_js_lesson_function_move_left_from.mjs";
@@ -1532,6 +1533,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_smallest_at,
     app_learn_js_lesson_function_smallest_at_from,
     app_learn_js_lesson_function_sort,
+    app_learn_js_lesson_function_largest_to_end,
     app_learn_js_lesson_function_range_each,
   ];
   return fns;
