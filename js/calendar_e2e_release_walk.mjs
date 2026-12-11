@@ -5,6 +5,7 @@ import { property_get } from "./property_get.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
 import { calendar_e2e_host_steps_open } from "./calendar_e2e_host_steps_open.mjs";
 import { calendar_e2e_busy_walk } from "./calendar_e2e_busy_walk.mjs";
+import { calendar_e2e_busy_blocks_walk } from "./calendar_e2e_busy_blocks_walk.mjs";
 export async function calendar_e2e_release_walk() {
   arguments_assert(arguments, 0);
   ('Walks the calendar\'s dev page on this machine as guests do, and throws, naming every failure, unless every step passed. Run before the calendar is released (human: "this site will need E2E testing to confirm everything still works when releasing new versions").');
@@ -22,5 +23,8 @@ export async function calendar_e2e_release_walk() {
   let busy = await calendar_e2e_busy_walk();
   let enabled2 = property_get(busy, "ok");
   true_is_assert_json(enabled2, busy);
+  let blocks = await calendar_e2e_busy_blocks_walk();
+  let enabled3 = property_get(blocks, "ok");
+  true_is_assert_json(enabled3, blocks);
   return walked;
 }
