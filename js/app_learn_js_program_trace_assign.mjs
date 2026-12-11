@@ -22,8 +22,10 @@ import { property_name_internal_not_assert } from "./property_name_internal_not_
 import { list_get } from "./list_get.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { property_exists_assert } from "./property_exists_assert.mjs";
+import { list_size } from "./list_size.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { error } from "./error.mjs";
+import { list_last } from "./list_last.mjs";
 export function app_learn_js_program_trace_assign(
   expression,
   actions,
@@ -170,10 +172,11 @@ export function app_learn_js_program_trace_assign(
     property_get(target, "computed") &&
     equal(property_get(property_get(target, "object"), "type"), "Identifier") &&
     list_includes(
-      ["Literal", "Identifier", "BinaryExpression"],
+      ["Literal", "Identifier", "BinaryExpression", "MemberExpression"],
       property_get(property_get(target, "property"), "type"),
     ) &&
     equal(operator2, "=");
+  ("2026-12-11, asked through the session writing the function lessons, for push(list, item) written as list[list.length] = item;: the index may be a property read, as list.length is, solved without a step of its own as an index that is a sum is, a[i - 1] = x;. Not picked: a step reading list.length first, as a[i] = x; reads i, which no lesson has asked for and which a sum does not take either");
   if (item_set) {
     let array_name = property_path_get_2(target, "object", "name");
     property_exists_assert(values, array_name);
@@ -210,6 +213,57 @@ export function app_learn_js_program_trace_assign(
       long: null,
     });
     app_learn_js_program_trace_values_change(values, array_name, after);
+    return;
+  }
+  let length_set =
+    equal(target_type, "MemberExpression") &&
+    not(property_get(target, "computed")) &&
+    equal(property_path_get_2(target, "property", "name"), "length") &&
+    equal(property_path_get_2(target, "object", "type"), "Identifier") &&
+    list_is(
+      property_get_or(
+        values,
+        property_path_get_2(target, "object", "name"),
+        null,
+      ),
+    ) &&
+    equal(operator2, "=");
+  if (length_set) {
+    ("2026-12-11, asked through the session writing the function lessons, the human having made setting .length a basic that day, for pop and shift written as list.length = list.length - 1;: the right side is solved with its own steps, then the array is one shorter, its last item gone. The action is an assign, so the line is answered Assign a value, and says length so the step-through draws it as a pop is drawn. Only one shorter is taken, as every lesson writes it; any other length is refused rather than drawn wrong. Not picked: an action of kind pop, which would ask the line to be answered as a pop is, Solve an expression");
+    let length_list_name = property_path_get_2(target, "object", "name");
+    let right6 = property_get(expression, "right");
+    let length_new = app_learn_js_program_trace_value(
+      right6,
+      actions,
+      code,
+      values,
+    );
+    let length_before = property_get(values, length_list_name);
+    let left5 = list_size(length_before);
+    let length_shorter = subtract(left5, 1);
+    if (not_equal(length_new, length_shorter)) {
+      error({
+        message: "only a length one shorter can be set here",
+        code,
+        length_new,
+      });
+    }
+    let length_after = length_before.slice(0, length_shorter);
+    list_add(actions, {
+      kind: "assign",
+      name: length_list_name,
+      value: length_after,
+      item: list_last(length_before),
+      length: true,
+      from: property_get(right6, "start"),
+      to: property_get(right6, "end"),
+      long: null,
+    });
+    app_learn_js_program_trace_values_change(
+      values,
+      length_list_name,
+      length_after,
+    );
     return;
   }
   if (not_equal(target_type, "Identifier")) {

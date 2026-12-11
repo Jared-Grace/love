@@ -2344,6 +2344,44 @@ export function app_learn_js_program_step_through_generic(
       return;
     }
     if (equal(kind, "assign")) {
+      ("2026-12-11, asked through the session writing the function lessons, for push, pop and shift written with index writes and .length: list[list.length] = item; puts an item just past the end, where no item stood to fade, so it is drawn as a push is; list.length = list.length - 1; takes the last item off, so it is drawn as a pop is. The line is still answered Assign a value. Not picked: a drawing of their own, which would be the push and pop drawings again");
+      let grown_name = property_get(action, "name");
+      let grown_before = property_path_get_2(state, "held", grown_name);
+      let grown_is =
+        property_exists(action, "index") &&
+        not(property_exists(action, "property")) &&
+        list_is(grown_before) &&
+        equal(property_get(action, "index"), list_size(grown_before));
+      if (grown_is) {
+        await action_run(
+          {
+            kind: "push",
+            method: "push",
+            name: grown_name,
+            value: property_get(action, "item"),
+            after: property_get(action, "value"),
+            from: property_get(action, "from"),
+            to: property_get(action, "to"),
+          },
+          line_index,
+        );
+        return;
+      }
+      if (property_get_or(action, "length", false)) {
+        await action_run(
+          {
+            kind: "pop",
+            method: "pop",
+            name: grown_name,
+            value: property_get(action, "item"),
+            after: property_get(action, "value"),
+            from: property_get(action, "from"),
+            to: property_get(action, "to"),
+          },
+          line_index,
+        );
+        return;
+      }
       let name2 = property_get(action, "name");
       let value2 = property_get(action, "value");
       let t = js_value_code(value2);
