@@ -1033,6 +1033,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_smallest_at_from:
         text_frozen("fn_smallest_from"),
       app_learn_js_lesson_function_sort: text_frozen("fn_sort"),
+      app_learn_js_lesson_function_push: text_frozen("fn_push"),
     };
     return ids;
   }
