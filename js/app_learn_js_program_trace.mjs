@@ -2,40 +2,41 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_trace_function_value } from "./app_learn_js_program_trace_function_value.mjs";
-import { property_exists } from "./property_exists.mjs";
-import { not } from "./not.mjs";
-import { property_get } from "./property_get.mjs";
-import { equal } from "./equal.mjs";
+import { app_learn_js_code_known_prefix } from "./app_learn_js_code_known_prefix.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { property_get } from "./property_get.mjs";
+import { error } from "./error.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { list_add } from "./list_add.mjs";
+import { equal } from "./equal.mjs";
+import { list_includes } from "./list_includes.mjs";
+import { not } from "./not.mjs";
+import { js_visit_type } from "./js_visit_type.mjs";
+import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
+import { object_copy } from "./object_copy.mjs";
+import { property_get_or } from "./property_get_or.mjs";
+import { text_slice } from "./text_slice.mjs";
+import { property_exists } from "./property_exists.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
-import { error } from "./error.mjs";
-import { list_add } from "./list_add.mjs";
 import { app_learn_js_program_trace_line } from "./app_learn_js_program_trace_line.mjs";
-import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_trace_statement } from "./app_learn_js_program_trace_statement.mjs";
-import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
-import { text_slice } from "./text_slice.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
-import { object_copy } from "./object_copy.mjs";
 import { list_pop } from "./list_pop.mjs";
 import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
-import { property_get_or } from "./property_get_or.mjs";
 import { list_is } from "./list_is.mjs";
 import { object_is } from "./object_is.mjs";
-import { js_visit_type } from "./js_visit_type.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { list_index_of } from "./list_index_of.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
@@ -71,6 +72,99 @@ export function app_learn_js_program_trace(code) {
   property_set(values, "console", {
     log: app_learn_js_program_trace_function_value("console.log"),
   });
+  ("2026-12-11, at the human's asking, for bubble sort: \"largest_to_end should be taught first, then not shown here\". The functions taught before that the program calls without showing them are declared before it runs, with no step, and every call of one is stepped over: one press, answered with what it gives back or with the arrays it changed. functions_own holds only the program's own, so a line calling only functions taught before is not followed into them. Not picked: putting them above the program and hiding their lines, which would leave every line number and place in the code counted from the hidden lines");
+  let known_prefix = app_learn_js_code_known_prefix(code);
+  let known_names = [];
+  let functions_own = {};
+  if (not_equal(known_prefix, "")) {
+    let known_ast = js_parse(known_prefix);
+    for (let known_node of property_get(known_ast, "body")) {
+      let known_type = property_get(known_node, "type");
+      if (not_equal(known_type, "FunctionDeclaration")) {
+        error({
+          message: "only functions can be taught before and not shown",
+          code: known_prefix,
+        });
+      }
+      let known_name = property_path_get_2(known_node, "id", "name");
+      property_set(functions, known_name, known_node);
+      let known_value = app_learn_js_program_trace_function_value(known_name);
+      property_set(function_values, known_name, known_value);
+      property_set(values, known_name, known_value);
+      list_add(known_names, known_name);
+    }
+  }
+  function known_calls_mark(node) {
+    "each call in a line of a function taught before and not shown is stepped over, as a call inside a function's body is";
+    function known_call_mark(v) {
+      let call = property_get(v, "node");
+      let callee = property_get(call, "callee");
+      let known_is =
+        equal(property_get(callee, "type"), "Identifier") &&
+        list_includes(known_names, property_get(callee, "name"));
+      if (not(known_is)) {
+        return;
+      }
+      let known_called_name = property_get(callee, "name");
+      function over_run(inputs) {
+        let value_known = call_over_value(known_called_name, inputs);
+        return value_known;
+      }
+      property_set(call, "over_run", over_run);
+    }
+    js_visit_type(node, "CallExpression", known_call_mark);
+  }
+  function known_alone_run(called_name, call_expression, line) {
+    "a function taught before and not shown, called alone on its line: its inputs read, then one step calling it, which says each name whose array it changed and what that name holds afterwards";
+    let actions_alone = [];
+    let inputs_alone = [];
+    for (let arg_alone of property_get(call_expression, "arguments")) {
+      let input_alone = app_learn_js_program_trace_value(
+        arg_alone,
+        actions_alone,
+        code,
+        values,
+      );
+      list_add(inputs_alone, input_alone);
+    }
+    let held_before = object_copy(values);
+    call_over_run(called_name, inputs_alone);
+    ("only the names handed in are said changed: every other name holding the same array is written again with it by the step-through, as after a reverse");
+    let changes = [];
+    let names_changed = [];
+    for (let arg_named of property_get(call_expression, "arguments")) {
+      if (not_equal(property_get(arg_named, "type"), "Identifier")) {
+        continue;
+      }
+      let name_changed = property_get(arg_named, "name");
+      let held_after = property_get_or(values, name_changed, null);
+      let changed_is = not_equal(
+        property_get_or(held_before, name_changed, null),
+        held_after,
+      );
+      if (changed_is && not(list_includes(names_changed, name_changed))) {
+        list_add(names_changed, name_changed);
+        list_add(changes, {
+          name: name_changed,
+          value: held_after,
+        });
+      }
+    }
+    let from_alone = property_get(call_expression, "start");
+    let to_alone = property_get(call_expression, "end");
+    list_add(actions_alone, {
+      kind: "call_over",
+      name: called_name,
+      text: text_slice(code, from_alone, to_alone),
+      from: from_alone,
+      to: to_alone,
+      changes,
+    });
+    list_add(trace, {
+      line,
+      actions: actions_alone,
+    });
+  }
   function function_held_or_null(called_name) {
     "the function declared above that the name holds as a value, as f does once call(hello); has run; null when it holds none";
     let b5 = property_exists(values, called_name);
@@ -159,6 +253,7 @@ export function app_learn_js_program_trace(code) {
     if (equal(type, "FunctionDeclaration")) {
       let declared_name = property_path_get_2(node, "id", "name");
       property_set(functions, declared_name, node);
+      property_set(functions_own, declared_name, node);
       ("2026-12-09, for a function used as a value: declaring a function gives its name the function as a value, as JavaScript does, so call(hello); hands hello on as any name is handed on");
       let function_value =
         app_learn_js_program_trace_function_value(declared_name);
@@ -186,6 +281,11 @@ export function app_learn_js_program_trace(code) {
       return false;
     }
     let expression_called = property_get(node, "expression");
+    let called_alone_name = property_path_get_2(called, "id", "name");
+    if (list_includes(known_names, called_alone_name)) {
+      known_alone_run(called_alone_name, expression_called, line);
+      return true;
+    }
     ('2026-12-09, asked through the session writing the function lessons, approved by the human: "On a call line, let the learner press the pieces in order rather than asking in a fixed order." A call alone on its line is a group of its own, as a line holding calls is, so its inputs and the call can be pressed whole. Not picked: asking its inputs first and then the call, as before');
     let running_alone = {
       actions: [],
@@ -589,7 +689,30 @@ export function app_learn_js_program_trace(code) {
     js_visit_type(body_node, "CallExpression", call_mark);
   }
   function call_over_value(over_name, inputs) {
-    "what a call stepped over gives back: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but its value";
+    "what a call stepped over gives back; a function that gives nothing back is not followed here";
+    let returned_got = call_over_run(over_name, inputs);
+    if (null_is(returned_got)) {
+      error({
+        message:
+          "a call stepped over of a function that does not return is not followed so far",
+        code,
+      });
+    }
+    let value_got = property_get(returned_got, "value");
+    return value_got;
+  }
+  function call_over_run(over_name, inputs) {
+    "2026-12-11: a function taught before and not shown runs from its own code, so while its body runs the code read is its own, and the program's code again afterwards";
+    let code_caller = code;
+    if (list_includes(known_names, over_name)) {
+      code = known_prefix;
+    }
+    let returned_run = call_over_returned(over_name, inputs);
+    code = code_caller;
+    return returned_run;
+  }
+  function call_over_returned(over_name, inputs) {
+    "what a call stepped over returned, or null when it returned nothing: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but what it returned and the arrays it changed";
     let over_called = property_get(functions, over_name);
     let values_before = object_copy(values);
     frames_hide(over_called);
@@ -620,13 +743,6 @@ export function app_learn_js_program_trace(code) {
     let returned_over = returning;
     returning = null;
     list_pop(frames);
-    if (null_is(returned_over)) {
-      error({
-        message:
-          "a call stepped over of a function that does not return is not followed so far",
-        code,
-      });
-    }
     let count2 = list_size_subtract(trace, size_before);
     list_remove_at_count(trace, size_before, count2);
     ("2026-12-11, at the human's asking, for bubble sort written as list = largest_to_end(list);: an array handed in and changed inside is a new copy by the end, so every name that held the array handed in holds the copy afterwards, as a call stepped into does. Not picked: putting the names back whole, which undid what the function did to the array");
@@ -651,8 +767,7 @@ export function app_learn_js_program_trace(code) {
         property_set(values, name_kept, value5);
       }
     }
-    let value_returned = property_get(returned_over, "value");
-    return value_returned;
+    return returned_over;
   }
   function maps_mark(node) {
     ("2026-12-10, for JavaScript's own map, as in let doubled = items.map(double); and return from_0.map(",
@@ -783,7 +898,11 @@ export function app_learn_js_program_trace(code) {
       return_run(node);
       return;
     }
-    let calls_held = app_learn_js_program_trace_calls_inside(node, functions);
+    known_calls_mark(node);
+    let calls_held = app_learn_js_program_trace_calls_inside(
+      node,
+      functions_own,
+    );
     if (list_empty_not_is(calls_held) && list_empty_is(calls_running)) {
       line_calls_run(node, calls_held);
       return;

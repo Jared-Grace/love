@@ -7,7 +7,7 @@ import { property_get } from "./property_get.mjs";
 import { app_shared_content_column_pad } from "./app_shared_content_column_pad.mjs";
 import { html_flex_column_gap } from "./html_flex_column_gap.mjs";
 import { app_shared_bible_read_count_foot } from "./app_shared_bible_read_count_foot.mjs";
-import { html_button_copy_text } from "./html_button_copy_text.mjs";
+import { html_button_share_text } from "./html_button_share_text.mjs";
 import { app_shared_bible_chosen_max } from "./app_shared_bible_chosen_max.mjs";
 import { number_to_words } from "./number_to_words.mjs";
 import { text_pad_space_quote_double } from "./text_pad_space_quote_double.mjs";
@@ -26,7 +26,7 @@ export function app_shared_bible_read_frame(context) {
   let bar = property_get(bc, "bar");
   ("the count of chosen verses is part of the frame, made here with the bar and the body rather than later on beside the chapter. It says nothing until a verse is picked, so making it early costs no height - and made here it is something every screen this frame carries can reach, which is what lets the settings hub empty it on the way in instead of leaving a line about the reading standing under the settings.");
   let count_status = app_shared_bible_read_count_foot(shell);
-  let t = html_button_copy_text();
+  let t = html_button_share_text();
   let max = app_shared_bible_chosen_max();
   let v = number_to_words(max);
   let padded = text_pad_space_quote_double(t);

@@ -1,10 +1,10 @@
-import { less_than } from "./less_than.mjs";
-import { subtract } from "./subtract.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_sort_number } from "./list_sort_number.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
+import { less_than } from "./less_than.mjs";
+import { subtract } from "./subtract.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -136,7 +136,7 @@ export function app_learn_js_lesson_function_bubble_sort_stop() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Bubble sort, each walk shorter",
-    "list = largest_to_end(list, stop);",
+    "largest_to_end(list, stop)",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
