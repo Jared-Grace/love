@@ -5,6 +5,8 @@ import { not_equal } from "./not_equal.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { js_key_params_numbers } from "./js_key_params_numbers.mjs";
 import { js_key_params_words } from "./js_key_params_words.mjs";
+import { js_key_params_arguments } from "./js_key_params_arguments.mjs";
+import { js_key_function_returns } from "./js_key_function_returns.mjs";
 import { js_key_integers_params_add } from "./js_key_integers_params_add.mjs";
 import { js_key_names_from_fixed_lists } from "./js_key_names_from_fixed_lists.mjs";
 export function js_key_facts(ast) {
@@ -114,6 +116,11 @@ export function js_key_facts(ast) {
     fn_name("js_key_integers_params_add"),
     " only adds names at -1 to a copy, so it serves both.");
   let params_words = js_key_params_words(ast, reassigned);
+  ("2026-12-11: what each parameter of a function only called here is handed, and what each declared function can give back, so a key is also judged by where its value came from: swap(list, i, at) with at from let at = smallest_at_from(list, i);. Sound only when every binding has its own spelling, which ",
+    fn_name("js_keys_unproven"),
+    " sees to before asking.");
+  let params_arguments = js_key_params_arguments(ast, reassigned);
+  let returns = js_key_function_returns(ast, reassigned);
   let facts = {
     inits,
     assigns,
@@ -121,6 +128,8 @@ export function js_key_facts(ast) {
     guarded: js_key_integers_params_add(guarded, params_words),
     integers: js_key_integers_params_add(integers, params),
     listed: js_key_names_from_fixed_lists(ast, reassigned),
+    params_arguments,
+    returns,
     visiting: new Set(),
   };
   return facts;

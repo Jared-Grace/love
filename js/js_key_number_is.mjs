@@ -84,6 +84,26 @@ export function js_key_number_is(node, facts, depth) {
       let is = node.arguments.every(argument_number_is);
       return is;
     }
+    ("2026-12-11: a call of a function declared here gives back a number when every one of its returns is one. A function asked about while it is already being judged counts as a number for that one step, the same as a name referring round to itself: every other return still has to be a number, and a bare return gives back undefined, which no key can turn into the machinery either.");
+    let returns = property_get(facts, "returns");
+    if (returns.has(callee.name)) {
+      let visiting2 = property_get(facts, "visiting");
+      let asking = "return " + callee.name;
+      if (visiting2.has(asking)) {
+        return true;
+      }
+      visiting2.add(asking);
+      function return_number_is(returned) {
+        if (equal(returned, null)) {
+          return true;
+        }
+        let returned_is = js_key_number_is(returned, facts, deeper);
+        return returned_is;
+      }
+      let is = returns.get(callee.name).every(return_number_is);
+      visiting2.delete(asking);
+      return is;
+    }
     return false;
   }
   if (not_equal(node.type, "Identifier")) {
@@ -99,7 +119,24 @@ export function js_key_number_is(node, facts, depth) {
   let inits = property_get(facts, "inits");
   let b = inits.has(node.name);
   if (not(b)) {
-    return false;
+    ("2026-12-11: a parameter of a function only called here holds a number when every argument handed to it is one, judged with the same guard against going round in a circle as a name.");
+    let params_arguments = property_get(facts, "params_arguments");
+    let b2 = params_arguments.has(node.name);
+    if (not(b2)) {
+      return false;
+    }
+    let visiting3 = property_get(facts, "visiting");
+    if (visiting3.has(node.name)) {
+      return true;
+    }
+    visiting3.add(node.name);
+    function argument_number_is2(argument2) {
+      let argument_is2 = js_key_number_is(argument2, facts, deeper);
+      return argument_is2;
+    }
+    let is = params_arguments.get(node.name).every(argument_number_is2);
+    visiting3.delete(node.name);
+    return is;
   }
   let visiting = property_get(facts, "visiting");
   if (visiting.has(node.name)) {
