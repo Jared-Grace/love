@@ -115,7 +115,8 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
           then_add();
           code_add(name_over);
           words = words + " holds ";
-          let code_over = js_value_code(property_get(change, "value"));
+          let value3 = property_get(change, "value");
+          let code_over = js_value_code(value3);
           code_add(code_over);
           list_add(assigned, name_over);
         }
