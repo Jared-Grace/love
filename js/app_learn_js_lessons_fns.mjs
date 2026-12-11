@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_function_insert_at } from "./app_learn_js_lesson_function_insert_at.mjs";
+import { app_learn_js_lesson_function_move_right_from } from "./app_learn_js_lesson_function_move_right_from.mjs";
 import { app_learn_js_lesson_function_move_right } from "./app_learn_js_lesson_function_move_right.mjs";
 import { app_learn_js_lesson_function_push } from "./app_learn_js_lesson_function_push.mjs";
 import { app_learn_js_lesson_function_sort } from "./app_learn_js_lesson_function_sort.mjs";
@@ -1514,6 +1516,8 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_push,
     app_learn_js_lesson_function_move_right,
     app_learn_js_lesson_function_unshift,
+    app_learn_js_lesson_function_move_right_from,
+    app_learn_js_lesson_function_insert_at,
     app_learn_js_lesson_function_shift,
     app_learn_js_lesson_function_shift_value,
     app_learn_js_lesson_function_smallest_at,
