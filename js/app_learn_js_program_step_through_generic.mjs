@@ -144,6 +144,7 @@ import { properties_get } from "./properties_get.mjs";
 import { html_text_content_get } from "./html_text_content_get.mjs";
 import { html_span_text_content } from "./html_span_text_content.mjs";
 import { app_learn_js_line_pieces_add } from "./app_learn_js_line_pieces_add.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_program_step_solve_decoys } from "./app_learn_js_program_step_solve_decoys.mjs";
@@ -1779,7 +1780,69 @@ export function app_learn_js_program_step_through_generic(
     rows_pieces_draw();
   }
   async function action_do(action, line_index) {
-    "what the right answer to what this line does then does";
+    "what the right answer to what this line does then does, and then every other note holding the same array or object it changed written again";
+    '2026-12-11, asked through the session writing the function lessons, of unshift(words, "love") running list.splice(0, 0, item): the note above let words kept ["joy", "peace"] to the end while the program logged ["love", "joy", "peace"], since only the note of the name the change was made through, list, was written again. An array or object changed in place - a push, a pop, a reverse, or an item or property set - is changed under every name holding it, so each of those notes is written again right after, the old value fading and the new one fading in. Held values are compared as the same array, never as equal ones, since two arrays that read alike are still two';
+    "Not picked: writing words\'s note again only once the call returns, which leaves it wrong while the function runs; and sending a copy from list\'s note into words\'s, which says it was copied, the opposite of what happened. A name given a new array, as b = [1];, changes nothing else, so an assign counts only when it sets an item or property";
+    let kind_done = property_get(action, "kind");
+    let in_place =
+      list_includes(["push", "pop", "reverse"], kind_done) ||
+      (equal(kind_done, "assign") && property_exists(action, "item"));
+    let held_all = property_get(state, "held");
+    let name_done = property_get_or(action, "name", null);
+    let shared = [];
+    let value_before = null;
+    if (in_place && property_exists(held_all, name_done)) {
+      value_before = property_get(held_all, name_done);
+      let declared_all = property_get(state, "declared");
+      for (let other of properties_get(held_all)) {
+        let held_same =
+          not_equal(other, name_done) &&
+          equal(property_get(held_all, other), value_before) &&
+          property_exists(declared_all, other);
+        if (held_same) {
+          list_add(shared, other);
+        }
+      }
+    }
+    await action_run(action, line_index);
+    let held_after = property_get(state, "held");
+    let value_after = property_get_or(held_after, name_done, null);
+    for (let other of shared) {
+      let other_now = property_get_or(held_after, other, null);
+      if (equal(other_now, value_after) || not_equal(other_now, value_before)) {
+        continue;
+      }
+      await note_shared_rewrite(other, value_after);
+    }
+  }
+  async function note_shared_rewrite(name, value) {
+    "the note above the line that declared name, which holds the same array or object another name just changed, written again holding value: the old value fades, the room slides to the new one's width, and the new one fades in";
+    held_value_set(name, value);
+    let note_line = property_path_get_2(state, "declared", name);
+    let old = list_get_property(noted, note_line, name);
+    let old_spans = comment_draw(note_line, name, old, "value", "", 0);
+    let duration_shared = app_shared_animation_duration();
+    await note_old_fade(old_spans, duration_shared);
+    let code_new = js_value_code(value);
+    let hidden_new = await comment_draw_room(
+      note_line,
+      name,
+      code_new,
+      "value",
+      "",
+      0,
+    );
+    for (let span_new of hidden_new) {
+      html_style_opacity(span_new, "0");
+      html_visibility_visible(span_new);
+      html_reflow_force(span_new);
+      html_opacity_transition(span_new, "1", duration_shared);
+    }
+    await sleep(duration_shared);
+    await note_gap_settle(note_line);
+  }
+  async function action_run(action, line_index) {
+    "what the right answer to what this line does then does, on the screen";
     let kind = property_get(action, "kind");
     ("2026-11-26: declaring a function and calling one change nothing on the screen; where the computer goes after a call is the next line asked for");
     if (equal(kind, "define") || equal(kind, "call_function")) {
