@@ -2,6 +2,8 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { subtract } from "./subtract.mjs";
 import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { not } from "./not.mjs";
+import { less_than } from "./less_than.mjs";
 export async function calendar_db_settings(db, uid) {
   arguments_assert(arguments, 2);
   ("Everything uid has set, for their settings page: person and host are null until set; schedules lists every weekly schedule by from_day, oldest first; dated lists every change to a single date.");
@@ -37,6 +39,28 @@ export async function calendar_db_settings(db, uid) {
       end_minute: o.end_minute,
     });
   }
+  ("A schedule with no hours has a start and no openings rows, so it is listed from its start alone, with no openings.");
+  let starts_read = await db
+    .prepare("SELECT from_day FROM schedule_starts WHERE host_uid = ?1")
+    .bind(uid)
+    .all();
+  for (let s of starts_read.results) {
+    function same_start(schedule) {
+      let r2 = equal(schedule.from_day, s.from_day);
+      return r2;
+    }
+    if (not(schedules.some(same_start))) {
+      schedules.push({
+        from_day: s.from_day,
+        openings: [],
+      });
+    }
+  }
+  function by_start(a, b) {
+    let r3 = less_than(a.from_day, b.from_day) ? -1 : 1;
+    return r3;
+  }
+  schedules.sort(by_start);
   let dated_read = await db
     .prepare(
       "SELECT day, start_minute, end_minute, open FROM openings_dated WHERE host_uid = ?1 ORDER BY day, start_minute",
