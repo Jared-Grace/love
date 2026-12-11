@@ -1,3 +1,4 @@
+import { bible_verse_selah_stopped } from "./bible_verse_selah_stopped.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_split_empty } from "./text_split_empty.mjs";
 import { list_add } from "./list_add.mjs";
@@ -32,7 +33,9 @@ export function bible_verses_reading_units(verses, selah_or_null) {
     list_add(held, verse);
     let text = property_get(verse, "text");
     let trimmed = bible_verse_trim_right(text);
-    let stopped = text_ends_with_any(trimmed, stops) || bible_verse_selah_stopped(text, selah_or_null);
+    let stopped =
+      text_ends_with_any(trimmed, stops) ||
+      bible_verse_selah_stopped(text, selah_or_null);
     if (not(stopped)) {
       return;
     }
