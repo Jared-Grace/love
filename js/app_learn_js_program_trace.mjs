@@ -4,16 +4,18 @@ import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_trace_function_value } from "./app_learn_js_program_trace_function_value.mjs";
 import { app_learn_js_code_known_prefix } from "./app_learn_js_code_known_prefix.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { list_add } from "./list_add.mjs";
 import { property_get } from "./property_get.mjs";
+import { js_visit_type } from "./js_visit_type.mjs";
 import { error } from "./error.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
-import { list_add } from "./list_add.mjs";
 import { equal } from "./equal.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { not } from "./not.mjs";
-import { js_visit_type } from "./js_visit_type.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { object_copy } from "./object_copy.mjs";
+import { properties_get } from "./properties_get.mjs";
+import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { property_exists } from "./property_exists.mjs";
@@ -39,9 +41,7 @@ import { object_is } from "./object_is.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { list_index_of } from "./list_index_of.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
-import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
-import { properties_get } from "./properties_get.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
@@ -76,8 +76,21 @@ export function app_learn_js_program_trace(code) {
   let known_prefix = app_learn_js_code_known_prefix(code);
   let known_names = [];
   let functions_own = {};
+  ("2026-12-11, for map calling each, taught before and not shown, with add written inside map: every function written in the code taught before, its places counted in that code and not in the program's, so one is never taken to be written around a function of the program, as each was taken to be around add, whose f then read each's f, add itself, over and over");
+  let known_fns = [];
   if (not_equal(known_prefix, "")) {
     let known_ast = js_parse(known_prefix);
+    function known_fn_add(v) {
+      let item7 = property_get(v, "node");
+      list_add(known_fns, item7);
+    }
+    for (let fn_type of [
+      "FunctionDeclaration",
+      "FunctionExpression",
+      "ArrowFunctionExpression",
+    ]) {
+      js_visit_type(known_ast, fn_type, known_fn_add);
+    }
     for (let known_node of property_get(known_ast, "body")) {
       let known_type = property_get(known_node, "type");
       if (not_equal(known_type, "FunctionDeclaration")) {
@@ -130,20 +143,28 @@ export function app_learn_js_program_trace(code) {
     }
     let held_before = object_copy(values);
     call_over_run(called_name, inputs_alone);
-    ("only the names handed in are said changed: every other name holding the same array is written again with it by the step-through, as after a reverse");
+    ("each array the call changed is said once, through the name handed in where there is one, else through the first name holding it: every other name holding the same array is written again with it by the step-through, as after a reverse");
     let changes = [];
-    let names_changed = [];
+    let arrays_said = [];
+    let names_asked = [];
     for (let arg_named of property_get(call_expression, "arguments")) {
       let left9 = property_get(arg_named, "type");
-      if (not_equal(left9, "Identifier")) {
-        continue;
+      if (equal(left9, "Identifier")) {
+        let item8 = property_get(arg_named, "name");
+        list_add(names_asked, item8);
       }
-      let name_changed = property_get(arg_named, "name");
+    }
+    for (let name_held of properties_get(values)) {
+      list_add_if_not_includes(names_asked, name_held);
+    }
+    for (let name_changed of names_asked) {
+      let held_start = property_get_or(held_before, name_changed, null);
       let held_after = property_get_or(values, name_changed, null);
-      let left10 = property_get_or(held_before, name_changed, null);
-      let changed_is = not_equal(left10, held_after);
-      if (changed_is && not(list_includes(names_changed, name_changed))) {
-        list_add(names_changed, name_changed);
+      let changed_is =
+        not_equal(held_start, held_after) &&
+        not(list_includes(arrays_said, held_start));
+      if (changed_is) {
+        list_add(arrays_said, held_start);
         list_add(changes, {
           name: name_changed,
           value: held_after,
@@ -586,7 +607,11 @@ export function app_learn_js_program_trace(code) {
       let frame_fn = property_get(frame, "fn");
       let a2 = property_get(frame_fn, "start");
       let b12 = property_get(called, "start");
+      let left10 = list_includes(known_fns, frame_fn);
+      let right = list_includes(known_fns, called);
+      let same_code = equal(left10, right);
       let around =
+        same_code &&
         less_than(a2, b12) &&
         less_than_equal(
           property_get(called, "end"),
@@ -715,10 +740,11 @@ export function app_learn_js_program_trace(code) {
     "what a call stepped over returned, or null when it returned nothing: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but what it returned and the arrays it changed";
     let over_called = property_get(functions, over_name);
     let values_before = object_copy(values);
-    frames_hide(over_called);
+    let hidden_over = frames_hide(over_called);
+    let bound_over = frame_names_bound(over_called);
     list_add(frames, {
       fn: over_called,
-      bound: frame_names_bound(over_called),
+      bound: bound_over,
       outside: values_before,
     });
     let size_before = list_size(trace);
@@ -756,6 +782,29 @@ export function app_learn_js_program_trace(code) {
       if (changeable_over && not_equal(start_over, end_over)) {
         list_add(arrays_over_start, start_over);
         list_add(arrays_over_end, end_over);
+      }
+    }
+    ("2026-12-11, for map calling each, taught before and not shown, which calls add, written inside map, which pushes onto map's result: an array changed through a name the function reaches from outside, neither handed in nor its own, is kept changed too. Not picked: only the arrays handed in, which threw away every item add pushed");
+    for (let name_reached of properties_get(values_before)) {
+      let own_or_hidden =
+        list_includes(bound_over, name_reached) ||
+        property_exists(hidden_over, name_reached);
+      if (own_or_hidden) {
+        continue;
+      }
+      let start_reached = property_get(values_before, name_reached);
+      let end_reached = property_get_or(values, name_reached, null);
+      let changeable_reached =
+        list_is(start_reached) || object_is(start_reached);
+      let b14 = list_includes(arrays_over_start, start_reached);
+      let new_reached = not(b14);
+      if (
+        changeable_reached &&
+        new_reached &&
+        not_equal(start_reached, end_reached)
+      ) {
+        list_add(arrays_over_start, start_reached);
+        list_add(arrays_over_end, end_reached);
       }
     }
     object_replace(values, values_before);
