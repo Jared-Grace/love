@@ -1038,6 +1038,11 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_move_right_from:
         text_frozen("fn_move_right_from"),
       app_learn_js_lesson_function_insert_at: text_frozen("fn_insert_at"),
+      app_learn_js_lesson_function_pop: text_frozen("fn_pop"),
+      app_learn_js_lesson_function_move_left: text_frozen("fn_move_left"),
+      app_learn_js_lesson_function_move_left_from:
+        text_frozen("fn_move_left_from"),
+      app_learn_js_lesson_function_remove_at: text_frozen("fn_remove_at"),
     };
     return ids;
   }

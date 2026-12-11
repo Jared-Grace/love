@@ -1,3 +1,7 @@
+import { app_learn_js_lesson_function_remove_at } from "./app_learn_js_lesson_function_remove_at.mjs";
+import { app_learn_js_lesson_function_move_left_from } from "./app_learn_js_lesson_function_move_left_from.mjs";
+import { app_learn_js_lesson_function_move_left } from "./app_learn_js_lesson_function_move_left.mjs";
+import { app_learn_js_lesson_function_pop } from "./app_learn_js_lesson_function_pop.mjs";
 import { app_learn_js_lesson_function_insert_at } from "./app_learn_js_lesson_function_insert_at.mjs";
 import { app_learn_js_lesson_function_move_right_from } from "./app_learn_js_lesson_function_move_right_from.mjs";
 import { app_learn_js_lesson_function_move_right } from "./app_learn_js_lesson_function_move_right.mjs";
@@ -1518,8 +1522,12 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_unshift,
     app_learn_js_lesson_function_move_right_from,
     app_learn_js_lesson_function_insert_at,
+    app_learn_js_lesson_function_pop,
+    app_learn_js_lesson_function_move_left,
     app_learn_js_lesson_function_shift,
     app_learn_js_lesson_function_shift_value,
+    app_learn_js_lesson_function_move_left_from,
+    app_learn_js_lesson_function_remove_at,
     app_learn_js_lesson_function_smallest_at,
     app_learn_js_lesson_function_smallest_at_from,
     app_learn_js_lesson_function_sort,
