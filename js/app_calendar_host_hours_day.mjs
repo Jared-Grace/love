@@ -4,10 +4,7 @@ import { app_calendar_host_busy_screen } from "./app_calendar_host_busy_screen.m
 import { app_shared_input_date } from "./app_shared_input_date.mjs";
 import { app_shared_input_style } from "./app_shared_input_style.mjs";
 import { app_calendar_host_busy_problem_line } from "./app_calendar_host_busy_problem_line.mjs";
-import { html_value_get } from "./html_value_get.mjs";
-import { not } from "./not.mjs";
-import { html_text_content_set } from "./html_text_content_set.mjs";
-import { less_than } from "./less_than.mjs";
+import { app_calendar_host_hours_day_read } from "./app_calendar_host_hours_day_read.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_host_openings_current } from "./calendar_host_openings_current.mjs";
 import { app_calendar_host_hours_grid } from "./app_calendar_host_hours_grid.mjs";
@@ -30,16 +27,8 @@ export function app_calendar_host_hours_day(hours) {
   app_shared_input_style(input);
   let problem = app_calendar_host_busy_problem_line(field);
   function day_read() {
-    let day = html_value_get(input);
-    if (not(day)) {
-      html_text_content_set(problem, "Pick a day first.");
-      return null;
-    }
-    if (less_than(day, today)) {
-      html_text_content_set(problem, "Pick today or a day after it.");
-      return null;
-    }
-    return day;
+    let r = app_calendar_host_hours_day_read(input, problem, today);
+    return r;
   }
   function hours_choose() {
     let day = day_read();
