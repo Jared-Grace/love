@@ -25,6 +25,7 @@ export function app_calendar_host_busy_list_and_day(
   key,
   after_start_show,
 ) {
+  "The host's busy times step as two screens: the list of busy times still to come, each with Remove, and the screen that asks the first day of a new one, handing on to after_start_show once a day is picked.";
   arguments_assert(arguments, 6);
   function list_show() {
     let field = app_calendar_host_busy_screen("Times you are busy", null, area);
