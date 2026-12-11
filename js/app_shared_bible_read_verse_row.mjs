@@ -11,6 +11,8 @@ import { app_shared_bible_toggle_update } from "./app_shared_bible_toggle_update
 import { app_shared_bible_read_persist_selection } from "./app_shared_bible_read_persist_selection.mjs";
 import { app_shared_bible_read_count_refresh } from "./app_shared_bible_read_count_refresh.mjs";
 import { app_shared_bible_passage_kept_set } from "./app_shared_bible_passage_kept_set.mjs";
+import { list_clear } from "./list_clear.mjs";
+import { invoke_multiple } from "./invoke_multiple.mjs";
 import { app_shared_bible_read_verse_row_cells } from "./app_shared_bible_read_verse_row_cells.mjs";
 import { app_shared_bible_read_verse_actions } from "./app_shared_bible_read_verse_actions.mjs";
 import { app_shared_bible_read_selection_last } from "./app_shared_bible_read_selection_last.mjs";
@@ -18,6 +20,7 @@ import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
 import { html_display_none_or_block } from "./html_display_none_or_block.mjs";
 import { list_multiple_is } from "./list_multiple_is.mjs";
+import { html_display_none_or_inline } from "./html_display_none_or_inline.mjs";
 import { list_add } from "./list_add.mjs";
 export async function app_shared_bible_read_verse_row(
   v,
@@ -64,8 +67,7 @@ export async function app_shared_bible_read_verse_row(
     p,
   );
   let select = property_get(r, "select");
-  function select_persist() {
-    select();
+  function persist() {
     app_shared_bible_read_persist_selection(verse_numbers_chosen);
     dismiss_help();
     app_shared_bible_read_count_refresh(
@@ -79,6 +81,16 @@ export async function app_shared_bible_read_verse_row(
       chapter_code,
       verse_numbers_chosen,
     );
+  }
+  function select_persist() {
+    select();
+    persist();
+  }
+  ("unpicking every verse is written down the same way picking one is, and every row redrawn, since every row may have been picked.");
+  function clear() {
+    list_clear(verse_numbers_chosen);
+    invoke_multiple(updates);
+    persist();
   }
   app_shared_bible_read_verse_row_cells(
     p,
@@ -100,9 +112,11 @@ export async function app_shared_bible_read_verse_row(
     verse_numbers_chosen,
     languages_chosen,
     languages_verses,
+    clear,
   });
   let verse_buttons = property_get(r2, "verse_buttons");
   let actions = property_get(r2, "actions");
+  let clear_button = property_get(r2, "clear_button");
   function row_update() {
     update();
     let right = app_shared_bible_read_selection_last(verse_numbers_chosen);
@@ -112,7 +126,11 @@ export async function app_shared_bible_read_verse_row(
     let b = list_multiple_is(verse_numbers_chosen);
     let single = is_last && not(b);
     let hidden2 = not(single);
-    html_display_none_or_block(hidden2, verse_buttons);
+    ("inline, so the buttons after it - the app's own, like the switch to this verse - stay on its line rather than dropping below it.");
+    html_display_none_or_inline(verse_buttons, hidden2);
+    let several = is_last && b;
+    let hidden3 = not(several);
+    html_display_none_or_inline(clear_button, hidden3);
   }
   list_add(verse_rows, {
     verse_number: verse_number_v,
