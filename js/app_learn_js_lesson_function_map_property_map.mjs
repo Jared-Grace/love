@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
-import { json_to } from "./json_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { json_to } from "./json_to.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -10,14 +10,14 @@ import { app_learn_js_lesson_function_map_property } from "./app_learn_js_lesson
 import { app_learn_js_lesson_function_map_each } from "./app_learn_js_lesson_function_map_each.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
+import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_map_property_map() {
   arguments_assert(arguments, 0);
   ('map_property built on map, with a function declared inside it reading key: function map_property(list, key) { function get(item) { return item[key]; } let values = map(list, get); return values; } let towns = map_property(people, "town"); console.log(towns); writes out every town');
-  ("2026-12-11, at the human's asking, to derive the library with minimum pieces: right after map built on each. One property from every object wrote its own loop, a copy of map's with one line changed; here map_property hands map a function, get, declared inside it, so the loop is written once. The one new thing is get reading key, a name map_property was handed, where add read names its function made with let.");
+  ("2026-12-11, at the human's asking, to derive the library with minimum pieces: right after map built on each. One property from every object wrote its own loop, a copy of map's with one line changed; here map_property hands map a function, get, declared inside it, so the loop is written once. The one new thing is get reading key, a name map_property was handed, where add read names its function made with let. 2026-12-12, at the human's asking: map is passed as known, run but not shown, as in the sorting lessons.");
   ("A set is four questions, two reading town and two reading name, from two or three people, shuffled, the same as One property from every object. Reading backwards, the wrong program hands back key itself, for a learner who mixes up the name of a property with what it holds, so every item is the word town or name. The wrong output is the other property of every person.");
   ("The writing is a first draft by Claude 2026-12-11.");
   let mary = ["Mary", "Nazareth"];
@@ -48,17 +48,19 @@ export function app_learn_js_lesson_function_map_property_map() {
     let name = equal(key, "town") ? "towns" : "names";
     return name;
   }
+  let known = list_join_newline([
+    "function map(list, f) {",
+    "  let result = [];",
+    "  for (let i = 0; i < list.length; i++) {",
+    "    let value = f(list[i]);",
+    "    result.push(value);",
+    "  }",
+    "  return result;",
+    "}",
+  ]);
   function program_with(input, line_return) {
-    "map declared, map_property declared with get inside it, the people, then map_property, then the new array written out";
+    "map_property declared with get inside it, the people, then map_property, then the new array written out; map is known, run but not shown";
     let lines = [
-      "function map(list, f) {",
-      "  let result = [];",
-      "  for (let i = 0; i < list.length; i++) {",
-      "    let value = f(list[i]);",
-      "    result.push(value);",
-      "  }",
-      "  return result;",
-      "}",
       "function map_property(list, key) {",
       "  function get(item) {",
       line_return,
@@ -154,13 +156,17 @@ export function app_learn_js_lesson_function_map_property_map() {
       "map",
     ]);
     let box_program = app_learn_js_container_light_blue(root);
-    app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
+    app_learn_js_div_cycle_code(box_program, [
+      "Here is the program, with ",
+      "map",
+      " from an earlier lesson not shown:",
+    ]);
     let code3 = program_of({
       people: [mary, peter],
       key: "town",
     });
     let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
+    let value = app_learn_js_code_known_run(code3, known);
     app_learn_js_code_lines_writes_out(box_program, lines2, value);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
@@ -170,6 +176,7 @@ export function app_learn_js_lesson_function_map_property_map() {
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
       name_id,
+      known,
       above,
       inputs_get,
       program_of,
