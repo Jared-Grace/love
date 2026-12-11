@@ -1,6 +1,6 @@
+import { bible_verse_piece_stops } from "./bible_verse_piece_stops.mjs";
 import { bible_verse_selah_stopped } from "./bible_verse_selah_stopped.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { text_split_empty } from "./text_split_empty.mjs";
 import { list_add } from "./list_add.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_map_property_join_space } from "./list_map_property_join_space.mjs";
@@ -19,7 +19,7 @@ export function bible_verses_reading_units(verses, selah_or_null) {
   "★ WHAT IS LEFT OVER AT THE END OF A CHAPTER IS STILL A PIECE. A chapter may close on a comma or on no mark at all, and the verses standing after the last stopping place are as much a piece as any other. Dropping them would lose the end of the chapter rather than merely cut it oddly.";
   "★ A VERSE ENDING ON SELAH RIGHT AFTER A STOPPING MARK ENDS A PIECE TOO, added 2026-12-11. Some bibles print the word bare after the sentence has finished, so the verse ends on a letter and the reader was carried into the next verse. selah_or_null is how this bible spells the word, or null for none; it can only add a stopping place, never take one away.";
   arguments_assert(arguments, 2);
-  let stops = text_split_empty(".?!;:");
+  let stops = bible_verse_piece_stops();
   let units = [];
   let held = [];
   function held_close() {

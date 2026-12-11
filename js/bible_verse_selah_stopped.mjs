@@ -1,9 +1,9 @@
+import { bible_verse_piece_stops } from "./bible_verse_piece_stops.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { bible_verse_last_word_and_before } from "./bible_verse_last_word_and_before.mjs";
-import { text_split_empty } from "./text_split_empty.mjs";
 import { bible_verse_trim_right } from "./bible_verse_trim_right.mjs";
 import { text_ends_with_any } from "./text_ends_with_any.mjs";
 export function bible_verse_selah_stopped(text, selah_or_null) {
@@ -21,7 +21,7 @@ export function bible_verse_selah_stopped(text, selah_or_null) {
   if (not_equal(word, selah_or_null)) {
     return false;
   }
-  let stops = text_split_empty(".?!;:");
+  let stops = bible_verse_piece_stops();
   let ended = bible_verse_trim_right(before);
   let any = text_ends_with_any(ended, stops);
   return any;
