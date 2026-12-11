@@ -62,7 +62,12 @@ export async function facebook_posts_owed() {
   let timers = facebook_post_timers();
   for (let timer of timers) {
     let due = new Date(now).setHours(timer.hour, 0, 0, 0);
-    if (greater_than(due, started) || kinds_today.includes(timer.kind)) {
+    function lambda(k) {
+      let eq = equal(k, timer.kind);
+      return eq;
+    }
+    let posted = kinds_today.filter(lambda).length;
+    if (greater_than(due, started) || greater_than(posted, timer.order)) {
       continue;
     }
     if (
