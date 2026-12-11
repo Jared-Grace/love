@@ -1,6 +1,8 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
+import { list_map } from "./list_map.mjs";
 import { list_map_property } from "./list_map_property.mjs";
+import { app_learn_js_program_step_kind_chosen } from "./app_learn_js_program_step_kind_chosen.mjs";
 import { list_size } from "./list_size.mjs";
 import { app_learn_js_program_step_complete_words } from "./app_learn_js_program_step_complete_words.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -33,7 +35,9 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
   ("Asked for by the human 2026-10-14, whose words for a let line are these: This is a let declaration and assign statement. These declare a variable. Then they solve the expression on the right if needed. Finally they assign a value. First, choose ... and then: This expression is already solved to a single value, so it doesn't need solving. So choose assign a value.");
   ("Which kind of line it is, is read off what it does: a line that declares is a let, a line that logs is a console.log, and any other line here is an if. Not picked: reading it off the line's text, which would be a second answer to a question the trace already answers.");
   ("2026-10-14, the human asked for the line spacing of the order lesson's guide, so each sentence is its own line and a sentence never holds two; and for if, (...), true and false written as code. The parentheses are (...), as the human asked the same day, so their dots are drawn grey as the dots in { ... } are, by the one code writer every sentence goes through. Evaluate an expression is said Solve an expression, as the human asked, the same words the option carries");
-  let kinds = list_map_property(actions, "kind");
+  ("2026-12-11: a call of a function taught before and not shown is a call, so the line holding it is said as a line calling a function is");
+  let list = list_map_property(actions, "kind");
+  let kinds = list_map(list, app_learn_js_program_step_kind_chosen);
   let size = list_size(actions);
   let complete = [
     "So choose: " + app_learn_js_program_step_complete_words(noun),
@@ -463,6 +467,17 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     }
     let r30 = [takes, push_choose];
     return r30;
+  }
+  if (equal(kind, "call_over")) {
+    ("2026-12-11, at the human's asking, for bubble sort calling largest_to_end: a function taught before and not shown runs whole in one step, so the guide says what the call is and that its body is not followed here");
+    let over_text = property_get(action, "text");
+    let over_name = property_get(action, "name");
+    let r_over = [
+      ["", over_text, " calls the function named ", over_name],
+      ["That function was taught before, so it runs whole, in one step"],
+      ["So choose: Call a function"],
+    ];
+    return r_over;
   }
   if (equal(kind, "reverse")) {
     ("2026-11-22, at the human's asking, for the reverse lesson: a reverse says what it does, as a pop does");

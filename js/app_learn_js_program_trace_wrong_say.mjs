@@ -108,6 +108,18 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
         code_add(code3);
         list_add(assigned, name6);
       }
+      if (equal(kind, "call_over")) {
+        ("2026-12-11: a call of a function taught before and not shown changes the arrays handed to it, so each is said as a push says its array");
+        for (let change of property_get(action, "changes")) {
+          let name_over = property_get(change, "name");
+          then_add();
+          code_add(name_over);
+          words = words + " holds ";
+          let code_over = js_value_code(property_get(change, "value"));
+          code_add(code_over);
+          list_add(assigned, name_over);
+        }
+      }
       if (equal(kind, "log")) {
         ("A missing property is written out as the word undefined, as console.log writes it (a lesson on missing properties crashed this, 2026-12-09).");
         let logged_value = property_get(action, "value");

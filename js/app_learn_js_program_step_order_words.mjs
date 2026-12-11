@@ -1,8 +1,8 @@
-import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_size } from "./list_size.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
+import { app_learn_js_program_step_kind_chosen } from "./app_learn_js_program_step_kind_chosen.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_program_step_call_is } from "./app_learn_js_program_step_call_is.mjs";
@@ -11,6 +11,7 @@ import { property_get_or } from "./property_get_or.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_program_step_string_call_is } from "./app_learn_js_program_step_string_call_is.mjs";
+import { equal_not } from "./equal_not.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { null_is } from "./null_is.mjs";
@@ -31,7 +32,9 @@ export function app_learn_js_program_step_order_words(
   let kind = "complete";
   if (less_than(k, size)) {
     let step = list_get(actions, k);
-    kind = property_get(step, "kind");
+    ("2026-12-11: a call of a function taught before and not shown is chosen, and said, as any call is");
+    let kind2 = property_get(step, "kind");
+    kind = app_learn_js_program_step_kind_chosen(kind2);
   }
   function option_matches(step_kind) {
     "2026-11-13: whether the option chosen is the one a step of step_kind is chosen by; a function called, as push and pop are, is solved as an expression is, so it is chosen as Solve an expression";
@@ -67,7 +70,8 @@ export function app_learn_js_program_step_order_words(
   let define_name = null;
   let returns = false;
   for (let item of actions) {
-    let left = property_get(item, "kind");
+    let kind3 = property_get(item, "kind");
+    let left = app_learn_js_program_step_kind_chosen(kind3);
     let solve_left = equal(option_kind, "evaluate") && equal(left, "evaluate");
     if (
       option_matches(left) &&

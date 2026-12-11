@@ -2846,7 +2846,8 @@ export function app_learn_js_program_step_through_generic(
     let call_is = app_learn_js_program_step_call_is(kind);
     function option_right_is(offered_kind) {
       "whether the option is the right one: the step's own kind, or Solve an expression for a function called, since a function called is solved as an expression is";
-      if (equal(offered_kind, app_learn_js_program_step_kind_chosen(kind))) {
+      let right15 = app_learn_js_program_step_kind_chosen(kind);
+      if (equal(offered_kind, right15)) {
         return true;
       }
       let r32 = equal(offered_kind, "evaluate") && call_is;
