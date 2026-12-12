@@ -164,6 +164,14 @@ export function app_shared_money_section_free() {
         "Si ou pa gen lajan pou bay, ou toujou ka jwenn tout bagay.",
       ],
     },
+    npi: {
+      title: "सबै कुरा निःशुल्क छ, र सधैँ निःशुल्क रहनेछ",
+      lines: [
+        "कुनै कुराको लागि पैसा तिर्नुपर्दैन।",
+        "कुनै कुरा प्रयोग गर्न तपाईंलाई कहिल्यै पैसा तिर्न बाध्य पारिनेछैन।",
+        "तपाईंसँग दिन पैसा छैन भने पनि तपाईंले सबै कुरा प्रयोग गर्न सक्नुहुन्छ।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Everything is free, and everything always will be",
@@ -310,6 +318,14 @@ export function app_shared_money_section_free() {
         ],
       },
       hat: {
+        title: "Everything is free, and everything always will be",
+        lines: [
+          "Nothing requires payment.",
+          "You will never be forced to pay to use anything.",
+          "If you have no money to give, you still have access to everything.",
+        ],
+      },
+      npi: {
         title: "Everything is free, and everything always will be",
         lines: [
           "Nothing requires payment.",
