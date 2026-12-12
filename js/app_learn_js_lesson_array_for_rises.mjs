@@ -24,7 +24,7 @@ export function app_learn_js_lesson_array_for_rises() {
   ("every rise from the smallest so far: small keeps the smallest so far, let rise = a[i] - small; and rises.push(rise), then console.log(rises)");
   ("2026-11-26, at the human's asking, just before Biggest rise, so that lesson only adds best. Smallest number already keeps the smallest so far and Keep each total already pushes a running value each time round; the new fact is a value worked out from the smallest so far. A rise of 0 is where a new smallest was just found.");
   ("2026-11-26, at the human's asking: the second box now reminds of Biggest so far, each time, just before this lesson, in place of Keep each total. That lesson already pushes a value kept from the so far loop each time round, which is the shape here.");
-  ("Each input is five or six different numbers from 1 to 9, drawn again until a new smallest comes after the first number and some rise is above 0, so the wrong programs give other answers.");
+  ("Each input is three, five or six different numbers from 1 to 9, drawn again until a new smallest comes after the first number and some rise is above 0, so the wrong programs give other answers.");
   ("The wrong programs are: the rise worked out and pushed before the if (below 0 at each new smallest), small starting at 0 (the rise from 0, so each number itself), and a[i] - a[i - 1] (the change from the number before, not from the smallest so far). Each loops over a.length, so all stop. The other wrong answer offered is the rises with the first number's 0 put in front, as if the loop started at 0.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, small_start, rise_first, rise_of) {
@@ -92,8 +92,9 @@ export function app_learn_js_lesson_array_for_rises() {
     return items7;
   }
   function inputs_get() {
-    "six arrays, of five and six numbers three times each";
-    let counts = [5, 5, 5, 6, 6, 6];
+    "six arrays, of three, five and six numbers twice each";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks two runs rather than four, while the other quizzes keep five and six. Three is the fewest that keeps a new smallest after the first number and a rise after it, as in 5, 1, 7.";
+    let counts = [3, 3, 5, 5, 6, 6];
     let inputs = list_map(counts, input_drawn);
     return inputs;
   }

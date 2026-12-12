@@ -37,10 +37,11 @@ export function app_learn_js_lesson_array_for_set_all() {
   arguments_assert(arguments, 0);
   ('setting every item: let a = ["love", "joy", "peace"]; for (let i = 0; i < a.length; i++) { a[i] = "kindness"; } and a for loop writing out each item of a writes out kindness three times');
   ("2026-11-15, at the human's asking, whose words were: for { a[i] = k }. After Setting an item, then every item written out, which sets one item and loops to write them out, the one new fact is setting inside the loop: the same line runs once for each index, so every item becomes the one value. It stands before the loops that set a[i] to something worked out, a[i] * 2 and a[i + 1].");
-  ("A set is six questions, arrays of three and four items three times each, drawn from the fruits of the Spirit, each set to a fruit it does not already hold, shuffled. Every question names its array a, as the loops over an array do.");
+  ("A set is six questions, arrays of two, three and four items twice each, drawn from the fruits of the Spirit, each set to a fruit it does not already hold, shuffled. Every question names its array a, as the loops over an array do.");
   ("Reading forwards, the wrong answers are the items as they were, the new value written once, and only the first item changed. Reading backwards, the wrong programs start at 1, and stop one early.");
   ("The writing is a first draft by Claude 2026-11-15.");
-  let sizes = [3, 3, 3, 4, 4, 4];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are two items, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks four runs rather than six, while the other quizzes keep three and four. Two is the fewest that shows the same line run for each index, and every wrong answer still differs: the items as they were, the value once, only the first changed, starting at 1 and stopping one early each leave one of the two items unset or the count wrong.");
+  let sizes = [2, 2, 3, 3, 4, 4];
   let example_items = ["love", "joy", "peace"];
   let example_value = "kindness";
   function program_with(items, value, start, condition) {
@@ -68,7 +69,7 @@ export function app_learn_js_lesson_array_for_set_all() {
     return code;
   }
   function batch_get() {
-    "six programs, arrays of three and four items three times each, shuffled, each setting every item to a fruit it does not hold";
+    "six programs, arrays of two, three and four items twice each, shuffled, each setting every item to a fruit it does not hold";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let count = list_get(sizes, k);
