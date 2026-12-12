@@ -23,6 +23,7 @@ export function app_shared_bible_verse_next_text_get() {
     cmn: "下一节",
     tam: "அடுத்த வசனம்",
     hat: "Vèsè apre a",
+    npi: "अर्को पद",
     translated_from: {
       urd: "Next verse",
       tgl: "Next verse",
@@ -43,6 +44,7 @@ export function app_shared_bible_verse_next_text_get() {
       cmn: "Next verse",
       tam: "Next verse",
       hat: "Next verse",
+      npi: "Next verse",
     },
   };
   let v = app_shared_text_reader_language(texts);
