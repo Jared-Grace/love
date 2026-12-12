@@ -88,6 +88,10 @@ export function app_shared_button_back_to_text(destination) {
       before: " Retounen nan ",
       after: "",
     },
+    npi: {
+      before: " ",
+      after: " मा फर्कनुहोस्",
+    },
     translated_from: {
       urd: {
         before: " Back to ",
@@ -162,6 +166,10 @@ export function app_shared_button_back_to_text(destination) {
         after: "",
       },
       hat: {
+        before: " Back to ",
+        after: "",
+      },
+      npi: {
         before: " Back to ",
         after: "",
       },
