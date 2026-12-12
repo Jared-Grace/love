@@ -184,6 +184,15 @@ export function app_shared_money_section_never_used_for() {
         "Si plis antre pase sa travay la bezwen, nou sispann resevwa kado, oswa nou peye plis nan moun k ap kontribye yo. Nou pa kenbe rès la, e nou pa voye lajan w yon kote ou pa t chwazi.",
       ],
     },
+    npi: {
+      title: "उपहार कहिल्यै केमा प्रयोग गरिँदैन",
+      lines: [
+        "कहिल्यै नाफाको लागि होइन।",
+        "धर्मशास्त्र भन्छ, पैसाको लोभी नहोओ (१ तिमोथी ३:३), त्यसैले हाम्रो उद्देश्य आफैँलाई धनी बनाउनु होइन। आज धेरै मानिसहरू भोकै छन् र तिनलाई तुरुन्त सहायता चाहिएको छ, त्यसैले हामी आफ्नै लागि नाफा थुपार्दैनौँ।",
+        "तपाईंको उपहार लिएर तपाईंको तर्फबाट अरू कुनै उद्देश्यको लागि दिनु पनि हाम्रो उद्देश्य होइन।",
+        "कामलाई चाहिनेभन्दा बढी आयो भने, हामी उपहार लिन बन्द गर्छौँ, वा काममा सहयोग गर्नेहरूमध्ये धेरैलाई तलब दिन्छौँ। बढी भएको हामी राख्दैनौँ, र तपाईंले नछानेको ठाउँमा तपाईंको पैसा पठाउँदैनौँ।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What a gift is never used for",
@@ -348,6 +357,15 @@ export function app_shared_money_section_never_used_for() {
         ],
       },
       hat: {
+        title: "What a gift is never used for",
+        lines: [
+          "Never profit.",
+          "Scripture says not to be greedy for money (1 Timothy 3:3), so our purpose is not to make ourselves rich. There are too many people hungry and in urgent need today for us to store up profit for ourselves.",
+          "It is also not our purpose to receive your gift and give it away for some other purpose on your behalf.",
+          "If more comes in than the work needs, we stop receiving gifts, or we widen who is paid among the people contributing. We do not keep the difference, and we do not send your money somewhere you did not choose.",
+        ],
+      },
+      npi: {
         title: "What a gift is never used for",
         lines: [
           "Never profit.",
