@@ -19,7 +19,7 @@ export function app_learn_js_lesson_array_for_next_differs() {
   ('each item whose next item is different: for (let i = 0; i < a.length - 1; i++) { if (a[i] !== a[i + 1]) { console.log(a[i] + " " + a[i + 1]); } } writes out 1 2 and 2 3 for [1, 1, 2, 3, 3]');
   ("2026-11-25, at the human's asking, before Last of each run: a[i] !== a[i + 1] met alone first. Count doubled taught a[i] === a[i + 1]; this asks the other way, with the !== taught long before. Nothing in it is new.");
   ("The loop stops one early, as every loop reading a[i + 1] has, so the last item is never compared and never written out; the next lesson is where the last item is caught. The wrong program going to a.length shows why: past the end reads undefined, which is never equal, so the last item is written out too.");
-  ("The arrays hold numbers 1 to 3, 4 to 6 long, each next the same as the one before half the time. An array is kept only when every wrong program writes out something other than the answer.");
+  ("The arrays hold numbers 1 to 3, 3, 5 or 6 long, each next the same as the one before half the time. An array is kept only when every wrong program writes out something other than the answer.");
   ('2026-11-25, at the human\'s asking: each program writes out a[i] + " " + a[i + 1], both items of a pair that differ, so 1 2 and 2 3 for [1, 1, 2, 3, 3] - the output shows the change itself. Not picked: writing out a[i] alone, the first draft, which shows only one side of each change');
   ('The wrong programs are: === in place of !== (each pair that is the same), a[i + 1] + " " + a[i] (each pair turned around) and i < a.length (a last pair with undefined, read past the end).');
   ("The writing is a first draft by Claude 2026-11-25.");

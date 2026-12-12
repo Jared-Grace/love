@@ -1,7 +1,7 @@
-import { list_includes_not } from "./list_includes_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { list_map } from "./list_map.mjs";
+import { list_includes_not } from "./list_includes_not.mjs";
 import { list_random_item } from "./list_random_item.mjs";
 import { less_than } from "./less_than.mjs";
 import { subtract } from "./subtract.mjs";
@@ -13,7 +13,7 @@ export function app_learn_js_array_runs_inputs(
   wrong_programs_of,
 ) {
   arguments_assert(arguments, 3);
-  ("six arrays of sizes 4, 5, 4, 5, 6 and 6 from values, each next item the same as the one before half the time, each tried again until every wrong program writes out something other than the right one - the inputs of the lessons about runs");
+  ("six arrays of sizes 3, 3, 5, 5, 6 and 6 from values, each next item the same as the one before half the time, each tried again until every wrong program writes out something other than the right one - the inputs of the lessons about runs");
   function every_wrong_differs(items) {
     let code = program_of(items);
     let answer = eval_console_log_lines(code);
@@ -41,7 +41,8 @@ export function app_learn_js_array_runs_inputs(
       }
     }
   }
-  let sizes = [4, 5, 4, 5, 6, 6];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: sizes 3, 3, 5, 5, 6 and 6, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other quizzes keep the longer arrays. Every lesson using these still has a three item array whose every wrong program differs, so the redraw ends: Each run once needs two runs, as x, x, y; Next is different needs one change, as x, y, y; Last of each run and Runs into one need a first run one item long, as x, y, y, since for x, x, y the program with === writes out the same two items.");
+  let sizes = [3, 3, 5, 5, 6, 6];
   let arrays = list_map(sizes, array_of);
   return arrays;
 }

@@ -19,7 +19,7 @@ export function app_learn_js_lesson_array_for_run_last() {
   ("the last item of each run: for (let i = 0; i < a.length; i++) { if (i === a.length - 1 || a[i] !== a[i + 1]) { console.log(a[i]); } } writes out 1, 2 and 3 for [1, 1, 2, 3, 3]");
   ("2026-11-25, at the human's asking, before Each run once: the if that run lesson needs, met alone first. The one new use is || stopping early to guard the end of an array: on the last item the left side is true, so a[i + 1], which would read past the end, is never read.");
   ("Said plainly so nobody is misled: in JavaScript, a[i] !== a[i + 1] alone writes out the same thing, because past the end reads undefined and undefined is never equal to a number. The guard is taught because it says what is meant, and because many languages stop with an error instead. So that program is not offered as a wrong answer.");
-  ("The arrays hold numbers 1 to 3, 4 to 6 long, each next the same as the one before half the time. An array is kept only when every wrong program writes out something other than the answer.");
+  ("The arrays hold numbers 1 to 3, 3, 5 or 6 long, each next the same as the one before half the time. An array is kept only when every wrong program writes out something other than the answer.");
   ("The wrong programs are: the loop stopping one early with i < a.length - 1 (the last item is never reached), && in place of || (only the last item) and === in place of !== (each item followed by the same one, then the last).");
   ("The writing is a first draft by Claude 2026-11-25.");
   ("2026-11-25, at the human's asking, as in Each run once: letters rather than numbers, so an item is never mistaken for a count or an index");
