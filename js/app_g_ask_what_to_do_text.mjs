@@ -24,6 +24,7 @@ export function app_g_ask_what_to_do_text() {
     cmn: "你想做什么？",
     tam: "நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?",
     hat: "Kisa ou ta renmen fè?",
+    npi: "तपाईं के गर्न चाहनुहुन्छ?",
     translated_from: {
       urd: "What would you like to do?",
       tgl: "What would you like to do?",
@@ -44,6 +45,7 @@ export function app_g_ask_what_to_do_text() {
       cmn: "What would you like to do?",
       tam: "What would you like to do?",
       hat: "What would you like to do?",
+      npi: "What would you like to do?",
     },
   };
   let text = app_shared_text_reader_language(texts);
