@@ -84,6 +84,10 @@ export function app_shared_bible_offline_freeing_text(name) {
       before: "N ap libere espas ",
       after: " ap itilize a",
     },
+    npi: {
+      before: "",
+      after: " ले लिएको ठाउँ खाली गर्दै",
+    },
     translated_from: {
       urd: {
         before: "Freeing the space ",
@@ -158,6 +162,10 @@ export function app_shared_bible_offline_freeing_text(name) {
         after: " uses",
       },
       hat: {
+        before: "Freeing the space ",
+        after: " uses",
+      },
+      npi: {
         before: "Freeing the space ",
         after: " uses",
       },
