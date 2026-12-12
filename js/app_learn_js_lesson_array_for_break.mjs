@@ -10,6 +10,7 @@ export function app_learn_js_lesson_array_for_break() {
   ('the first joy found by stopping the loop there: let at = -1; for (let i = 0; i < a.length; i++) { if (a[i] === "joy") { at = i; break; } } console.log(at); - break ends the loop at once, so no later joy can set at again');
   ("2026-11-14, at the human's asking: break, the new idea, after the first joy was found with && at === -1, so the answer is one the student already knows and only the way there is new. In the step-through, the break line is pressed, then said complete, and then the line below the loop is pressed. Questions hold joy twice, twice, once and not at all.");
   ("The wrong answers are the loop without break (the last joy), break before at = i; (the loop ends before at is set, so -1 every time), and keeping the item instead of its index. The writing is a first draft by Claude 2026-11-14.");
+  ("2026-12-13, at the human's asking - a walk through should show what the lesson is for: the first array, four items holding joy twice, never starts with joy, so its loop checks an item that is not joy and then breaks at the first joy, at index 1 or 2. The step-by-step quiz takes the inputs with the fewest loop runs, and drawn freely those were sometimes only arrays starting with joy, one run each, so in five sets of twenty the walk never showed the if come out false. Not picked: no array ever starting with joy, which would take index 0 out of the answers.");
   let items_twice = ["joy", "love", "joy", "peace"];
   let items_twice_later = ["love", "joy", "peace", "joy"];
   function above(root, context, example, example_by_hand, walk) {
@@ -58,6 +59,7 @@ export function app_learn_js_lesson_array_for_break() {
     bound_fewer: "a.length - 1",
     item_repeated: "joy",
     repeat_counts: [2, 2, 1, 0],
+    first_array_starts_without_repeated: true,
     ways: [
       {
         start: 0,
