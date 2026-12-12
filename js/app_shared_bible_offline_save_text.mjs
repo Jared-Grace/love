@@ -85,6 +85,10 @@ export function app_shared_bible_offline_save_text(name) {
       before: " Sove ",
       after: "",
     },
+    npi: {
+      before: " ",
+      after: " सुरक्षित गर्नुहोस्",
+    },
     translated_from: {
       urd: {
         before: " Save ",
@@ -159,6 +163,10 @@ export function app_shared_bible_offline_save_text(name) {
         after: "",
       },
       hat: {
+        before: " Save ",
+        after: "",
+      },
+      npi: {
         before: " Save ",
         after: "",
       },
