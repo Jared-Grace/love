@@ -22,6 +22,7 @@ export function app_shared_bible_offline_reason_text() {
     cmn: "已保存的语言不联网也能打开，而且打开得更快",
     tam: "சேமிக்கப்பட்ட மொழி இணையம் இல்லாமலும் திறக்கும், மேலும் வேகமாகத் திறக்கும்",
     hat: "Yon lang ki sove ouvri san entènèt, epi li ouvri pi vit",
+    npi: "सुरक्षित गरिएको भाषा इन्टरनेट बिना खुल्छ, र अझ छिटो खुल्छ",
     translated_from: {
       urd: "A saved language opens with no internet, and it opens faster",
       tgl: "A saved language opens with no internet, and it opens faster",
@@ -42,6 +43,7 @@ export function app_shared_bible_offline_reason_text() {
       cmn: "A saved language opens with no internet, and it opens faster",
       tam: "A saved language opens with no internet, and it opens faster",
       hat: "A saved language opens with no internet, and it opens faster",
+      npi: "A saved language opens with no internet, and it opens faster",
     },
   };
   let text = app_shared_text_reader_language(texts);
