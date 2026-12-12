@@ -1,8 +1,8 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_concat } from "./list_concat.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_for_fizz_buzz_ifs } from "./app_learn_js_lesson_for_fizz_buzz_ifs.mjs";
@@ -67,24 +67,33 @@ export function app_learn_js_lesson_for_fizz_buzz() {
   }
   function inputs_get() {
     "three ranges holding 15 or 30 and three not, shuffled";
-    let with_both = [
+    "2026-12-13, at the human's asking - a walk through should show what the lesson is for: every set holds one range of three numbers holding 15 or 30 and one of three that does not, and the other four ranges are four numbers. The step-by-step quiz takes the inputs with the fewest loop runs, the three number ranges, and drawn freely those were sometimes all of one kind: with none of 5 to 7, 8 to 10 and 24 to 26, the walk never showed Fizz or Buzz, and with none of 13 to 15, 14 to 16 and 28 to 30, never FizzBuzz. Not picked: drawing again until both kinds came up, which leaves how many short ranges a set holds to chance.";
+    let with_both_short = [
       [13, 15],
       [14, 16],
-      [15, 18],
       [28, 30],
+    ];
+    let with_both_long = [
+      [15, 18],
       [29, 32],
       [30, 33],
     ];
-    let without = [
-      [1, 4],
+    let without_short = [
       [5, 7],
       [8, 10],
-      [17, 20],
-      [21, 24],
       [24, 26],
     ];
-    let a = list_shuffle_take(with_both, 3);
-    let b = list_shuffle_take(without, 3);
+    let without_long = [
+      [1, 4],
+      [17, 20],
+      [21, 24],
+    ];
+    let a2 = list_shuffle_take(with_both_short, 1);
+    let b2 = list_shuffle_take(with_both_long, 2);
+    let a = list_concat(a2, b2);
+    let a3 = list_shuffle_take(without_short, 1);
+    let b3 = list_shuffle_take(without_long, 2);
+    let b = list_concat(a3, b3);
     let taken = list_concat(a, b);
     let inputs = list_shuffle_take(taken, 6);
     return inputs;
