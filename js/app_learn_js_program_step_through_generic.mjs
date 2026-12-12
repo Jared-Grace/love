@@ -1,6 +1,10 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
+import { app_learn_js_code_known_prefix } from "./app_learn_js_code_known_prefix.mjs";
+import { text_split_newline } from "./text_split_newline.mjs";
+import { app_learn_js_program_functions_known } from "./app_learn_js_program_functions_known.mjs";
+import { list_concat } from "./list_concat.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { list_flat } from "./list_flat.mjs";
 import { property_in_list_not } from "./property_in_list_not.mjs";
@@ -16,18 +20,17 @@ import { html_style_code_dark } from "./html_style_code_dark.mjs";
 import { html_style_overflow_hidden } from "./html_style_overflow_hidden.mjs";
 import { html_style_white_space } from "./html_style_white_space.mjs";
 import { html_text_align_left } from "./html_text_align_left.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
 import { html_text_hyphen_runs_write } from "./html_text_hyphen_runs_write.mjs";
 import { html_span_text } from "./html_span_text.mjs";
 import { html_span } from "./html_span.mjs";
 import { app_learn_js_program_text_glasses_write } from "./app_learn_js_program_text_glasses_write.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_program_function_hidden_modal } from "./app_learn_js_program_function_hidden_modal.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { list_add } from "./list_add.mjs";
 import { app_shared_code_padding_x } from "./app_shared_code_padding_x.mjs";
 import { html_style_bleed_x } from "./html_style_bleed_x.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
-import { list_includes } from "./list_includes.mjs";
 import { each } from "./each.mjs";
 import { html_display_none } from "./html_display_none.mjs";
 import { text_size } from "./text_size.mjs";
@@ -217,6 +220,14 @@ export function app_learn_js_program_step_through_generic(
     fn_name("app_learn_js_program_functions_hidden"),
     "'s to say. Not picked: making the function's name in the line tappable, since a tap on the line is the answer; and one glass for each function at the start of the line, built first the same day, which cannot say which call it opens");
   let functions_hidden = app_learn_js_program_functions_hidden(code);
+  ("2026-12-12, at the human's asking through a peer: the functions taught before that a lesson leaves out of its program, as ",
+    fn_name("app_learn_js_code_known_prefix"),
+    " holds them, get a glass at each call too, opening their own code, as the program box draws them. Not picked: one list with the hidden ones opened over the program's lines, since a known function's lines are lines of its own code, not of the program");
+  let known_code = app_learn_js_code_known_prefix(code);
+  let lines_known = text_split_newline(known_code);
+  ("an empty known_code parses to no statements, so a program calling no function from before gets none, with no test the auto pass could lift a call out of");
+  let functions_known = app_learn_js_program_functions_known(known_code);
+  let functions_glass = list_concat(functions_hidden, functions_known);
   let nested = list_map_property(functions_hidden, "lines");
   let lines_hidden = list_flat(nested);
   function trace_entry_shown_is(trace_entry) {
@@ -283,11 +294,20 @@ export function app_learn_js_program_step_through_generic(
       into,
       text,
       hidden_open,
-      functions_hidden,
+      functions_glass,
       text_write,
     );
   }
   function hidden_open(hidden_function) {
+    "a glass opens its function in the code it was declared in: the code of the functions from before for one of those, else the program";
+    if (list_includes(functions_known, hidden_function)) {
+      app_learn_js_program_function_hidden_modal(
+        lines_known,
+        functions_known,
+        hidden_function,
+      );
+      return;
+    }
     app_learn_js_program_function_hidden_modal(
       lines,
       functions_hidden,
