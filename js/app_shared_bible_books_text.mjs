@@ -23,6 +23,7 @@ export function app_shared_bible_books_text() {
     cmn: "书卷",
     tam: "புத்தகங்கள்",
     hat: "Liv yo",
+    npi: "पुस्तकहरू",
     translated_from: {
       urd: "Books",
       tgl: "Books",
@@ -43,6 +44,7 @@ export function app_shared_bible_books_text() {
       cmn: "Books",
       tam: "Books",
       hat: "Books",
+      npi: "Books",
     },
   };
   let text = app_shared_text_reader_language(texts);
