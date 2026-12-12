@@ -1,8 +1,8 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_concat } from "./list_concat.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_for_if_even } from "./app_learn_js_lesson_for_if_even.mjs";
@@ -97,8 +97,21 @@ export function app_learn_js_lesson_for_fizz_buzz_ifs() {
       [19, 24],
       [22, 25],
     ];
-    let a = list_shuffle_take(both, 3);
-    let b = list_shuffle_take(neither, 3);
+    ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: every set holds one range of three numbers holding 15 or 30 and one of three that does not, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four or more, and still sees both ifs run on one number; the other four ranges stay longer. Each short range ends on a number that divides by 3 or 5, as every range does.");
+    let both_short = [
+      [13, 15],
+      [28, 30],
+    ];
+    let neither_short = [
+      [8, 10],
+      [23, 25],
+    ];
+    let a2 = list_shuffle_take(both_short, 1);
+    let b2 = list_shuffle_take(both, 2);
+    let a = list_concat(a2, b2);
+    let a3 = list_shuffle_take(neither_short, 1);
+    let b3 = list_shuffle_take(neither, 2);
+    let b = list_concat(a3, b3);
     let taken = list_concat(a, b);
     let inputs = list_shuffle_take(taken, 6);
     return inputs;
