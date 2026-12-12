@@ -1,3 +1,6 @@
+import { not_equal } from "./not_equal.mjs";
+import { equal } from "./equal.mjs";
+import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { less_than } from "./less_than.mjs";
@@ -87,10 +90,41 @@ export function app_learn_js_lesson_array_while_pair_sum() {
       }
     }
   }
+  function moves_both(items7) {
+    "true when the loop moves i once and j once before it stops, as in 2, 3, 5, 7, 9";
+    let left_at = 0;
+    let right_at = subtract(items7.length, 1);
+    let moved = [];
+    while (
+      not_equal(items7[left_at] + items7[right_at], 10) &&
+      less_than(moved.length, 3)
+    ) {
+      if (less_than(items7[left_at] + items7[right_at], 10)) {
+        moved.push("i");
+        left_at++;
+      } else {
+        moved.push("j");
+        right_at--;
+      }
+    }
+    let r2 =
+      equal(moved.length, 2) && moved.includes("i") && moved.includes("j");
+    return r2;
+  }
+  function input_both_moves(count2) {
+    "count2 numbers as input_drawn gives them, drawn again until the loop moves i once and j once before it stops";
+    let items8 = input_drawn(count2);
+    while (not(moves_both(items8))) {
+      items8 = input_drawn(count2);
+    }
+    return items8;
+  }
   function inputs_get() {
     "three of five numbers and three of six";
-    let counts = [5, 5, 5, 6, 6, 6];
-    let inputs = list_map(counts, input_drawn);
+    "2026-12-13, at the human's asking - a walk through should show what the lesson is for: the first five is drawn until the loop moves i once and j once before it stops, as in 2, 3, 5, 7, 9, three runs that take all three branches. The step-by-step quiz takes the inputs with the fewest loop runs, and drawn freely those were sometimes pairs found at once or after i moves alone, so in three sets of eight j-- was never walked, and in one i++ was not.";
+    let counts = [5, 5, 6, 6, 6];
+    let v2 = input_both_moves(5);
+    let inputs = [v2, ...list_map(counts, input_drawn)];
     let shuffled = list_shuffle_take(inputs, 6);
     return shuffled;
   }
