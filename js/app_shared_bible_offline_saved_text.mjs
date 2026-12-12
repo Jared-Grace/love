@@ -87,6 +87,10 @@ export function app_shared_bible_offline_saved_text(name) {
       before: " ",
       after: " sove sou aparèy sa a",
     },
+    npi: {
+      before: " ",
+      after: " यो उपकरणमा सुरक्षित छ",
+    },
     translated_from: {
       urd: {
         before: " ",
@@ -161,6 +165,10 @@ export function app_shared_bible_offline_saved_text(name) {
         after: " is saved on this device",
       },
       hat: {
+        before: " ",
+        after: " is saved on this device",
+      },
+      npi: {
         before: " ",
         after: " is saved on this device",
       },
