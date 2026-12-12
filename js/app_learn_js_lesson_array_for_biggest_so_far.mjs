@@ -1,3 +1,4 @@
+import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_map } from "./list_map.mjs";
@@ -6,6 +7,7 @@ import { math_max } from "./math_max.mjs";
 import { range_1 } from "./range_1.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { not } from "./not.mjs";
+import { list_max } from "./list_max.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_biggest } from "./app_learn_js_lesson_array_for_biggest.mjs";
@@ -90,10 +92,20 @@ export function app_learn_js_lesson_array_for_biggest_so_far() {
     }
     return items6;
   }
+  function input_rising(count2) {
+    "count2 different numbers as input_drawn gives them, drawn again until the first is not the biggest, so some later number is a new biggest";
+    let items7 = input_drawn(count2);
+    while (equal(list_max(items7), items7[0])) {
+      items7 = input_drawn(count2);
+    }
+    return items7;
+  }
   function inputs_get() {
     "six arrays, of three, five and six numbers twice each; three is the fewest where some number is not a new biggest, and keeps a step-through short";
-    let counts = [3, 3, 5, 5, 6, 6];
-    let inputs = list_map(counts, input_drawn);
+    "2026-12-12, later: the first three is drawn until its first number is not the biggest, because the three numbers are all the step-by-step quiz walks, and drawn freely both sometimes began with their biggest, like 9, 3, 5, so the walk never showed big = a[i] run. With a later new biggest and some number that is not one, the if comes out true once and false once.";
+    let counts = [3, 5, 5, 6, 6];
+    let v4 = input_rising(3);
+    let inputs = [v4, ...list_map(counts, input_drawn)];
     return inputs;
   }
   function above(root, context) {
