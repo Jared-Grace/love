@@ -25,6 +25,7 @@ export function app_shared_bible_history_text() {
     cmn: " 你读到哪里（历史记录）",
     tam: " நீங்கள் வாசித்த இடம் (வரலாறு)",
     hat: " Kote w t ap li (istorik)",
+    npi: " तपाईंले कहाँ पढ्दै हुनुहुन्थ्यो (इतिहास)",
     translated_from: {
       urd: " Where you were reading (history)",
       tgl: " Where you were reading (history)",
@@ -45,6 +46,7 @@ export function app_shared_bible_history_text() {
       cmn: " Where you were reading (history)",
       tam: " Where you were reading (history)",
       hat: " Where you were reading (history)",
+      npi: " Where you were reading (history)",
     },
   };
   let label = app_shared_text_reader_language(texts);
