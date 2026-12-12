@@ -23,15 +23,17 @@ export function app_learn_js_lesson_array_for_count_starts() {
   ("The writing is a first draft by Claude 2026-11-23.");
   let example_input = ["love is patient love is kind", "i"];
   function inputs_get() {
-    "five sayings each with a letter, shuffled";
+    "six sayings each with a letter, shuffled";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: love is patient with i is three words, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, and the walk itself shows the lesson - is starts with i, patient only has one inside. Every wrong program differs: 1 is answered, includes gives 2, s[0] gives 0 and a.length gives 3. Not picked: a three word saying answering 2, since every one found has no word with the letter only inside, so includes gave the same 2.";
     let pairs = [
+      ["love is patient", "i"],
       ["love is patient love is kind", "i"],
       ["let love be genuine", "l"],
       ["the Lord is my shepherd I shall not want", "s"],
       ["give thanks to the Lord", "t"],
       ["pray for one another", "o"],
     ];
-    let shuffled = list_shuffle_take(pairs, 5);
+    let shuffled = list_shuffle_take(pairs, 6);
     return shuffled;
   }
   function program_with(pair, condition_of, logged) {
