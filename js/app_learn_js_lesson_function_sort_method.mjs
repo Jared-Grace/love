@@ -23,7 +23,7 @@ export function app_learn_js_lesson_function_sort_method() {
   ("2026-12-12, at the human's asking: JavaScript's own sort comes after the sort lessons the learner wrote, in four lessons: on words, where it is right; on numbers, where it orders them as text; with a compare function written with if and else if, handing back -1, 0 or 1; and with return a - b;, the same answer in one line. Words come first, at the human's asking, so the learner meets sort working before meeting the trap.");
   ("Every word is lowercase, since sort puts every capital letter before every small one, which is a second idea. Not picked: let sorted = words.sort();, which hides that sort changes words itself.");
   ("A set is four arrays of 3 or 4 lowercase words, each starting with a different letter, none in order, shuffled. Reading backwards, the wrong program writes words out before sorting them, for a learner who reads the lines in any order, so the words come out as they were. The wrong output is the words in reverse order, for a learner who thinks sort puts the last word first.");
-  ("Not stepped through yet: the tracer runs only some of the functions JavaScript already has, and sort is not one of them; true once it is.");
+  ("Stepped through: words.sort(); is one step.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     ["peace", "joy", "love"],
@@ -126,7 +126,7 @@ export function app_learn_js_lesson_function_sort_method() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }
