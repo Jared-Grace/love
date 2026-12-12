@@ -130,6 +130,12 @@ export function app_shared_money_section_gifts_welcome() {
         "Bay jan ou te deside nan kè w, pa ak rechiyans, ni paske yo fòse w (2 Korentyen 9:7).",
       ],
     },
+    npi: {
+      title: "उपहारहरू स्वागत छन्, र दिनको लागि कहिल्यै दबाब दिइँदैन",
+      lines: [
+        "आफ्नो हृदयमा जति दिने निर्णय गर्नुभएको छ, त्यति दिनुहोस्, अनिच्छाले होइन र कसैले दबाब दिएको कारणले होइन (२ कोरिन्थी ९:७)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Gifts are welcome and there is never pressure to give",
@@ -240,6 +246,12 @@ export function app_shared_money_section_gifts_welcome() {
         ],
       },
       hat: {
+        title: "Gifts are welcome and there is never pressure to give",
+        lines: [
+          "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
+        ],
+      },
+      npi: {
         title: "Gifts are welcome and there is never pressure to give",
         lines: [
           "Give as you have decided in your own heart, not reluctantly and not because you were pressed (2 Corinthians 9:7).",
