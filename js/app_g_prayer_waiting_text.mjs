@@ -24,6 +24,7 @@ export function app_g_prayer_waiting_text() {
     cmn: "正在等候主……",
     tam: "கர்த்தருக்காகக் காத்திருக்கிறோம்...",
     hat: "N ap tann Senyè a...",
+    npi: "प्रभुलाई पर्खिँदै...",
     translated_from: {
       urd: "Waiting on the Lord...",
       tgl: "Waiting on the Lord...",
@@ -44,6 +45,7 @@ export function app_g_prayer_waiting_text() {
       cmn: "Waiting on the Lord...",
       tam: "Waiting on the Lord...",
       hat: "Waiting on the Lord...",
+      npi: "Waiting on the Lord...",
     },
   };
   let text = app_shared_text_reader_language(texts);
