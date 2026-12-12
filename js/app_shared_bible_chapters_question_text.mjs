@@ -87,6 +87,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
       before: "Ki chapit nan liv ",
       after: " ou vle chwazi?",
     },
+    npi: {
+      before: "तपाईं ",
+      after: " पुस्तकको कुन अध्याय छान्न चाहनुहुन्छ?",
+    },
     translated_from: {
       urd: {
         before: "Which chapter from the book of ",
@@ -161,6 +165,10 @@ export function app_shared_bible_chapters_question_text(book_name) {
         after: " do you want to choose?",
       },
       hat: {
+        before: "Which chapter from the book of ",
+        after: " do you want to choose?",
+      },
+      npi: {
         before: "Which chapter from the book of ",
         after: " do you want to choose?",
       },
