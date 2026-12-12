@@ -143,6 +143,13 @@ export function app_shared_money_section_purpose_love() {
         "Yo te ban nou pawòl Bondye a gratis. Kidonk nou ba ou li gratis tou (Matye 10:8).",
       ],
     },
+    npi: {
+      title: "हाम्रो उद्देश्य प्रेम हो, नाफा होइन",
+      lines: [
+        "हाम्रो उद्देश्य परमेश्‍वरको वचन बाँड्नु हो।",
+        "परमेश्‍वरको वचन हामीलाई सित्तैमा दिइएको छ। त्यसैले हामी पनि तपाईंलाई सित्तैमा दिन्छौँ (मत्ती १०:८)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Our purpose is love, not profit",
@@ -271,6 +278,13 @@ export function app_shared_money_section_purpose_love() {
         ],
       },
       hat: {
+        title: "Our purpose is love, not profit",
+        lines: [
+          "Our purpose is sharing the word of God.",
+          "The word of God has been freely given to us. So we freely give to you (Matthew 10:8).",
+        ],
+      },
+      npi: {
         title: "Our purpose is love, not profit",
         lines: [
           "Our purpose is sharing the word of God.",
