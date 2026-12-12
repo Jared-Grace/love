@@ -1,12 +1,13 @@
+import { less_than_equal } from "./less_than_equal.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
+import { list_random_item } from "./list_random_item.mjs";
+import { range_1 } from "./range_1.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { less_than } from "./less_than.mjs";
 import { not } from "./not.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
-import { list_random_item } from "./list_random_item.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
-import { range_1 } from "./range_1.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -22,7 +23,7 @@ export function app_learn_js_lesson_array_for_limit() {
   arguments_assert(arguments, 0);
   ("only some items changed, each one above a limit set down to it: let a = [3, 12, 7, 15]; let limit = 9; for (let i = 0; i < a.length; i++) { if (a[i] > limit) { a[i] = limit; } } console.log(a); writes out [3, 9, 7, 9]");
   ("2026-11-25, at the human's asking: Changing every item changed each one and Add only some picked some with an if, but changing only some in place was met only inside the Luhn lessons, mixed with other things. The name limit, also asked for, says what the number is for.");
-  ("The inputs are a limit from 5 to 9 and four different numbers from 1 to 15, at least one above the limit and at least one not, so every wrong program shows.");
+  ("The inputs are a limit from 5 to 9 and three or four different numbers from 1 to 15, at least one above the limit and at least one not, so every wrong program shows.");
   ("The wrong programs are: < in place of > (the small items set to the limit), the if left out (every item set to the limit), and limit = a[i] in place of a[i] = limit (the array left as it was).");
   ("The writing is a first draft by Claude 2026-11-25.");
   let example_input = [[3, 12, 7, 15], 9];
@@ -61,10 +62,15 @@ export function app_learn_js_lesson_array_for_limit() {
     return r;
   }
   function input_drawn(k) {
-    "a limit from 5 to 9, then four different numbers from 1 to 15, drawn again until at least one is above the limit and one is below it";
+    "a limit from 5 to 9, then three numbers for the first two inputs and four for the rest, different and from 1 to 15, drawn again until at least one is above the limit and one is below it";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two inputs are three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other quizzes keep four. One above and one below the limit is all every wrong program needs to show, so three numbers lose none of them.";
+    let size = 4;
+    if (less_than_equal(k, 2)) {
+      size = 3;
+    }
     let limit = list_random_item([5, 6, 7, 8, 9]);
     let list = range_1(15);
-    let a = list_shuffle_take(list, 4);
+    let a = list_shuffle_take(list, size);
     function above_limit(n) {
       let g = greater_than(n, limit);
       return g;
@@ -75,7 +81,7 @@ export function app_learn_js_lesson_array_for_limit() {
     }
     while (not(a.some(above_limit)) || not(a.some(below_limit))) {
       let list2 = range_1(15);
-      a = list_shuffle_take(list2, 4);
+      a = list_shuffle_take(list2, size);
     }
     let input5 = [a, limit];
     return input5;

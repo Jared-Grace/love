@@ -20,7 +20,7 @@ export function app_learn_js_lesson_array_for_all_same() {
   arguments_assert(arguments, 0);
   ("whether every item is the same: let same = true; for (let i = 0; i < a.length; i++) { if (a[i] !== a[0]) { same = false; } } console.log(same);");
   ("2026-11-26, at the human's asking, just before Are they in order?, which sets a value false the same way but compares each item with the next. Is joy here? already has an if that only ever sets a value one way; the new fact is starting it true and looking for one item that makes it false, comparing each item with a[0].");
-  ("Each input is four or five numbers from 1 to 9: two all the same, two with only the last one different, and two with one in the middle different, so stopping before the last item gives another answer.");
+  ("Each input is three, four or five numbers from 1 to 9: two all the same, two with only the last one different, and two with one in the middle different, so stopping before the last item gives another answer.");
   ("The wrong programs are: a[i] === a[0] (a[0] is always a[0], so false), i < a.length - 1 (the last item never asked), and let same = false (never set true). The loop counts up to a.length, so all stop. The answers are only true and false, so each question offers the other one.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, start, compare, stop) {
@@ -74,11 +74,8 @@ export function app_learn_js_lesson_array_for_all_same() {
     }
     return o;
   }
-  function input_drawn(kind) {
-    "four or five of one number, then none, the last, or a middle one changed";
-    let left2 = Math.random();
-    let p2 = multiply(left2, 2);
-    let count = 4 + floor(p2);
+  function input_drawn(kind, count) {
+    "count of one number, then none, the last, or a middle one changed";
     let d3 = digit();
     function lambda2() {
       return d3;
@@ -100,8 +97,22 @@ export function app_learn_js_lesson_array_for_all_same() {
   }
   function inputs_get() {
     "six arrays: two the same, two with the last changed, two with a middle one changed";
-    let kinds = ["same", "last", "middle", "same", "last", "middle"];
-    let inputs = list_map(kinds, input_drawn);
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: one of each kind is three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four and still sees all three kinds, while the other three are four or five. In three numbers the middle one is index 1, so stopping before the last item still gives another answer when the last is changed.";
+    let kinds = ["same", "last", "middle"];
+    function short_drawn(kind2) {
+      let short_items = input_drawn(kind2, 3);
+      return short_items;
+    }
+    function long_drawn(kind3) {
+      let left2 = Math.random();
+      let p2 = multiply(left2, 2);
+      let count2 = 4 + floor(p2);
+      let long_items = input_drawn(kind3, count2);
+      return long_items;
+    }
+    let shorts = list_map(kinds, short_drawn);
+    let longs = list_map(kinds, long_drawn);
+    let inputs = [...shorts, ...longs];
     return inputs;
   }
   function above(root, context) {
