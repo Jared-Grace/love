@@ -22,6 +22,7 @@ export function app_shared_bible_word_select_text_get() {
     cmn: "👆 选择",
     tam: "👆 தேர்ந்தெடுங்கள்",
     hat: "👆 Chwazi",
+    npi: "👆 छान्नुहोस्",
     translated_from: {
       urd: "👆 Select",
       tgl: "👆 Select",
@@ -42,6 +43,7 @@ export function app_shared_bible_word_select_text_get() {
       cmn: "👆 Select",
       tam: "👆 Select",
       hat: "👆 Select",
+      npi: "👆 Select",
     },
   };
   let v = app_shared_text_reader_language(texts);
