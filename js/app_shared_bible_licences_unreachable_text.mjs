@@ -23,6 +23,7 @@ export function app_shared_bible_licences_unreachable_text() {
     cmn: "现在无法获取致谢名单。需要联网，网络恢复后就会显示在这里",
     tam: "நன்றிக் குறிப்புகளை இப்போது பெற முடியவில்லை. அவற்றுக்கு இணையம் தேவை; இணையம் திரும்ப வந்ததும் அவை இங்கே இருக்கும்",
     hat: "Nou pa t ka jwenn remèsiman yo kounye a. Yo bezwen entènèt, epi y ap la lè entènèt la tounen",
+    npi: "अहिले श्रेय ल्याउन सकिएन। यसका लागि इन्टरनेट चाहिन्छ, इन्टरनेट फर्केपछि ती यहाँ हुनेछन्",
     translated_from: {
       urd: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tgl: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
@@ -43,6 +44,7 @@ export function app_shared_bible_licences_unreachable_text() {
       cmn: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       tam: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
       hat: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
+      npi: "The credits could not be fetched just now. They need the internet, and they will be here when it is back",
     },
   };
   let text = app_shared_text_reader_language(texts);
