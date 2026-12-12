@@ -22,6 +22,7 @@ export function app_shared_bible_offline_prompt_text() {
     cmn: "你想在这台设备上保留哪些语言？",
     tam: "இந்தச் சாதனத்தில் எந்த மொழிகளை வைத்திருக்க விரும்புகிறீர்கள்?",
     hat: "Ki lang ou vle kenbe sou aparèy sa a?",
+    npi: "तपाईं यो उपकरणमा कुन-कुन भाषा राख्न चाहनुहुन्छ?",
     translated_from: {
       urd: "Which languages do you want to keep on this device?",
       tgl: "Which languages do you want to keep on this device?",
@@ -42,6 +43,7 @@ export function app_shared_bible_offline_prompt_text() {
       cmn: "Which languages do you want to keep on this device?",
       tam: "Which languages do you want to keep on this device?",
       hat: "Which languages do you want to keep on this device?",
+      npi: "Which languages do you want to keep on this device?",
     },
   };
   let text = app_shared_text_reader_language(texts);
