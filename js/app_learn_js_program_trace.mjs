@@ -140,8 +140,14 @@ export function app_learn_js_program_trace(code) {
     }
     alone_over_run(called_name, call_expression, line, known_run);
   }
-  function method_alone_or_null(expression_each) {
+  function method_alone_or_null(statement_each) {
     "JavaScript's own method a call alone on its line makes on a name: forEach for a.forEach(f), sort for a.sort() and a.sort(compare); null for any other line";
+    "2026-12-12: handed the whole line and asking its kind itself, since a line that is no expression has no expression to read. Not picked: asking the kind at the caller and reading the expression in a ? :, which the auto pass lifted out of the ? :, so it was read on every let line and threw";
+    let statement_type = property_get(statement_each, "type");
+    if (not_equal(statement_type, "ExpressionStatement")) {
+      return null;
+    }
+    let expression_each = property_get(statement_each, "expression");
     let left11 = property_get(expression_each, "type");
     let b_call = equal(left11, "CallExpression");
     if (not(b_call)) {
@@ -414,10 +420,7 @@ export function app_learn_js_program_trace(code) {
       list_add(trace, entry_define);
       return true;
     }
-    let left14 = property_get(node, "type");
-    let statement_is = equal(left14, "ExpressionStatement");
-    let value6 = property_get(node, "expression");
-    let method_alone = statement_is ? method_alone_or_null(value6) : null;
+    let method_alone = method_alone_or_null(node);
     if (equal(method_alone, "forEach")) {
       let value8 = property_get(node, "expression");
       for_each_alone_run(value8, line);
