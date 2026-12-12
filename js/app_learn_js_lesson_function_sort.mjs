@@ -15,13 +15,14 @@ export function app_learn_js_lesson_function_sort() {
   arguments_assert(arguments, 0);
   ("sort(list) puts the items of the array handed to it in order, smallest first, with one loop: for each place i it asks smallest_at_from(list, i) where the smallest item from i on is, and swap(list, i, at) puts that item at i. Both functions are the learner's own, declared above it, so every line of the sort is code the learner has written");
   ("2026-12-11, at the human's asking that the course derive what it uses from the smallest pieces, so the learner understands the code from top to bottom: sort is built from swap and Smallest from a starting place, which are built from indexes, a loop and an if. The loop calls a function that has a loop of its own, so no loop is written inside another. at is the name smallest_at_from gives back; swapping a place with itself when the smallest is already there changes nothing.");
-  ("A set is four arrays of 4 different numbers, shuffled, none in order. Reading backwards, the wrong program asks smallest_at_from(list, 0) instead of smallest_at_from(list, i), so it always finds the smallest of the whole array and swaps it about. The wrong output is the array as it was, for a learner who thinks list is a copy. For every array the right answer, the wrong program's answer and the array as it was all differ, checked by running them.");
+  ("2026-12-12, at the human's asking (goal is to save time and not teach repetition): the arrays hold 3 numbers, where they held 4, so the step-through is one pass of the loop shorter; a fourth pass shows nothing the third did not.");
+  ("A set is four arrays of 3 different numbers, shuffled, none in order. Reading backwards, the wrong program asks smallest_at_from(list, 0) instead of smallest_at_from(list, i), so it always finds the smallest of the whole array and swaps it about. The wrong output is the array as it was, for a learner who thinks list is a copy. For every array the right answer, the wrong program's answer and the array as it was all differ, checked by running them.");
   ("The writing is a first draft by Claude 2026-12-11.");
   let arrays = [
-    [5, 2, 7, 4],
-    [8, 3, 6, 1],
-    [4, 9, 2, 6],
-    [7, 1, 8, 3],
+    [5, 2, 7],
+    [8, 3, 6],
+    [4, 9, 2],
+    [7, 1, 8],
   ];
   let known = list_join_newline([
     "function swap(list, i, j) {",
@@ -124,7 +125,7 @@ export function app_learn_js_lesson_function_sort() {
       "smallest_at_from",
       " from earlier lessons not shown:",
     ]);
-    let code3 = program_of([3, 8, 1, 5]);
+    let code3 = program_of([3, 8, 1]);
     app_learn_js_program_complete_known_write(box_program, code3, known);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
