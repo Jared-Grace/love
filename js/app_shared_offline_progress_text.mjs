@@ -31,6 +31,7 @@ export function app_shared_offline_progress_text(name, done, total) {
     cmn: "正在保存{name}：{total}章中的第{done}章",
     tam: "{name} சேமிக்கப்படுகிறது: {total} அதிகாரங்களில் {done}",
     hat: "N ap sove {name}: {done} sou {total} chapit",
+    npi: "{name} सुरक्षित गर्दै: {total} मध्ये {done} अध्याय",
     translated_from: {
       urd: "Saving {name}: {done} of {total} chapters",
       tgl: "Saving {name}: {done} of {total} chapters",
@@ -51,6 +52,7 @@ export function app_shared_offline_progress_text(name, done, total) {
       cmn: "Saving {name}: {done} of {total} chapters",
       tam: "Saving {name}: {done} of {total} chapters",
       hat: "Saving {name}: {done} of {total} chapters",
+      npi: "Saving {name}: {done} of {total} chapters",
     },
   };
   let fills = {
