@@ -24,6 +24,7 @@ export function app_shared_about_text() {
     cmn: " 关于",
     tam: " பற்றி",
     hat: " Konsènan",
+    npi: " बारेमा",
     translated_from: {
       urd: " About",
       tgl: " About",
@@ -44,6 +45,7 @@ export function app_shared_about_text() {
       cmn: " About",
       tam: " About",
       hat: " About",
+      npi: " About",
     },
   };
   let label = app_shared_text_reader_language(texts);
