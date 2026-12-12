@@ -25,6 +25,7 @@ export function app_shared_verses_order_prompt_text() {
     cmn: "你想让经文按什么顺序排列？",
     tam: "வசனங்கள் எந்த வரிசையில் இருக்க வேண்டும் என்று விரும்புகிறீர்கள்?",
     hat: "Nan ki lòd ou vle vèsè yo ye?",
+    npi: "तपाईं पदहरू कुन क्रममा चाहनुहुन्छ?",
     translated_from: {
       urd: "What order do you want the verses in?",
       tgl: "What order do you want the verses in?",
@@ -45,6 +46,7 @@ export function app_shared_verses_order_prompt_text() {
       cmn: "What order do you want the verses in?",
       tam: "What order do you want the verses in?",
       hat: "What order do you want the verses in?",
+      npi: "What order do you want the verses in?",
     },
   };
   let text = app_shared_text_reader_language(texts);
