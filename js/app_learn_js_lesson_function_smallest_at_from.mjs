@@ -20,13 +20,14 @@ export function app_learn_js_lesson_function_smallest_at_from() {
   ("2026-12-11, at the human's asking, right after Where is the smallest item?, as the last piece sort needs: sort's one loop calls it with its own i as start, then swaps. The one change to the code is let i = start; in place of let i = 0;. let at = 0; is kept as it was, since small starts at 10 and the first item looked at always sets at, so changing it too would be a second change that changes no answer. Not picked: a name like index_of_smallest_from, since small and at come from the lesson it changes.");
   ("A set is four questions, each array once, shuffled. In every array the smallest item of the whole array comes before start, so the wrong program, which keeps let i = 0;, gives back its index instead. The other wrong outputs are the smallest number itself, from returning small, and the index counted from start rather than from the front. The right answer is never start itself, and the four answers all differ in each question.");
   ("The writing is a first draft by Claude 2026-12-11.");
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two arrays are one item shorter, four items from 1 and five from 2, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other quizzes keep five from 1 and six from 2. The answers still all differ: for [1, 7, 3, 9] from 1 they are 2, 0, 3 and 1; for [5, 1, 9, 7, 3] from 2 they are 4, 1, 3 and 2.");
   let inputs = [
     {
-      items: [1, 7, 3, 9, 5],
+      items: [1, 7, 3, 9],
       start: 1,
     },
     {
-      items: [5, 1, 9, 7, 3, 8],
+      items: [5, 1, 9, 7, 3],
       start: 2,
     },
     {

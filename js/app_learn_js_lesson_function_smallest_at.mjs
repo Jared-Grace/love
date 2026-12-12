@@ -19,9 +19,10 @@ export function app_learn_js_lesson_function_smallest_at() {
   ("2026-12-11, at the human's asking: back in the course right after Give back the one taken off, as the next step toward sort; the function track already has loops inside functions (range, map, filter), so sum(list) is not needed before it. Not picked: renaming to index_of_smallest, small and at are the names of Where is the smallest?, which it rewrites.");
   ("A set is four questions, each array once, shuffled. Reading backwards, the wrong program has at = i; after the if rather than inside it, so at is set every run and the last index comes back. The other wrong outputs are the smallest number itself, from returning small rather than at, and 0, as if at were never changed. In every array the smallest item is neither first nor last and differs from its own index and from the last index, so none of these is the answer by luck.");
   ("The writing is a first draft by Claude 2026-12-09.");
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two arrays are three items, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other quizzes keep four and five. Three is the fewest where the smallest is neither first nor last; it is then at index 1, so its number is 3 or more and the four answers 1, 2, the number and 0 still all differ.");
   let arrays = [
-    [5, 2, 7, 4],
-    [6, 8, 1, 9],
+    [6, 4, 8],
+    [9, 3, 7],
     [7, 4, 9, 5],
     [9, 5, 6, 1, 8],
   ];
