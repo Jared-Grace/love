@@ -1,6 +1,6 @@
-import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_code_array } from "./js_code_array.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_map } from "./list_map.mjs";
@@ -18,7 +18,7 @@ export function app_learn_js_lesson_array_for_push_except() {
   arguments_assert(arguments, 0);
   ("every item but the one at an index, pushed into a new array: let a = [5, 8, 2, 9]; let c = []; for (let i = 0; i < a.length; i++) { if (i !== 1) { c.push(a[i]); } } console.log(c); writes out [5, 2, 9]");
   ("2026-11-22, at the human's asking: after First items. An if inside the loop, comparing the index rather than the item, and !== from the comparison lessons - nothing new.");
-  ("A set is six questions, four or five different numbers from 1 to 9, leaving out index 1 or 2.");
+  ("A set is six questions, three, four or five different numbers from 1 to 9, leaving out index 1 or 2.");
   ("The wrong programs are: i === the index (only that item), no if (every item), and i > the index (only the items after it).");
   ("The writing is a first draft by Claude 2026-11-22.");
   let example_input = {
@@ -65,10 +65,11 @@ export function app_learn_js_lesson_array_for_push_except() {
     return input4;
   }
   function inputs_get() {
-    "six inputs, four or five items, leaving out index 1 or 2";
+    "six inputs, three, four or five items, leaving out index 1 or 2";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: one input of three items leaves out index 1 and one leaves out index 2, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four and sees both indexes, while the other questions keep four and five. Every wrong program still differs in three items: for index 2, i > 2 pushes nothing.";
     let shapes = [
-      [4, 1],
-      [4, 2],
+      [3, 1],
+      [3, 2],
       [5, 1],
       [5, 2],
       [4, 1],
