@@ -1,3 +1,6 @@
+import { less_than } from "./less_than.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { subtract } from "./subtract.mjs";
@@ -84,11 +87,23 @@ export function app_learn_js_lesson_array_for_biggest_rise() {
     }
     return items6;
   }
+  function input_dipped(count2) {
+    "count2 different numbers, drawn again until the second is a new smallest and the third rises above it, as in 5, 1, 7";
+    let items7 = input_drawn(count2);
+    while (
+      not(less_than(items7[1], items7[0]) && greater_than(items7[2], items7[1]))
+    ) {
+      items7 = input_drawn(count2);
+    }
+    return items7;
+  }
   function inputs_get() {
     "six arrays, of three, five and six numbers twice each";
     "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks two runs rather than four, while the other quizzes keep five and six. Three is the fewest that keeps a rise after a new smallest, as in 5, 1, 7; there the biggest minus the smallest is the answer too, and is then not offered.";
-    let counts = [3, 3, 5, 5, 6, 6];
-    let inputs = list_map(counts, input_drawn);
+    "2026-12-12, later: the first three is drawn in that shape, as in 5, 1, 7, because the three numbers are all the step-by-step quiz walks, and drawn freely both were sometimes like 2, 8, 7, where small never changes, so the walk never showed small = a[i] run. In 5, 1, 7 both ifs come out true once and false once.";
+    let counts = [3, 5, 5, 6, 6];
+    let v5 = input_dipped(3);
+    let inputs = [v5, ...list_map(counts, input_drawn)];
     return inputs;
   }
   function above(root, context) {
