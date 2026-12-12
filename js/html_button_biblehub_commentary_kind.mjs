@@ -24,6 +24,7 @@ export function html_button_biblehub_commentary_kind() {
     cmn: "注释",
     tam: "விளக்கவுரை",
     hat: "Kòmantè",
+    npi: "टिप्पणी",
     translated_from: {
       urd: "Commentary",
       tgl: "Commentary",
@@ -44,6 +45,7 @@ export function html_button_biblehub_commentary_kind() {
       cmn: "Commentary",
       tam: "Commentary",
       hat: "Commentary",
+      npi: "Commentary",
     },
   };
   let text = app_shared_text_reader_language(texts);
