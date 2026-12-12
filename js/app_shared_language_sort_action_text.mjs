@@ -30,6 +30,7 @@ export function app_shared_language_sort_action_text(mode) {
       cmn: "按使用人数排序",
       tam: "அதிகம் பேசப்படுவதன்படி வரிசைப்படுத்து",
       hat: "Ranje dapre lang ki gen plis moun ki pale l",
+      npi: "धेरै बोल्नेहरूको क्रममा मिलाउनुहोस्",
       translated_from: {
         urd: "Sort by most speakers",
         tgl: "Sort by most speakers",
@@ -50,6 +51,7 @@ export function app_shared_language_sort_action_text(mode) {
         cmn: "Sort by most speakers",
         tam: "Sort by most speakers",
         hat: "Sort by most speakers",
+        npi: "Sort by most speakers",
       },
     };
     let s = app_shared_text_reader_language(spoken);
@@ -76,6 +78,7 @@ export function app_shared_language_sort_action_text(mode) {
     cmn: "按字母排序",
     tam: "A முதல் Z வரை வரிசைப்படுத்து",
     hat: "Ranje de A rive Z",
+    npi: "A देखि Z सम्म मिलाउनुहोस्",
     translated_from: {
       urd: "Sort A to Z",
       tgl: "Sort A to Z",
@@ -96,6 +99,7 @@ export function app_shared_language_sort_action_text(mode) {
       cmn: "Sort A to Z",
       tam: "Sort A to Z",
       hat: "Sort A to Z",
+      npi: "Sort A to Z",
     },
   };
   let a = app_shared_text_reader_language(alphabetical);
