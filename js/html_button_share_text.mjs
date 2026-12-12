@@ -24,6 +24,7 @@ export function html_button_share_text() {
     cmn: " 分享",
     tam: " பகிர்",
     hat: " Pataje",
+    npi: " सेयर गर्नुहोस्",
     translated_from: {
       urd: " Share",
       tgl: " Share",
@@ -44,6 +45,7 @@ export function html_button_share_text() {
       cmn: " Share",
       tam: " Share",
       hat: " Share",
+      npi: " Share",
     },
   };
   let label = app_shared_text_reader_language(texts);
