@@ -22,7 +22,7 @@ export function app_g_verify_view_approve_bar(
   async function on_approve() {
     try {
       await app_shared_api({
-        f_name: fn_name("g_verify_approval_set"),
+        f_name: fn_name("g_verify_approval_add"),
         args: [chapter_code, verse],
       });
       html_clear(approve_bar);

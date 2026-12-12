@@ -32,9 +32,8 @@ export function app_g_verify_home_render({
     root,
   );
   let passages = property_get(prepared, "passages");
-  let real_keys = property_get(prepared, "real_keys");
-  let approved_key = property_get(prepared, "approved_key");
-  let approved_index = property_get(prepared, "approved_index");
+  let approved_keys = property_get(prepared, "approved_keys");
+  let unreviewed = property_get(prepared, "unreviewed");
   let pending = property_get(prepared, "pending");
   let busy = property_get(prepared, "busy");
   let status_verse = property_get(prepared, "status_verse");
@@ -59,8 +58,7 @@ export function app_g_verify_home_render({
   let open_pending = property_get(actions, "open_pending");
   app_g_verify_home_verse_bar({
     wrap,
-    real_keys,
-    approved_index,
+    approved_keys,
     open_passage,
     verse_buttons,
     passages,
@@ -75,8 +73,7 @@ export function app_g_verify_home_render({
     return;
   }
   app_g_verify_home_choose({
-    chapter_state_shown,
-    approved_key,
+    unreviewed,
     held,
     storage_key,
     passages,

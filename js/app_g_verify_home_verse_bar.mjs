@@ -3,15 +3,13 @@ import { html_div_centered } from "./html_div_centered.mjs";
 import { app_shared_spaced_small_gap } from "./app_shared_spaced_small_gap.mjs";
 import { html_style_margin_top } from "./html_style_margin_top.mjs";
 import { g_sermon_passage_verses_key } from "./g_sermon_passage_verses_key.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
+import { list_includes } from "./list_includes.mjs";
 import { app_shared_button } from "./app_shared_button.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { html_style_opacity } from "./html_style_opacity.mjs";
 export function app_g_verify_home_verse_bar({
   wrap,
-  real_keys,
-  approved_index,
+  approved_keys,
   open_passage,
   verse_buttons,
   passages,
@@ -25,10 +23,7 @@ export function app_g_verify_home_verse_bar({
   html_style_margin_top(bar, value);
   function lambda10(passage) {
     let key = g_sermon_passage_verses_key(passage);
-    let a = real_keys.indexOf(key);
-    let is_approved =
-      greater_than_equal(approved_index, 0) &&
-      less_than_equal(a, approved_index);
+    let is_approved = list_includes(approved_keys, key);
     let label = is_approved ? "v" + key + " ✓" : "v" + key;
     function lambda9() {
       open_passage(passage);

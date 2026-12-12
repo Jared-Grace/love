@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { api_read } from "./api_read.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -35,11 +35,11 @@ export async function app_g_verify_home_refresh(
     if (chapter_advance_armed) {
       let latest_key = property_get(fresh_state, "latest");
       let left = property_get(fresh_state, "action");
-      let left3 = property_get(fresh_state, "approved");
+      let unreviewed = property_get(fresh_state, "unreviewed");
       let fully_approved =
         equal(left, "done") &&
         not_equal(latest_key, null) &&
-        equal(left3, latest_key);
+        equal(unreviewed.length, 0);
       if (fully_approved) {
         let next_chapter = g_chapter_code_next(chapter_code);
         let object = await api_read(fn_name("g_verify_chapters_available"), []);

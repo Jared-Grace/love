@@ -1,6 +1,6 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { api_read_or } from "./api_read_or.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { html_loading } from "./html_loading.mjs";
 import { list_includes } from "./list_includes.mjs";
@@ -37,6 +37,8 @@ export async function app_g_verify_home_loading_load(chapter_code) {
       [chapter_code],
       {
         approved: "",
+        approved_keys: [],
+        unreviewed: [],
         latest: null,
         next: null,
         action: "wait",

@@ -5,6 +5,7 @@ import { html_clear } from "./html_clear.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_g_verify_home_lambda } from "./app_g_verify_home_lambda.mjs";
 import { g_sermon_passage_verses_key } from "./g_sermon_passage_verses_key.mjs";
+import { property_get_or } from "./property_get_or.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { not } from "./not.mjs";
 export function app_g_verify_home_prepared(
@@ -38,8 +39,9 @@ export function app_g_verify_home_prepared(
     return key;
   }
   let real_keys = passages.map(passage_key);
-  let approved_key = property_get(chapter_state_shown, "approved");
-  let approved_index = real_keys.indexOf(approved_key);
+  ("Which passages the human has approved is a list, because passages are written ahead of review and may be approved in any order.");
+  let approved_keys = property_get_or(chapter_state_shown, "approved_keys", []);
+  let unreviewed = property_get_or(chapter_state_shown, "unreviewed", []);
   let pending = null;
   let written = list_includes(real_keys, status_verse);
   if (busy && not(written)) {
@@ -48,8 +50,8 @@ export function app_g_verify_home_prepared(
   let r2 = {
     passages,
     real_keys,
-    approved_key,
-    approved_index,
+    approved_keys,
+    unreviewed,
     pending,
     busy,
     status_verse,
