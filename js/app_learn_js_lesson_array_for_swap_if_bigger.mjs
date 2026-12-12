@@ -14,6 +14,7 @@ import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { equal } from "./equal.mjs";
+import { list_max } from "./list_max.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -89,7 +90,11 @@ export function app_learn_js_lesson_array_for_swap_if_bigger() {
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let count = list_get(sizes, k);
       let items = list_shuffle_take(numbers, count);
-      while (equal(json_to(items), json_to(sorted_of(items)))) {
+      ("2026-12-13, at the human's asking - a walk through should show what the lesson is for: the first array, of three, is also drawn again while its biggest number is first, as in 3, 1, 2, where both pairs swap. The step-by-step quiz takes the inputs with the fewest loop runs, the three number arrays, and drawn freely all three began with their biggest in two sets of eight, so the walk never showed the if leave a pair alone - the one new fact. Not starting with its biggest, a three number array out of order swaps one pair and leaves the other.");
+      while (
+        equal(json_to(items), json_to(sorted_of(items))) ||
+        (equal(k, 0) && equal(list_max(items), items[0]))
+      ) {
         items = list_shuffle_take(numbers, count);
       }
       let code = program_of(items);
