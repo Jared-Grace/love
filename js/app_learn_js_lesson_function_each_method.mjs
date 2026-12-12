@@ -21,6 +21,7 @@ export function app_learn_js_lesson_function_each_method() {
   ("2026-12-12, at the human's asking that each built-in come right after the version the learner wrote: right after Each item, as JavaScript's own map comes right after A new array from each item. The name is forEach, not each, and that is the one new thing; the call shape is known from a.push(x).");
   ("log is declared and takes one input, item. Not picked: a.forEach(console.log), which hands console.log the place and the whole array too, so each line would read love 0 love,joy and not love alone.");
   ("A set is four arrays of 2 to 4 words, shuffled, the same as Each item. Reading backwards, the wrong program calls log(a), for a learner who thinks the whole array is handed over once, so it writes the array out on one line. The wrong output is the last item alone, as in Each item.");
+  ("Not stepped through yet: the tracer allows only console.log among the functions JavaScript already has, so a.forEach(log) stopped the page; true again once the tracer can call forEach.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     ["love", "joy"],
@@ -127,7 +128,7 @@ export function app_learn_js_lesson_function_each_method() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    true,
+    false,
   );
   return lesson;
 }
