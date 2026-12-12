@@ -35,7 +35,7 @@ export function app_learn_js_lesson_object_rises() {
   ("let item = a[i]; names the number the way Counting words with a loop names words[i] as w, so the shorthand { item, small, rise } can be used; a[i] cannot be a shorthand property.");
   ("Each input is four different numbers from 1 to 9, drawn again until a new smallest comes after the first number and some rise is above 0, as in Each rise, but four rather than five or six, since every pushed object holds three numbers.");
   ("The wrong programs are the three of Each rise - the rise worked out and pushed before the if (below 0 at each new smallest), small starting at 0 (each rise is then the number itself), and item - a[i - 1] (the change from the number before) - and the loop starting at 0, which pushes an object for the first number too. Each is kept only if it writes out something other than the answer.");
-  ("No stepping: the tracer cannot yet read an object.");
+  ("2026-12-12: the tracer reads objects now, so this lesson has a step-by-step quiz; the line that said it could not is gone.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, small_start, rise_first, i_start, rise_of) {
     "the array, small and an empty rises, the loop pushing each object, then rises written out";
