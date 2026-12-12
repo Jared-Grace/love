@@ -1069,6 +1069,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_bubble_sort_words: text_frozen(
         "fn_bubble_sort_words",
       ),
+      app_learn_js_lesson_function_compare: text_frozen("fn_compare"),
     };
     return ids;
   }

@@ -93,7 +93,9 @@ export function app_learn_js_lesson_function_sort_method() {
     );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
-      "JavaScript already has ",
+      "Besides ",
+      "map",
+      ", JavaScript arrays have ",
       "sort",
       " too, called on the array: ",
       "words.sort();",

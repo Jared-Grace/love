@@ -125,7 +125,7 @@ export function app_learn_js_lesson_function_bubble_sort_words() {
       "list[i] > list[i + 1]",
       ", and ",
       ">",
-      " works on words too",
+      " works on string and not just numbers",
     ]);
     app_learn_js_div_cycle_code(box, [
       "So the same ",
