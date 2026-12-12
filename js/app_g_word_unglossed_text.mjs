@@ -25,6 +25,7 @@ export function app_g_word_unglossed_text() {
     cmn: "这个词还没有写解释。",
     tam: "இந்த வார்த்தைக்கு இன்னும் எதுவும் எழுதப்படவில்லை.",
     hat: "Poko gen anyen ki ekri pou mo sa a.",
+    npi: "यो शब्दको लागि अहिलेसम्म केही लेखिएको छैन।",
     translated_from: {
       urd: "There is nothing written for this word yet.",
       tgl: "There is nothing written for this word yet.",
@@ -45,6 +46,7 @@ export function app_g_word_unglossed_text() {
       cmn: "There is nothing written for this word yet.",
       tam: "There is nothing written for this word yet.",
       hat: "There is nothing written for this word yet.",
+      npi: "There is nothing written for this word yet.",
     },
   };
   let text = app_shared_text_reader_language(texts);
