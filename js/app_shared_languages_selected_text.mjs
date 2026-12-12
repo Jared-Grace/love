@@ -22,6 +22,7 @@ export function app_shared_languages_selected_text() {
     cmn: "已选语言：",
     tam: "தேர்ந்தெடுக்கப்பட்ட மொழிகள்:",
     hat: "Lang ki chwazi yo:",
+    npi: "छानिएका भाषाहरू:",
     translated_from: {
       urd: "Selected languages:",
       tgl: "Selected languages:",
@@ -42,6 +43,7 @@ export function app_shared_languages_selected_text() {
       cmn: "Selected languages:",
       tam: "Selected languages:",
       hat: "Selected languages:",
+      npi: "Selected languages:",
     },
   };
   let v = app_shared_text_reader_language(texts);
