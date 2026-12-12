@@ -24,6 +24,7 @@ export function app_shared_bible_languages_text() {
     cmn: " 选择语言",
     tam: " மொழிகளைத் தேர்ந்தெடுங்கள்",
     hat: " Chwazi lang yo",
+    npi: " भाषाहरू छान्नुहोस्",
     translated_from: {
       urd: " Choose languages",
       tgl: " Choose languages",
@@ -44,6 +45,7 @@ export function app_shared_bible_languages_text() {
       cmn: " Choose languages",
       tam: " Choose languages",
       hat: " Choose languages",
+      npi: " Choose languages",
     },
   };
   let label = app_shared_text_reader_language(texts);
