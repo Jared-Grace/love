@@ -1,15 +1,15 @@
-import { subtract } from "./subtract.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { subtract } from "./subtract.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
-import { app_learn_js_lesson_function_sort } from "./app_learn_js_lesson_function_sort.mjs";
+import { app_learn_js_lesson_function_bubble_sort_words } from "./app_learn_js_lesson_function_bubble_sort_words.mjs";
 import { app_learn_js_lesson_function_map_method } from "./app_learn_js_lesson_function_map_method.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
@@ -71,19 +71,13 @@ export function app_learn_js_lesson_function_sort_method() {
     return order;
   }
   function above(root, context) {
-    "the program's own sort remembered, and items.map(double), then words.sort()";
+    "the program's own bubble sort on words remembered, and items.map(double), then words.sort()";
     let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       parent,
       context,
-      app_learn_js_lesson_function_sort,
-      [
-        "",
-        "sort(list)",
-        " puts the items of ",
-        "list",
-        " in order, smallest first",
-      ],
+      app_learn_js_lesson_function_bubble_sort_words,
+      ["", "bubble_sort(words);", " puts the words in alphabetical order"],
     );
     let parent2 = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
@@ -103,11 +97,11 @@ export function app_learn_js_lesson_function_sort_method() {
       "sort",
       " too, called on the array: ",
       "words.sort();",
-      " puts the words in order, as in a dictionary",
+      " puts the words in alphabetical order",
     ]);
     app_learn_js_div_cycle_code(box, [
       "Like ",
-      "sort(list)",
+      "bubble_sort(words);",
       ", it changes the array itself, so ",
       "words",
       " is in order afterwards",

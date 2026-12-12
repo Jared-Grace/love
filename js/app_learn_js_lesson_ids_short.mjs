@@ -1059,6 +1059,16 @@ export function app_learn_js_lesson_ids_short() {
       ),
       app_learn_js_lesson_function_each_method: text_frozen("fn_each_method"),
       app_learn_js_lesson_function_sort_method: text_frozen("fn_sort_method"),
+      app_learn_js_lesson_function_sort_method_numbers: text_frozen(
+        "fn_sort_method_numbers",
+      ),
+      app_learn_js_lesson_function_sort_compare: text_frozen("fn_sort_compare"),
+      app_learn_js_lesson_function_sort_compare_minus: text_frozen(
+        "fn_sort_compare_minus",
+      ),
+      app_learn_js_lesson_function_bubble_sort_words: text_frozen(
+        "fn_bubble_sort_words",
+      ),
     };
     return ids;
   }
