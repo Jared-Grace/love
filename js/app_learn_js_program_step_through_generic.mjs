@@ -2331,6 +2331,14 @@ export function app_learn_js_program_step_through_generic(
         };
         await action_do(changed_action, line_index);
       }
+      ("2026-12-12, for a.forEach(log): what the call logged comes into the output box at this step, each line as a log brings it");
+      for (let logged_over of property_get(action, "logs")) {
+        let logged_action = {
+          kind: "log",
+          value: logged_over,
+        };
+        await action_do(logged_action, line_index);
+      }
       return;
     }
     if (equal(kind, "reverse")) {

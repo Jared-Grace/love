@@ -4,31 +4,36 @@ import { property_set } from "./property_set.mjs";
 import { app_learn_js_program_trace_function_value } from "./app_learn_js_program_trace_function_value.mjs";
 import { app_learn_js_code_known_prefix } from "./app_learn_js_code_known_prefix.mjs";
 import { not_equal } from "./not_equal.mjs";
-import { list_add } from "./list_add.mjs";
 import { property_get } from "./property_get.mjs";
+import { list_add } from "./list_add.mjs";
 import { js_visit_type } from "./js_visit_type.mjs";
 import { error } from "./error.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
 import { equal } from "./equal.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { not } from "./not.mjs";
+import { property_list_size } from "./property_list_size.mjs";
+import { less_than } from "./less_than.mjs";
+import { property_exists } from "./property_exists.mjs";
+import { list_is } from "./list_is.mjs";
+import { list_copy } from "./list_copy.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
+import { list_first } from "./list_first.mjs";
+import { properties_get } from "./properties_get.mjs";
 import { app_learn_js_program_trace_value } from "./app_learn_js_program_trace_value.mjs";
 import { object_copy } from "./object_copy.mjs";
-import { properties_get } from "./properties_get.mjs";
+import { list_size } from "./list_size.mjs";
+import { list_skip } from "./list_skip.mjs";
 import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { text_slice } from "./text_slice.mjs";
-import { property_exists } from "./property_exists.mjs";
-import { list_size } from "./list_size.mjs";
 import { list_size_assert } from "./list_size_assert.mjs";
-import { less_than } from "./less_than.mjs";
 import { list_get } from "./list_get.mjs";
 import { app_learn_js_program_trace_line } from "./app_learn_js_program_trace_line.mjs";
 import { app_learn_js_program_trace_line_last } from "./app_learn_js_program_trace_line_last.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
 import { app_learn_js_program_trace_statement } from "./app_learn_js_program_trace_statement.mjs";
-import { list_copy } from "./list_copy.mjs";
 import { list_clear } from "./list_clear.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_pop } from "./list_pop.mjs";
@@ -36,21 +41,18 @@ import { property_list_map_property } from "./property_list_map_property.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { list_last } from "./list_last.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
-import { list_is } from "./list_is.mjs";
 import { object_is } from "./object_is.mjs";
 import { property_delete_if_exists } from "./property_delete_if_exists.mjs";
 import { list_index_of } from "./list_index_of.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
+import { add } from "./add.mjs";
 import { list_size_subtract } from "./list_size_subtract.mjs";
 import { list_remove_at_count } from "./list_remove_at_count.mjs";
 import { object_replace } from "./object_replace.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { property_list_size } from "./property_list_size.mjs";
-import { list_first } from "./list_first.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_program_trace_calls_inside } from "./app_learn_js_program_trace_calls_inside.mjs";
-import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_program_trace_for_start_split_or_null } from "./app_learn_js_program_trace_for_start_split_or_null.mjs";
 import { app_learn_js_program_trace_statement_piece } from "./app_learn_js_program_trace_statement_piece.mjs";
 import { list_last_or_null } from "./list_last_or_null.mjs";
@@ -78,6 +80,9 @@ export function app_learn_js_program_trace(code) {
   let functions_own = {};
   ("2026-12-11, for map calling each, taught before and not shown, with add written inside map: every function written in the code taught before, its places counted in that code and not in the program's, so one is never taken to be written around a function of the program, as each was taken to be around add, whose f then read each's f, add itself, over and over");
   let known_fns = [];
+  ("2026-12-12: what calls stepped over have logged, gathered for the step that calls them; and how many calls stepped over are running now");
+  let logs_over = [];
+  let calls_over_depth = 0;
   if (not_equal(known_prefix, "")) {
     let known_ast = js_parse(known_prefix);
     function known_fn_add(v) {
@@ -130,6 +135,115 @@ export function app_learn_js_program_trace(code) {
   }
   function known_alone_run(called_name, call_expression, line) {
     "a function taught before and not shown, called alone on its line: its inputs read, then one step calling it, which says each name whose array it changed and what that name holds afterwards";
+    function known_run(inputs_known) {
+      call_over_run(called_name, inputs_known);
+    }
+    alone_over_run(called_name, call_expression, line, known_run);
+  }
+  function method_alone_or_null(expression_each) {
+    "JavaScript's own method a call alone on its line makes on a name: forEach for a.forEach(f), sort for a.sort() and a.sort(compare); null for any other line";
+    let left11 = property_get(expression_each, "type");
+    let b_call = equal(left11, "CallExpression");
+    if (not(b_call)) {
+      return null;
+    }
+    let callee_each = property_get(expression_each, "callee");
+    let left12 = property_get(callee_each, "type");
+    let member_is =
+      equal(left12, "MemberExpression") &&
+      not(property_get(callee_each, "computed")) &&
+      equal(property_path_get_2(callee_each, "object", "type"), "Identifier");
+    if (not(member_is)) {
+      return null;
+    }
+    let method_alone = property_path_get_2(callee_each, "property", "name");
+    let inputs_count = property_list_size(expression_each, "arguments");
+    if (equal(method_alone, "forEach") && equal(inputs_count, 1)) {
+      return method_alone;
+    }
+    if (equal(method_alone, "sort") && less_than(inputs_count, 2)) {
+      return method_alone;
+    }
+    return null;
+  }
+  function function_declared_name(f_held) {
+    "the name of the function declared in the program that a value is; an error when it is anything else";
+    let function_held_is = equal(typeof f_held, "function");
+    let name_held = function_held_is ? property_get(f_held, "code") : null;
+    let declared_held =
+      function_held_is &&
+      property_exists(function_values, name_held) &&
+      equal(property_get(function_values, name_held), f_held);
+    if (not(declared_held)) {
+      error({
+        message:
+          "a function handed to forEach or sort is followed only when it is one the program declares",
+        code,
+      });
+    }
+    return name_held;
+  }
+  function sort_alone_run(expression_sort, line) {
+    "2026-12-12, asked through the session writing the function lessons, for JavaScript's own sort: a.sort(); and a.sort(compare); alone on their line are one press each, as a.forEach(f) is - compare read first, then sort run out of sight, compare called out of sight for each two items, and every name holding the array holds it sorted afterwards. Not picked: stepping into compare, against the 2026-12-05 rule that only the new function is stepped through";
+    let callee_sort = property_path_get_2(expression_sort, "callee", "object");
+    let array_sort = property_get(callee_sort, "name");
+    function sort_run(inputs_sort) {
+      let items_sort = property_get(values, array_sort);
+      let b15 = list_is(items_sort);
+      if (not(b15)) {
+        error({
+          message: "a.sort() is followed only when a holds an array",
+          code,
+        });
+      }
+      let sorted = list_copy(items_sort);
+      if (list_empty_is(inputs_sort)) {
+        sorted.sort();
+      } else {
+        let first = list_first(inputs_sort);
+        let compare_name = function_declared_name(first);
+        function compare_over(x, y) {
+          let compared = call_over_value(compare_name, [x, y]);
+          return compared;
+        }
+        sorted.sort(compare_over);
+      }
+      for (let name_sorted of properties_get(values)) {
+        let left13 = property_get(values, name_sorted);
+        if (equal(left13, items_sort)) {
+          property_set(values, name_sorted, sorted);
+        }
+      }
+    }
+    alone_over_run("sort", expression_sort, line, sort_run);
+  }
+  function for_each_alone_run(expression_each, line) {
+    "2026-12-12, asked through the session writing the function lessons, for JavaScript's own forEach after the program's own each: a.forEach(f); alone on its line is stepped over as items.map(double) is - f read first, then one press for a.forEach, f run out of sight for each item, and what f logs logged at that press. Not picked: stepping into f for each item, against the 2026-12-05 rule that only the new function is stepped through";
+    let callee_object = property_path_get_2(
+      expression_each,
+      "callee",
+      "object",
+    );
+    let array_each = property_get(callee_object, "name");
+    function each_run(inputs_each) {
+      let items_each = property_get(values, array_each);
+      let b16 = list_is(items_each);
+      if (not(b16)) {
+        error({
+          message: "a.forEach(f) is followed only when a holds an array",
+          code,
+        });
+      }
+      let first2 = list_first(inputs_each);
+      let name_each = function_declared_name(first2);
+      for (let item_each of items_each) {
+        call_over_run(name_each, [item_each]);
+      }
+    }
+    alone_over_run("forEach", expression_each, line, each_run);
+  }
+  function alone_over_run(called_name, call_expression, line, run) {
+    "a call stepped over, alone on its line: its inputs read, then one step calling it, which says each name whose array it changed and what that name holds afterwards, and logs what it logged";
     let actions_alone = [];
     let inputs_alone = [];
     for (let arg_alone of property_get(call_expression, "arguments")) {
@@ -142,7 +256,9 @@ export function app_learn_js_program_trace(code) {
       list_add(inputs_alone, input_alone);
     }
     let held_before = object_copy(values);
-    call_over_run(called_name, inputs_alone);
+    let logs_start = list_size(logs_over);
+    run(inputs_alone);
+    let logs_alone = list_skip(logs_over, logs_start);
     ("each array the call changed is said once, through the name handed in where there is one, else through the first name holding it: every other name holding the same array is written again with it by the step-through, as after a reverse");
     let changes = [];
     let arrays_said = [];
@@ -180,6 +296,7 @@ export function app_learn_js_program_trace(code) {
       from: from_alone,
       to: to_alone,
       changes,
+      logs: logs_alone,
     });
     list_add(trace, {
       line,
@@ -295,6 +412,20 @@ export function app_learn_js_program_trace(code) {
         property_set(entry_define, "line_last", define_line_last);
       }
       list_add(trace, entry_define);
+      return true;
+    }
+    let left14 = property_get(node, "type");
+    let statement_is = equal(left14, "ExpressionStatement");
+    let value6 = property_get(node, "expression");
+    let method_alone = statement_is ? method_alone_or_null(value6) : null;
+    if (equal(method_alone, "forEach")) {
+      let value8 = property_get(node, "expression");
+      for_each_alone_run(value8, line);
+      return true;
+    }
+    if (equal(method_alone, "sort")) {
+      let value9 = property_get(node, "expression");
+      sort_alone_run(value9, line);
       return true;
     }
     let called = function_called_or_null(node);
@@ -740,6 +871,7 @@ export function app_learn_js_program_trace(code) {
     "what a call stepped over returned, or null when it returned nothing: the function's body run with its parameters holding the inputs, and then the trace and the names put back as they were, so the call leaves nothing behind but what it returned and the arrays it changed";
     let over_called = property_get(functions, over_name);
     let values_before = object_copy(values);
+    calls_over_depth = add(calls_over_depth, 1);
     let hidden_over = frames_hide(over_called);
     let bound_over = frame_names_bound(over_called);
     list_add(frames, {
@@ -769,8 +901,32 @@ export function app_learn_js_program_trace(code) {
     let returned_over = returning;
     returning = null;
     list_pop(frames);
+    ("2026-12-12, for a.forEach(log): what a call stepped over logs is still logged, at the step that calls it, in the order it was logged. A call stepped over inside another one leaves its logs where it ran, as an entry holding only them, so the outer call gathers them in order. Not picked: dropping them with the rest of the steps inside, which left forEach(log) logging nothing");
+    let logs_inside = [];
+    for (let entry_inside of list_skip(trace, size_before)) {
+      for (let action_inside of property_get(entry_inside, "actions")) {
+        let left15 = property_get(action_inside, "kind");
+        if (equal(left15, "log")) {
+          list_add(logs_inside, action_inside);
+        }
+      }
+    }
     let count2 = list_size_subtract(trace, size_before);
     list_remove_at_count(trace, size_before, count2);
+    calls_over_depth = subtract(calls_over_depth, 1);
+    if (less_than(0, calls_over_depth)) {
+      if (list_empty_not_is(logs_inside)) {
+        list_add(trace, {
+          line: null,
+          actions: logs_inside,
+        });
+      }
+    } else {
+      for (let log_inside of logs_inside) {
+        let item9 = property_get(log_inside, "value");
+        list_add(logs_over, item9);
+      }
+    }
     ("2026-12-11, at the human's asking, for bubble sort written as list = largest_to_end(list);: an array handed in and changed inside is a new copy by the end, so every name that held the array handed in holds the copy afterwards, as a call stepped into does. Not picked: putting the names back whole, which undid what the function did to the array");
     let arrays_over_start = [];
     let arrays_over_end = [];

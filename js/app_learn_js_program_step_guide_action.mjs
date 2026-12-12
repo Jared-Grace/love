@@ -1,7 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
-import { list_map } from "./list_map.mjs";
 import { list_map_property } from "./list_map_property.mjs";
+import { list_map } from "./list_map.mjs";
 import { app_learn_js_program_step_kind_chosen } from "./app_learn_js_program_step_kind_chosen.mjs";
 import { list_size } from "./list_size.mjs";
 import { app_learn_js_program_step_complete_words } from "./app_learn_js_program_step_complete_words.mjs";
@@ -472,6 +472,26 @@ export function app_learn_js_program_step_guide_action(lines, entry, k, noun) {
     ("2026-12-11, at the human's asking, for bubble sort calling largest_to_end: a function taught before and not shown runs whole in one step, so the guide says what the call is and that its body is not followed here");
     let over_text = property_get(action, "text");
     let over_name = property_get(action, "name");
+    if (equal(over_name, "forEach")) {
+      ("2026-12-12, for a.forEach(log): forEach is JavaScript's own, not taught before, so the guide says what it does instead");
+      let r_each = [
+        ["", over_text, " calls JavaScript's own forEach"],
+        [
+          "It calls the function handed to it once for each item, all in one step",
+        ],
+        ["So choose: Call a function"],
+      ];
+      return r_each;
+    }
+    if (equal(over_name, "sort")) {
+      ("2026-12-12, for a.sort(); and a.sort(compare);: sort is JavaScript's own, not taught before, so the guide says what it does instead");
+      let r_sort = [
+        ["", over_text, " calls JavaScript's own sort"],
+        ["It puts the items of the array in order, all in one step"],
+        ["So choose: Call a function"],
+      ];
+      return r_sort;
+    }
     let r_over = [
       ["", over_text, " calls the function named ", over_name],
       ["That function was taught before, so it runs whole, in one step"],

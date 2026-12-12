@@ -5,16 +5,16 @@ import { null_is } from "./null_is.mjs";
 import { list_add_multiple } from "./list_add_multiple.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { not } from "./not.mjs";
+import { undefined_is } from "./undefined_is.mjs";
+import { text_to } from "./text_to.mjs";
+import { list_add } from "./list_add.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { null_not_is } from "./null_not_is.mjs";
-import { text_to } from "./text_to.mjs";
 import { equal } from "./equal.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { list_add } from "./list_add.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { js_value_code } from "./js_value_code.mjs";
-import { undefined_is } from "./undefined_is.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
   arguments_assert(arguments, 3);
@@ -48,6 +48,16 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
     if (not(first)) {
       words = words + ", then ";
     }
+  }
+  function logged_say(logged_value) {
+    "A missing property is written out as the word undefined, as console.log writes it (a lesson on missing properties crashed this, 2026-12-09).";
+    let written = undefined_is(logged_value)
+      ? "undefined"
+      : text_to(logged_value);
+    then_add();
+    words = words + "it writes out ";
+    code_add(written);
+    list_add(logged, written);
   }
   for (let entry of trace) {
     let actions = property_get(entry, "actions");
@@ -120,17 +130,14 @@ export function app_learn_js_program_trace_wrong_say(question, answer, choice) {
           code_add(code_over);
           list_add(assigned, name_over);
         }
+        ("2026-12-12, for a.forEach(log): what the call logged is said as a log says it");
+        for (let logged_over of property_get(action, "logs")) {
+          logged_say(logged_over);
+        }
       }
       if (equal(kind, "log")) {
-        ("A missing property is written out as the word undefined, as console.log writes it (a lesson on missing properties crashed this, 2026-12-09).");
-        let logged_value = property_get(action, "value");
-        let written = undefined_is(logged_value)
-          ? "undefined"
-          : text_to(logged_value);
-        then_add();
-        words = words + "it writes out ";
-        code_add(written);
-        list_add(logged, written);
+        let value4 = property_get(action, "value");
+        logged_say(value4);
       }
     }
   }
