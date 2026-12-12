@@ -9,9 +9,7 @@ import { app_learn_js_container_light_blue } from "./app_learn_js_container_ligh
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_function_move_right_from } from "./app_learn_js_lesson_function_move_right_from.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_complete_hidden_write } from "./app_learn_js_program_complete_hidden_write.mjs";
 import { app_learn_js_lesson_array_splice_in } from "./app_learn_js_lesson_array_splice_in.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
@@ -121,9 +119,8 @@ export function app_learn_js_lesson_function_insert_at() {
       at: 1,
       item: "peace",
     });
-    let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    ("2026-12-12, at the human's asking: move_right_from, taught before, is left out of the complete program as it is out of the step-through, with a glass that opens it");
+    app_learn_js_program_complete_hidden_write(box_program, code3);
     let parent2 = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       parent2,

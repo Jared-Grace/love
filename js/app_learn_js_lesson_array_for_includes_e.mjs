@@ -56,10 +56,12 @@ export function app_learn_js_lesson_array_for_includes_e() {
   );
   let condition = 'a[i].includes("e")';
   ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: the first question is three words, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other questions keep four, five and six.");
+  ("2026-12-12, later: every array holds a word with e and a word without, because three words drawn freely all had e about one time in eight, and the walk then never saw the if let a word by; the loop with no if then also wrote out the right answer.");
   let lesson = app_learn_js_lesson_array_for_generic({
     name_id,
     above,
     item_counts: [3, 4, 5, 6],
+    letter_some_not_all: "e",
     bound: "a.length",
     bound_fewer: "a.length - 1",
     item_pool: [
