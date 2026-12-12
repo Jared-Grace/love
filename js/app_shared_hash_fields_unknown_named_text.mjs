@@ -86,6 +86,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
       before: "Lyen sa a mande yon ",
       after: " nou pa genyen",
     },
+    npi: {
+      before: "यो लिङ्कले हामीसँग नभएको ",
+      after: " माग्छ",
+    },
     translated_from: {
       urd: {
         before: "This link asks for a ",
@@ -160,6 +164,10 @@ export function app_shared_hash_fields_unknown_named_text(name) {
         after: " we do not have",
       },
       hat: {
+        before: "This link asks for a ",
+        after: " we do not have",
+      },
+      npi: {
         before: "This link asks for a ",
         after: " we do not have",
       },
