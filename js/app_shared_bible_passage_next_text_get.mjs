@@ -22,6 +22,7 @@ export function app_shared_bible_passage_next_text_get() {
     cmn: "下一段",
     tam: "அடுத்த பகுதி",
     hat: "Pasaj apre a",
+    npi: "अर्को खण्ड",
     translated_from: {
       urd: "Next passage",
       tgl: "Next passage",
@@ -42,6 +43,7 @@ export function app_shared_bible_passage_next_text_get() {
       cmn: "Next passage",
       tam: "Next passage",
       hat: "Next passage",
+      npi: "Next passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
