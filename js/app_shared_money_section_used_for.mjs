@@ -123,6 +123,12 @@ export function app_shared_money_section_used_for() {
         "Kado yo ale bay moun k ap fè travay la - pou salè yo, ak pou yo okipe fanmi yo. Ekriti a di yon moun dwe okipe fanmi li (1 Timote 5:8).",
       ],
     },
+    npi: {
+      title: "उपहार केमा प्रयोग गरिन्छ?",
+      lines: [
+        "उपहारहरू काम गर्ने मानिसहरूकहाँ जान्छन् - तिनीहरूको तलब, र तिनीहरूले आफ्नो परिवारको हेरचाह गर्न। धर्मशास्त्र भन्छ, मानिसले आफ्नो परिवारको हेरचाह गर्नुपर्छ (१ तिमोथी ५:८)।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "What is a gift used for?",
@@ -233,6 +239,12 @@ export function app_shared_money_section_used_for() {
         ],
       },
       hat: {
+        title: "What is a gift used for?",
+        lines: [
+          "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
+        ],
+      },
+      npi: {
         title: "What is a gift used for?",
         lines: [
           "Gifts go to the people doing the work - their wages, and providing for their own households. Scripture says a man must provide for his household (1 Timothy 5:8).",
