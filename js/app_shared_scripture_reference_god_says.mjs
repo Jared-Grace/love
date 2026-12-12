@@ -85,6 +85,10 @@ export function app_shared_scripture_reference_god_says(reference) {
       before: "Bondye di nan ",
       after: "",
     },
+    npi: {
+      before: "परमेश्‍वर ",
+      after: " मा भन्नुहुन्छ",
+    },
     translated_from: {
       urd: {
         before: "God says in ",
@@ -159,6 +163,10 @@ export function app_shared_scripture_reference_god_says(reference) {
         after: "",
       },
       hat: {
+        before: "God says in ",
+        after: "",
+      },
+      npi: {
         before: "God says in ",
         after: "",
       },
