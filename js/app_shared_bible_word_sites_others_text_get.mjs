@@ -22,6 +22,7 @@ export function app_shared_bible_word_sites_others_text_get() {
     cmn: "其他：",
     tam: "மற்றவை:",
     hat: "Lòt yo:",
+    npi: "अरू:",
     translated_from: {
       urd: "Others:",
       tgl: "Others:",
@@ -42,6 +43,7 @@ export function app_shared_bible_word_sites_others_text_get() {
       cmn: "Others:",
       tam: "Others:",
       hat: "Others:",
+      npi: "Others:",
     },
   };
   let v = app_shared_text_reader_language(texts);
