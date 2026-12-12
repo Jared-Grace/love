@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { not } from "./not.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -65,11 +66,34 @@ export function app_learn_js_lesson_array_for_pair_includes() {
     let items5 = list_shuffle_take(numbers, count);
     return items5;
   }
+  function first_alone(items7) {
+    "true when the first number has no partner adding up to 10 and the second or third has one, so the loop runs two or three times";
+    let difference2 = subtract(10, items7[0]);
+    let b = items7.includes(difference2);
+    let alone = not(b);
+    let difference3 = subtract(10, items7[1]);
+    let found_soon =
+      items7.includes(difference3) || items7.includes(subtract(10, items7[2]));
+    let r2 = alone && found_soon;
+    return r2;
+  }
+  function input_first_alone(count2) {
+    "count2 numbers as input_drawn gives them, drawn again until the first has no partner and the second or third has one";
+    let items8 = input_drawn(count2);
+    while (not(first_alone(items8))) {
+      items8 = input_drawn(count2);
+    }
+    return items8;
+  }
   function inputs_get() {
     "six arrays of five numbers without 5";
-    let counts = [5, 5, 5, 5, 5, 5];
-    let inputs = list_map(counts, input_drawn);
-    return inputs;
+    "2026-12-13, at the human's asking - a walk through should show what the lesson is for: the first array is drawn until its first number has no partner adding up to 10 and its second or third has one, as in 1, 7, 3, 6, 2, so its loop asks includes and gets false, then true, in two or three runs. The step-by-step quiz takes the inputs with the fewest loop runs, and drawn freely those were sometimes only arrays whose first number has a partner, one run each, so in one set of eight the walk never showed the if come out false.";
+    let counts = [5, 5, 5, 5, 5];
+    let v4 = input_first_alone(5);
+    let inputs = [v4, ...list_map(counts, input_drawn)];
+    ("shuffled, so the array drawn so is not always the first question");
+    let shuffled = list_shuffle_take(inputs, 6);
+    return shuffled;
   }
   function above(root, context) {
     "includes and break remembered, then asking for the number that goes with each item";
