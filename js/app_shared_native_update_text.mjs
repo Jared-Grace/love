@@ -24,6 +24,7 @@ export function app_shared_native_update_text() {
     cmn: " 更新应用",
     tam: " ஆப்பைப் புதுப்பியுங்கள்",
     hat: " Mete aplikasyon an ajou",
+    npi: " एप अपडेट गर्नुहोस्",
     translated_from: {
       urd: " Update app",
       tgl: " Update app",
@@ -44,6 +45,7 @@ export function app_shared_native_update_text() {
       cmn: " Update app",
       tam: " Update app",
       hat: " Update app",
+      npi: " Update app",
     },
   };
   let label = app_shared_text_reader_language(texts);
