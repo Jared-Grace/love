@@ -24,6 +24,7 @@ export function app_shared_gear_settings_text() {
     cmn: " 设置",
     tam: " அமைப்புகள்",
     hat: " Paramèt",
+    npi: " सेटिङहरू",
     translated_from: {
       urd: " Settings",
       tgl: " Settings",
@@ -44,6 +45,7 @@ export function app_shared_gear_settings_text() {
       cmn: " Settings",
       tam: " Settings",
       hat: " Settings",
+      npi: " Settings",
     },
   };
   let label = app_shared_text_reader_language(texts);
