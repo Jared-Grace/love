@@ -24,6 +24,7 @@ export function app_g_pray_tap_self_text() {
     cmn: "要祷告，请点一下你自己（你身上发着白光）",
     tam: "ஜெபிக்க, உங்களையே தட்டுங்கள் அல்லது கிளிக் செய்யுங்கள் (நீங்கள் வெள்ளை ஒளியுடன் பிரகாசிக்கிறீர்கள்)",
     hat: "Pou w priye, peze oswa klike sou tèt ou (ou klere ak limyè blan)",
+    npi: "प्रार्थना गर्न, आफैँलाई छुनुहोस् वा क्लिक गर्नुहोस् (तपाईं सेतो उज्यालोले चम्किनुहुन्छ)",
     translated_from: {
       urd: "To pray, tap or click on yourself (You glow with white)",
       tgl: "To pray, tap or click on yourself (You glow with white)",
@@ -44,6 +45,7 @@ export function app_g_pray_tap_self_text() {
       cmn: "To pray, tap or click on yourself (You glow with white)",
       tam: "To pray, tap or click on yourself (You glow with white)",
       hat: "To pray, tap or click on yourself (You glow with white)",
+      npi: "To pray, tap or click on yourself (You glow with white)",
     },
   };
   let text = app_shared_text_reader_language(texts);
