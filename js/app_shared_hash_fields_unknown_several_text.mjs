@@ -23,6 +23,7 @@ export function app_shared_hash_fields_unknown_several_text() {
     cmn: "这个链接要的内容我们没有",
     tam: "இந்த இணைப்பு எங்களிடம் இல்லாதவற்றைக் கேட்கிறது",
     hat: "Lyen sa a mande bagay nou pa genyen",
+    npi: "यो लिङ्कले हामीसँग नभएका कुराहरू माग्छ",
     translated_from: {
       urd: "This link asks for things we do not have",
       tgl: "This link asks for things we do not have",
@@ -43,6 +44,7 @@ export function app_shared_hash_fields_unknown_several_text() {
       cmn: "This link asks for things we do not have",
       tam: "This link asks for things we do not have",
       hat: "This link asks for things we do not have",
+      npi: "This link asks for things we do not have",
     },
   };
   let text = app_shared_text_reader_language(texts);
