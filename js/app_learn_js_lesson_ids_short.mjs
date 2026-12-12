@@ -1071,6 +1071,8 @@ export function app_learn_js_lesson_ids_short() {
       ),
       app_learn_js_lesson_function_compare: text_frozen("fn_compare"),
       app_learn_js_lesson_function_pop_value: text_frozen("fn_pop_value"),
+      app_learn_js_lesson_function_compare_minus:
+        text_frozen("fn_compare_minus"),
     };
     return ids;
   }

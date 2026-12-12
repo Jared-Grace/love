@@ -5,7 +5,7 @@ import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
-import { app_learn_js_lesson_function_sort_compare } from "./app_learn_js_lesson_function_sort_compare.mjs";
+import { app_learn_js_lesson_function_compare_minus } from "./app_learn_js_lesson_function_compare_minus.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -16,6 +16,7 @@ export function app_learn_js_lesson_function_sort_compare_minus() {
   arguments_assert(arguments, 0);
   ("compare in one line: return a - b; is below 0 when a is smaller, above 0 when a is bigger and 0 when they are the same, the same side of 0 as compare's -1, 1 and 0, so sort needs no more: function compare(a, b) { return a - b; } numbers.sort(compare);");
   ("2026-12-12, at the human's asking: the last of four lessons on JavaScript's own sort, right after compare written with if and else if, as the shorter way to write the same answer. The one new thing is that sort reads only which side of 0 the answer is on, so any number below 0 means a goes first, not only -1.");
+  ("2026-12-12, at the human's asking: a - b positive, negative or 0 is now its own lesson, Compare by subtracting, right before this one, so this one remembers it and no longer says it again.");
   ("A set is four arrays of 3 numbers of one and two digits, the same as the two lessons before, shuffled. Reading backwards, the wrong program hands back b - a, for a learner who mixes up the order, so the largest comes first. The wrong output is the numbers ordered as text, as numbers.sort(); alone leaves them.");
   ("Stepped through: numbers.sort(compare); is one step, and compare is not stepped into.");
   ("The writing is a first draft by Claude 2026-12-12.");
@@ -64,24 +65,22 @@ export function app_learn_js_lesson_function_sort_compare_minus() {
     return order;
   }
   function above(root, context) {
-    "compare with if and else if remembered, then a - b on the same side of 0";
+    "Compare by subtracting remembered, then sort reading only the side of 0";
     let parent = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       parent,
       context,
-      app_learn_js_lesson_function_sort_compare,
+      app_learn_js_lesson_function_compare_minus,
       [
         "",
-        "compare(a, b)",
-        " hands back ",
-        "-1",
-        " when ",
+        "return a - b;",
+        " is positive when ",
         "a",
-        " goes first and ",
-        "1",
-        " when ",
-        "b",
-        " goes first",
+        " is bigger, negative when ",
+        "a",
+        " is smaller, and ",
+        "0",
+        " when they are the same",
       ],
     );
     let box = app_learn_js_container_light_blue(root);
@@ -91,21 +90,6 @@ export function app_learn_js_lesson_function_sort_compare_minus() {
       " only looks at which side of ",
       "0",
       " the answer is on",
-    ]);
-    app_learn_js_div_cycle_code(box, [
-      "",
-      "a - b",
-      " is below ",
-      "0",
-      " when ",
-      "a",
-      " is smaller, above ",
-      "0",
-      " when ",
-      "a",
-      " is bigger, and ",
-      "0",
-      " when they are the same",
     ]);
     app_learn_js_div_cycle_code(box, [
       "So ",

@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_compare_minus } from "./app_learn_js_lesson_function_compare_minus.mjs";
 import { app_learn_js_lesson_function_pop_value } from "./app_learn_js_lesson_function_pop_value.mjs";
 import { app_learn_js_lesson_function_compare } from "./app_learn_js_lesson_function_compare.mjs";
 import { app_learn_js_lesson_function_bubble_sort_words } from "./app_learn_js_lesson_function_bubble_sort_words.mjs";
@@ -1557,6 +1558,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_sort_method_numbers,
     app_learn_js_lesson_function_compare,
     app_learn_js_lesson_function_sort_compare,
+    app_learn_js_lesson_function_compare_minus,
     app_learn_js_lesson_function_sort_compare_minus,
     app_learn_js_lesson_function_range_each,
     app_learn_js_lesson_function_map_each,
