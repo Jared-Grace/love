@@ -23,6 +23,7 @@ export function app_shared_close_texts() {
     cmn: "关闭",
     tam: "மூடு",
     hat: "Fèmen",
+    npi: "बन्द गर्नुहोस्",
     translated_from: {
       urd: "Close",
       tgl: "Close",
@@ -43,6 +44,7 @@ export function app_shared_close_texts() {
       cmn: "Close",
       tam: "Close",
       hat: "Close",
+      npi: "Close",
     },
   };
   return r;
