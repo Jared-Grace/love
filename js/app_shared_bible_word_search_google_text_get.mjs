@@ -22,6 +22,7 @@ export function app_shared_bible_word_search_google_text_get() {
     cmn: "🔍 用 Google 搜索",
     tam: "🔍 Google-இல் தேடுங்கள்",
     hat: "🔍 Chèche sou Google",
+    npi: "🔍 Google मा खोज्नुहोस्",
     translated_from: {
       urd: "🔍 Search Google",
       tgl: "🔍 Search Google",
@@ -42,6 +43,7 @@ export function app_shared_bible_word_search_google_text_get() {
       cmn: "🔍 Search Google",
       tam: "🔍 Search Google",
       hat: "🔍 Search Google",
+      npi: "🔍 Search Google",
     },
   };
   let v = app_shared_text_reader_language(texts);
