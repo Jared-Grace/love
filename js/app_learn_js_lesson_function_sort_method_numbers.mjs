@@ -18,7 +18,7 @@ export function app_learn_js_lesson_function_sort_method_numbers() {
   ("JavaScript's own sort, on numbers: numbers.sort(); turns every item into text and puts the texts in order, so 12 comes before 5, since 1 comes before 5: let numbers = [12, 5, 30]; numbers.sort(); console.log(numbers); writes out [12, 30, 5]");
   ("2026-12-12, at the human's asking: the second of four lessons on JavaScript's own sort, right after it sorts words; the one new thing is that sort reads numbers as text. The next lesson hands it a compare function so numbers go in order by size.");
   ("A set is four arrays of 3 numbers, each with numbers of one and two digits, so their order as text is not their order by size, shuffled. Reading backwards, the wrong program writes numbers out before sorting them, as in JavaScript's own sort. The wrong output is the numbers in order by size, for a learner who expects sort to order numbers as numbers.");
-  ("Not stepped through yet: the tracer runs only some of the functions JavaScript already has, and sort is not one of them; true once it is.");
+  ("Stepped through: numbers.sort(); is one step.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     [12, 5, 30],
@@ -109,7 +109,7 @@ export function app_learn_js_lesson_function_sort_method_numbers() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }

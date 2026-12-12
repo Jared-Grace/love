@@ -19,7 +19,7 @@ export function app_learn_js_lesson_function_sort_compare() {
   ("2026-12-12, at the human's asking: the third of four lessons on JavaScript's own sort. compare is written with if and else if handing back 1, -1 or 0 first, the shape sign(n) taught, because it says the rule outright; return a - b; comes next as the same answer in one line. The human picked this order over a - b alone.");
   ("The one new thing is handing sort a function that answers which of two items goes first. Not picked: saying sort may keep two equal items in either order, a second idea; the inputs never hold two the same.");
   ("A set is four arrays of 3 numbers of one and two digits, the same as sort reads numbers as text, shuffled. Reading backwards, the wrong program hands back 1 and -1 the other way about, for a learner who mixes up which way round the answer goes, so the largest comes first. The wrong output is the numbers ordered as text, as numbers.sort(); alone leaves them.");
-  ("Not stepped through yet: the tracer runs only some of the functions JavaScript already has, and sort is not one of them; true once it is.");
+  ("Stepped through: numbers.sort(compare); is one step, and compare is not stepped into.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     [12, 5, 30],
@@ -138,7 +138,7 @@ export function app_learn_js_lesson_function_sort_compare() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }

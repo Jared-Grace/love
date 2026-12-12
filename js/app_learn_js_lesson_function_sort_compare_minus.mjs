@@ -17,7 +17,7 @@ export function app_learn_js_lesson_function_sort_compare_minus() {
   ("compare in one line: return a - b; is below 0 when a is smaller, above 0 when a is bigger and 0 when they are the same, the same side of 0 as compare's -1, 1 and 0, so sort needs no more: function compare(a, b) { return a - b; } numbers.sort(compare);");
   ("2026-12-12, at the human's asking: the last of four lessons on JavaScript's own sort, right after compare written with if and else if, as the shorter way to write the same answer. The one new thing is that sort reads only which side of 0 the answer is on, so any number below 0 means a goes first, not only -1.");
   ("A set is four arrays of 3 numbers of one and two digits, the same as the two lessons before, shuffled. Reading backwards, the wrong program hands back b - a, for a learner who mixes up the order, so the largest comes first. The wrong output is the numbers ordered as text, as numbers.sort(); alone leaves them.");
-  ("Not stepped through yet: the tracer runs only some of the functions JavaScript already has, and sort is not one of them; true once it is.");
+  ("Stepped through: numbers.sort(compare); is one step, and compare is not stepped into.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     [12, 5, 30],
@@ -132,7 +132,7 @@ export function app_learn_js_lesson_function_sort_compare_minus() {
       wrong_programs_of,
       wrong_outputs_of,
     },
-    false,
+    true,
   );
   return lesson;
 }
