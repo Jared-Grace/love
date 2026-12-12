@@ -22,6 +22,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
     cmn: "最近：",
     tam: "சமீபத்தியவை:",
     hat: "Dènye yo:",
+    npi: "हालैका:",
     translated_from: {
       urd: "Recent:",
       tgl: "Recent:",
@@ -42,6 +43,7 @@ export function app_shared_bible_word_sites_recent_text_get() {
       cmn: "Recent:",
       tam: "Recent:",
       hat: "Recent:",
+      npi: "Recent:",
     },
   };
   let v = app_shared_text_reader_language(texts);
