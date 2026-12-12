@@ -22,6 +22,7 @@ export function app_shared_bible_licences_heading_text() {
     cmn: "本应用中的圣经，以及提供者",
     tam: "இந்த ஆப்பில் உள்ள வேதாகமங்களும், அவற்றைக் கொடுத்தவர்களும்",
     hat: "Bib ki nan aplikasyon sa a, ak moun ki te bay yo",
+    npi: "यो एपका बाइबलहरू, र तिनलाई कसले दिए",
     translated_from: {
       urd: "The Bibles in this app, and who gave them",
       tgl: "The Bibles in this app, and who gave them",
@@ -42,6 +43,7 @@ export function app_shared_bible_licences_heading_text() {
       cmn: "The Bibles in this app, and who gave them",
       tam: "The Bibles in this app, and who gave them",
       hat: "The Bibles in this app, and who gave them",
+      npi: "The Bibles in this app, and who gave them",
     },
   };
   let text = app_shared_text_reader_language(texts);
