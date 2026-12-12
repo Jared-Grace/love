@@ -24,6 +24,7 @@ export function app_shared_bible_verse_absent_text() {
     cmn: "你正在读的圣经在这里没有文字。这本圣经可能没有这节经文，也可能文字还没加载出来。换一本圣经会有这节吗？",
     tam: "நீங்கள் வாசிக்கும் வேதாகமம் இங்கே எந்த வார்த்தையும் தரவில்லை. அந்த வேதாகமத்தில் இந்த வசனம் இல்லாமல் இருக்கலாம், அல்லது வார்த்தைகள் இன்னும் வந்து சேராமல் இருக்கலாம். வேறொரு வேதாகமத்தில் இந்த வசனம் இருக்குமா?",
     hat: "Bib w ap li a pa bay okenn mo isit la. Petèt Bib sa a pa gen vèsè sa a, oswa mo yo poko rive. Èske yon lòt Bib ta gen vèsè sa a?",
+    npi: "तपाईंले पढ्दै गर्नुभएको बाइबलले यहाँ कुनै शब्द दिएन। त्यो बाइबलमा यो पद नहुन सक्छ, वा शब्दहरू आइपुगेका नहुन सक्छन्। के अर्को बाइबलमा यो पद होला?",
     translated_from: {
       urd: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       tgl: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
@@ -44,6 +45,7 @@ export function app_shared_bible_verse_absent_text() {
       cmn: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       tam: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
       hat: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
+      npi: "The Bible you are reading gave no words here. That Bible may not carry this verse, or the words may not have arrived. Would another Bible have this verse?",
     },
   };
   let text = app_shared_text_reader_language(texts);
