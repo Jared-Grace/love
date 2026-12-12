@@ -24,6 +24,7 @@ export function html_button_biblehub_interlinear_kind() {
     cmn: "原文对照",
     tam: "மூலமொழி வரிவரியாக",
     hat: "Entèlineyè",
+    npi: "शब्द-शब्द अनुवाद",
     translated_from: {
       urd: "Interlinear",
       tgl: "Interlinear",
@@ -44,6 +45,7 @@ export function html_button_biblehub_interlinear_kind() {
       cmn: "Interlinear",
       tam: "Interlinear",
       hat: "Interlinear",
+      npi: "Interlinear",
     },
   };
   let text = app_shared_text_reader_language(texts);
