@@ -25,6 +25,7 @@ export function app_shared_font_size_smaller_text() {
     cmn: " 字体缩小",
     tam: " எழுத்தைச் சிறிதாக்கு",
     hat: " Pi piti lèt",
+    npi: " अक्षर सानो",
     translated_from: {
       urd: " Font size smaller",
       tgl: " Font size smaller",
@@ -45,6 +46,7 @@ export function app_shared_font_size_smaller_text() {
       cmn: " Font size smaller",
       tam: " Font size smaller",
       hat: " Font size smaller",
+      npi: " Font size smaller",
     },
   };
   let label = app_shared_text_reader_language(texts);
