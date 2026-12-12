@@ -1,23 +1,24 @@
-import { list_size_subtract } from "./list_size_subtract.mjs";
-import { multiply } from "./multiply.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { equal } from "./equal.mjs";
-import { modulo } from "./modulo.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_luhn_program } from "./app_learn_js_luhn_program.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
-import { subtract } from "./subtract.mjs";
-import { list_size } from "./list_size.mjs";
+import { list_size_subtract } from "./list_size_subtract.mjs";
 import { js_code_let_statement } from "./js_code_let_statement.mjs";
 import { js_code_for_start_condition_update_lines } from "./js_code_for_start_condition_update_lines.mjs";
 import { list_concat_multiple } from "./list_concat_multiple.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_concat } from "./list_concat.mjs";
+import { subtract } from "./subtract.mjs";
+import { list_size } from "./list_size.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_get } from "./list_get.mjs";
+import { multiply } from "./multiply.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { less_than } from "./less_than.mjs";
+import { equal } from "./equal.mjs";
+import { modulo } from "./modulo.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { not } from "./not.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -26,7 +27,6 @@ import { json_from } from "./json_from.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_without } from "./list_without.mjs";
 import { list_unique } from "./list_unique.mjs";
-import { not_equal } from "./not_equal.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -41,10 +41,11 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
   arguments_assert(arguments, 0);
   ("the whole Luhn check: let a = [1, 8, 7, 5]; the loop doubling every second digit from the right and taking 9 from a double above 9; let total = 0; the loop adding up; console.log(total % 10 === 0); writes out true, since a becomes [2, 8, 5, 5] and the total is 20");
   ("2026-11-20, at the human's asking (2y): the fifth and last lesson of the Luhn check, the sum that tells a mistyped card number from a real one. Double, then take away 9 and Does the total end in 0? were each taught on their own; the one new fact is that run one after the other they are the whole check, so the program says whether a number passes.");
-  ("A set is six questions, arrays of four, five and six digits twice each, the digits drawn from 1 to 9 with none twice, shuffled. Three pass the check and three do not. Every one doubles a digit of 5 or more, so taking away 9 matters: leaving it out moves the total by 9 for each such digit, and one, two or three nines never end in 0, so a number that passes stops passing. A number that does not pass has an even total, so % 2 says true where % 10 says false.");
+  ("A set is six questions, arrays of three, five and six digits twice each, the digits drawn from 1 to 9 with none twice, shuffled. Three pass the check and three do not. Every one doubles a digit of 5 or more, so taking away 9 matters: leaving it out moves the total by 9 for each such digit, and one, two or three nines never end in 0, so a number that passes stops passing. A number that does not pass has an even total, so % 2 says true where % 10 says false.");
   ("Reading forwards, the wrong answer is the other of true and false. Reading backwards, the wrong programs are leaving out the take-away-9 if, the first loop starting at a.length - 1, and % 2 in place of % 10; only those whose output differs are offered.");
   ("The writing is a first draft by Claude 2026-11-20.");
-  let sizes = [4, 4, 5, 5, 6, 6];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three digits, one that passes and one that does not, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks four runs rather than six, while the other quizzes keep five and six. Three is the fewest that still shows every second digit from the right: the middle one is doubled and the digits on either side of it are not. Not picked: two digits, where the only digit doubled is the first, so no digit is ever passed over on the way out of the loop.");
+  let sizes = [3, 3, 5, 5, 6, 6];
   let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   let example_items = [1, 8, 7, 5];
   let double_line = "a[i] = a[i] * 2;";
@@ -75,8 +76,8 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
     "the total the check adds up, worked out here to choose the drawn numbers";
     let a = list_concat(items, []);
     for (let i = subtract(list_size(a), 2); greater_than_equal(i, 0); i -= 2) {
-      let left2 = list_get(a, i);
-      let d = multiply(left2, 2);
+      let left = list_get(a, i);
+      let d = multiply(left, 2);
       a[i] = greater_than(d, 9) ? subtract(d, 9) : d;
     }
     let total = 0;
@@ -112,7 +113,7 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
     return r;
   }
   function batch_get() {
-    "six programs, arrays of four, five and six digits twice each, three that pass the check and three that do not, shuffled";
+    "six programs, arrays of three, five and six digits twice each, three that pass the check and three that do not, shuffled";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let count = list_get(sizes, k);

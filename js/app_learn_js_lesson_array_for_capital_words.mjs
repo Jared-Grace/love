@@ -18,15 +18,17 @@ export function app_learn_js_lesson_array_for_capital_words() {
   ("The writing is a first draft by Claude 2026-11-23.");
   let example_input = "love is kind";
   function inputs_get() {
-    "five sayings in small letters, shuffled";
+    "six sayings in small letters, shuffled";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: rejoice always added, two words, so the step-by-step quiz, which takes the input with the fewest loop runs, walks two words rather than three, while the other quizzes keep the longer sayings. Two words is the fewest that shows every word given a capital, not only the first.";
     let sayings = [
+      "rejoice always",
       "love is kind",
       "rejoice in hope",
       "pray for one another",
       "let love be genuine",
       "give thanks in everything",
     ];
-    let shuffled = list_shuffle_take(sayings, 5);
+    let shuffled = list_shuffle_take(sayings, 6);
     return shuffled;
   }
   let capitalled = [

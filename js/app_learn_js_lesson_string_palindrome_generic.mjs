@@ -2,7 +2,9 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { list_random_item } from "./list_random_item.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { list_concat_multiple } from "./list_concat_multiple.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
@@ -47,20 +49,15 @@ export function app_learn_js_lesson_string_palindrome_generic(
     return r;
   }
   function inputs_get() {
-    "three palindromes and three words that are not, shuffled";
-    let palindromes = [
-      "level",
-      "noon",
-      "radar",
-      "kayak",
-      "refer",
-      "civic",
-      "wow",
-    ];
-    let others = ["love", "peace", "joy", "hope", "faith", "kind"];
-    let a = list_shuffle_take(palindromes, 3);
-    let b = list_shuffle_take(others, 3);
-    let taken = list_concat(a, b);
+    "three palindromes and three words that are not, shuffled, one of each three letters long";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: every set holds a palindrome of three letters and joy, so the step-by-step quiz, which takes the inputs with the fewest loop runs, always walks a three-letter word, while the other quizzes keep the longer ones. Before, a set held a three-letter word only when the draw happened to take wow or joy. Three letters is the fewest that still has a letter compared with a different one, its mirror.";
+    let palindromes_short = ["wow", "did"];
+    let palindromes = ["level", "noon", "radar", "kayak", "refer", "civic"];
+    let others = ["love", "peace", "hope", "faith", "kind"];
+    let short = list_random_item(palindromes_short);
+    let a = list_shuffle_take(palindromes, 2);
+    let b = list_shuffle_take(others, 2);
+    let taken = list_concat_multiple([[short, "joy"], a, b]);
     let inputs = list_shuffle_take(taken, 6);
     return inputs;
   }

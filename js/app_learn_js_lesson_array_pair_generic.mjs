@@ -1,8 +1,8 @@
 import { property_get } from "./property_get.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
-import { js_code_let_statement } from "./js_code_let_statement.mjs";
 import { js_code_array } from "./js_code_array.mjs";
+import { js_code_let_statement } from "./js_code_let_statement.mjs";
 import { js_code_called } from "./js_code_called.mjs";
 import { js_code_for_start_condition_update_lines } from "./js_code_for_start_condition_update_lines.mjs";
 import { js_code_console_log_statement } from "./js_code_console_log_statement.mjs";
@@ -31,7 +31,8 @@ export function app_learn_js_lesson_array_pair_generic(options) {
   let name_id = property_get(options, "name_id");
   let above_boxes = property_get(options, "above");
   let pushed = property_get(options, "pushed");
-  let sizes = [3, 3, 3, 4, 4, 4];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are pairs of two numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks two runs rather than three, or four rather than six when pushed, while the other quizzes keep three and four. Two is the fewest that shows the items in the same place read together, and a[i] alone still always writes out something else, since every b[i] is at least 1.");
+  let sizes = [2, 2, 3, 3, 4, 4];
   let pool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   function program_with(items_a, items_b, worked) {
     "the program: a and b, then one loop over both, worked out from a[i] and b[i]";
@@ -78,7 +79,7 @@ export function app_learn_js_lesson_array_pair_generic(options) {
     return code3;
   }
   function batch_get() {
-    "six programs, pairs of arrays of three and four numbers three times each, shuffled";
+    "six programs, pairs of arrays of two, three and four numbers twice each, shuffled";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let size = list_get(sizes, k);

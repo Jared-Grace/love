@@ -40,7 +40,8 @@ export function app_learn_js_lesson_array_for_push_double() {
   ("building a new array from an old one: let a = [3, 1, 4]; let b = []; for (let i = 0; i < a.length; i++) { b.push(a[i] * 2); } and a for loop writing out each item of b writes out 6, 2 and 8");
   ("Chosen by the human 2026-11-20 (build a new array from an old one, item 4 of the array list agreed that day). Copying an array already pushes a[i] into an empty b, Keeping the words with e already pushes only some, and Doubling every item already sets a[i] = a[i] * 2 in place; the one new fact here is pushing something worked out from a[i], so b holds new values and a is left as it was. The writing is a first draft by Claude 2026-11-20.");
   ("The wrong programs are pushing a[i] (a copy, not doubled), pushing i * 2 (the index, not the item), and pushing a[i] + 2 (adding, not doubling); each is kept only when it writes out something else. Not picked: writing out a afterwards to show it is unchanged, which would be a second new fact.");
-  let sizes = [3, 3, 3, 4, 4, 4];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are two numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks four runs rather than six, while the other quizzes keep three and four. Two is the fewest that shows each item doubled, as Copying an array walks two.");
+  let sizes = [2, 2, 3, 3, 4, 4];
   let pool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   let example_items = [3, 1, 4];
   function program_with(items, pushed) {
@@ -70,7 +71,7 @@ export function app_learn_js_lesson_array_for_push_double() {
     return code;
   }
   function batch_get() {
-    "six programs, arrays of three and four numbers three times each, shuffled";
+    "six programs, arrays of two, three and four numbers twice each, shuffled";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let size = list_get(sizes, k);
