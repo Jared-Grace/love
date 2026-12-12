@@ -144,6 +144,13 @@ export function app_shared_money_section_code_public() {
         "Pòl te di legliz la pou yo pa trennen youn lòt devan jij moun ki pa konnen Bondye (1 Korentyen 6:1-8). Nou pa pral sèvi ak dwa otè yon gouvènman pou n rele yon frè nan tribinal paske li pataje Bib la. Si gen yon bagay pou regle, se devan legliz la li regle, pa devan yon gouvènman.",
       ],
     },
+    npi: {
+      title: "स्रोत कोड सार्वजनिक छ",
+      lines: [
+        "जो कोहीले पनि स्रोत कोड लिएर प्रयोग गर्न सक्छ, अर्को ठाउँमा यस्तै कुरा बनाउन पनि। स्रोत कोड https://github.com/Jared-Grace/love मा छ",
+        "पावलले मण्डलीलाई एक-अर्कालाई संसारका न्यायाधीशहरूकहाँ नलैजानू भने (१ कोरिन्थी ६:१-८)। बाइबल बाँडेको कारण हामी कुनै सरकारको प्रतिलिपि अधिकार प्रयोग गरेर कुनै भाइमाथि मुद्दा हाल्दैनौँ। केही मिलाउनुपर्ने भए, त्यो कुनै संसारिक सरकारसामु होइन, मण्डलीसामु मिलाइन्छ।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "The source code is public",
@@ -272,6 +279,13 @@ export function app_shared_money_section_code_public() {
         ],
       },
       hat: {
+        title: "The source code is public",
+        lines: [
+          "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
+          "Paul told the church not to drag one another before secular judges (1 Corinthians 6:1-8). We are not going to use a government's copyright to sue a brother for sharing the Bible. If there is something to settle, it is settled before the church, not a secular government.",
+        ],
+      },
+      npi: {
         title: "The source code is public",
         lines: [
           "Anyone may take the source code and use it, including to build the same thing somewhere else. The source code is at https://github.com/Jared-Grace/love",
