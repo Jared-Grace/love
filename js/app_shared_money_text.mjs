@@ -24,6 +24,7 @@ export function app_shared_money_text() {
     cmn: " 这里的钱怎么用",
     tam: " இங்கே பணம் எப்படிப் பயன்படுத்தப்படுகிறது",
     hat: " Sa ki rive ak lajan isit la",
+    npi: " यहाँ पैसा केमा प्रयोग हुन्छ",
     translated_from: {
       urd: " What happens with money here",
       tgl: " What happens with money here",
@@ -44,6 +45,7 @@ export function app_shared_money_text() {
       cmn: " What happens with money here",
       tam: " What happens with money here",
       hat: " What happens with money here",
+      npi: " What happens with money here",
     },
   };
   let label = app_shared_text_reader_language(texts);
