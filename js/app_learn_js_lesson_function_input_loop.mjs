@@ -11,7 +11,7 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_input_loop() {
   arguments_assert(arguments, 0);
-  ("the seventh inputs lesson: a call inside a loop given i as its input, so show_double(i); writes out the double of each number the loop counts");
+  ("the seventh inputs lesson: a call inside a loop given i as its input, so log_double(i); writes out the double of each number the loop counts");
   ("2026-12-02, at the human's asking: the function called in a loop and the variable as the input put together, as practice with inputs before return");
   ("A set is four questions, each pair once, shuffled; a pair is the first and last number the loop counts. Reading backwards, the wrong program writes the doubled number as n + 2. The wrong outputs are the numbers not doubled, and the first number's double written each time round, for a learner who thinks n keeps the value of the first call.");
   ("The writing is a first draft by Claude 2026-12-02.");
@@ -22,15 +22,15 @@ export function app_learn_js_lesson_function_input_loop() {
     [5, 6],
   ];
   function program_with(pair, expression) {
-    "show_double declared writing out expression, then called with i each time round a loop over the pair's numbers";
+    "log_double declared writing out expression, then called with i each time round a loop over the pair's numbers";
     let first = list_get(pair, 0);
     let last = list_get(pair, 1);
     let lines = [
-      "function show_double(n) {",
+      "function log_double(n) {",
       "  console.log(" + expression + ");",
       "}",
       "for (let i = " + first + "; i <= " + last + "; i++) {",
-      "  show_double(i);",
+      "  log_double(i);",
       "}",
     ];
     let code = list_join_newline(lines);
@@ -67,7 +67,7 @@ export function app_learn_js_lesson_function_input_loop() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "In ",
-      "show_double(i);",
+      "log_double(i);",
       " the input is the variable ",
       "i",
     ]);
@@ -96,7 +96,7 @@ export function app_learn_js_lesson_function_input_loop() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "The loop gives the input",
-    "show_double(i);",
+    "log_double(i);",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {

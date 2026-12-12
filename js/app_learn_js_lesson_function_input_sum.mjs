@@ -12,9 +12,9 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_input_sum() {
   arguments_assert(arguments, 0);
-  ("the fifth inputs lesson: show(2 + 3); writes out 5, since the sum in the call is solved first and the parameter is given its value");
+  ("the fifth inputs lesson: log(2 + 3); writes out 5, since the sum in the call is solved first and the parameter is given its value");
   ("2026-12-02, at the human's asking: after A variable as the input and Two inputs, a sum as the input, as practice with inputs before return");
-  ("A set is four questions, each pair once, shuffled. Reading backwards, the wrong program calls show with only the first number. The wrong outputs are the sum unsolved, for a learner who thinks the sum itself goes in, and the second number alone.");
+  ("A set is four questions, each pair once, shuffled. Reading backwards, the wrong program calls log with only the first number. The wrong outputs are the sum unsolved, for a learner who thinks the sum itself goes in, and the second number alone.");
   ("The writing is a first draft by Claude 2026-12-02.");
   let pairs = [
     [2, 3],
@@ -23,12 +23,12 @@ export function app_learn_js_lesson_function_input_sum() {
     [3, 7],
   ];
   function program_with(input) {
-    "show declared with the parameter n, then called with input written in the call";
+    "log declared with the parameter n, then called with input written in the call";
     let lines = [
-      "function show(n) {",
+      "function log(n) {",
       "  console.log(n);",
       "}",
-      "show(" + input + ");",
+      "log(" + input + ");",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -70,7 +70,7 @@ export function app_learn_js_lesson_function_input_sum() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "In ",
-      "show(1 + 4);",
+      "log(1 + 4);",
       " the input is ",
       "1 + 4",
     ]);
@@ -95,7 +95,7 @@ export function app_learn_js_lesson_function_input_sum() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "A sum as the input",
-    "show(1 + 4);",
+    "log(1 + 4);",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {

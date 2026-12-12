@@ -11,7 +11,7 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_input_two_sum() {
   arguments_assert(arguments, 0);
-  ("the ninth inputs lesson: show_sum(a, b) called as show_sum(5, 2); writes out 7, since the body adds its two parameters");
+  ("the ninth inputs lesson: log_sum(a, b) called as log_sum(5, 2); writes out 7, since the body adds its two parameters");
   ("2026-12-02, at the human's asking for enough function practice before a new function idea: Two inputs and a sum put together");
   ("A set is four questions, each pair once, shuffled. Reading backwards, the wrong program multiplies. The wrong output is the two numbers side by side, as if they were strings.");
   ("The writing is a first draft by Claude 2026-12-02.");
@@ -22,14 +22,14 @@ export function app_learn_js_lesson_function_input_two_sum() {
     [6, 3],
   ];
   function program_with(pair, operator) {
-    "show_sum declared with two parameters, then called with the pair";
+    "log_sum declared with two parameters, then called with the pair";
     let first = list_get(pair, 0);
     let second = list_get(pair, 1);
     let lines = [
-      "function show_sum(a, b) {",
+      "function log_sum(a, b) {",
       "  console.log(a " + operator + " b);",
       "}",
-      "show_sum(" + first + ", " + second + ");",
+      "log_sum(" + first + ", " + second + ");",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -62,7 +62,7 @@ export function app_learn_js_lesson_function_input_two_sum() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "In ",
-      "show_sum(1, 6);",
+      "log_sum(1, 6);",
       " the parameter ",
       "a",
       " is given ",
@@ -82,7 +82,7 @@ export function app_learn_js_lesson_function_input_two_sum() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Add two inputs",
-    "show_sum(a, b)",
+    "log_sum(a, b)",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {

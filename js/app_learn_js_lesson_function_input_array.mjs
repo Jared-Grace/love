@@ -15,9 +15,9 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_input_array() {
   arguments_assert(arguments, 0);
-  ('the eighth inputs lesson: an array as the input, so show_all(["Ruth", "Mary"]); writes out each item, since the parameter list is given the whole array');
+  ('the eighth inputs lesson: an array as the input, so log_all(["Ruth", "Mary"]); writes out each item, since the parameter list is given the whole array');
   ("2026-12-02, at the human's asking: the loop over an array and the inputs lessons put together, as practice with inputs before return");
-  ("A set is four questions, each array once, shuffled. Reading backwards, the wrong program calls show_all with the items the other way round. The wrong outputs are the first item alone and the last item alone, for a learner who thinks only one item goes in.");
+  ("A set is four questions, each array once, shuffled. Reading backwards, the wrong program calls log_all with the items the other way round. The wrong outputs are the first item alone and the last item alone, for a learner who thinks only one item goes in.");
   ("The writing is a first draft by Claude 2026-12-02.");
   let arrays = [
     ["Mary", "John"],
@@ -26,16 +26,16 @@ export function app_learn_js_lesson_function_input_array() {
     ["Peter", "Paul"],
   ];
   function program_of(items) {
-    "show_all declared with the parameter list, then called with the array of items written out";
+    "log_all declared with the parameter list, then called with the array of items written out";
     let codes = list_map(items, json_to);
     let joined = list_join_comma_space(codes);
     let lines = [
-      "function show_all(list) {",
+      "function log_all(list) {",
       "  for (let i = 0; i < list.length; i++) {",
       "    console.log(list[i]);",
       "  }",
       "}",
-      "show_all([" + joined + "]);",
+      "log_all([" + joined + "]);",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -66,7 +66,7 @@ export function app_learn_js_lesson_function_input_array() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "In ",
-      'show_all(["Ruth", "Mary"]);',
+      'log_all(["Ruth", "Mary"]);',
       " the input is an array",
     ]);
     app_learn_js_div_cycle_code(box, [
@@ -87,7 +87,7 @@ export function app_learn_js_lesson_function_input_array() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "An array as the input",
-    'show_all(["Ruth", "Mary"]);',
+    'log_all(["Ruth", "Mary"]);',
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {

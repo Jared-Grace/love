@@ -13,7 +13,7 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_bigger() {
   arguments_assert(arguments, 0);
-  ("a function with an if: bigger(a, b) returns a in its if and b in its else, the show_bigger lesson written again so the bigger number comes back rather than being written out");
+  ("a function with an if: bigger(a, b) returns a in its if and b in its else, the log_bigger lesson written again so the bigger number comes back rather than being written out");
   ("2026-12-04, at the human's asking: after the one-line functions, functions with an if, easiest first");
   ("A set is four questions, each pair once, shuffled; in two the first input is the bigger. Reading backwards, the wrong program has its two returns the other way round, so the smaller comes back. The wrong outputs are the smaller number, and true, which is what returning the comparison itself would write out.");
   ("The writing is a first draft by Claude 2026-12-04.");
@@ -66,20 +66,13 @@ export function app_learn_js_lesson_function_bigger() {
     return order;
   }
   function above(root, context) {
-    "show_bigger remembered, then the bigger returned rather than written out";
+    "log_bigger remembered, then the bigger returned rather than written out";
     let box_remember = app_learn_js_container_light_blue(root);
     app_learn_js_remember_from_lesson(
       box_remember,
       context,
       app_learn_js_lesson_function_input_two_if,
-      [
-        "",
-        "show_bigger(a, b)",
-        " writes out the bigger of ",
-        "a",
-        " and ",
-        "b",
-      ],
+      ["", "log_bigger(a, b)", " writes out the bigger of ", "a", " and ", "b"],
     );
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [

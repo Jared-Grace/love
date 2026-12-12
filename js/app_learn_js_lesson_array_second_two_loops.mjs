@@ -65,8 +65,9 @@ export function app_learn_js_lesson_array_second_two_loops() {
     return code;
   }
   function inputs_get() {
-    "six arrays, three of four numbers and three of five, the second biggest after the biggest in half of them";
-    let sizes = [4, 4, 4, 5, 5, 5];
+    "six arrays, two each of three, four and five numbers, the second biggest after the biggest in half of them";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks six runs rather than eight, while the other quizzes keep four and five. Three is the fewest that still fits both ways round, the last never the second biggest: biggest, second, smallest and second, biggest, smallest.";
+    let sizes = [3, 3, 4, 4, 5, 5];
     let afters = [true, false, true, false, true, false];
     let inputs = [];
     for (let k = 0; less_than(k, sizes.length); k++) {

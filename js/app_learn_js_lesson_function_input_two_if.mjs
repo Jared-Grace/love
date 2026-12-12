@@ -11,7 +11,7 @@ import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_less
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_input_two_if() {
   arguments_assert(arguments, 0);
-  ("the eleventh inputs lesson: show_bigger(a, b) has an if that compares its two parameters, and writes out the bigger");
+  ("the eleventh inputs lesson: log_bigger(a, b) has an if that compares its two parameters, and writes out the bigger");
   ("2026-12-02, at the human's asking for enough function practice before a new function idea: Two inputs and An if checks the input put together");
   ("A set is four questions, each pair once, shuffled; in two the first input is the bigger. Reading backwards, the wrong program compares with less than. The wrong output is both numbers, as if both branches ran.");
   ("The writing is a first draft by Claude 2026-12-02.");
@@ -22,18 +22,18 @@ export function app_learn_js_lesson_function_input_two_if() {
     [1, 4],
   ];
   function program_with(pair, operator) {
-    "show_bigger declared with two parameters, then called with the pair";
+    "log_bigger declared with two parameters, then called with the pair";
     let first = list_get(pair, 0);
     let second = list_get(pair, 1);
     let lines = [
-      "function show_bigger(a, b) {",
+      "function log_bigger(a, b) {",
       "  if (a " + operator + " b) {",
       "    console.log(a);",
       "  } else {",
       "    console.log(b);",
       "  }",
       "}",
-      "show_bigger(" + first + ", " + second + ");",
+      "log_bigger(" + first + ", " + second + ");",
     ];
     let code = list_join_newline(lines);
     return code;
@@ -65,7 +65,7 @@ export function app_learn_js_lesson_function_input_two_if() {
     let box = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box, [
       "The body of function ",
-      "show_bigger",
+      "log_bigger",
       " has an ",
       "if",
       " that compares the parameters ",
@@ -75,7 +75,7 @@ export function app_learn_js_lesson_function_input_two_if() {
     ]);
     app_learn_js_div_cycle_code(box, [
       "In ",
-      "show_bigger(9, 4);",
+      "log_bigger(9, 4);",
       " the condition ",
       "a > b",
       " is ",
@@ -91,7 +91,7 @@ export function app_learn_js_lesson_function_input_two_if() {
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Compare two inputs",
-    "show_bigger(a, b)",
+    "log_bigger(a, b)",
   );
   let lesson = app_learn_js_lesson_code_logged_wrong_programs_stepping(
     {
