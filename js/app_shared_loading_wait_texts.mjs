@@ -24,6 +24,7 @@ export function app_shared_loading_wait_texts() {
     cmn: "请稍等",
     tam: "ஒரு நிமிடம், தயவுசெய்து",
     hat: "Yon ti moman, tanpri",
+    npi: "कृपया एकछिन पर्खनुहोस्",
     translated_from: {
       urd: "One moment, please",
       tgl: "One moment, please",
@@ -44,6 +45,7 @@ export function app_shared_loading_wait_texts() {
       cmn: "One moment, please",
       tam: "One moment, please",
       hat: "One moment, please",
+      npi: "One moment, please",
     },
   };
   return texts;
