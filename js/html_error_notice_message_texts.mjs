@@ -38,6 +38,7 @@ export function html_error_notice_message_texts() {
       cmn: "Sorry — this didn't finish loading.",
       tam: "Sorry — this didn't finish loading.",
       hat: "Sorry — this didn't finish loading.",
+      npi: "Sorry — this didn't finish loading.",
     },
     deu: "Entschuldigung — die Seite wurde nicht vollständig geladen.",
     rus: "Извините — страница загрузилась не полностью.",
@@ -46,6 +47,7 @@ export function html_error_notice_message_texts() {
     cmn: "抱歉 — 页面没有完全加载。",
     tam: "மன்னிக்கவும் — இது முழுமையாக ஏற்றப்படவில்லை.",
     hat: "Padon — sa a pa t fin chaje nèt.",
+    npi: "माफ गर्नुहोस् — यो पूरा लोड भएन।",
   };
   return r;
 }

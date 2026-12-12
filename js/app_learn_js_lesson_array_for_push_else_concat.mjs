@@ -1,10 +1,11 @@
+import { math_min } from "./math_min.mjs";
+import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
-import { multiply } from "./multiply.mjs";
 import { floor } from "./floor.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { subtract } from "./subtract.mjs";
@@ -24,7 +25,7 @@ export function app_learn_js_lesson_array_for_push_else_concat() {
   arguments_assert(arguments, 0);
   ('moving every copy of one letter to the end: let move = "x"; one for loop pushing a[i] to moved if it is move, else to keep, then console.log(keep.concat(moved))');
   ("2026-11-25, at the human's asking, after Concat. Not picked, as the human chose: two for loops one after another, the first pushing what is not move and the second what is, put after Leave one value out - it checks every letter twice with two opposite tests, and two loops filling one array is already taught by Two arrays into a new one. Splitting into two arrays with if and else is taught by Evens and odds; the new fact here is joining the two with concat, so the letters that matched come last and the others keep their order.");
-  ("The letter moved is held in move rather than written in each test, at the human's asking, and is a letter rather than 0, so it is not mistaken for an index. Each input is five or six letters from b c d f g h k m, one of them moved, appearing one to three times, the others different; it is drawn again until moving changes it.");
+  ("The letter moved is held in move rather than written in each test, at the human's asking, and is a letter rather than 0, so it is not mistaken for an index. Each input is three, five or six letters from b c d f g h k m (the threes since 2026-12-12, at the human's asking: goal is to save time and not teach repetition), one of them moved, appearing one to three times, the others different; it is drawn again until moving changes it.");
   ("The wrong programs are: moved.concat(keep) (the matching letters first), writing out keep alone, and the two pushes swapped. None has a loop that can run forever. The other wrong answer offered is a as it was.");
   ("The writing is a first draft by Claude 2026-11-25.");
   let letters = ["b", "c", "d", "f", "g", "h", "k", "m"];
@@ -84,9 +85,11 @@ export function app_learn_js_lesson_array_for_push_else_concat() {
     return after;
   }
   function input_drawn(size) {
-    "size letters, one of them moved and there one to three times";
+    "size letters, one of them moved and there one to three times, never every letter, since then nothing moves and the reshuffle below could not stop";
     let left = Math.random();
-    let p = multiply(left, 3);
+    let b = subtract(size, 1);
+    let right = math_min(3, b);
+    let p = multiply(left, right);
     let copies = 1 + floor(p);
     let picked = list_shuffle_take(letters, subtract(size, copies) + 1);
     let move2 = picked[0];
@@ -105,8 +108,8 @@ export function app_learn_js_lesson_array_for_push_else_concat() {
     return input5;
   }
   function inputs_get() {
-    "six inputs, of five and six letters three times each";
-    let sizes = [5, 5, 5, 6, 6, 6];
+    "six inputs, of three, five and six letters twice each; three keeps a step-through short";
+    let sizes = [3, 3, 5, 5, 6, 6];
     let inputs = list_map(sizes, input_drawn);
     return inputs;
   }

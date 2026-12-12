@@ -37,6 +37,7 @@ export function html_error_notice_button_texts() {
       cmn: "Try again",
       tam: "Try again",
       hat: "Try again",
+      npi: "Try again",
     },
     deu: "Erneut versuchen",
     rus: "Попробовать снова",
@@ -45,6 +46,7 @@ export function html_error_notice_button_texts() {
     cmn: "重试",
     tam: "மீண்டும் முயலுங்கள்",
     hat: "Eseye ankò",
+    npi: "फेरि प्रयास गर्नुहोस्",
   };
   return r;
 }

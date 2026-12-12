@@ -1,11 +1,11 @@
-import { math_max } from "./math_max.mjs";
-import { less_than } from "./less_than.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_map } from "./list_map.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { less_than } from "./less_than.mjs";
+import { math_max } from "./math_max.mjs";
 import { range_1 } from "./range_1.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { not } from "./not.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_biggest } from "./app_learn_js_lesson_array_for_biggest.mjs";
@@ -20,7 +20,7 @@ export function app_learn_js_lesson_array_for_biggest_so_far() {
   arguments_assert(arguments, 0);
   ("the biggest so far, pushed each time round: big keeps the biggest so far and bigs.push(big); after the if, then console.log(bigs)");
   ("2026-11-26, at the human's asking, just before Each rise, which pushes a value worked out from the smallest so far the same way. Biggest number already keeps the biggest so far and Keep each total already pushes a running value each time round; the new fact is the two together, which shows big never going down.");
-  ("Each input is five or six different numbers from 1 to 9, drawn again until some number is not a new biggest, so pushing a[i] gives another answer.");
+  ("Each input is three, five or six different numbers from 1 to 9 (the threes since 2026-12-12, at the human's asking: goal is to save time and not teach repetition), drawn again until some number is not a new biggest, so pushing a[i] gives another answer.");
   ("The wrong programs are: bigs.push(big) inside the if (only each new biggest, and not the first number), bigs.push(a[i]) (a copy of a), and a[i] < big (the smallest so far). Each loops over a.length, so all stop. The other wrong answer offered is the biggest number pushed for every item.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, compare, push_inside, pushed) {
@@ -91,8 +91,8 @@ export function app_learn_js_lesson_array_for_biggest_so_far() {
     return items6;
   }
   function inputs_get() {
-    "six arrays, of five and six numbers three times each";
-    let counts = [5, 5, 5, 6, 6, 6];
+    "six arrays, of three, five and six numbers twice each; three is the fewest where some number is not a new biggest, and keeps a step-through short";
+    let counts = [3, 3, 5, 5, 6, 6];
     let inputs = list_map(counts, input_drawn);
     return inputs;
   }
