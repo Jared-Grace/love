@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_loop_runs_long_gate_run } from "./app_learn_js_program_step_loop_runs_long_gate_run.mjs";
 import { reply_bible_references_closed_cases_gate_run } from "./reply_bible_references_closed_cases_gate_run.mjs";
 import { reply_bible_verses_cases_gate_run } from "./reply_bible_verses_cases_gate_run.mjs";
 import { app_learn_js_names_unworded_gate_run } from "./app_learn_js_names_unworded_gate_run.mjs";
@@ -1308,6 +1309,7 @@ export function qa_gates() {
     giveaway_psalms_boxes_whole_gate_run,
     app_learn_js_quiz_lines_order_indent_gate_run,
     app_learn_js_program_step_presses_gate_run,
+    app_learn_js_program_step_loop_runs_long_gate_run,
     bible_glyph_chapters_note_glyph_gate_run,
     functions_outside_direct_gate_run,
     app_learn_eng_gloss_urdu_bible_quotes_absent_gate_run,
