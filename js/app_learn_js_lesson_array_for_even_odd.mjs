@@ -21,7 +21,7 @@ export function app_learn_js_lesson_array_for_even_odd() {
   arguments_assert(arguments, 0);
   ("one array split into two: let a = [4, 7, 2, 9]; let evens = []; let odds = []; for (let i = 0; i < a.length; i++) { if (a[i] % 2 === 0) { evens.push(a[i]); } else { odds.push(a[i]); } } console.log(evens); console.log(odds); writes out [4, 2] then [7, 9]");
   ("2026-11-22, at the human's asking: push inside an if (455) with an else (274), so every item goes to one of two arrays - the first lesson that fills two arrays in one loop. The even check is n % 2 === 0 (254).");
-  ("A set is six questions, each five numbers from 1 to 9 with two or three even, shuffled, so both arrays always get something.");
+  ("A set is six questions, four of five numbers from 1 to 9 with two or three even and two of three numbers with one or two even (the threes since 2026-12-12, at the human's asking: goal is to save time and not teach repetition), shuffled, so both arrays always get something.");
   ("The wrong programs are: === 1 in place of === 0 (the two arrays swapped), evens.push in the else too (evens is a copy of a, odds stays empty), and i % 2 in place of a[i] % 2 (the index is asked, not the item).");
   ("The writing is a first draft by Claude 2026-11-22.");
   let example_input = [4, 7, 2, 9];
@@ -59,10 +59,11 @@ export function app_learn_js_lesson_array_for_even_odd() {
     let r = [];
     return r;
   }
-  function input_with(even_count) {
-    "five numbers from 1 to 9, that many of them even, shuffled";
+  function input_with(shape) {
+    "shape[0] numbers from 1 to 9, shape[1] of them even, shuffled";
+    let even_count = shape[1];
     let evens = list_shuffle_take([2, 4, 6, 8], even_count);
-    let odd_count = subtract(5, even_count);
+    let odd_count = subtract(shape[0], even_count);
     let odds = list_shuffle_take([1, 3, 5, 7, 9], odd_count);
     let all = list_concat(evens, odds);
     let count = list_size(all);
@@ -70,8 +71,16 @@ export function app_learn_js_lesson_array_for_even_odd() {
     return items5;
   }
   function inputs_get() {
-    "six inputs, two or three even numbers in each";
-    let inputs = list_map([2, 2, 2, 3, 3, 3], input_with);
+    "six inputs: two of three numbers, one or two of them even, so a step-through stays short; four of five numbers, two or three of them even";
+    let shapes = [
+      [3, 1],
+      [3, 2],
+      [5, 2],
+      [5, 2],
+      [5, 3],
+      [5, 3],
+    ];
+    let inputs = list_map(shapes, input_with);
     let shuffled = list_shuffle_take(inputs, 6);
     return shuffled;
   }

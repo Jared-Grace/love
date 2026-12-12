@@ -26,8 +26,9 @@ export function app_learn_js_lesson_array_for_count_between() {
   ("how many numbers are from 3 to 7: let count = 0; for (let i = 0; i < a.length; i++) { if (3 <= a[i] && a[i] <= 7) { count++; } } console.log(count);");
   ("2026-11-26, changed the same day: written 3 <= a[i] && a[i] <= 7 rather than a[i] >= 3, since In between teaches a < b && b < c with the middle repeated and the ends outside; only <= for < is new.");
   ("2026-11-26, at the human's asking, just after the counting and keeping lessons with an if. In between already joins two comparisons with &&, and How many joys? already counts; the new fact is the joined test inside a loop's if. Always 3 to 7, so the title can say it.");
-  ("Each input is five or six numbers from 1 to 9, drawn again until 3 or 7 is among them, some are inside and some outside, and the wrong programs all give other answers.");
+  ("Each input is four or six numbers from 1 to 9, drawn again until 3 or 7 is among them, some are inside and some outside, and the wrong programs all give other answers.");
   ("2026-12-12, at the human's asking (goal is to save time and not teach repetition): two of the six arrays hold five numbers, so the step-by-step quiz, which draws only the arrays its loop runs over fewest times, steps through five where it stepped through six; the other quizzes still see the six. Five numbers still give five different answers, for example 2, 5, 8, 3, 9: from 3 to 7 is 2, all is 5, strictly between is 1, at least 3 is 4, outside is 3.");
+  ("2026-12-12, asked next (minimize every lesson's step-through): the two short arrays hold four, the fewest that can work. The five answers must all differ and none can pass the length, so four numbers must give exactly 0, 1, 2, 3 and 4. Inside must then be 1: 0 makes outside 4, the same as all; 2 makes outside 2 too; 3 makes at least 3 reach 3 or more where only 0 and 2 are left. So one number is 3 or 7, strictly between gets 0, at least 3 gets 2 (that one and an 8 or a 9), and the other two are 1 or 2, for example 1, 3, 9, 2. About one draw in 34 fits, so the redraw stops quickly. Three numbers cannot give five different answers from 0 to 3.");
   ("The wrong programs are: || (every number is at least 3 or at most 7, so all are counted), > 3 && < 7 (3 and 7 left out), and >= 3 alone (the big ones counted too). The loop counts up to a.length, so all stop. The other wrong answer offered is how many are outside.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, test) {
@@ -120,8 +121,8 @@ export function app_learn_js_lesson_array_for_count_between() {
     return items8;
   }
   function inputs_get() {
-    "six arrays, two of five numbers and four of six, shuffled";
-    let sizes = [5, 5, 6, 6, 6, 6];
+    "six arrays, two of four numbers and four of six, shuffled; four is the fewest where every program gives its own answer";
+    let sizes = [4, 4, 6, 6, 6, 6];
     list_shuffle(sizes);
     function lambda6(size3) {
       let r6 = input_drawn(size3);

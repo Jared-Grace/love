@@ -1,9 +1,10 @@
+import { math_min } from "./math_min.mjs";
+import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { range_1 } from "./range_1.mjs";
 import { not } from "./not.mjs";
 import { not_equal } from "./not_equal.mjs";
-import { multiply } from "./multiply.mjs";
 import { floor } from "./floor.mjs";
 import { subtract } from "./subtract.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
@@ -23,7 +24,7 @@ export function app_learn_js_lesson_array_for_missing() {
   arguments_assert(arguments, 0);
   ("the numbers missing from 1 up to top: for (let n = 1; n <= top; n++) { if (!a.includes(n)) { missing.push(n); } } then console.log(missing)");
   ("2026-11-26, at the human's asking: looping over the numbers a should hold and pushing each one a does not include, put after In a, not in b. Not picked, as the human chose: adding up 1 to top and taking away a's total, which only works when exactly one number is missing. In a, not in b already pushes what one array does not include; the new fact is looping over the numbers 1 up to top rather than over an array, with For up to and including's <=.");
-  ("Each input has a top of 5, 6 or 7 and leaves out one to three of the numbers 1 up to top, the rest shuffled.");
+  ("Each input has a top of 3, 5, 6 or 7 and leaves out one to three of the numbers 1 up to top, never more than top - 2, the rest shuffled. The tops of 3, which leave out one, keep a step-through short (2026-12-12, at the human's asking: goal is to save time and not teach repetition).");
   ("The wrong programs are: includes without ! (the numbers that are there), n < top in place of n <= top (the top number never asked), and n starting at 0 (0 counted as missing). All are for loops counting up to a number, so all stop. The other wrong answer offered is the missing numbers with the top one left off.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(input, start, condition, asked) {
@@ -77,9 +78,11 @@ export function app_learn_js_lesson_array_for_missing() {
     return outputs;
   }
   function input_drawn(top) {
-    "1 up to top with one to three numbers left out, shuffled";
+    "1 up to top with one to three numbers left out, at most top - 2 so two stay, shuffled";
     let left = Math.random();
-    let p = multiply(left, 3);
+    let b2 = subtract(top, 2);
+    let right = math_min(3, b2);
+    let p = multiply(left, right);
     let gone = 1 + floor(p);
     let list = range_1(top);
     let count = subtract(top, gone);
@@ -92,8 +95,8 @@ export function app_learn_js_lesson_array_for_missing() {
     return input6;
   }
   function inputs_get() {
-    "six inputs, tops of 5, 6 and 7 twice each";
-    let tops = [5, 5, 6, 6, 7, 7];
+    "six inputs, tops of 3, 5, 6 and 7; the two of 3 keep a step-through short";
+    let tops = [3, 3, 5, 6, 7, 7];
     let inputs = list_map(tops, input_drawn);
     return inputs;
   }
