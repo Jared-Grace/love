@@ -22,6 +22,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
     cmn: "问 AI：",
     tam: "ஒரு AI-யிடம் கேளுங்கள்:",
     hat: "Mande yon AI:",
+    npi: "AI लाई सोध्नुहोस्:",
     translated_from: {
       urd: "Ask an AI:",
       tgl: "Ask an AI:",
@@ -42,6 +43,7 @@ export function app_shared_bible_word_ask_ai_text_get() {
       cmn: "Ask an AI:",
       tam: "Ask an AI:",
       hat: "Ask an AI:",
+      npi: "Ask an AI:",
     },
   };
   let v = app_shared_text_reader_language(texts);
