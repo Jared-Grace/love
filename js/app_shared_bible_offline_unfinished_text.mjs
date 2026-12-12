@@ -99,6 +99,10 @@ export function app_shared_bible_offline_unfinished_text(name) {
         "Telechajman sa a pa t fini. Èske ou ta renmen tcheke koneksyon w epi eseye ",
       after: " ankò?",
     },
+    npi: {
+      before: "त्यो डाउनलोड पूरा भएन। के तपाईं आफ्नो इन्टरनेट जाँचेर ",
+      after: " फेरि प्रयास गर्न चाहनुहुन्छ?",
+    },
     translated_from: {
       urd: {
         before:
@@ -191,6 +195,11 @@ export function app_shared_bible_offline_unfinished_text(name) {
         after: " again?",
       },
       hat: {
+        before:
+          "That download did not finish. Would you like to check your connection and try ",
+        after: " again?",
+      },
+      npi: {
         before:
           "That download did not finish. Would you like to check your connection and try ",
         after: " again?",
