@@ -22,6 +22,7 @@ export function app_shared_all_apps_button_text() {
     cmn: " 所有应用",
     tam: " எல்லா ஆப்களும்",
     hat: " Tout aplikasyon yo",
+    npi: " सबै एपहरू",
     translated_from: {
       urd: " All apps",
       tgl: " All apps",
@@ -42,6 +43,7 @@ export function app_shared_all_apps_button_text() {
       cmn: " All apps",
       tam: " All apps",
       hat: " All apps",
+      npi: " All apps",
     },
   };
   let label = app_shared_text_reader_language(texts);
