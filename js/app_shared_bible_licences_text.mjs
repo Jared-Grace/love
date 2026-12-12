@@ -24,6 +24,7 @@ export function app_shared_bible_licences_text() {
     cmn: " 这里的圣经，以及提供者",
     tam: " இங்குள்ள வேதாகமங்களும், அவற்றைக் கொடுத்தவர்களும்",
     hat: " Bib ki isit yo, ak moun ki te bay yo",
+    npi: " यहाँका बाइबलहरू, र तिनलाई कसले दिए",
     translated_from: {
       urd: " The Bibles here, and who gave them",
       tgl: " The Bibles here, and who gave them",
@@ -44,6 +45,7 @@ export function app_shared_bible_licences_text() {
       cmn: " The Bibles here, and who gave them",
       tam: " The Bibles here, and who gave them",
       hat: " The Bibles here, and who gave them",
+      npi: " The Bibles here, and who gave them",
     },
   };
   let label = app_shared_text_reader_language(texts);
