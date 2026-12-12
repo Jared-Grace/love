@@ -23,7 +23,7 @@ export function app_learn_js_lesson_array_for_in_order_inside() {
   ("whether the items of b are in a, in the same order: let j = 0; for (let i = 0; i < a.length; i++) { if (a[i] === b[j]) { j++; } } console.log(j === b.length); writes out true for a = ['x', 'y', 'z', 'y'] and b = ['x', 'z']");
   ("2026-11-25, at the human's asking, the first of three steps towards merging two sorted arrays (then Smaller first, then the merge itself). The one new fact is a second index, j, that moves on its own: i moves every time, j only when it finds what it looks for.");
   ("j < b.length && guards the end of b: once every item of b is found, the && stops early and b[j], which would read past the end, is never read. In JavaScript it would read undefined, which no item equals, so the answer is the same without it - but the step-by-step quiz refuses to read past the end, and the guard says what is meant.");
-  ("The inputs are letters x, y and z: a four or five long, b two long, the answer true for half of them. An input is drawn again until at least one wrong program writes out the other answer.");
+  ("The inputs are letters x, y and z: a three, four or five long, b two long, the answer true for half of them. An input is drawn again until at least one wrong program writes out the other answer.");
   ("The wrong programs are: j++ with no if (j counts every item of a), b[i] for b[j] (a must start with b) and b[0] for b[j] (counts how many times the first item of b is in a).");
   ("The writing is a first draft by Claude 2026-11-25.");
   let example_input = [
@@ -75,10 +75,10 @@ export function app_learn_js_lesson_array_for_in_order_inside() {
     }
     return items;
   }
-  function input_drawn(wanted) {
-    "a four or five long and b two long, drawn again until the answer is wanted and some wrong program writes out the other answer";
+  function input_drawn(wanted, sizes) {
+    "a one of sizes long and b two long, drawn again until the answer is wanted and some wrong program writes out the other answer";
     while (true) {
-      let size = list_random_item([4, 5]);
+      let size = list_random_item(sizes);
       let v4 = letters_of(size);
       let v5 = letters_of(2);
       let input5 = [v4, v5];
@@ -100,8 +100,38 @@ export function app_learn_js_lesson_array_for_in_order_inside() {
     }
   }
   function inputs_get() {
-    let wanted_list = ["true", "false", "true", "false", "true", "false"];
-    let inputs = list_map(wanted_list, input_drawn);
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: one true and one false have a three long, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four and still sees both answers, while the other quizzes keep four or five. Both redraws still end: a true one, as x, z, y for x, y, makes j++ with no if give 3, never 2; a false one, as y, x, y for y, z, makes b[0] for b[j] count 2.";
+    let shapes = [
+      {
+        wanted: "true",
+        sizes: [3],
+      },
+      {
+        wanted: "false",
+        sizes: [3],
+      },
+      {
+        wanted: "true",
+        sizes: [4, 5],
+      },
+      {
+        wanted: "false",
+        sizes: [4, 5],
+      },
+      {
+        wanted: "true",
+        sizes: [4, 5],
+      },
+      {
+        wanted: "false",
+        sizes: [4, 5],
+      },
+    ];
+    function input_shaped(shape) {
+      let input6 = input_drawn(shape.wanted, shape.sizes);
+      return input6;
+    }
+    let inputs = list_map(shapes, input_shaped);
     let shuffled = list_shuffle_take(inputs, 6);
     return shuffled;
   }

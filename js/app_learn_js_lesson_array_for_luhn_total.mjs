@@ -1,6 +1,3 @@
-import { equal } from "./equal.mjs";
-import { modulo } from "./modulo.mjs";
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
@@ -10,10 +7,14 @@ import { js_code_for_start_condition_update_lines } from "./js_code_for_start_co
 import { list_concat_multiple } from "./list_concat_multiple.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_sum } from "./list_sum.mjs";
+import { modulo } from "./modulo.mjs";
+import { equal } from "./equal.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_get } from "./list_get.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { not } from "./not.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -22,7 +23,6 @@ import { list_first } from "./list_first.mjs";
 import { json_from } from "./json_from.mjs";
 import { list_without } from "./list_without.mjs";
 import { list_unique } from "./list_unique.mjs";
-import { not_equal } from "./not_equal.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -38,10 +38,11 @@ export function app_learn_js_lesson_array_for_luhn_total() {
   arguments_assert(arguments, 0);
   ("whether the items added up end in 0: let a = [5, 2, 3, 5]; let total = 0; for (let i = 0; i < a.length; i++) { total += a[i]; } console.log(total % 10 === 0); writes out false, since the total is 15");
   ("2026-11-20, at the human's asking (2y): the fourth lesson on the way to the Luhn check. Adding up an array (Add them up) and % 10 giving the last digit (Last digit) were each taught on their own; the one new fact is that total % 10 === 0 asks whether the total ends in 0. The next lesson puts all of the Luhn check together.");
-  ("A set is six questions, arrays of four, five and six digits twice each, the digits drawn from 0 to 9 with none twice, shuffled. Three totals end in 0, so the answer is true; three are even but do not end in 0, so the answer is false and % 2 === 0 would say true. An odd total is never drawn, because there % 2 and % 10 both say false.");
+  ("A set is six questions, arrays of three, five and six digits twice each, the digits drawn from 0 to 9 with none twice, shuffled. Three totals end in 0, so the answer is true; three are even but do not end in 0, so the answer is false and % 2 === 0 would say true. An odd total is never drawn, because there % 2 and % 10 both say false.");
   ("Reading forwards, the wrong answers are the other of true and false and the total itself. Reading backwards, the wrong programs are % 2 in place of % 10, writing out total, and !== in place of ===; only those whose output differs are offered, so % 2 drops out where the total ends in 0. !== was added beyond the two the human approved, so a total ending in 0 still offers two wrong programs.");
   ("The writing is a first draft by Claude 2026-11-20.");
-  let sizes = [4, 4, 5, 5, 6, 6];
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: one array ending in 0 and one even that does not are three digits, as 1, 2 and 7 or 1, 2 and 3, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four and still sees both true and false, while the other quizzes keep five and six.");
+  let sizes = [3, 3, 5, 5, 6, 6];
   let numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   let example_items = [5, 2, 3, 5];
   function program_with(items, log) {
@@ -77,7 +78,7 @@ export function app_learn_js_lesson_array_for_luhn_total() {
     return r;
   }
   function batch_get() {
-    "six programs, arrays of four, five and six digits twice each, three totals ending in 0 and three even ones that do not, shuffled";
+    "six programs, arrays of three, five and six digits twice each, three totals ending in 0 and three even ones that do not, shuffled";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let count = list_get(sizes, k);

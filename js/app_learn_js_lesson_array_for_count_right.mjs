@@ -1,13 +1,13 @@
-import { multiply_floor } from "./multiply_floor.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
-import { multiply } from "./multiply.mjs";
+import { multiply_floor } from "./multiply_floor.mjs";
 import { list_get } from "./list_get.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { not_equal } from "./not_equal.mjs";
+import { multiply } from "./multiply.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -23,7 +23,7 @@ export function app_learn_js_lesson_array_for_count_right() {
   arguments_assert(arguments, 0);
   ("how many answers match a key: let right = 0; for (let i = 0; i < key.length; i++) { if (answers[i] === key[i]) { right++; } } console.log(right);");
   ("2026-11-26, at the human's asking, just after the side by side lessons. Two arrays side by side already reads a[i] and b[i] at the same i, and How many joys? already counts with count++; the new fact is comparing the two at the same i and counting the matches, as marking a test against its key does. Are they the same? compares the same way but only says true or false.");
-  ("Each input is a key of four or five letters from a to d, and answers that match it in some places and not others, never all and never none.");
+  ("Each input is a key of three, four or five letters from a to d, and answers that match it in some places and not others, never all and never none.");
   ("The wrong programs are: answers[i] === key[0] (every answer marked against the first), let right = 1 (one too many), and !== (the wrong answers counted). The loop counts up to key.length, so all stop. The other wrong answer offered is key.length, as if every answer were right.");
   ("The writing is a first draft by Claude 2026-11-26.");
   let letters = ["a", "b", "c", "d"];
@@ -125,8 +125,9 @@ export function app_learn_js_lesson_array_for_count_right() {
     return pair7;
   }
   function inputs_get() {
-    "six keys, of four and five letters three times each";
-    let counts = [4, 4, 4, 5, 5, 5];
+    "six keys, of three, four and five letters twice each";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two keys are three letters, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other quizzes keep four and five. fits still holds for three: one or two right, never half. Two wrong answers then fall on one number - one right gives 2 for both let right = 1 and !==, two right gives 3 for let right = 1 and key.length - as four letters with three right already did, so the copy is dropped and a decoy fills its place.";
+    let counts = [3, 3, 4, 4, 5, 5];
     let inputs = list_map(counts, input_drawn);
     return inputs;
   }
