@@ -17,7 +17,8 @@ export function app_learn_js_lesson_array_for_split() {
   arguments_assert(arguments, 0);
   ('a string cut at each comma into an array of words, by a loop: let s = "joy,love"; let sep = ","; ... writes out ["joy", "love"]');
   ("2026-11-22, at the human's asking: the long way before .split, as with join, concat and slice. The separator is one letter, a comma, so one loop with an if and an else does it - no loop inside a loop. A separator of more than one letter is left to .split.");
-  ("A set is six questions, two or three of love, joy and peace joined by commas.");
+  ("A set is six questions, two or three of a, b and c joined by commas.");
+  ("2026-12-12, at the human's asking: the words are one letter each, where they were love, joy and peace, so the string stepped through is at most 5 characters - every letter is a run of the loop, and the goal is teaching the idea, not real-world input that repeats the same presses. The example program above keeps joy and love, since it is read, not stepped through.");
   ('The wrong programs are: no a.push(word) after the loop (the last word lost), no word = "" (each word keeps the ones before it), and no else (the comma kept at the start of the next word).');
   ("The writing is a first draft by Claude 2026-11-22.");
   let example_input = ["joy", "love"];
@@ -65,7 +66,7 @@ export function app_learn_js_lesson_array_for_split() {
     return r;
   }
   function input_sized(size) {
-    let words5 = list_shuffle_take(["love", "joy", "peace"], size);
+    let words5 = list_shuffle_take(["a", "b", "c"], size);
     return words5;
   }
   function inputs_get() {

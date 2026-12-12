@@ -18,7 +18,8 @@ export function app_learn_js_lesson_array_for_split_separator() {
   arguments_assert(arguments, 0);
   ('a string cut at each comma and space into an array of words, by a loop: let s = "joy, love"; let sep = ", "; ... writes out ["joy", "love"]');
   ("2026-11-22, at the human's asking: the separator is held in sep, and s.slice(i, i + sep.length) === sep asks whether it starts at i, so the one loop works for a separator of any length - still no loop inside a loop. After a match, i = i + sep.length - 1 jumps past the rest of it, the - 1 because i++ adds the last 1.");
-  ("A set is six questions, two or three of love, joy and peace joined by a comma and a space.");
+  ("A set is six questions, two or three of a, b and c joined by a comma and a space.");
+  ("2026-12-12, at the human's asking: the words are one letter each, where they were love, joy and peace, so the string the step-by-step parts draw (two words, a, b) is 4 characters - every letter is a run of the loop, and the goal is teaching the idea, not real-world input that repeats the same presses. The example program above keeps joy and love, since it is read, not stepped through.");
   ("The wrong programs are: i = i + 1 after a match (only the comma is passed, so each word after the first keeps its space), i = i + sep.length + 1 (one too far, so the next word loses its first letter), and s[i] === sep (one letter is never two, so nothing is cut). Every one moves i forward on every pass, so each ends. Not picked: leaving out i++, which never ends.");
   ("The writing is a first draft by Claude 2026-11-22.");
   let example_input = ["joy", "love"];
@@ -67,7 +68,7 @@ export function app_learn_js_lesson_array_for_split_separator() {
     return r;
   }
   function input_sized(size) {
-    let words5 = list_shuffle_take(["love", "joy", "peace"], size);
+    let words5 = list_shuffle_take(["a", "b", "c"], size);
     return words5;
   }
   function inputs_get() {

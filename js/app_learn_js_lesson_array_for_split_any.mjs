@@ -17,7 +17,8 @@ export function app_learn_js_lesson_array_for_split_any() {
   arguments_assert(arguments, 0);
   ('a string cut at a comma or a space into an array of words, by a loop: let seps = [",", " "]; ... if (seps.includes(s[i])) ... writes out ["joy", "peace", "love"] for "joy peace,love"');
   ("2026-11-25, at the human's asking, straight after Words apart: the one new fact is that the separator can be any of several letters, kept in an array and asked with .includes, as in In either. Everything else is Words apart's loop.");
-  ("A set is six questions, love, joy and peace in some order, one gap a comma and the other a space, so both separators are always used.");
+  ("A set is six questions, a, b and c in some order, one gap a comma and the other a space, so both separators are always used.");
+  ("2026-12-12, at the human's asking: the words are one letter each, where they were love, joy and peace, so the string stepped through is 5 characters, as a,b c, where it was 14 and took 262 presses - every letter is a run of the loop, and the goal is teaching the idea, not real-world input that repeats the same presses. The example program above keeps joy, peace and love, since it is read, not stepped through.");
   ("The wrong programs are: s[i] === seps[0] (only the comma cuts), s[i] === seps (a letter is never the whole array, so nothing cuts), and no a.push(word) after the loop (the last word lost). Their outputs always differ from each other and from the right one.");
   ("The writing is a first draft by Claude 2026-11-25.");
   let example_input = {
@@ -69,7 +70,7 @@ export function app_learn_js_lesson_array_for_split_any() {
     return r;
   }
   function input_drawn(gaps) {
-    let words = list_shuffle_take(["love", "joy", "peace"], 3);
+    let words = list_shuffle_take(["a", "b", "c"], 3);
     let input5 = {
       words,
       gaps,
