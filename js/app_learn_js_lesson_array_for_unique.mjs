@@ -2,8 +2,8 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { js_code_array } from "./js_code_array.mjs";
 import { list_concat } from "./list_concat.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_get } from "./list_get.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_size } from "./list_size.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -21,7 +21,7 @@ export function app_learn_js_lesson_array_for_unique() {
   arguments_assert(arguments, 0);
   ("each item kept once: let a = [3, 7, 3, 5, 7]; let b = []; for (let i = 0; i < a.length; i++) { if (!b.includes(a[i])) { b.push(a[i]); } } console.log(b); writes out [3, 7, 5]");
   ("2026-11-22, at the human's asking: right after Leave one value out. It puts together that lesson's push inside an if, includes (412) and ! - nothing new. The if now asks the new array b rather than a value, so what b already holds decides what it lets in.");
-  ("A set is six questions, each five or six numbers from 1 to 9 made of three or four different numbers, so every array repeats at least one, shuffled.");
+  ("A set is six questions: two of three numbers, two different with one repeated, which keep a step-through short (2026-12-12, at the human's asking: goal is to save time and not teach repetition); the rest five or six numbers from 1 to 9 made of three or four different numbers, so every array repeats at least one, shuffled.");
   ("Reading forwards, the wrong answers are what the wrong programs write out: the ! left out (nothing is ever in b, so it stays empty), a.includes in place of b.includes (every item is in a, so again nothing is pushed), and the push after the if in place of inside it (a copy of a). Reading backwards, the wrong programs are those three, where each writes out something other than the answer.");
   ("The writing is a first draft by Claude 2026-11-22.");
   let example_input = [3, 7, 3, 5, 7];
@@ -69,10 +69,10 @@ export function app_learn_js_lesson_array_for_unique() {
     return items5;
   }
   function inputs_get() {
-    "six arrays of three or four different numbers, each with one or two repeats";
+    "six arrays: two of only three numbers, one of them repeated, so a step-through stays short; the rest of three or four different numbers with one to three repeats";
     let shapes = [
-      [3, 2],
-      [3, 2],
+      [2, 1],
+      [2, 1],
       [4, 1],
       [4, 1],
       [4, 2],

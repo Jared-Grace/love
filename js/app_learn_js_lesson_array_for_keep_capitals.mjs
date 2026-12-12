@@ -18,15 +18,17 @@ export function app_learn_js_lesson_array_for_keep_capitals() {
   ("The writing is a first draft by Claude 2026-11-23.");
   let example_input = "Jesus said to Peter follow me";
   function inputs_get() {
-    "five sayings with names in them, shuffled";
+    "seven sayings with names in them, two of only three words so a step-through stays short, shuffled";
     let sayings = [
       "Jesus said to Peter follow me",
       "Mary and Martha welcomed Jesus",
       "Paul wrote to Timothy his son",
       "the Lord is my shepherd",
       "Andrew brought Simon to Jesus",
+      "Mary and Martha",
+      "Peter wept bitterly",
     ];
-    let shuffled = list_shuffle_take(sayings, 5);
+    let shuffled = list_shuffle_take(sayings, 7);
     return shuffled;
   }
   function program_with(saying, condition, pushed, logged) {
