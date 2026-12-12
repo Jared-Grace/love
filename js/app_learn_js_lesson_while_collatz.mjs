@@ -1,7 +1,7 @@
-import { js_code_let_json_statement } from "./js_code_let_json_statement.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_code_if_else_lines_multiple } from "./js_code_if_else_lines_multiple.mjs";
 import { list_concat } from "./list_concat.mjs";
+import { js_code_let_json_statement } from "./js_code_let_json_statement.mjs";
 import { js_code_let_statement } from "./js_code_let_statement.mjs";
 import { js_code_while_lines_multiple } from "./js_code_while_lines_multiple.mjs";
 import { js_code_console_log_statement } from "./js_code_console_log_statement.mjs";
@@ -24,6 +24,7 @@ export function app_learn_js_lesson_while_collatz() {
   ("the steps to reach 1: let n = 5; let count = 0; while (n !== 1) { if (n % 2 === 0) { n /= 2; } else { n *= 3; n += 1; } count += 1; } console.log(count); writes out 5, since n goes 5, 16, 8, 4, 2, 1");
   ("2026-11-21, approved by the human: the last of seven number lessons before objects. Halve or triple was taught as one step, counting the runs in Counting the runs, and !== in a while in While not equal; the one new fact is that the step inside a while that stops at 1 counts how many steps n takes to reach 1.");
   ("A set is five questions, n from 2, 4, 8, 16 and 5, shuffled, so it takes at most 5 steps, kept that small at the human's asking so the program can be followed in one's head. 5 is the only one that takes the times-3 side.");
+  ("2026-12-13: the step-by-step quiz, which takes the inputs with the fewest loop runs, walks only 2, 4 and 8, so it never shows the times-3 side; no odd number but 1 reaches 1 in fewer than five steps, so no input of three runs or fewer could. Left so: Halve or triple taught that side, and the one new fact here, counting the steps to 1, shows on the halvings alone. Not picked: walking 5 as well, five runs where three show the idea.");
   ("Reading forwards, the wrong answers are what the wrong programs write out: count starting at 1, one too many; stopping at n > 2, one too few; and writing out n, which is always 1. Reading backwards, the wrong programs are those three, where each writes out something other than the answer.");
   ("The writing is a first draft by Claude 2026-11-21.");
   let example_n = 5;
