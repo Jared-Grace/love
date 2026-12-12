@@ -163,6 +163,14 @@ export function app_shared_money_section_why_receive() {
         "Kado yo bay ak bon kè, pa kado yo mande, ka okipe sèvitè Bondye yo.",
       ],
     },
+    npi: {
+      title: "त्यसो भए किन केही लिने?",
+      lines: [
+        "दाइँ गरिरहेको गोरुको मुख नबाँध्नू (व्यवस्था २५:४, र पावलले १ तिमोथी ५:१८ मा कामदारहरूको बारेमा यही कुरा फेरि भन्छन्)।",
+        "गोरुलाई खुवाइन्छ, ताकि त्यसले अरूको लागि उब्जाइरहन सकोस्।",
+        "माग गरिएका होइन, सित्तैमा दिइएका उपहारहरूले परमेश्‍वरका सेवकहरूको हेरचाह गर्न सक्छन्।",
+      ],
+    },
     translated_from: {
       urd: {
         title: "Then why receive anything at all?",
@@ -309,6 +317,14 @@ export function app_shared_money_section_why_receive() {
         ],
       },
       hat: {
+        title: "Then why receive anything at all?",
+        lines: [
+          "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
+          "The ox is fed so it can keep producing for others.",
+          "Freely given gifts, never demanded ones, can provide for ministers of God.",
+        ],
+      },
+      npi: {
         title: "Then why receive anything at all?",
         lines: [
           "Do not muzzle the ox while it treads out the grain (Deuteronomy 25:4, and Paul says it again of workers in 1 Timothy 5:18).",
