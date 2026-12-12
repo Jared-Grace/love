@@ -1,6 +1,3 @@
-import { list_size_subtract } from "./list_size_subtract.mjs";
-import { js_code_let_json_statement } from "./js_code_let_json_statement.mjs";
-import { integer_even_is } from "./integer_even_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_get_or } from "./property_get_or.mjs";
@@ -21,9 +18,10 @@ import { fn_name } from "./fn_name.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_first } from "./list_first.mjs";
 import { list_join_empty } from "./list_join_empty.mjs";
-import { js_code_let_statement } from "./js_code_let_statement.mjs";
+import { js_code_let_json_statement } from "./js_code_let_json_statement.mjs";
 import { list_take_less_1 } from "./list_take_less_1.mjs";
 import { js_code_array } from "./js_code_array.mjs";
+import { js_code_let_statement } from "./js_code_let_statement.mjs";
 import { list_last } from "./list_last.mjs";
 import { js_code_called } from "./js_code_called.mjs";
 import { js_code_statement } from "./js_code_statement.mjs";
@@ -44,6 +42,8 @@ import { modulo } from "./modulo.mjs";
 import { list_sum } from "./list_sum.mjs";
 import { not } from "./not.mjs";
 import { list_any } from "./list_any.mjs";
+import { text_includes } from "./text_includes.mjs";
+import { integer_even_is } from "./integer_even_is.mjs";
 import { list_filter } from "./list_filter.mjs";
 import { add } from "./add.mjs";
 import { list_sort_number } from "./list_sort_number.mjs";
@@ -54,6 +54,7 @@ import { list_shuffle } from "./list_shuffle.mjs";
 import { list_max } from "./list_max.mjs";
 import { list_min } from "./list_min.mjs";
 import { list_index_of } from "./list_index_of.mjs";
+import { list_size_subtract } from "./list_size_subtract.mjs";
 import { app_learn_js_name_letters } from "./app_learn_js_name_letters.mjs";
 import { js_code_identifier_rename_text } from "./js_code_identifier_rename_text.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
@@ -104,6 +105,12 @@ export function app_learn_js_lesson_array_for_generic(options) {
   let smallest_middle = property_get_or(options, "smallest_middle", false);
   ("2026-11-20, for adding only the even numbers: a lesson may ask for even_and_odd, and each array then holds at least one even and one odd number, and its odd numbers never add up to what its even numbers add up to, so a loop with no if, or one that adds the odd numbers, never gives the right answer by luck");
   let even_and_odd = property_get_or(options, "even_and_odd", false);
+  ("2026-12-12, for Which have e? and How many words have e?: a lesson may hand in letter_some_not_all, a letter, and each array then holds a word with that letter and a word without it, so the step-by-step quiz, walking only the three word array, sees the if come out both true and false");
+  let letter_some_not_all = property_get_or(
+    options,
+    "letter_some_not_all",
+    null,
+  );
   ("2026-11-20, for whether an array is in order: a lesson may ask for in_order_sometimes, and every other array is then in order, smallest first, while the rest are not; an array out of order always ends with its last two items in order, so a loop that sets its answer back to true in an else, which only the last pair decides, never gives the right answer by luck");
   let in_order_sometimes = property_get_or(
     options,
@@ -452,6 +459,23 @@ export function app_learn_js_lesson_array_for_generic(options) {
         while (
           not(list_any(items3, above_split)) ||
           not(list_any(items3, below_split))
+        ) {
+          items3 = list_shuffle_take(fruits, item_count);
+        }
+      }
+      if (not_equal(letter_some_not_all, null)) {
+        function has_letter(word3) {
+          let has = text_includes(word3, letter_some_not_all);
+          return has;
+        }
+        function lacks_letter(word4) {
+          let b4 = has_letter(word4);
+          let lacks = not(b4);
+          return lacks;
+        }
+        while (
+          not(list_any(items3, has_letter)) ||
+          not(list_any(items3, lacks_letter))
         ) {
           items3 = list_shuffle_take(fruits, item_count);
         }
