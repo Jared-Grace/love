@@ -24,6 +24,7 @@ export function app_shared_button_back_text() {
     cmn: " 返回",
     tam: " பின்செல்",
     hat: " Retounen",
+    npi: " पछाडि",
     translated_from: {
       urd: " Back",
       tgl: " Back",
@@ -44,6 +45,7 @@ export function app_shared_button_back_text() {
       cmn: " Back",
       tam: " Back",
       hat: " Back",
+      npi: " Back",
     },
   };
   let label = app_shared_text_reader_language(texts);
