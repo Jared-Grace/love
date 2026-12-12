@@ -22,6 +22,7 @@ export function app_shared_bible_passage_previous_text_get() {
     cmn: "上一段",
     tam: "முந்தைய பகுதி",
     hat: "Pasaj anvan an",
+    npi: "अघिल्लो खण्ड",
     translated_from: {
       urd: "Previous passage",
       tgl: "Previous passage",
@@ -42,6 +43,7 @@ export function app_shared_bible_passage_previous_text_get() {
       cmn: "Previous passage",
       tam: "Previous passage",
       hat: "Previous passage",
+      npi: "Previous passage",
     },
   };
   let v = app_shared_text_reader_language(texts);
