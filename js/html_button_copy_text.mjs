@@ -22,6 +22,7 @@ export function html_button_copy_text() {
     cmn: " 复制",
     tam: " நகலெடு",
     hat: " Kopye",
+    npi: " कपी गर्नुहोस्",
     translated_from: {
       urd: " Copy",
       tgl: " Copy",
@@ -42,6 +43,7 @@ export function html_button_copy_text() {
       cmn: " Copy",
       tam: " Copy",
       hat: " Copy",
+      npi: " Copy",
     },
   };
   let c = app_shared_text_reader_language_copy(texts);
