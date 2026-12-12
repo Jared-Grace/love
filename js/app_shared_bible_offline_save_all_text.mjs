@@ -86,6 +86,10 @@ export function app_shared_bible_offline_save_all_text(size) {
       before: " Sove tout ",
       after: " yo",
     },
+    npi: {
+      before: " सबै ",
+      after: " वटा सुरक्षित गर्नुहोस्",
+    },
     translated_from: {
       urd: {
         before: " Save all ",
@@ -160,6 +164,10 @@ export function app_shared_bible_offline_save_all_text(size) {
         after: " of them",
       },
       hat: {
+        before: " Save all ",
+        after: " of them",
+      },
+      npi: {
         before: " Save all ",
         after: " of them",
       },
