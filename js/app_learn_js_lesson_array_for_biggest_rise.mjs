@@ -21,7 +21,7 @@ export function app_learn_js_lesson_array_for_biggest_rise() {
   arguments_assert(arguments, 0);
   ("the biggest rise from a number to one after it: small is the smallest so far, let rise = a[i] - small; and best keeps the biggest rise, then console.log(best)");
   ("2026-11-26, at the human's asking, after Which numbers are missing?. Smallest number already keeps the smallest so far and Working out in a loop already names a value worked out inside the loop; the new fact is keeping two running values in one loop, the second worked out from the first. The rise is named once, at the human's asking, rather than a[i] - small written twice. Later the same day, at the human's asking, Each rise put just before it, pushing every rise into an array, so this lesson only adds best, kept the way Biggest number keeps big.");
-  ("Each input is five or six different numbers from 1 to 9, in no order, drawn again until some number rises after a smaller one, so best is never 0.");
+  ("Each input is three, five or six different numbers from 1 to 9, in no order, drawn again until some number rises after a smaller one, so best is never 0.");
   ("The wrong programs are: small starting at 0 (the rise from 0, so the biggest number), the rise worked out as small - a[i] (never above 0, so 0), and best = a[i] in place of best = rise. Each loops over a.length, so all stop. The other wrong answer offered is the biggest minus the smallest, which ignores which comes first.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, small_start, rise_of, best_to) {
@@ -85,8 +85,9 @@ export function app_learn_js_lesson_array_for_biggest_rise() {
     return items6;
   }
   function inputs_get() {
-    "six arrays, of five and six numbers three times each";
-    let counts = [5, 5, 5, 6, 6, 6];
+    "six arrays, of three, five and six numbers twice each";
+    "2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three numbers, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks two runs rather than four, while the other quizzes keep five and six. Three is the fewest that keeps a rise after a new smallest, as in 5, 1, 7; there the biggest minus the smallest is the answer too, and is then not offered.";
+    let counts = [3, 3, 5, 5, 6, 6];
     let inputs = list_map(counts, input_drawn);
     return inputs;
   }
