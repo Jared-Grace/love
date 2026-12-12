@@ -60,7 +60,8 @@ export function app_learn_js_lesson_for_prime() {
   }
   function inputs_get() {
     "three primes and three others up to 9, shuffled";
-    let primes = list_shuffle_take([2, 3, 5, 7], 3);
+    "2026-12-13, at the human's asking - a walk through should show what the lesson is for: 3 is always one of the primes. The step-by-step quiz takes the inputs with the fewest loop runs, n of 3 or less, and 2 divides by both its i, so when 3 was not drawn, one set in four, the walk never showed the if leave count alone. 3 divides by 1 and 3 and not by 2. No number that is not prime runs three times or fewer, the least being 4, so the walk always writes out true; the other quizzes show false. Not picked: walking 4 as well, four runs more.";
+    let primes = [3, ...list_shuffle_take([2, 5, 7], 2)];
     let others = list_shuffle_take([4, 6, 8, 9], 3);
     let inputs = list_concat(primes, others);
     list_shuffle(inputs);

@@ -53,7 +53,9 @@ export function app_learn_js_lesson_for_divisors() {
   }
   function inputs_get() {
     "six numbers from 2 to 8, none twice, shuffled";
-    let inputs = list_shuffle_take([2, 3, 4, 5, 6, 7, 8], 6);
+    "2026-12-13, at the human's asking - a walk through should show what the lesson is for: 3 is always one of the six. The step-by-step quiz takes the inputs with the fewest loop runs, n of 3 or less, and 2 divides by both its i, so when 3 was the number left out, one set in seven, the walk never showed the if keep an i out. 3 does: it divides by 1 and 3 and not by 2.";
+    let rest = list_shuffle_take([2, 4, 5, 6, 7, 8], 5);
+    let inputs = list_shuffle_take([3, ...rest], 6);
     return inputs;
   }
   function above(root, context) {
