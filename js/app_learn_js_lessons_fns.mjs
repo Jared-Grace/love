@@ -1,3 +1,4 @@
+import { app_learn_js_lesson_function_sort_method_numbers } from "./app_learn_js_lesson_function_sort_method_numbers.mjs";
 import { app_learn_js_lesson_function_sort_method } from "./app_learn_js_lesson_function_sort_method.mjs";
 import { app_learn_js_lesson_function_each_method } from "./app_learn_js_lesson_function_each_method.mjs";
 import { app_learn_js_lesson_function_bubble_sort_stop } from "./app_learn_js_lesson_function_bubble_sort_stop.mjs";
@@ -1546,6 +1547,7 @@ export function app_learn_js_lessons_fns() {
     app_learn_js_lesson_function_largest_to_end_stop,
     app_learn_js_lesson_function_bubble_sort_stop,
     app_learn_js_lesson_function_sort_method,
+    app_learn_js_lesson_function_sort_method_numbers,
     app_learn_js_lesson_function_range_each,
     app_learn_js_lesson_function_map_each,
     app_learn_js_lesson_function_map_property_map,

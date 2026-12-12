@@ -1058,6 +1058,7 @@ export function app_learn_js_lesson_ids_short() {
         "fn_bubble_sort_stop",
       ),
       app_learn_js_lesson_function_each_method: text_frozen("fn_each_method"),
+      app_learn_js_lesson_function_sort_method: text_frozen("fn_sort_method"),
     };
     return ids;
   }
