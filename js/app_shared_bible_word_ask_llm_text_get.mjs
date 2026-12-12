@@ -27,6 +27,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
     cmn: "🤖 问 {name}",
     tam: "🤖 {name}-இடம் கேளுங்கள்",
     hat: "🤖 Mande {name}",
+    npi: "🤖 {name} लाई सोध्नुहोस्",
     translated_from: {
       urd: "🤖 Ask {name}",
       tgl: "🤖 Ask {name}",
@@ -47,6 +48,7 @@ export function app_shared_bible_word_ask_llm_text_get(llm_name) {
       cmn: "🤖 Ask {name}",
       tam: "🤖 Ask {name}",
       hat: "🤖 Ask {name}",
+      npi: "🤖 Ask {name}",
     },
   };
   let v = app_shared_text_reader_language_filled(texts, {
