@@ -21,7 +21,7 @@ export function app_learn_js_lesson_function_compare_minus() {
   ("compare by subtracting: function compare(a, b) { return a - b; } console.log(compare(3, 8)); writes out -5. a - b is positive when a is bigger, negative when a is smaller and 0 when they are the same, the same side of 0 as the 1, -1 and 0 compare with if and else if returned");
   ("2026-12-12, at the human's asking: a lesson of its own before compare in one line hands a - b to sort, to point out that a > b gives a positive answer, a < b a negative one and the same numbers 0. It is called directly, as Compare two numbers was, so handing it to sort stays the one new thing of the lesson after.");
   ("A set is four pairs, shuffled: two where a is bigger, one where a is smaller and one where they are the same, so each side of 0 is met. Reading backwards, the wrong program hands back b - a, for a learner who mixes up the order, so the sign flips. The wrong outputs are what compare with if and else if returned, for a learner who thinks only -1, 1 or 0 can come back, the sign flipped, and a + b, each kept only when it differs from the right answer.");
-  ("2026-12-12, at the human's asking: each of the three sides of 0 has its example, 9 - 2 is 7, 2 - 9 is -7 and 4 - 4 is 0, numbers none of the pairs asked about uses, so no example gives an answer away.");
+  ("2026-12-12, at the human's asking: each of the three sides of 0 has its example, 7 - 1 is 6, 2 - 6 is -4 and 4 - 4 is 0, numbers none of the pairs asked about uses, so no example gives an answer away. 2026-12-12, at the human's asking: four different numbers for the first two, so the negative example is not the positive one turned round. Not picked: 9 - 2 and 2 - 9, written first, which also used 9 from the pair 12, 9.");
   ("The writing is a first draft by Claude 2026-12-12.");
   let inputs = [
     [3, 8],
@@ -103,9 +103,9 @@ export function app_learn_js_lesson_function_compare_minus() {
       ", ",
       "a - b",
       " is positive: ",
-      "9 - 2",
+      "7 - 1",
       " is ",
-      "7",
+      "6",
     ]);
     app_learn_js_div_cycle_code(box, [
       "When ",
@@ -113,9 +113,9 @@ export function app_learn_js_lesson_function_compare_minus() {
       ", ",
       "a - b",
       " is negative: ",
-      "2 - 9",
+      "2 - 6",
       " is ",
-      "-7",
+      "-4",
     ]);
     app_learn_js_div_cycle_code(box, [
       "When ",
