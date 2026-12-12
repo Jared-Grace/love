@@ -86,6 +86,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
       before: "Sa yo pa t fini: ",
       after: ". Èske ou ta renmen tcheke koneksyon w epi eseye yo ankò?",
     },
+    npi: {
+      before: "यी पूरा भएनन्: ",
+      after: "। के तपाईं आफ्नो इन्टरनेट जाँचेर फेरि प्रयास गर्न चाहनुहुन्छ?",
+    },
     translated_from: {
       urd: {
         before: "These did not finish: ",
@@ -160,6 +164,10 @@ export function app_shared_bible_offline_unfinished_all_text(names) {
         after: ". Would you like to check your connection and try them again?",
       },
       hat: {
+        before: "These did not finish: ",
+        after: ". Would you like to check your connection and try them again?",
+      },
+      npi: {
         before: "These did not finish: ",
         after: ". Would you like to check your connection and try them again?",
       },
