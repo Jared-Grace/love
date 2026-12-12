@@ -1,4 +1,3 @@
-import { list_to_indices } from "./list_to_indices.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
@@ -22,6 +21,7 @@ import { list_first } from "./list_first.mjs";
 import { json_from } from "./json_from.mjs";
 import { list_copy_reverse } from "./list_copy_reverse.mjs";
 import { list_take_less_1 } from "./list_take_less_1.mjs";
+import { list_to_indices } from "./list_to_indices.mjs";
 import { list_without } from "./list_without.mjs";
 import { list_unique } from "./list_unique.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -40,8 +40,9 @@ export function app_learn_js_lesson_array_for_reverse() {
   ('reversing an array into a new one with a backwards for loop: let a = ["joy", "peace", "love"]; let b = []; for (let i = a.length - 1; i >= 0; i--) { b.push(a[i]); } and a for loop writing out each item of b writes out love, peace and joy');
   ("2026-11-20, chosen by the human after Reversing an array (pop into an empty array) and Backwards (a for loop running down). The new fact is that the two join: a backwards for reads a's items last to first, and pushing each one onto an empty b leaves b reversed, while a keeps all its items, because a[i] only reads an item and never takes it out. Not picked: writing out a afterwards as well, to show it is unchanged, which doubles the output to read for a fact the words already say.");
   ("Reading forwards, the wrong answers are the items in a's own order (the loop running up), b missing a's first item (asking i > 0), and the indexes last to first (pushing i, not a[i]). Reading backwards, the wrong programs are those three loops. Rejected: starting at i = a.length, the mistake most often made, because its first push is a[a.length], whose answer, undefined, is not taught yet; Backwards rejected it for the same reason.");
-  ("A set is six questions, arrays of three and four items three times each, shuffled; the items are all different, so every order shows. The writing is a first draft by Claude 2026-11-20.");
-  let sizes = [3, 3, 3, 4, 4, 4];
+  ("A set is six questions, arrays of two, three and four items twice each, shuffled; the items are all different, so every order shows. The writing is a first draft by Claude 2026-11-20.");
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two arrays are two items, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks two runs of each loop rather than three, while the other quizzes keep three and four. Two items still tell every wrong program apart: the loop running up keeps their order, i > 0 leaves one item, and pushing i writes out 1 and 0.");
+  let sizes = [2, 2, 3, 3, 4, 4];
   let example_items = ["joy", "peace", "love"];
   function program_with(items, start, condition, update, pushed_value) {
     "the program: a, an empty b, a for loop pushing pushed_value onto b, then a for loop writing out each item of b";
@@ -76,7 +77,7 @@ export function app_learn_js_lesson_array_for_reverse() {
     return code2;
   }
   function batch_get() {
-    "six programs, arrays of three and four items three times each, shuffled, each reversing a into b";
+    "six programs, arrays of two, three and four items twice each, shuffled, each reversing a into b";
     let count = list_size(sizes);
     let codes2 = [];
     for (let k = 0; less_than(k, count); k++) {
