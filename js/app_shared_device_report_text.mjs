@@ -25,6 +25,7 @@ export function app_shared_device_report_text() {
     cmn: " 上传设备信息",
     tam: " சாதனத் தகவலைப் பதிவேற்றுங்கள்",
     hat: " Voye enfòmasyon aparèy la",
+    npi: " उपकरणको जानकारी पठाउनुहोस्",
     translated_from: {
       urd: " Upload device info",
       tgl: " Upload device info",
@@ -45,6 +46,7 @@ export function app_shared_device_report_text() {
       cmn: " Upload device info",
       tam: " Upload device info",
       hat: " Upload device info",
+      npi: " Upload device info",
     },
   };
   let label = app_shared_text_reader_language(texts);
