@@ -25,6 +25,7 @@ export function app_shared_bible_chapter_whole_text_get() {
     cmn: "整章",
     tam: "முழு அதிகாரம்",
     hat: "Tout chapit la",
+    npi: "पूरै अध्याय",
     translated_from: {
       urd: "Whole chapter",
       tgl: "Whole chapter",
@@ -45,6 +46,7 @@ export function app_shared_bible_chapter_whole_text_get() {
       cmn: "Whole chapter",
       tam: "Whole chapter",
       hat: "Whole chapter",
+      npi: "Whole chapter",
     },
   };
   let label = app_shared_text_reader_language(texts);
