@@ -11,9 +11,7 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_array_shift_value } from "./app_learn_js_lesson_array_shift_value.mjs";
 import { app_learn_js_lesson_function_shift } from "./app_learn_js_lesson_function_shift.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_complete_hidden_write } from "./app_learn_js_program_complete_hidden_write.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_shift_value() {
@@ -113,9 +111,8 @@ export function app_learn_js_lesson_function_shift_value() {
     let box_program = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
     let code3 = program_of(["love", "joy", "peace"]);
-    let lines2 = text_split_newline(code3);
-    let value = eval_console_log_lines(code3);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    ("2026-12-13, at the human's asking: move_left, taught before, is left out of the complete program as it is out of the step-through, with a glass that opens it");
+    app_learn_js_program_complete_hidden_write(box_program, code3);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Give back the one taken off",
