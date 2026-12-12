@@ -22,15 +22,18 @@ export function app_learn_js_lesson_array_for_count_find_capital() {
   ("The writing is a first draft by Claude 2026-11-23.");
   let example_input = ["God is love and love is of god", "GOD"];
   function inputs_get() {
-    "five sayings each with a word written in capitals, shuffled";
+    "seven sayings each with a word written in capitals, shuffled";
+    "2026-12-12, at the human's asking (goal is to save time and not teach repetition): two sayings of four words, so the step-by-step quiz, which draws only the sayings its loop runs over fewest times, steps through four words where the shortest saying before had six; the other quizzes still see the long ones. Each still counts 2 where low === find counts 0, w === f counts 1 and a.length is 4";
     let pairs = [
       ["God is love and love is of god", "GOD"],
       ["Love is patient love is kind", "LOVE"],
       ["Holy holy holy is the Lord", "HOLY"],
       ["the Lord is my shepherd I trust the lord", "LORD"],
       ["Peace I leave with you my peace I give", "PEACE"],
+      ["Truly truly I say", "TRULY"],
+      ["My God my God", "MY"],
     ];
-    let shuffled = list_shuffle_take(pairs, 5);
+    let shuffled = list_shuffle_take(pairs, 7);
     return shuffled;
   }
   function program_with(pair, condition, logged) {

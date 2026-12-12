@@ -24,15 +24,18 @@ export function app_learn_js_lesson_array_for_count_any_case() {
   ("The writing is a first draft by Claude 2026-11-23.");
   let example_input = ["God is love and love is of god", "god"];
   function inputs_get() {
-    "five sayings each with a word written small, shuffled";
+    "seven sayings each with a word written small, shuffled";
+    "2026-12-12, at the human's asking (goal is to save time and not teach repetition): two sayings of four words, so the step-by-step quiz, which draws only the sayings its loop runs over fewest times, steps through four words where the shortest saying before had six; the other quizzes still see the long ones. Each still counts 2 where w === find counts 1 and a.length is 4";
     let pairs = [
       ["God is love and love is of god", "god"],
       ["Love is patient love is kind", "love"],
       ["Holy holy holy is the Lord", "holy"],
       ["Rejoice in the Lord always again I say rejoice", "rejoice"],
       ["Peace I leave with you my peace I give", "peace"],
+      ["Truly truly I say", "truly"],
+      ["My God my God", "my"],
     ];
-    let shuffled = list_shuffle_take(pairs, 5);
+    let shuffled = list_shuffle_take(pairs, 7);
     return shuffled;
   }
   function program_with(pair, compared, logged) {

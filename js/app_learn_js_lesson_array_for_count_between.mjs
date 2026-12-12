@@ -10,6 +10,7 @@ import { equal } from "./equal.mjs";
 import { multiply } from "./multiply.mjs";
 import { floor } from "./floor.mjs";
 import { not } from "./not.mjs";
+import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_expression_in_between } from "./app_learn_js_lesson_expression_in_between.mjs";
@@ -25,7 +26,8 @@ export function app_learn_js_lesson_array_for_count_between() {
   ("how many numbers are from 3 to 7: let count = 0; for (let i = 0; i < a.length; i++) { if (3 <= a[i] && a[i] <= 7) { count++; } } console.log(count);");
   ("2026-11-26, changed the same day: written 3 <= a[i] && a[i] <= 7 rather than a[i] >= 3, since In between teaches a < b && b < c with the middle repeated and the ends outside; only <= for < is new.");
   ("2026-11-26, at the human's asking, just after the counting and keeping lessons with an if. In between already joins two comparisons with &&, and How many joys? already counts; the new fact is the joined test inside a loop's if. Always 3 to 7, so the title can say it.");
-  ("Each input is six numbers from 1 to 9, drawn again until 3 or 7 is among them, some are inside and some outside, and the wrong programs all give other answers.");
+  ("Each input is five or six numbers from 1 to 9, drawn again until 3 or 7 is among them, some are inside and some outside, and the wrong programs all give other answers.");
+  ("2026-12-12, at the human's asking (goal is to save time and not teach repetition): two of the six arrays hold five numbers, so the step-by-step quiz, which draws only the arrays its loop runs over fewest times, steps through five where it stepped through six; the other quizzes still see the six. Five numbers still give five different answers, for example 2, 5, 8, 3, 9: from 3 to 7 is 2, all is 5, strictly between is 1, at least 3 is 4, outside is 3.");
   ("The wrong programs are: || (every number is at least 3 or at most 7, so all are counted), > 3 && < 7 (3 and 7 left out), and >= 3 alone (the big ones counted too). The loop counts up to a.length, so all stop. The other wrong answer offered is how many are outside.");
   ("The writing is a first draft by Claude 2026-11-26.");
   function program_with(items, test) {
@@ -98,32 +100,34 @@ export function app_learn_js_lesson_array_for_count_between() {
     let r4 = differ && (items6.includes(3) || items6.includes(7));
     return r4;
   }
-  function draw() {
+  function draw(size) {
     function lambda5() {
       let left = Math.random();
       let p = multiply(left, 9);
       let r5 = 1 + floor(p);
       return r5;
     }
-    let list = new Array(6).fill(0);
+    let list = new Array(size).fill(0);
     let items7 = list_map(list, lambda5);
     return items7;
   }
-  function input_drawn() {
-    "six numbers, drawn again until every program gives its own answer";
-    let items8 = draw();
+  function input_drawn(size2) {
+    "size2 numbers, drawn again until every program gives its own answer";
+    let items8 = draw(size2);
     while (not(fits(items8))) {
-      items8 = draw();
+      items8 = draw(size2);
     }
     return items8;
   }
   function inputs_get() {
-    "six arrays of six numbers";
-    function lambda6() {
-      let r6 = input_drawn();
+    "six arrays, two of five numbers and four of six, shuffled";
+    let sizes = [5, 5, 6, 6, 6, 6];
+    list_shuffle(sizes);
+    function lambda6(size3) {
+      let r6 = input_drawn(size3);
       return r6;
     }
-    let inputs = list_map([0, 0, 0, 0, 0, 0], lambda6);
+    let inputs = list_map(sizes, lambda6);
     return inputs;
   }
   function above(root, context) {
