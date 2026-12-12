@@ -22,6 +22,7 @@ export function app_shared_biblehub_word_text_get() {
     cmn: "在 BibleHub 中打开这个词",
     tam: "வார்த்தையை BibleHub-இல் திறங்கள்",
     hat: "Louvri mo a nan BibleHub",
+    npi: "शब्दलाई BibleHub मा खोल्नुहोस्",
     translated_from: {
       urd: "Open word in BibleHub",
       tgl: "Open word in BibleHub",
@@ -42,6 +43,7 @@ export function app_shared_biblehub_word_text_get() {
       cmn: "Open word in BibleHub",
       tam: "Open word in BibleHub",
       hat: "Open word in BibleHub",
+      npi: "Open word in BibleHub",
     },
   };
   let v = app_shared_text_reader_language(texts);
