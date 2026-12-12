@@ -11,9 +11,7 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_function_largest_to_end_stop } from "./app_learn_js_lesson_function_largest_to_end_stop.mjs";
 import { app_learn_js_lesson_function_bubble_sort } from "./app_learn_js_lesson_function_bubble_sort.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_complete_known_write } from "./app_learn_js_program_complete_known_write.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_bubble_sort_stop() {
@@ -135,9 +133,7 @@ export function app_learn_js_lesson_function_bubble_sort_stop() {
       " from earlier lessons not shown:",
     ]);
     let code3 = program_of([3, 8, 1, 5]);
-    let lines2 = text_split_newline(code3);
-    let value = app_learn_js_code_known_run(code3, known);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    app_learn_js_program_complete_known_write(box_program, code3, known);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Bubble sort, each walk shorter",

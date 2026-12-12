@@ -1,10 +1,10 @@
-import { subtract } from "./subtract.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { list_join_comma_space } from "./list_join_comma_space.mjs";
+import { subtract } from "./subtract.mjs";
+import { greater_than_equal } from "./greater_than_equal.mjs";
 import { js_value_console_text } from "./js_value_console_text.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -12,9 +12,7 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_expression_string_order } from "./app_learn_js_lesson_expression_string_order.mjs";
 import { app_learn_js_lesson_function_bubble_sort_stop } from "./app_learn_js_lesson_function_bubble_sort_stop.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_complete_known_write } from "./app_learn_js_program_complete_known_write.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_bubble_sort_words() {
@@ -145,9 +143,7 @@ export function app_learn_js_lesson_function_bubble_sort_words() {
       " from earlier lessons not shown:",
     ]);
     let code3 = program_of(["joy", "peace", "hope"]);
-    let lines2 = text_split_newline(code3);
-    let value = app_learn_js_code_known_run(code3, known);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    app_learn_js_program_complete_known_write(box_program, code3, known);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "Bubble sort on words",

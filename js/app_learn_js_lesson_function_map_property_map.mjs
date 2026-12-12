@@ -9,9 +9,7 @@ import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_
 import { app_learn_js_lesson_function_map_property } from "./app_learn_js_lesson_function_map_property.mjs";
 import { app_learn_js_lesson_function_map_each } from "./app_learn_js_lesson_function_map_each.mjs";
 import { app_learn_js_div_cycle_code } from "./app_learn_js_div_cycle_code.mjs";
-import { text_split_newline } from "./text_split_newline.mjs";
-import { app_learn_js_code_known_run } from "./app_learn_js_code_known_run.mjs";
-import { app_learn_js_code_lines_writes_out } from "./app_learn_js_code_lines_writes_out.mjs";
+import { app_learn_js_program_complete_known_write } from "./app_learn_js_program_complete_known_write.mjs";
 import { app_learn_js_lesson_statement_title_name_id } from "./app_learn_js_lesson_statement_title_name_id.mjs";
 import { app_learn_js_lesson_code_logged_wrong_programs_stepping } from "./app_learn_js_lesson_code_logged_wrong_programs_stepping.mjs";
 export function app_learn_js_lesson_function_map_property_map() {
@@ -165,9 +163,7 @@ export function app_learn_js_lesson_function_map_property_map() {
       people: [mary, peter],
       key: "town",
     });
-    let lines2 = text_split_newline(code3);
-    let value = app_learn_js_code_known_run(code3, known);
-    app_learn_js_code_lines_writes_out(box_program, lines2, value);
+    app_learn_js_program_complete_known_write(box_program, code3, known);
   }
   let name_id = app_learn_js_lesson_statement_title_name_id(
     "map_property built on map",
