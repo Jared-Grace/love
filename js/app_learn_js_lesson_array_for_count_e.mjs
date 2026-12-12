@@ -66,10 +66,11 @@ export function app_learn_js_lesson_array_for_count_e() {
     'a[i].includes("e")',
   );
   let condition = 'a[i].includes("e")';
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: the first question is three words, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four, while the other questions keep four, five and six. Three words drawn from the pool all lack e about one time in twenty, and the walk then never sees count++ run; not picked: redrawing until one has e, a rule this lesson would hold alone.");
   let lesson = app_learn_js_lesson_array_for_generic({
     name_id,
     above,
-    item_counts: [4, 5, 6],
+    item_counts: [3, 4, 5, 6],
     bound: "a.length",
     bound_fewer: "a.length - 1",
     item_pool: [

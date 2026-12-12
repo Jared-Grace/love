@@ -53,10 +53,11 @@ export function app_learn_js_lesson_array_for_at_last() {
     "at = i;",
   );
   let condition = 'a[i] === "joy"';
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: the first question, holding joy twice, is three items and the second five, and the last two are three or five at random, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four. Three is the fewest that holds joy twice beside another word.");
   let lesson = app_learn_js_lesson_array_for_generic({
     name_id,
     above,
-    item_counts: [4, 5],
+    item_counts: [3, 5],
     bound: "a.length",
     bound_fewer: "a.length - 1",
     item_repeated: "joy",

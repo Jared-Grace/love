@@ -65,10 +65,11 @@ export function app_learn_js_lesson_array_for_count() {
     "How many joys?",
     "count++;",
   );
+  ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: the question holding joy once is three items, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs rather than four and always sees count go up, while the questions holding joy none, two and three times keep four, five and six items. Not picked: three items for the question with no joy, which a walk would then always take, and never see count++ run.");
   let lesson = app_learn_js_lesson_array_for_generic({
     name_id,
     above,
-    item_counts: [4, 5, 6],
+    item_counts: [4, 3, 5, 6],
     bound: "a.length",
     bound_fewer: "a.length - 1",
     item_repeated: "joy",
