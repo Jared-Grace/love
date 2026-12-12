@@ -10,6 +10,7 @@ export function app_learn_js_lesson_array_for_start_first() {
   ("the smallest item of any array: let small = a[0]; for (let i = 1; i < a.length; i++) { if (a[i] < small) { small = a[i]; } } console.log(small); writes out the smallest number, whatever the numbers are");
   ("The one new fact is starting small at the first item, a[0], which is in the array, so it is never smaller than the answer, whatever numbers the array holds. Smallest number started small at 10, which works only while every item is below 10; here the arrays hold numbers 11 to 19, so starting at 10 writes out 10 - the mistake this lesson exists to show. The loop starts at i = 1, since a[0] is already in small; starting at i = 0 would also be right, so it is never offered as a mistake.");
   ("The wrong answers are small starting at 10 (every item is bigger, so small stays 10), small starting at 0 (small stays 0), > in place of < (the biggest is kept), and writing small out inside the loop (one line every run). Not offered: no if around small = a[i];, which keeps the last item - ruling out its lucky match would need the smallest never last, and the builder's way of doing that puts it first, where the loop would never change small at all.");
+  ("2026-12-13, at the human's asking - a walk through should show what the lesson is for: every array's smallest number is neither first nor last, as Where is the smallest? already asks, so every loop changes small at least once and leaves it alone at least once. The step-by-step quiz takes the inputs with the fewest loop runs, the arrays of three and four, and drawn freely those sometimes all went down from the first, so in two sets of forty the walk never showed the if come out false. Not picked: only the three item array drawn so, which needs an option of its own. Since the smallest is now never last, the no-if mistake above can no longer match by luck and could be offered; it is left out here, being a change to what the lesson asks.");
   ("Chosen by the human 2026-11-20 (start at the first item). Built by a Claude fork 2026-11-20 as a first draft. Not picked: the biggest number started at a[0], equally right, but Smallest number is the lesson just before, so its own loop is the one to change.");
   let items_two = [14, 12, 17];
   function above(root, context, example, example_by_hand, walk) {
@@ -50,6 +51,7 @@ export function app_learn_js_lesson_array_for_start_first() {
     bound: "a.length",
     bound_fewer: "a.length - 1",
     item_pool: [11, 12, 13, 14, 15, 16, 17, 18, 19],
+    smallest_middle: true,
     ways: [
       {
         start: 1,
