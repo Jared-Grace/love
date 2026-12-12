@@ -111,6 +111,12 @@ export function app_learn_js_lesson_array_for_generic(options) {
     "letter_some_not_all",
     null,
   );
+  ("2026-12-13, for Stop at the first joy: a lesson may ask for first_array_starts_without_repeated, and the first question's array, which holds item_repeated more than once, is then shuffled again while it starts with item_repeated, so a loop that breaks at it runs more than once, and the step-by-step quiz, walking the inputs with the fewest loop runs, sees the if come out false before it comes out true");
+  let first_array_starts_without_repeated = property_get_or(
+    options,
+    "first_array_starts_without_repeated",
+    false,
+  );
   ("2026-11-20, for whether an array is in order: a lesson may ask for in_order_sometimes, and every other array is then in order, smallest first, while the rest are not; an array out of order always ends with its last two items in order, so a loop that sets its answer back to true in an else, which only the last pair decides, never gives the right answer by luck");
   let in_order_sometimes = property_get_or(
     options,
@@ -584,6 +590,14 @@ export function app_learn_js_lesson_array_for_generic(options) {
           items3.push(item_repeated);
         }
         list_shuffle(items3);
+        while (
+          first_array_starts_without_repeated &&
+          equal(k, 0) &&
+          less_than(repeats, item_count) &&
+          equal(items3[0], item_repeated)
+        ) {
+          list_shuffle(items3);
+        }
       }
       if (biggest_not_last) {
         let biggest = list_max(items3);
