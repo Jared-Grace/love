@@ -3014,6 +3014,7 @@
       "Bash(node scripts/ai.mjs app_shared_data_delete_requests_carry_out:*)",
       "Bash(node scripts/ai.mjs playwright_url_texts_click_last_screenshot:*)",
       "Bash(node scripts/ai.mjs g_verify_loop_check_held_line:*)",
+      "Bash(node scripts/ai.mjs g_verify_loop_check_held_2_line:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5890,7 +5891,8 @@
       "Bash(node scripts/aig.mjs app_learn_eng_stores_fields_missing:*)",
       "Bash(node scripts/aig.mjs app_shared_data_delete_requests_carry_out:*)",
       "Bash(node scripts/aig.mjs playwright_url_texts_click_last_screenshot:*)",
-      "Bash(node scripts/aig.mjs g_verify_loop_check_held_line:*)"
+      "Bash(node scripts/aig.mjs g_verify_loop_check_held_line:*)",
+      "Bash(node scripts/aig.mjs g_verify_loop_check_held_2_line:*)"
     ],
     "defaultMode": "acceptEdits"
   },
