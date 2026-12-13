@@ -1,18 +1,19 @@
-import { list_get_property } from "./list_get_property.mjs";
-import { list_get } from "./list_get.mjs";
-import { g_arc_written_chapter } from "./g_arc_written_chapter.mjs";
-import { g_arc_prompt_written } from "./g_arc_prompt_written.mjs";
-import { g_profiles_dealt } from "./g_profiles_dealt.mjs";
-import { g_arc_chapter_passages_role } from "./g_arc_chapter_passages_role.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { g_arc_chapter_passages_role } from "./g_arc_chapter_passages_role.mjs";
 import { g_sermon_chapter_verses_text } from "./g_sermon_chapter_verses_text.mjs";
 import { g_npc_pool_convert_turns } from "./g_npc_pool_convert_turns.mjs";
 import { random_seed_generator_from_text } from "./random_seed_generator_from_text.mjs";
 import { g_npc_pool } from "./g_npc_pool.mjs";
-import { property_get } from "./property_get.mjs";
+import { list_get_property } from "./list_get_property.mjs";
 import { g_profiles } from "./g_profiles.mjs";
 import { g_generation_plan } from "./g_generation_plan.mjs";
+import { property_get } from "./property_get.mjs";
 import { g_profiles_leader } from "./g_profiles_leader.mjs";
+import { g_profiles_dealt } from "./g_profiles_dealt.mjs";
+import { g_profiles_dealt_rounds } from "./g_profiles_dealt_rounds.mjs";
+import { list_get } from "./list_get.mjs";
+import { g_arc_written_chapter } from "./g_arc_written_chapter.mjs";
+import { g_arc_prompt_written } from "./g_arc_prompt_written.mjs";
 import { g_arc_prompt } from "./g_arc_prompt.mjs";
 export async function g_arc_prompt_chapter_role(chapter, leader, index) {
   "The arc prompt for one written chapter, as one string - what actually gets sent to write a person, with every argument filled from the repo rather than made up here.";
@@ -46,7 +47,12 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
     deal_index = 0;
   }
   let deal_next = random_seed_generator_from_text(g_profiles_dealt.name);
-  let dealt = g_profiles_dealt(deck, cast, deal_next);
+  let dealt = null;
+  if (leader) {
+    dealt = g_profiles_dealt(deck, cast, deal_next);
+  } else {
+    dealt = g_profiles_dealt_rounds(deck, cast, deal_next);
+  }
   let profile = list_get(dealt, deal_index);
   let written = await g_arc_written_chapter(chapter);
   let written_text = g_arc_prompt_written(written, passages);
