@@ -1,9 +1,9 @@
-import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_first } from "./list_first.mjs";
 import { list_last } from "./list_last.mjs";
 import { json_to } from "./json_to.mjs";
+import { equal } from "./equal.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
@@ -18,9 +18,10 @@ export function app_learn_js_lesson_array_for_count_word() {
   arguments_assert(arguments, 0);
   ('how many times a word is in a sentence: split at a space, then for each word, if (a[i] === "love") { count++; }; writes out 2 for "love is patient love is kind"');
   ("2026-11-23, at the human's asking: after Longest word. The How many joys? loop, over the words of a sentence. One loop, nothing inside another.");
-  ("Each question is a saying and a word. In two of them the word is also part of another word - love in beloved, in in everything - so counting with includes gives a different number than counting with ===, the same mix-up as Is it one of the words?.");
+  ("Each question is a saying and a word. In two of them the word is also part of another word - love in beloved, in in beginning -so counting with includes gives a different number than counting with ===, the same mix-up as Is it one of the words?.");
   ("The wrong programs are: the loop counting a[i].includes(w) (parts of words too), console.log(a.length) (how many words in all) and console.log(a.indexOf(w)) (where the word first is).");
   ("The writing is a first draft by Claude 2026-11-23.");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: give thanks in everything, four words, is now in the beginning, three, so the step-by-step quiz, which takes the saying with the fewest words, walks three runs in place of four; the if is true once and false twice. in is still part of another word, beginning, so includes still counts 2, and the other wrong answers, 3 words in all and index 0, still differ from the answer 1. Not picked: rejoicing in hope, whose index of in is 1, the same as the answer, so one wrong answer would be lost; and keeping give thanks in everything beside a new saying, which adds a question to every set.");
   let example_input = ["love is patient love is kind", "love"];
   function inputs_get() {
     "five sayings each with a word, shuffled";
@@ -29,7 +30,7 @@ export function app_learn_js_lesson_array_for_count_word() {
       ["love is patient love is kind", "is"],
       ["one Lord one faith one baptism", "one"],
       ["beloved let us love one another", "love"],
-      ["give thanks in everything", "in"],
+      ["in the beginning", "in"],
     ];
     let shuffled = list_shuffle_take(pairs, 5);
     return shuffled;

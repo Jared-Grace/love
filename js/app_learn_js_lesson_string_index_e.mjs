@@ -10,6 +10,7 @@ export function app_learn_js_lesson_string_index_e() {
   ('where a letter is in a string: let s = "love"; for (let i = 0; i < s.length; i++) { if (s[i] === "e") { console.log(i); } } writes out 3, the index of "e"');
   ("2026-11-13, at the human's asking: the third step of the string lessons, on the way to .includes. Nothing is new but the pairing: the loop over a string's letters, and the if that finds joy in an array, asked of a letter instead");
   ("The words are mercy, obey, love, hope and grace: each holds e exactly once, as every array of the joy lesson holds joy once, so there is always one index to find, and it falls at 1, 2, 3 or 4. Not picked: peace, which holds e twice, and kindness and goodness, which write out 8 runs for one question");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: the words are now new, obey, love and grace, e at 1, 2, 3 and 4, so a set of four questions takes all four and each answer differs. new, of three letters, is always one of them, so the step-by-step quiz, which takes the word with the fewest letters, walks three runs in place of four; the if is false, true, then false. mercy and hope are left out: each found e where another word already does. Not picked: one, whose e at 2 is obey's, and yes, further from the other words.");
   ("The wrong answers are the joy lesson's: writing out the letter instead of the index, no if at all, and counting from 1 instead of 0. The writing is a first draft by Claude 2026-11-13");
   let letters = ["l", "o", "v", "e"];
   function above(root, context, example, example_by_hand, walk) {
@@ -62,7 +63,7 @@ export function app_learn_js_lesson_string_index_e() {
   let lesson = app_learn_js_lesson_array_for_generic({
     name_id,
     above,
-    words: ["mercy", "obey", "love", "hope", "grace"],
+    words: ["new", "obey", "love", "grace"],
     item_counts: [3],
     bound: "s.length",
     bound_fewer: "s.length - 1",
