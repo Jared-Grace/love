@@ -2891,6 +2891,8 @@ export function permission_grant_names() {
     fn_name("g_arc_generate_missing"),
     fn_name("g_verify_loop_check_held_3_line"),
     fn_name("g_verify_loop_check_held_2_watch"),
+    fn_name("g_verify_loop_check_held_watch"),
+    fn_name("g_verify_loop_check_held_3_watch"),
   ];
   return names;
 }
