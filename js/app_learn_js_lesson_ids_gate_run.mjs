@@ -1,8 +1,8 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_lesson_ids } from "./app_learn_js_lesson_ids.mjs";
 import { app_learn_js_lesson_ids_baseline_path } from "./app_learn_js_lesson_ids_baseline_path.mjs";
+import { baseline_names_gate_app_generic } from "./baseline_names_gate_app_generic.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { baseline_names_gate_generic } from "./baseline_names_gate_generic.mjs";
 export async function app_learn_js_lesson_ids_gate_run() {
   arguments_assert(arguments, 0);
   ("Fail if the set of lesson ids the code app teaches is not the set it last recorded. Read-only.");
@@ -15,11 +15,13 @@ export async function app_learn_js_lesson_ids_gate_run() {
   let path = app_learn_js_lesson_ids_baseline_path();
   let hint =
     "these lesson ids are being taught and the record does not hold them - if they are meant to be what learners' progress is stored under, record them";
-  let r = await baseline_names_gate_generic(
+  ("2026-12-13, at the human's asking - a gate so a wrong id is not released: until then this gate went red and held nothing back. A deployment holds an app back only for a gate whose complaint names something that app ships, and ids are not functions, so every red here was sorted as being about somewhere else. Each id that moved is now written down beside the app at fault, so a red here holds learn_js back and no other app. Not picked: naming the lesson function an id belongs to - an id that is gone has no function left to name, and that is the half that costs learners their progress.");
+  let r = await baseline_names_gate_app_generic(
     ids,
     path,
     hint,
     fn_name("app_learn_js_lesson_ids_baseline_write"),
+    fn_name("app_learn_js"),
   );
   return r;
 }
