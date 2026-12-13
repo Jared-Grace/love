@@ -4216,6 +4216,42 @@ def find_constant_loop(command):
     return not CONSTANT_LOOP_ESCAPE_TEXT.search(unquoted)
 
 
+# A sleep loop that polls `ai.mjs <name>_line` and greps its action is a
+# monitor typed out in the shell. Its `$(...)` is unreadable here, so it asks
+# the human on every run - three times in one day for the held-books writer on
+# 2026-12-13. When `<name>_watch` exists in js/, that loop is already a
+# command, approved once; this names it. Only a loop that sleeps counts, and
+# only when the twin's file is really there, so nothing is denied without a
+# working replacement to point at.
+LINE_POLL_TEXT = re.compile(
+    r"\b(?:while|until)\b.*?\bdo\b.*?scripts/ai\.mjs\s+([a-z0-9_]+)_line\b"
+    r".*?\bsleep\b.*?\bdone\b",
+    re.DOTALL,
+)
+
+
+def find_line_poll_watch(command):
+    """The `_watch` twin's name when `command` is a sleep loop polling a
+    `_line` command whose twin exists in js/, else None."""
+    match = LINE_POLL_TEXT.search(command)
+    if not match:
+        return None
+    watch = match.group(1) + "_watch"
+    if not os.path.isfile(os.path.join(REPO_ROOT, "js", watch + ".mjs")):
+        return None
+    return watch
+
+
+def line_poll_watch_deny_reason(watch):
+    return (
+        f"This loop is already a command: run `node scripts/ai.mjs {watch}` "
+        "instead. It is approved, polls the same state every few seconds, "
+        "prints each wake-up action on its own line, and ends at done - so the "
+        "same greps still fire, and the human is not asked to approve the "
+        "typed-out loop on every run."
+    )
+
+
 PYTHON_EVAL_DENY_REASON = (
     "An interpreter handed code on the command line can't be approved here. "
     "That is one seam wearing many names, and all of them are floored the same "
@@ -7432,6 +7468,12 @@ def main():
     # arrived at more simply. See find_constant_loop.
     if find_constant_loop(command):
         return decide("deny", CONSTANT_LOOP_DENY_REASON)
+
+    # A sleep loop polling a `_line` command that has a `_watch` twin: the
+    # twin is that loop, approved once. See find_line_poll_watch.
+    watch = find_line_poll_watch(command)
+    if watch:
+        return decide("deny", line_poll_watch_deny_reason(watch))
 
     # Also a hard floor (before any allow decision, so a stray allow rule can't
     # re-enable it): Claude runs the repo only through scripts/ai.mjs. Every
