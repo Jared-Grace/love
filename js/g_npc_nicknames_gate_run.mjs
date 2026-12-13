@@ -1,21 +1,22 @@
-import { list_get_property } from "./list_get_property.mjs";
 import { g_npc_nicknames } from "./g_npc_nicknames.mjs";
 import { g_npc_cast_dealt } from "./g_npc_cast_dealt.mjs";
 import { g_npc_nickname_lists } from "./g_npc_nickname_lists.mjs";
 import { list_get } from "./list_get.mjs";
+import { list_size } from "./list_size.mjs";
 import { range } from "./range.mjs";
-import { equal } from "./equal.mjs";
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
-import { list_add } from "./list_add.mjs";
 import { list_includes } from "./list_includes.mjs";
+import { list_add } from "./list_add.mjs";
+import { g_npc_nickname_base } from "./g_npc_nickname_base.mjs";
 import { text_letters_is } from "./text_letters_is.mjs";
 import { not } from "./not.mjs";
-import { list_size } from "./list_size.mjs";
+import { list_get_property } from "./list_get_property.mjs";
+import { equal } from "./equal.mjs";
 import { list_empty_is_assert_json } from "./list_empty_is_assert_json.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 export async function g_npc_nicknames_gate_run() {
   "Prove that every person the pool holds gets a name of their own, that the name can be filed under, and that the name agrees with the gender the deck already dealt them.";
-  "IT ASKS THE WHOLE POOL rather than a few, because the two ways this breaks both break far from where they are written. The stepping is unique only while the number sixty-one shares no factor with a list's length, so somebody adding one name to the women's list can quietly make two people share a word - and nothing about that edit looks like it touched a person's name. The other way is the pool outgrowing the short list, which arrives by a sermon being written.";
+  "IT ASKS THE WHOLE POOL rather than a few, because the two ways this breaks both break far from where they are written. The stepping is unique only while the number sixty-one shares no factor with a list's length, so somebody adding one name to the women's list can quietly make two people share a word - and nothing about that edit looks like it touched a person's name. The pool outgrowing a list is no longer a failure: a name is handed out again with a round number on its end, so the letters and gender checks ask about the name underneath that number.";
   "A DUPLICATE IS THE FAILURE THAT CANNOT BE SEEN LATER. Two people answering to one name means one arc addressed to that name reaches whichever of them the reader happens to find first, and both look correct. The letters check is the cheaper one and is here for the same reason - a dash in a name throws only at the moment something is filed, which is after the arc was written.";
   "THE NAME MUST AGREE WITH THE DEAL, and that check is here because its absence already cost an arc. The deck settles a person's gender and the prompt hands it over as a fact the writer must not change; the naming picked a list of its own, disagreeing for about half the pool, and nothing anywhere went red - it was found by a human reading a prompt whose settled facts said woman under a man's name. Two things deciding one fact is the shape, so a gate holds them to each other.";
   "COUNTED AND HANDED BACK, so that passing says how much was asked. A gate that walked no people would pass in silence.";
@@ -34,13 +35,14 @@ export async function g_npc_nicknames_gate_run() {
     if (already) {
       list_add(repeated, nickname);
     }
-    let letters = text_letters_is(nickname);
+    let base = g_npc_nickname_base(nickname);
+    let letters = text_letters_is(base);
     let broken = not(letters);
     if (broken) {
       list_add(unfilable, nickname);
     }
     let gender = list_get_property(dealt, index, "gender");
-    let named_woman = list_includes(women, nickname);
+    let named_woman = list_includes(women, base);
     let dealt_woman = equal(gender, "female");
     let agrees = equal(named_woman, dealt_woman);
     if (not(agrees)) {
