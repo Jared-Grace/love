@@ -17,6 +17,7 @@ export function app_learn_js_lesson_ids_short() {
   ("2026-11-01, asked next: thirteen step lessons of the naming stage taken out the same way, the first, step_log_twice, kept as the lesson where stepping is taught. Their entries are kept for the same reason. Three of them - step_name_value, step_name_two and step_name_copy_single - were in the built site's bundle, so a learner there may hold one; a link naming one still resolves, because its entry stays.");
   ("2026-11-01, asked next: the six step lessons that came before their lesson taken out too; their entries are kept for the same reason.");
   ("A fourth pass, 2026-11-21, at the human's asking: forty eight above the ceiling shortened, the twelve just added and thirty six older ones, none of them in the released list, so nobody held one. Each drops its group word - array_, object_, string_, while_ - or a word the rest already says, and property becomes prop. array_for_if_even keeps array, as array_if_even, because if_even alone would read as the for lesson's.");
+  ("A fifth pass, 2026-12-13, at the human's asking, before release: the fourteen above the ceiling shortened. None is in the released bundle or in latest, so nobody holds one. fn_ stays, as on every other function lesson, and a word goes instead: steps from the grid and king object lessons, sort from the bubble ones, to from largest_to_end, method from the numbers one, compare from the minus one, digit from both second-last lessons; property becomes prop, as in the fourth pass; and the two move lessons take at, the word insert_at and remove_at beside them already use for a start index. return_compare is the one that drops fn_, because fn_compare is already the sort lesson's and every other word is needed to know it. Not picked: fn_true_or_false, which says what the function hands back but not the lesson's title; and fn_right_from, which loses move.");
   ("★ BUILT ONCE A PAGE, measured 2026-11-21: a learner's arrow to the next lesson took three seconds, and a second and a half of it was this table being written out again - once for every lesson, every time the course list was asked for, which one press does many times. Nothing that asks for it ever changes it, so the one built first is handed to everybody after.");
   function built() {
     let ids = {
@@ -943,7 +944,7 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_square: text_frozen("fn_square"),
       app_learn_js_lesson_function_average: text_frozen("fn_average"),
       app_learn_js_lesson_function_return_compare:
-        text_frozen("fn_return_compare"),
+        text_frozen("return_compare"),
       app_learn_js_lesson_function_is_even: text_frozen("fn_is_even"),
       app_learn_js_lesson_function_bigger: text_frozen("fn_bigger"),
       app_learn_js_lesson_function_abs: text_frozen("fn_abs"),
@@ -955,13 +956,11 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_later: text_frozen("fn_later"),
       app_learn_js_lesson_function_boxes: text_frozen("fn_boxes"),
       app_learn_js_lesson_function_handshakes: text_frozen("fn_handshakes"),
-      app_learn_js_lesson_statement_name_digit_second_last: text_frozen(
-        "name_digit_second_last",
-      ),
+      app_learn_js_lesson_statement_name_digit_second_last:
+        text_frozen("name_second_last"),
       app_learn_js_lesson_function_is_odd: text_frozen("fn_is_odd"),
-      app_learn_js_lesson_function_digit_second_last: text_frozen(
-        "fn_digit_second_last",
-      ),
+      app_learn_js_lesson_function_digit_second_last:
+        text_frozen("fn_second_last"),
       app_learn_js_lesson_function_last_two_sum: text_frozen("fn_last_two_sum"),
       app_learn_js_lesson_function_average_3: text_frozen("fn_average_3"),
       app_learn_js_lesson_function_double_plus_1:
@@ -987,12 +986,10 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_king_steps: text_frozen("fn_king_steps"),
       app_learn_js_lesson_function_last_index: text_frozen("fn_last_index"),
       app_learn_js_lesson_function_in_range: text_frozen("fn_in_range"),
-      app_learn_js_lesson_function_grid_steps_objects: text_frozen(
-        "fn_grid_steps_objects",
-      ),
-      app_learn_js_lesson_function_king_steps_objects: text_frozen(
-        "fn_king_steps_objects",
-      ),
+      app_learn_js_lesson_function_grid_steps_objects:
+        text_frozen("fn_grid_objects"),
+      app_learn_js_lesson_function_king_steps_objects:
+        text_frozen("fn_king_objects"),
       app_learn_js_lesson_function_sum: text_frozen("fn_sum"),
       app_learn_js_lesson_function_smallest_at: text_frozen("fn_smallest_at"),
       app_learn_js_lesson_function_row: text_frozen("fn_row"),
@@ -1036,39 +1033,33 @@ export function app_learn_js_lesson_ids_short() {
       app_learn_js_lesson_function_push: text_frozen("fn_push"),
       app_learn_js_lesson_function_move_right: text_frozen("fn_move_right"),
       app_learn_js_lesson_function_move_right_from:
-        text_frozen("fn_move_right_from"),
+        text_frozen("fn_move_right_at"),
       app_learn_js_lesson_function_insert_at: text_frozen("fn_insert_at"),
       app_learn_js_lesson_function_pop: text_frozen("fn_pop"),
       app_learn_js_lesson_function_move_left: text_frozen("fn_move_left"),
       app_learn_js_lesson_function_move_left_from:
-        text_frozen("fn_move_left_from"),
+        text_frozen("fn_move_left_at"),
       app_learn_js_lesson_function_remove_at: text_frozen("fn_remove_at"),
       app_learn_js_lesson_function_range_each: text_frozen("fn_range_each"),
       app_learn_js_lesson_function_largest_to_end:
-        text_frozen("fn_largest_to_end"),
+        text_frozen("fn_largest_end"),
       app_learn_js_lesson_function_map_each: text_frozen("fn_map_each"),
-      app_learn_js_lesson_function_map_property_map: text_frozen(
-        "fn_map_property_map",
-      ),
+      app_learn_js_lesson_function_map_property_map:
+        text_frozen("fn_map_prop_map"),
       app_learn_js_lesson_function_bubble_sort: text_frozen("fn_bubble_sort"),
-      app_learn_js_lesson_function_largest_to_end_stop: text_frozen(
-        "fn_largest_to_end_stop",
-      ),
-      app_learn_js_lesson_function_bubble_sort_stop: text_frozen(
-        "fn_bubble_sort_stop",
-      ),
+      app_learn_js_lesson_function_largest_to_end_stop:
+        text_frozen("fn_largest_stop"),
+      app_learn_js_lesson_function_bubble_sort_stop:
+        text_frozen("fn_bubble_stop"),
       app_learn_js_lesson_function_each_method: text_frozen("fn_each_method"),
       app_learn_js_lesson_function_sort_method: text_frozen("fn_sort_method"),
-      app_learn_js_lesson_function_sort_method_numbers: text_frozen(
-        "fn_sort_method_numbers",
-      ),
+      app_learn_js_lesson_function_sort_method_numbers:
+        text_frozen("fn_sort_numbers"),
       app_learn_js_lesson_function_sort_compare: text_frozen("fn_sort_compare"),
-      app_learn_js_lesson_function_sort_compare_minus: text_frozen(
-        "fn_sort_compare_minus",
-      ),
-      app_learn_js_lesson_function_bubble_sort_words: text_frozen(
-        "fn_bubble_sort_words",
-      ),
+      app_learn_js_lesson_function_sort_compare_minus:
+        text_frozen("fn_sort_minus"),
+      app_learn_js_lesson_function_bubble_sort_words:
+        text_frozen("fn_bubble_words"),
       app_learn_js_lesson_function_compare: text_frozen("fn_compare"),
       app_learn_js_lesson_function_pop_value: text_frozen("fn_pop_value"),
       app_learn_js_lesson_function_compare_minus:
