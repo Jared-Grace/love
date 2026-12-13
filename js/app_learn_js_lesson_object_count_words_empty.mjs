@@ -1,11 +1,11 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { js_code_array } from "./js_code_array.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { equal } from "./equal.mjs";
 import { list_filter } from "./list_filter.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
@@ -31,8 +31,13 @@ export function app_learn_js_lesson_object_count_words_empty() {
   ("2026-11-16, at the human's asking, the last of the counting run: the loop of Counting words with a loop, started from {} so no word has to be known before it is counted. A word's first time, counts has no property for it, as Setting a property only if it is missing showed, so it is set to 0 first. Since 2026-11-16 the check is !Object.hasOwn(counts, w) in place of counts[w] === undefined, at the human's asking - teach Object.hasOwn from the start: a word such as constructor reads as something on every object, so === undefined counts it as NaN. The whole object is written out, as in Writing out a whole object.");
   ("A set is four questions, each three to five words drawn from love and joy, both in it and never as many of one as of the other. The properties are made in the order the words first come, which is the order they are written out in.");
   ("Reading forwards, the wrong answers are the counts swapped, the properties the other way round, and NaN for both, which is what counting up undefined gives. Reading backwards, the wrong programs leave out the check, set a new word to 1 before counting it up, and leave out the !; each is kept only if it writes out something other than the answer.");
-  ("No stepping: the tracer cannot yet read an object.");
   ("The writing is a first draft by Claude 2026-11-16.");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: one question of every set has three words, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs, and the if still comes out both true, a word's first time, and false, its second. Before, nine sets in ten had a question of three words by luck, and the tenth walked four runs. The old note that the tracer could not read an object is gone, since it now steps this lesson.");
+  function size_draw(j) {
+    "three, four or five; j is only which draw it is";
+    let size = list_shuffle_take([3, 4, 5], 1)[0];
+    return size;
+  }
   function program_with(words, check_lines) {
     let codes = list_map(words, json_to);
     let lines = [
@@ -67,9 +72,8 @@ export function app_learn_js_lesson_object_count_words_empty() {
     let n = list_filter(words, same).length;
     return n;
   }
-  function words_draw() {
-    "three to five words from love and joy, both there, never as many of one as the other";
-    let size = list_shuffle_take([3, 4, 5], 1)[0];
+  function words_draw(size) {
+    "size words from love and joy, both there, never as many of one as the other";
     let words = [];
     for (let j = 0; less_than(j, size); j++) {
       words.push(list_shuffle_take(["love", "joy"], 1)[0]);
@@ -77,16 +81,17 @@ export function app_learn_js_lesson_object_count_words_empty() {
     let love = count_of(words, "love");
     let joy = count_of(words, "joy");
     if (equal(love, joy) || equal(love, 0) || equal(joy, 0)) {
-      let again = words_draw();
+      let again = words_draw(size);
       return again;
     }
     return words;
   }
   function batch_get() {
-    "four programs, each its own words";
+    "four programs, each its own words, the first of three words";
+    let sizes = [3, ...list_map([0, 1, 2], size_draw)];
     let codes = [];
     for (let j = 0; less_than(j, 4); j++) {
-      let v4 = words_draw();
+      let v4 = words_draw(sizes[j]);
       let v5 = program_of(v4);
       codes.push(v5);
     }

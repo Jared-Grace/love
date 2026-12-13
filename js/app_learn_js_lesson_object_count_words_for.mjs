@@ -1,12 +1,12 @@
-import { equal } from "./equal.mjs";
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { list_map } from "./list_map.mjs";
 import { json_to } from "./json_to.mjs";
 import { js_code_array } from "./js_code_array.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { equal } from "./equal.mjs";
 import { list_filter } from "./list_filter.mjs";
-import { list_shuffle_take } from "./list_shuffle_take.mjs";
+import { less_than } from "./less_than.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
@@ -31,8 +31,13 @@ export function app_learn_js_lesson_object_count_words_for() {
   ("2026-11-16, at the human's asking, the third of the counting run: the loop of Reading every property with a loop, with the line of Adding one to the property a name holds inside it. Nothing in it is new; together they count how often each word comes.");
   ("A set is four questions, each three to five words drawn from love and joy, never as many of one as of the other, so the counts swapped are always wrong. The counts start at 0, so no property is missing yet; starting from {} comes next.");
   ('Reading forwards, the wrong answers are the two counts swapped, both still 0, and both the number of words. Reading backwards, the wrong programs count up counts["w"], stop one word early, and start at the second word; each is kept only if it writes out something other than the answer.');
-  ("No stepping: the tracer cannot yet read an object.");
   ("The writing is a first draft by Claude 2026-11-16.");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: one question of every set has three words, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs. Before, seven sets in ten had a question of three words by luck, and the rest walked four runs. The old note that the tracer could not read an object is gone, since it now steps this lesson.");
+  function size_draw(j) {
+    "three, four or five; j is only which draw it is";
+    let size = list_shuffle_take([3, 4, 5], 1)[0];
+    return size;
+  }
   function program_with(words, start, condition, line) {
     let codes = list_map(words, json_to);
     let lines = [
@@ -60,9 +65,8 @@ export function app_learn_js_lesson_object_count_words_for() {
     let n = list_filter(words, same).length;
     return n;
   }
-  function words_draw() {
-    "three to five words from love and joy, never as many of one as the other";
-    let size = list_shuffle_take([3, 4, 5], 1)[0];
+  function words_draw(size) {
+    "size words from love and joy, never as many of one as the other";
     let words = [];
     for (let j = 0; less_than(j, size); j++) {
       words.push(list_shuffle_take(["love", "joy"], 1)[0]);
@@ -70,16 +74,17 @@ export function app_learn_js_lesson_object_count_words_for() {
     let left = count_of(words, "love");
     let right = count_of(words, "joy");
     if (equal(left, right)) {
-      let again = words_draw();
+      let again = words_draw(size);
       return again;
     }
     return words;
   }
   function batch_get() {
-    "four programs, each its own words";
+    "four programs, each its own words, the first of three words";
+    let sizes = [3, ...list_map([0, 1, 2], size_draw)];
     let codes = [];
     for (let j = 0; less_than(j, 4); j++) {
-      let v = words_draw();
+      let v = words_draw(sizes[j]);
       let v4 = program_of(v);
       codes.push(v4);
     }

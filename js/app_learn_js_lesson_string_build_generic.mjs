@@ -1,7 +1,7 @@
-import { list_shuffle_take_map } from "./list_shuffle_take_map.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_string_build_program } from "./app_learn_js_string_build_program.mjs";
 import { list_map } from "./list_map.mjs";
+import { list_shuffle_take_map } from "./list_shuffle_take_map.mjs";
 import { app_learn_js_batch_question_answer_fns } from "./app_learn_js_batch_question_answer_fns.mjs";
 import { eval_console_log_lines } from "./eval_console_log_lines.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
@@ -21,8 +21,9 @@ export function app_learn_js_lesson_string_build_generic(
 ) {
   arguments_assert(arguments, 5);
   ("a lesson on a string built one piece at a time, as in Copying a string: right is the loop taught, wrongs the loops a learner gets wrong, each {start, condition, update, added}; extra(word) gives more wrong outputs; above(root, context, program_of) draws the explanation");
-  ("The words are love, joy, peace, kind and good, as in Every letter of a string, none of them the same backwards. A set is four questions, each a different word. Reading forwards, the wrong answers are what the wrong loops write out, then extra's, each kept only if it differs from the answer. Reading backwards, the wrong programs are the wrong loops.");
-  let words = ["love", "joy", "peace", "kind", "good"];
+  ("The words are love, joy, peace and kind, as in Every letter of a string, none of them the same backwards. A set is four questions, each a different word. Reading forwards, the wrong answers are what the wrong loops write out, then extra's, each kept only if it differs from the answer. Reading backwards, the wrong programs are the wrong loops.");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: good is left out, so the four questions take all four words and joy, the one of three letters, is always one of them. The step-by-step quiz takes the inputs with the fewest loop runs, and when joy was the word left out, one set in five, it walked four runs in place of three.");
+  let words = ["love", "joy", "peace", "kind"];
   function program_way(word, way) {
     let code = app_learn_js_string_build_program(
       word,

@@ -1,11 +1,13 @@
-import { floor } from "./floor.mjs";
+import { not } from "./not.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { multiply } from "./multiply.mjs";
+import { floor } from "./floor.mjs";
 import { equal } from "./equal.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
-import { list_join_newline } from "./list_join_newline.mjs";
 import { list_map } from "./list_map.mjs";
+import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
 import { app_learn_js_remember_from_lesson } from "./app_learn_js_remember_from_lesson.mjs";
 import { app_learn_js_lesson_array_for_unique } from "./app_learn_js_lesson_array_for_unique.mjs";
@@ -23,6 +25,7 @@ export function app_learn_js_lesson_array_for_seen_twice() {
   ("Each input is five or six numbers from 1 to 7, drawn again until some number comes twice and the first one met twice is not a[0], so pushing before the if gives another answer.");
   ("The wrong programs are: seen.push(a[i]) before the if (a[0] finds itself), no break (every number met again is written out), and console.log(i) (the index, not the number). The loop counts up to a.length, so all stop. The other wrong answer offered is the repeated number that came first in a, which is not always the first one met twice.");
   ("The writing is a first draft by Claude 2026-11-26.");
+  ("2026-12-13, at the human's asking - the time is short, so a walk through should not repeat itself: one input of every set has a[1] met again at a[2], so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks three runs, the if false twice and then true. Before, four sets in ten had no such input by luck and walked four runs or more. The inputs are shuffled, so the short one is not always first. Not picked: a walk of four runs with the two apart, which would show they need not be next to each other, as they need not in the other questions, but walks one run more.");
   function program_with(items, push_first, logged, stops) {
     "the array, an empty seen, the loop asking seen before or after pushing, and the number found";
     let push_line = "  seen.push(a[i]);";
@@ -102,11 +105,23 @@ export function app_learn_js_lesson_array_for_seen_twice() {
     }
     return items7;
   }
+  function input_short(count2) {
+    "count numbers drawn as input_drawn, again until a[1] is met again at a[2], so the walk stops on its third run";
+    let items8 = input_drawn(count2);
+    while (
+      not(not_equal(items8[0], items8[1]) && equal(items8[1], items8[2]))
+    ) {
+      items8 = input_drawn(count2);
+    }
+    return items8;
+  }
   function inputs_get() {
-    "six arrays, of five and six numbers three times each";
-    let counts = [5, 5, 5, 6, 6, 6];
-    let inputs = list_map(counts, input_drawn);
-    return inputs;
+    "six arrays, of five and six numbers three times each, one of them met twice by a[2]";
+    let counts = [5, 5, 6, 6, 6];
+    let v5 = input_short(5);
+    let inputs = [v5, ...list_map(counts, input_drawn)];
+    let shuffled = list_shuffle_take(inputs, 6);
+    return shuffled;
   }
   function above(root, context) {
     "includes on an array being built and break remembered, then the first number seen twice";
