@@ -1,24 +1,120 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { fn_name } from "./fn_name.mjs";
 export function js_regions_blanked_over_wait_cases() {
   arguments_assert(arguments, 0);
   ("Written-out functions handed to the blank-over-a-wait reading, and the regions each one has to come back naming.");
   ("A READING THAT HAS NEVER BEEN SHOWN TO FIRE IS NOT A GREEN GATE, IT IS AN UNTESTED ONE. Finding nothing is what this says about a clean repo and it is also what it says when it has quietly stopped working, and the two are the same word. These hold the difference down: three of them must be found and four must be left alone, so a change that widens the reading into the deliberate cases, or narrows it out of the real ones, cannot pass.");
   ("The four that must be left alone are the ones that fooled it while it was being written. A hub whose bar is emptied because the menu is drawn over it, a picker emptied because it has been answered, a screen that says what is coming before it waits, and a wait written inside a function stored for later - each of those was named as a fault by one draft or another, and each one is correct code.");
   ("The one that says what is coming is the remedy as well as a case. It is the shape every offender is meant to be turned into, so it earns its place twice: it proves the way out reads clean, which is what makes the message on the gate an instruction rather than a complaint.");
+  let combined = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined2 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(parent, rows[0]);",
+  ]);
+  let combined3 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined4 = text_combine_multiple([
+    "  list_each(rows, (row) => ",
+    fn_name("html_div_text"),
+    "(parent, row));",
+  ]);
+  let combined5 = text_combine_multiple([
+    "    ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined6 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(parent, rows[0]);",
+  ]);
+  let combined7 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined8 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    '(parent, "Loading");',
+  ]);
+  let combined9 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined10 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(parent, rows[0]);",
+  ]);
+  let combined11 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(bar);",
+  ]);
+  let combined12 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(panel);",
+  ]);
+  let combined13 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(content, chosen);",
+  ]);
+  let combined14 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(root);",
+  ]);
+  let combined15 = text_combine_multiple([
+    "    ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined16 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(parent, rows[0]);",
+  ]);
+  let combined17 = text_combine_multiple([
+    "  ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined18 = text_combine_multiple([
+    "  ",
+    fn_name("html_div_text"),
+    "(parent, book);",
+  ]);
+  let combined19 = text_combine_multiple([
+    "    ",
+    fn_name("html_clear"),
+    "(parent);",
+  ]);
+  let combined20 = text_combine_multiple([
+    "    ",
+    fn_name("html_div_text"),
+    "(parent, rows[0]);",
+  ]);
   let cases = [
     {
       code: list_join_newline([
         "export async function straight(parent, book) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(parent);"]),
+        combined,
         "  let rows = await api_rows(book);",
-        text_combine_multiple([
-          "  ",
-          fn_name("html_div_text"),
-          "(parent, rows[0]);",
-        ]),
+        combined2,
         "}",
       ]),
       regions: ["parent"],
@@ -27,13 +123,9 @@ export function js_regions_blanked_over_wait_cases() {
     {
       code: list_join_newline([
         "export async function inline_refill(parent, book) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(parent);"]),
+        combined3,
         "  let rows = await api_rows(book);",
-        text_combine_multiple([
-          "  list_each(rows, (row) => ",
-          fn_name("html_div_text"),
-          "(parent, row));",
-        ]),
+        combined4,
         "}",
       ]),
       regions: ["parent"],
@@ -43,14 +135,10 @@ export function js_regions_blanked_over_wait_cases() {
       code: list_join_newline([
         "export async function nested_empty(parent, book, changed) {",
         "  if (changed) {",
-        text_combine_multiple(["    ", fn_name("html_clear"), "(parent);"]),
+        combined5,
         "  }",
         "  let rows = await api_rows(book);",
-        text_combine_multiple([
-          "  ",
-          fn_name("html_div_text"),
-          "(parent, rows[0]);",
-        ]),
+        combined6,
         "}",
       ]),
       regions: ["parent"],
@@ -59,19 +147,11 @@ export function js_regions_blanked_over_wait_cases() {
     {
       code: list_join_newline([
         "export async function told_first(parent, book) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(parent);"]),
-        text_combine_multiple([
-          "  ",
-          fn_name("html_div_text"),
-          '(parent, "Loading");',
-        ]),
+        combined7,
+        combined8,
         "  let rows = await api_rows(book);",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(parent);"]),
-        text_combine_multiple([
-          "  ",
-          fn_name("html_div_text"),
-          "(parent, rows[0]);",
-        ]),
+        combined9,
+        combined10,
         "}",
       ]),
       regions: [],
@@ -80,7 +160,7 @@ export function js_regions_blanked_over_wait_cases() {
     {
       code: list_join_newline([
         "export async function hub(bar, content, context) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(bar);"]),
+        combined11,
         "  let destination = await kept_reference(context);",
         "  panel_open(content, destination);",
         "  async function back() {",
@@ -95,13 +175,9 @@ export function js_regions_blanked_over_wait_cases() {
     {
       code: list_join_newline([
         "export async function closed(panel, content, choice) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(panel);"]),
+        combined12,
         "  let chosen = await settled(choice);",
-        text_combine_multiple([
-          "  ",
-          fn_name("html_div_text"),
-          "(content, chosen);",
-        ]),
+        combined13,
         "}",
       ]),
       regions: [],
@@ -110,7 +186,7 @@ export function js_regions_blanked_over_wait_cases() {
     {
       code: list_join_newline([
         "export function stored_wait(root) {",
-        text_combine_multiple(["  ", fn_name("html_clear"), "(root);"]),
+        combined14,
         "  async function upload() {",
         "    await send(root);",
         "  }",
@@ -119,6 +195,48 @@ export function js_regions_blanked_over_wait_cases() {
       ]),
       regions: [],
       why: "a wait written inside a function declared here is a promise to wait at some later moment, not a wait happening now, so nothing here leaves the screen blank",
+    },
+    {
+      code: list_join_newline([
+        "export async function early_empty(parent, book, done) {",
+        "  if (done) {",
+        combined15,
+        "    return;",
+        "  }",
+        "  let rows = await api_rows(book);",
+        combined16,
+        "}",
+      ]),
+      regions: [],
+      why: "emptied only on a road that ends at once, so the wait and the writing after it stand on a road where nothing was emptied - the shape the step-by-step player of learn_js was wrongly named for",
+    },
+    {
+      code: list_join_newline([
+        "export async function early_wait(parent, book, far) {",
+        combined17,
+        "  if (far) {",
+        "    await api_rows(book);",
+        "    return;",
+        "  }",
+        combined18,
+        "}",
+      ]),
+      regions: [],
+      why: "the wait is on a road that ends at once, so the road that writes into the region again never waited",
+    },
+    {
+      code: list_join_newline([
+        "export async function early_inside(parent, book, done) {",
+        "  if (done) {",
+        combined19,
+        "    let rows = await api_rows(book);",
+        combined20,
+        "    return;",
+        "  }",
+        "}",
+      ]),
+      regions: ["parent"],
+      why: "a branch that ends at once is passed over only by what comes after it; inside it, emptied then waited then written is the plain fault, and it is still found",
     },
   ];
   return cases;

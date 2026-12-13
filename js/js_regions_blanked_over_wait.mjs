@@ -1,11 +1,12 @@
-import { js_statement_emptied_region_here_or_null } from "./js_statement_emptied_region_here_or_null.mjs";
-import { js_statement_name_read_here_is } from "./js_statement_name_read_here_is.mjs";
-import { js_statement_await_here_is } from "./js_statement_await_here_is.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { less_than } from "./less_than.mjs";
-import { arguments_assert } from "./arguments_assert.mjs";
+import { js_statement_emptied_region_here_or_null } from "./js_statement_emptied_region_here_or_null.mjs";
+import { js_statement_flowing_on } from "./js_statement_flowing_on.mjs";
 import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
+import { js_statement_name_read_here_is } from "./js_statement_name_read_here_is.mjs";
+import { js_statement_await_here_is } from "./js_statement_await_here_is.mjs";
 import { list_add } from "./list_add.mjs";
 import { js_list_type_nodes } from "./js_list_type_nodes.mjs";
 export function js_regions_blanked_over_wait(ast) {
@@ -17,6 +18,7 @@ export function js_regions_blanked_over_wait(ast) {
   ("A NAME WRITTEN INSIDE A DECLARED FUNCTION FILLS NOTHING HERE, BUT ONE HANDED STRAIGHT TO A CALL DOES. A function given a name is being put away to be run at some later moment, when the emptying is long finished - that is the way back out of a settings hub, not a refill. A function written out where it is handed over is the ordinary way this repo draws a list: the rows come back and each one is put on the screen inside the callback. Reading both as deferred was the narrower first draft, and it was blind to the commonest drawing there is.");
   ("An emptying wrapped in a plain block counts as happening at the line the block stands on. Clearing only when the chapter actually changed, and then fetching, leaves exactly the same blank screen as clearing every time; a reading that only looked at bare lines would have called the guarded one clean.");
   ("A wait written inside a function declared here is still not waiting here, whichever kind of function it is - it is a promise to wait later, and the screen is not blank in the meantime.");
+  ("2026-12-13: only what a statement does on the road that runs on past it counts. An if with no else whose branch empties a region and then returns leaves that region full for every statement after it, and the same is true of a wait inside such a branch. The step-by-step player of learn_js was named for one region emptied in one early-returning branch, waited on in a second, and written into after both - three roads that no single run takes - and that held learn_js back from release. The branch's own statements are still read on their own, as every block is, so a blank inside it is still found. Not picked: rewriting the player so the reading would not see it, which leaves the reading wrong for the next function drawn the same way");
   let gaps = [];
   let declared_types = ["FunctionDeclaration"];
   let function_node_types = [
@@ -31,8 +33,9 @@ export function js_regions_blanked_over_wait(ast) {
   ];
   function body_read(body) {
     for (let index = 0; less_than(index, body.length); index++) {
+      let statement2 = js_statement_flowing_on(body[index]);
       let region = js_statement_emptied_region_here_or_null(
-        body[index],
+        statement2,
         emptier_names,
         function_node_types,
       );
@@ -51,7 +54,8 @@ export function js_regions_blanked_over_wait(ast) {
           if (held_back) {
             break;
           }
-          waited = js_statement_await_here_is(statement, function_node_types);
+          let statement3 = js_statement_flowing_on(statement);
+          waited = js_statement_await_here_is(statement3, function_node_types);
           continue;
         }
         let refilled = js_statement_name_read_here_is(
