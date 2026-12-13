@@ -6,7 +6,7 @@ export function true_for_any(item) {
   ("2026-12-13: the two lesson tests that said this, ",
     fn_name("true_for_any"),
     " and ",
-    fn_name("app_learn_js_expression_value_asked_every"),
+    fn_name("true_for_any"),
     ", were one idea written twice, and the duplicates gate held learn_js back for it. Not picked: keeping one of their names, because either name says the wrong thing at the other's callers; marking the pair as alike on purpose, because collapsing them is not a bug, which is the only case that gate allows a mark for");
   return true;
 }

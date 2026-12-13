@@ -1,4 +1,4 @@
-import { app_learn_js_expression_value_asked_every } from "./app_learn_js_expression_value_asked_every.mjs";
+import { true_for_any } from "./true_for_any.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_empty } from "./text_empty.mjs";
 import { app_learn_js_expression_choose_order_ask } from "./app_learn_js_expression_choose_order_ask.mjs";
@@ -30,6 +30,6 @@ export function app_learn_js_lesson_expression_choose_order_solve_answer_draw(
     on_wrong,
     on_success,
     value_arrive: noop,
-    asked_is: app_learn_js_expression_value_asked_every,
+    asked_is: true_for_any,
   });
 }
