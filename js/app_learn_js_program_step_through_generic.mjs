@@ -1717,7 +1717,8 @@ export function app_learn_js_program_step_through_generic(
         let kept_from = before_size + key_size;
         return kept_from;
       }
-      let entry = key + ": " + js_value_code(object_read[key]) + ", ";
+      let value19 = property_get(object_read, key);
+      let entry = key + ": " + js_value_code(value19) + ", ";
       before_size = before_size + text_size(entry);
     }
     return null;
