@@ -5,6 +5,7 @@ import { list_shuffle_take } from "./list_shuffle_take.mjs";
 import { range_1 } from "./range_1.mjs";
 import { list_index_of } from "./list_index_of.mjs";
 import { equal } from "./equal.mjs";
+import { list_get } from "./list_get.mjs";
 import { less_than } from "./less_than.mjs";
 import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_container_light_blue } from "./app_learn_js_container_light_blue.mjs";
@@ -82,7 +83,7 @@ export function app_learn_js_lesson_object_list_cheapest() {
     function item_at(name, i) {
       let item = {
         name,
-        price: prices[i],
+        price: list_get(prices, i),
       };
       return item;
     }

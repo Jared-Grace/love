@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_objects_array_lines } from "./app_learn_js_objects_array_lines.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { multiply } from "./multiply.mjs";
+import { list_get } from "./list_get.mjs";
 import { equal } from "./equal.mjs";
 import { list_unique } from "./list_unique.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -97,7 +98,8 @@ export function app_learn_js_lesson_object_list_most_for_price() {
   function fits(prices, amounts) {
     "best, heaviest, cheapest and worst four different items, the best not first";
     function lambda(p, i) {
-      let p2 = multiply(p, amounts[i]);
+      let right = list_get(amounts, i);
+      let p2 = multiply(p, right);
       return p2;
     }
     let weights = prices.map(lambda);
@@ -125,10 +127,12 @@ export function app_learn_js_lesson_object_list_most_for_price() {
     }
     let drawn = list_shuffle_take(names, 4);
     function item_at(name, i) {
+      let left = list_get(prices, i);
+      let right2 = list_get(amounts, i);
       let item = {
         name,
-        price: prices[i],
-        weight: multiply(prices[i], amounts[i]),
+        price: list_get(prices, i),
+        weight: multiply(left, right2),
       };
       return item;
     }

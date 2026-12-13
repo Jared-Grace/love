@@ -7,6 +7,7 @@ import { emoji_search } from "./emoji_search.mjs";
 import { app_shared_button_style } from "./app_shared_button_style.mjs";
 import { app_shared_style_control_padding } from "./app_shared_style_control_padding.mjs";
 import { html_span_text } from "./html_span_text.mjs";
+import { app_shared_color_black } from "./app_shared_color_black.mjs";
 import { html_attribute_set } from "./html_attribute_set.mjs";
 import { html_stop_propagation } from "./html_stop_propagation.mjs";
 import { html_on_click } from "./html_on_click.mjs";
@@ -63,8 +64,17 @@ export function app_learn_js_program_function_hidden_glass(
     });
     return layer;
   }
+  let black = app_shared_color_black();
   let outline = layer_add(
-    "brightness(0) drop-shadow(0.6px 0 0 #000) drop-shadow(-0.6px 0 0 #000) drop-shadow(0 0.6px 0 #000) drop-shadow(0 -0.6px 0 #000)",
+    "brightness(0) drop-shadow(0.6px 0 0 " +
+      black +
+      ") drop-shadow(-0.6px 0 0 " +
+      black +
+      ") drop-shadow(0 0.6px 0 " +
+      black +
+      ") drop-shadow(0 -0.6px 0 " +
+      black +
+      ")",
   );
   let white = layer_add("brightness(0) invert(1)");
   layer_add("none");
