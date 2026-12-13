@@ -18,8 +18,8 @@ export function app_calendar_host_hours(area, key, settings) {
     dates: week_dates(sunday_iso),
     list_show: null,
   };
-  function list_show() {
-    app_calendar_host_hours_list(hours);
+  async function list_show() {
+    await app_calendar_host_hours_list(hours);
   }
   hours.list_show = list_show;
   list_show();

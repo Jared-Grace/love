@@ -12,9 +12,11 @@ import { app_calendar_host_hours_grid } from "./app_calendar_host_hours_grid.mjs
 import { app_shared_button_uncolored } from "./app_shared_button_uncolored.mjs";
 import { app_calendar_host_hours_move } from "./app_calendar_host_hours_move.mjs";
 import { app_calendar_host_hours_remove } from "./app_calendar_host_hours_remove.mjs";
+import { equal } from "./equal.mjs";
+import { app_calendar_host_hours_away_meetings } from "./app_calendar_host_hours_away_meetings.mjs";
 import { app_calendar_host_hours_day } from "./app_calendar_host_hours_day.mjs";
 import { app_shared_button_green } from "./app_shared_button_green.mjs";
-export function app_calendar_host_hours_list(hours) {
+export async function app_calendar_host_hours_list(hours) {
   arguments_assert(arguments, 1);
   ("The first screen of the free hours step: the set in force now, then every set starting later, each with Change, and Change date and Remove on the later ones; hours is as ",
     fn_name("app_calendar_host_hours"),
@@ -57,6 +59,10 @@ export function app_calendar_host_hours_list(hours) {
         await app_calendar_host_hours_remove(hours, s.from_day);
       }
       app_shared_button_uncolored(row, "Remove", remove);
+    }
+    if (equal(s.openings.length, 0)) {
+      let away_box = html_div(row);
+      await app_calendar_host_hours_away_meetings(hours, s.from_day, away_box);
     }
   }
   function day_show() {
