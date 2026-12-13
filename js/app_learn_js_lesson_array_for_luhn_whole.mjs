@@ -41,11 +41,12 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
   arguments_assert(arguments, 0);
   ("the whole Luhn check: let a = [1, 8, 7, 5]; the loop doubling every second digit from the right and taking 9 from a double above 9; let total = 0; the loop adding up; console.log(total % 10 === 0); writes out true, since a becomes [2, 8, 5, 5] and the total is 20");
   ("2026-11-20, at the human's asking (2y): the fifth and last lesson of the Luhn check, the sum that tells a mistyped card number from a real one. Double, then take away 9 and Does the total end in 0? were each taught on their own; the one new fact is that run one after the other they are the whole check, so the program says whether a number passes.");
-  ("A set is six questions, arrays of three, five and six digits twice each, the digits drawn from 1 to 9 with none twice, shuffled. Three pass the check and three do not. Every one doubles a digit of 5 or more, so taking away 9 matters: leaving it out moves the total by 9 for each such digit, and one, two or three nines never end in 0, so a number that passes stops passing. A number that does not pass has an even total, so % 2 says true where % 10 says false.");
+  ("A set is six questions, arrays of four, five and six digits twice each, the digits drawn from 1 to 9 with none twice, shuffled. Three pass the check and three do not. Every one doubles a digit of 5 or more, so taking away 9 matters: leaving it out moves the total by 9 for each such digit, and one, two or three nines never end in 0, so a number that passes stops passing. A number that does not pass has an even total, so % 2 says true where % 10 says false.");
   ("Reading forwards, the wrong answer is the other of true and false. Reading backwards, the wrong programs are leaving out the take-away-9 if, the first loop starting at a.length - 1, and % 2 in place of % 10; only those whose output differs are offered.");
   ("The writing is a first draft by Claude 2026-11-20.");
   ("2026-12-12, at the human's asking - the time is short, so a walk through should not repeat itself: two of the six are three digits, one that passes and one that does not, so the step-by-step quiz, which takes the inputs with the fewest loop runs, walks four runs rather than six, while the other quizzes keep five and six. Three is the fewest that still shows every second digit from the right: the middle one is doubled and the digits on either side of it are not. Not picked: two digits, where the only digit doubled is the first, so no digit is ever passed over on the way out of the loop.");
-  let sizes = [3, 3, 5, 5, 6, 6];
+  ("2026-12-13, at the human's asking, whose words were: longer okay. The two shortest arrays are four digits now, not three, and each also doubles a digit of 4 or less, as in 1, 8, 7, 5, where 1 doubles to 2 and 7 to 14, so the step-by-step quiz, walking those two, sees the take-away-9 if come out both false and true in one loop. Three digits double only the middle one, and every number must double a 5 or more, so with three the if was always true. Five runs a walk in place of four. Not picked: a three digit array doubling a 4 or less, where leaving out the take-away-9 if changes nothing, so that wrong program could not be offered for it.");
+  let sizes = [4, 4, 5, 5, 6, 6];
   let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   let example_items = [1, 8, 7, 5];
   let double_line = "a[i] = a[i] * 2;";
@@ -100,6 +101,20 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
     }
     return false;
   }
+  function doubled_has_small(items3) {
+    "true when some digit the loop doubles is 4 or less, so doubling it gives 9 or less and nothing is taken away";
+    for (
+      let i = subtract(list_size(items3), 2);
+      greater_than_equal(i, 0);
+      i -= 2
+    ) {
+      let a3 = list_get(items3, i);
+      if (less_than(a3, 5)) {
+        return true;
+      }
+    }
+    return false;
+  }
   function passes(items) {
     let r = doubled_has_big(items) && equal(modulo(luhn_total(items), 10), 0);
     return r;
@@ -113,14 +128,17 @@ export function app_learn_js_lesson_array_for_luhn_whole() {
     return r;
   }
   function batch_get() {
-    "six programs, arrays of three, five and six digits twice each, three that pass the check and three that do not, shuffled";
+    "six programs, arrays of four, five and six digits twice each, three that pass the check and three that do not, the fours each doubling a digit of 4 or less too, shuffled";
     let codes = [];
     for (let k = 0; less_than(k, list_size(sizes)); k++) {
       let count = list_get(sizes, k);
       let left3 = modulo(k, 2);
       let want = equal(left3, 0) ? passes : fails_even;
       let items = list_shuffle_take(numbers, count);
-      while (not(want(items))) {
+      while (
+        not(want(items)) ||
+        (equal(count, 4) && not(doubled_has_small(items)))
+      ) {
         items = list_shuffle_take(numbers, count);
       }
       let code = program_of(items);
