@@ -22,7 +22,7 @@ export function app_learn_js_lesson_steps_unsolved_why(lesson) {
   let rounds = 5;
   let batch_get = property_get(lesson, "batch");
   let codes = [];
-  for (let round = 0; less_than(round, rounds); round++) {
+  for (let round_index = 0; less_than(round_index, rounds); round_index++) {
     for (let qa of batch_get()) {
       let code = property_get(qa, "question");
       let b = list_includes(codes, code);
