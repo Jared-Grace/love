@@ -4233,7 +4233,8 @@ LINE_POLL_TEXT = re.compile(
 def find_line_poll_watch(command):
     """The `_watch` twin's name when `command` is a sleep loop polling a
     `_line` command whose twin exists in js/, else None."""
-    match = LINE_POLL_TEXT.search(command)
+    unquoted = QUOTED_SPAN_TEXT.sub(" ", command)
+    match = LINE_POLL_TEXT.search(unquoted)
     if not match:
         return None
     watch = match.group(1) + "_watch"
