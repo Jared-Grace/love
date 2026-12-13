@@ -11,8 +11,8 @@ export function g_profiles_dealt_rounds(deck, count, next) {
   let size = list_size(deck);
   let dealt = [];
   while (less_than(list_size(dealt), count)) {
-    let round = g_profiles_dealt(deck, size, next);
-    dealt = list_concat(dealt, round);
+    let round_index = g_profiles_dealt(deck, size, next);
+    dealt = list_concat(dealt, round_index);
   }
   let r = list_take(dealt, count);
   return r;
