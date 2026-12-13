@@ -3017,6 +3017,7 @@
       "Bash(node scripts/ai.mjs g_verify_loop_check_held_2_line:*)",
       "Bash(node scripts/ai.mjs g_arc_generate_missing:*)",
       "Bash(node scripts/ai.mjs g_verify_loop_check_held_3_line:*)",
+      "Bash(node scripts/ai.mjs g_verify_loop_check_held_2_watch:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5896,7 +5897,8 @@
       "Bash(node scripts/aig.mjs g_verify_loop_check_held_line:*)",
       "Bash(node scripts/aig.mjs g_verify_loop_check_held_2_line:*)",
       "Bash(node scripts/aig.mjs g_arc_generate_missing:*)",
-      "Bash(node scripts/aig.mjs g_verify_loop_check_held_3_line:*)"
+      "Bash(node scripts/aig.mjs g_verify_loop_check_held_3_line:*)",
+      "Bash(node scripts/aig.mjs g_verify_loop_check_held_2_watch:*)"
     ],
     "defaultMode": "acceptEdits"
   },
