@@ -37,9 +37,9 @@ export function g_npc_cast_dealt_nicknames(dealt) {
     let nickname = list_get_wrap(names, stepped);
     let size = list_size(names);
     let p = divide(within, size);
-    let round = floor(p);
-    if (greater_than(round, 0)) {
-      nickname = nickname + (round + 1);
+    let round_index = floor(p);
+    if (greater_than(round_index, 0)) {
+      nickname = nickname + (round_index + 1);
     }
     list_add(nicknames, nickname);
   }
