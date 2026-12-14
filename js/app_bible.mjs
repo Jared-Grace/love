@@ -10,7 +10,7 @@ import { app_shared_bible_initialize } from "./app_shared_bible_initialize.mjs";
 import { app_bible_home } from "./app_bible_home.mjs";
 import { app_shared_bible_read } from "./app_shared_bible_read.mjs";
 import { app_bible_verse_switch_button } from "./app_bible_verse_switch_button.mjs";
-import { app_bible_pictures_chapter_button } from "./app_bible_pictures_chapter_button.mjs";
+import { noop } from "./noop.mjs";
 export async function app_bible(context) {
   "The link is read back to the reader here, before the mode is touched, and not only in the two readers underneath. The next line writes the mode back into the address, so a word naming neither reader was rubbed out before either reader ever saw the link - the guard downstream then found a perfectly good link and said nothing, and the reader silently got the other reader.";
   let hash = app_shared_bible_page_start_hash(context, app_bible);
@@ -38,9 +38,5 @@ export async function app_bible(context) {
     return;
   }
   ("the two readers switch via a contextual button on each verse, not a top-bar toggle");
-  await app_shared_bible_read(
-    context,
-    app_bible_verse_switch_button,
-    app_bible_pictures_chapter_button,
-  );
+  await app_shared_bible_read(context, app_bible_verse_switch_button, noop);
 }
