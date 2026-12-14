@@ -4,25 +4,26 @@ import { playwright_happy_answer_selector } from "./playwright_happy_answer_sele
 import { playwright_happy_onward_selector } from "./playwright_happy_onward_selector.mjs";
 import { playwright_quiz_correct_count } from "./playwright_quiz_correct_count.mjs";
 import { less_than } from "./less_than.mjs";
+import { list_size } from "./list_size.mjs";
 import { not } from "./not.mjs";
 import { playwright_happy_answer_wait } from "./playwright_happy_answer_wait.mjs";
 import { playwright_happy_step } from "./playwright_happy_step.mjs";
 import { property_get } from "./property_get.mjs";
 import { log } from "./log.mjs";
 import { list_add } from "./list_add.mjs";
-import { list_size } from "./list_size.mjs";
 import { assert_json } from "./assert_json.mjs";
 import { html_wider_than_window_script } from "./html_wider_than_window_script.mjs";
 import { playwright_happy_answered_wait } from "./playwright_happy_answered_wait.mjs";
 import { equal } from "./equal.mjs";
-export async function playwright_happy_walk_until(page, steps_max) {
+export async function playwright_happy_walk_until(page, steps_max, stop) {
   "$plain steps_max";
-  "walk an app as somebody who gets everything right, the same way the whole-course walk does, but stop quietly after the number of steps asked for and say whether the end was reached - so a short look at a few screens can use the very walk the gate trusts instead of a second copy of it";
+  "walk an app as somebody who gets everything right, the same way the whole-course walk does, but stop quietly after the number of steps asked for, or as soon as stop says so before a press, and say which of the three it was: the end reached, stopped, or neither - so a short look at a few screens, and one part of a walk shared out between several browsers, can use the very walk the gate trusts instead of a second copy of it";
+  "stop is asked with nothing, before every press, and a yes ends the walk there without pressing - so the screen it says yes to is left for whoever walks on from it. It is handed nothing because what it needs to know is the page, which its maker already holds.";
   "ANSWERING AND LEAVING ARE TWO DIFFERENT PRESSES and the whole of what this does is keep them apart. A quiz screen goes on asking for as long as somebody wants to practise: every right answer is followed by a fresh question of the same kind, and the way out sits below them all the while. So there is no moment at which the screen says it is finished - the walker decides that, by counting the answers it has got right here and pressing on once it has enough of them.";
   "Counting them is the app's to say and not the walker's to guess. A press that is half of an answer looks exactly like a press that was all of one, and between the two halves the question goes unmarked for as long as the line takes to tidy itself up - which is when a walker on a timer presses the way out and leaves the question standing. So it waits on the app's own count of right answers instead, and a wait that ends because the count moved is the only one that means the answer was taken.";
   "Every step is kept, not just the count, because the interesting question after a red walk is what the last few screens were.";
   "BROWSER-SERIALIZED - do NOT auto-canonicalize";
-  arguments_assert(arguments, 2);
+  arguments_assert(arguments, 3);
   let trail = [];
   let settle = page_capture_settle_ms();
   ("how long the walk will wait for a screen to say something happened before deciding nothing is going to. It is generous rather than tight because it is only ever paid in full on a screen that has nothing more to ask - everywhere else it ends the moment the app answers, which is a fraction of it.");
@@ -43,6 +44,16 @@ export async function playwright_happy_walk_until(page, steps_max) {
   let answers = 0;
   let count = await playwright_quiz_correct_count(page);
   while (less_than(steps, steps_max)) {
+    let stopping = stop();
+    if (stopping) {
+      let walked_stopped = {
+        steps: list_size(trail),
+        trail,
+        ended: false,
+        stopped: true,
+      };
+      return walked_stopped;
+    }
     let b2 = less_than(instances, instances_max);
     let enough = not(b2);
     let asked = less_than(0, instances);
@@ -87,6 +98,7 @@ export async function playwright_happy_walk_until(page, steps_max) {
         steps: list_size(trail),
         trail,
         ended: true,
+        stopped: false,
       };
       return walked_inner;
     }
@@ -157,6 +169,7 @@ export async function playwright_happy_walk_until(page, steps_max) {
     steps: list_size(trail),
     trail,
     ended: false,
+    stopped: false,
   };
   return walked;
 }
