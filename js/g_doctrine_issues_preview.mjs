@@ -1,4 +1,3 @@
-import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_body_div } from "./html_body_div.mjs";
 import { html_font_sans_serif_set_html } from "./html_font_sans_serif_set_html.mjs";
@@ -12,6 +11,7 @@ import { property_get } from "./property_get.mjs";
 import { app_shared_container_blue_collapsible } from "./app_shared_container_blue_collapsible.mjs";
 import { noop } from "./noop.mjs";
 import { app_shared_text_quiet } from "./app_shared_text_quiet.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { app_shared_notes_review } from "./app_shared_notes_review.mjs";
 export async function g_doctrine_issues_preview() {
   arguments_assert(arguments, 0);
@@ -54,12 +54,17 @@ export async function g_doctrine_issues_preview() {
       let passages = property_get(reading, "passages");
       app_shared_text_quiet(block, reading_name + ": " + passages.join(", "));
     }
+    let author_reading = property_get(issue, "author_reading");
+    if (not_equal(author_reading, null)) {
+      html_p_text(block, "Your reading:");
+      html_p_text(block, author_reading);
+    }
     let game_now = property_get(issue, "game_now");
     if (not_equal(game_now, null)) {
       html_p_text(block, "The game now:");
       html_p_text(block, game_now);
     }
-    let names = ["clear", "open", "sides", "game"];
+    let names = ["clear", "open", "sides", "mine", "game"];
     app_shared_notes_review(
       block,
       fn_name("g_doctrine_issues_preview"),

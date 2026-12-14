@@ -1,6 +1,8 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { date_time_zone_from_iso } from "./date_time_zone_from_iso.mjs";
 import { equal } from "./equal.mjs";
+import { calendar_meeting_minutes_overlap } from "./calendar_meeting_minutes_overlap.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { modulo } from "./modulo.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -28,6 +30,9 @@ export function calendar_openings_free(
   ("Each block is counted in the host's own zone and day, the way the host's openings and meetings are written, and comes back with the moment it starts in UTC so every guest can show it in their own zone.");
   ("★ A CLOCK TIME THE HOST'S ZONE SKIPS IS NOT AN OPENING. On the night the clocks go forward an opening at 2:00 has no moment; the library moves it to 3:00, where it would be a second copy of the 3:00 block, so a block whose clock reads back different is left out.");
   ("A weekly meeting holds its weekday and minute on its first day and every week after it, never before.");
+  ("★ A MEETING HOLDS EVERY BLOCK IT OVERLAPS, not only the one starting at its minute (see ",
+    fn_name("calendar_meeting_minutes_overlap"),
+    "), so a meeting off today's grid still keeps its whole time.");
   let zone = host.timezone;
   let minutes_block = host.block_minutes;
   let minutes_meeting = host.meeting_minutes;
@@ -47,7 +52,11 @@ export function calendar_openings_free(
   function held(iso_day, weekday, minute) {
     function lambda2(m) {
       let r =
-        equal(m.start_minute, minute) &&
+        calendar_meeting_minutes_overlap(
+          m.start_minute,
+          minute,
+          minutes_meeting,
+        ) &&
         (equal(m.day, iso_day) ||
           (equal(m.weekly, 1) &&
             equal(m.weekday, weekday) &&
