@@ -4,9 +4,7 @@ import { app_learn_js_lessons_fns } from "./app_learn_js_lessons_fns.mjs";
 import { app_shared_page_stage_latest_is } from "./app_shared_page_stage_latest_is.mjs";
 import { app_learn_js_lessons_latest_held_fns } from "./app_learn_js_lessons_latest_held_fns.mjs";
 import { list_without_multiple } from "./list_without_multiple.mjs";
-import { app_learn_js_lessons_released_fns } from "./app_learn_js_lessons_released_fns.mjs";
-import { list_includes } from "./list_includes.mjs";
-import { list_filter } from "./list_filter.mjs";
+import { app_learn_js_lessons_fns_shown_prod } from "./app_learn_js_lessons_fns_shown_prod.mjs";
 export function app_learn_js_lessons_fns_shown() {
   "the lessons the page being read right now hands to whoever opens it: every one on the working copy, every one not held back on latest, and on the public page a learner is handed only the ones released to them";
   "The cut is made HERE rather than in the list itself, so that everything asking what lessons EXIST - the gates, the sweep over every exercise, the walk over the lenient names - goes on seeing all of them. Those questions are about the repo, and the repo has all of them; only a reader has a stage.";
@@ -28,12 +26,6 @@ export function app_learn_js_lessons_fns_shown() {
     let kept = list_without_multiple(fns, held);
     return kept;
   }
-  ("filtered by a list of released lessons rather than cut at the last one released, because lessons get put in between released ones - a cut hands every one of those over, a list hands over none of them");
-  let released = app_learn_js_lessons_released_fns();
-  function released_is(lesson) {
-    let included = list_includes(released, lesson);
-    return included;
-  }
-  let shown = list_filter(fns, released_is);
+  let shown = app_learn_js_lessons_fns_shown_prod();
   return shown;
 }
