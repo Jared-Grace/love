@@ -72,7 +72,7 @@ export async function app_learn_js_happy_url_pieces_walked(
       starting: lesson_id,
       until_id,
     });
-    let walked = null;
+    let piece_walked = null;
     async function on_page(page) {
       "the walk is taken on a screen the size of a phone, because a phone is what the course is held on - and the walk measures every screen it reaches, so a part too wide for a phone is caught there rather than by a learner scrolling sideways";
       await page_prepare(page);
@@ -94,17 +94,17 @@ export async function app_learn_js_happy_url_pieces_walked(
         let arrived = equal(at, until_id);
         return arrived;
       }
-      walked = await playwright_happy_walk_until(page, steps_max, stop);
+      piece_walked = await playwright_happy_walk_until(page, steps_max, stop);
     }
     ("The page is prepared before it is opened, not after: a route laid down once the first address has loaded would let that whole first load come from the wrong place.");
     await playwright_test_blank(on_page);
-    let trail = property_get(walked, "trail");
+    let piece_trail = property_get(piece_walked, "trail");
     if (aborted) {
-      return trail;
+      return piece_trail;
     }
-    let ended = property_get(walked, "ended");
-    let stopped = property_get(walked, "stopped");
-    let tail = list_take_last(trail, tail_size);
+    let ended = property_get(piece_walked, "ended");
+    let stopped = property_get(piece_walked, "stopped");
+    let tail = list_take_last(piece_trail, tail_size);
     let reached = stopped || ended;
     assert_json(reached, {
       lesson_id,
@@ -123,7 +123,7 @@ export async function app_learn_js_happy_url_pieces_walked(
       });
     }
     if (linked) {
-      let first = list_first(trail);
+      let first = list_first(piece_trail);
       let first_url = property_get(first, "url");
       let first_at = lesson_of(first_url);
       let b2 = equal(first_at, lesson_id);
@@ -136,9 +136,9 @@ export async function app_learn_js_happy_url_pieces_walked(
     log(app_learn_js_happy_url_pieces_walked.name, {
       walked: lesson_id,
       until_id,
-      steps: list_size(trail),
+      steps: list_size(piece_trail),
     });
-    return trail;
+    return piece_trail;
   }
   async function piece_walk_guarded(piece) {
     try {
