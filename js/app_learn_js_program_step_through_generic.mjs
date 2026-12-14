@@ -39,9 +39,16 @@ import { null_is } from "./null_is.mjs";
 import { list_get } from "./list_get.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { not } from "./not.mjs";
-import { property_exists } from "./property_exists.mjs";
-import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_set } from "./property_set.mjs";
+import { greater_than } from "./greater_than.mjs";
+import { list_size } from "./list_size.mjs";
+import { json_to } from "./json_to.mjs";
+import { text_trim } from "./text_trim.mjs";
+import { property_exists } from "./property_exists.mjs";
+import { less_than } from "./less_than.mjs";
+import { sleep } from "./sleep.mjs";
+import { app_learn_js_program_step_marked_press } from "./app_learn_js_program_step_marked_press.mjs";
+import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { boolean_is } from "./boolean_is.mjs";
 import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
 import { object_values } from "./object_values.mjs";
@@ -52,8 +59,6 @@ import { app_learn_js_lesson_quiz_wrong_code_background_color } from "./app_lear
 import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
 import { app_shared_glow_clear } from "./app_shared_glow_clear.mjs";
 import { property_path_get_2 } from "./property_path_get_2.mjs";
-import { less_than } from "./less_than.mjs";
-import { list_size } from "./list_size.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_slice } from "./text_slice.mjs";
 import { html_on_click } from "./html_on_click.mjs";
@@ -84,7 +89,6 @@ import { html_reflow_force } from "./html_reflow_force.mjs";
 import { html_font_color_set_white } from "./html_font_color_set_white.mjs";
 import { app_shared_animation_sleep_quick } from "./app_shared_animation_sleep_quick.mjs";
 import { html_opacity_transition } from "./html_opacity_transition.mjs";
-import { sleep } from "./sleep.mjs";
 import { html_size } from "./html_size.mjs";
 import { html_display_set } from "./html_display_set.mjs";
 import { app_shared_animation_duration } from "./app_shared_animation_duration.mjs";
@@ -93,7 +97,6 @@ import { list_wait } from "./list_wait.mjs";
 import { list_map } from "./list_map.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { text_nonspace_align } from "./text_nonspace_align.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { list_first } from "./list_first.mjs";
 import { html_text_offset_rect } from "./html_text_offset_rect.mjs";
@@ -130,7 +133,6 @@ import { list_shuffle } from "./list_shuffle.mjs";
 import { app_learn_js_cycle_code } from "./app_learn_js_cycle_code.mjs";
 import { app_learn_js_quiz_choice_button_answer_generic } from "./app_learn_js_quiz_choice_button_answer_generic.mjs";
 import { app_shared_color_ink } from "./app_shared_color_ink.mjs";
-import { text_trim } from "./text_trim.mjs";
 import { object_copy_property_set } from "./object_copy_property_set.mjs";
 import { list_copy } from "./list_copy.mjs";
 import { app_learn_js_program_step_guide_line_next } from "./app_learn_js_program_step_guide_line_next.mjs";
@@ -389,7 +391,47 @@ export function app_learn_js_program_step_through_generic(
     lit_line: null,
     lit_from: null,
     lit_color: null,
+    solving: null,
   };
+  ("solving: what the line pressed rightly is known by, while it is being solved; it is written into solved once the next line is asked for");
+  ("2026-12-14, at the human's asking through a peer: a line solved once costs one press each later time it runs - its line is pressed, and the rest of it is pressed by the player. What has been solved is kept on parent, so it holds for one screen: every program of one quiz, or one guided example, and a new screen starts empty. Not picked: keeping it for the lesson or for good, which would take the practice away from a quiz that has not asked the line yet; and keeping it for one program only, which still left 498 presses on second_two_loops quiz 0");
+  let solved = property_get_or(parent, "step_solved", null);
+  if (null_is(solved)) {
+    solved = {};
+    property_set(parent, "step_solved", solved);
+  }
+  function solved_key(entry) {
+    "what a run of a line is known by, to tell whether it was solved before: its words, the piece of it that runs, and whether it is a function's line pressed as the function called or a line gone back to from a call - those ask different things of the same words";
+    let line_at = property_get(entry, "line");
+    let piece_at = property_get_or(entry, "piece", null);
+    let piece_text = null_is(piece_at) ? "" : property_get(piece_at, "text");
+    let actions = property_get(entry, "actions");
+    let a4 = list_size(actions);
+    let back =
+      greater_than(a4, 0) &&
+      property_get_or(list_get(actions, 0), "continues", false);
+    let message3 = list_get(lines, line_at);
+    let key = json_to({
+      line: text_trim(message3),
+      piece: piece_text,
+      enter: property_exists(entry, "enter"),
+      back,
+    });
+    return key;
+  }
+  async function solved_press_on() {
+    "the rest of a line solved before is pressed for the learner, one right answer at a time, until the next line is asked for; each press is a press like the learner's, so the count of steps and Show me the answer stay right. It gives up after ten seconds with nothing to press, and the learner goes on by hand";
+    let pressed_auto = [];
+    let idle = 0;
+    while (less_than(idle, 100)) {
+      await sleep(100);
+      if (property_get(state, "pressing")) {
+        return;
+      }
+      let b = app_learn_js_program_step_marked_press(parent, pressed_auto);
+      idle = b ? 0 : idle + 1;
+    }
+  }
   ("pressed_piece: the piece a press has just landed on, set by the piece and read by its line as the press reaches it; lit_line, lit_from and lit_color: which piece stands coloured as what is running, since a line's words are written again as it runs and the colour has to come back with them");
   ("reason_box: where the reason for a wrong press goes while the next line is asked for");
   ("held_before: the values each name held before it was given the one it holds now, by name, so a name asked about after a new value can be offered its old one as a wrong choice");
@@ -1304,7 +1346,13 @@ export function app_learn_js_program_step_through_generic(
         html_style_background_color_set(component5, highlight);
       }
       promise_later_catch_ignore(blue_later);
+      let key_solved = solved_key(entry_lit);
+      property_set(state, "solving", key_solved);
+      let solved_before = property_exists(solved, key_solved);
       actions_ask(0);
+      if (solved_before) {
+        promise_later_catch_ignore(solved_press_on);
+      }
     }
     html_on_click(row, on_row);
   }
@@ -1511,6 +1559,11 @@ export function app_learn_js_program_step_through_generic(
   }
   function next_line_ask() {
     "the learner says which line runs next, or that the program is complete";
+    let solving = property_get(state, "solving");
+    if (null_not_is(solving)) {
+      property_set(solved, solving, true);
+      property_set(state, "solving", null);
+    }
     html_clear(ask);
     rows_pieces_draw();
     let index = property_get(state, "index");
