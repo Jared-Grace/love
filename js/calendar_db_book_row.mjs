@@ -16,13 +16,14 @@ export async function calendar_db_book_row(
   arguments_assert(arguments, 10);
   ("Writes one meeting row - once on day, or every week from it when weekly is 1 - and answers whether it was written. max_per_day is the host's cap to check on that day, or null to skip it.");
   ("★ THE CLASH CHECK AND THE WRITE ARE ONE STATEMENT. Checking first and writing after lets two guests both pass the check; an INSERT that only writes when no clashing meeting exists cannot be split, and the unique indexes back it up. The clashes: the same day, an earlier weekly meeting reaching this day, or - for a weekly row - any meeting on this weekday at or after its first day. The cap is counted in the same statement, so two guests taking the last place of a day cannot both get it.");
+  ("★ THE ROW IS CONFIRMED IN THE SAME STATEMENT THAT WRITES IT (human, 2026-12-14: \"don't want people's scheduled meetings getting missed\"). Only a proven guest can book, so every meeting is confirmed the moment it exists; a second statement marking it confirmed could fail after the first landed, and the meeting would then never ring the host's phone and would be cancelled 24 hours later as an unconfirmed booking.");
   let weekday = new Date(day + "T00:00:00Z").getUTCDay();
   let written = null;
   try {
     written = await db
       .prepare(
-        `INSERT INTO meetings (id, host_uid, guest_uid, host_timezone, day, weekday, start_minute, weekly, created_at)
-SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9
+        `INSERT INTO meetings (id, host_uid, guest_uid, host_timezone, day, weekday, start_minute, weekly, created_at, confirmed_at)
+SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9
 WHERE NOT EXISTS (
   SELECT 1 FROM meetings
   WHERE host_uid = ?2 AND cancelled_at IS NULL AND start_minute = ?7
