@@ -1,10 +1,3 @@
-import { app_learn_js_program_step_loop_runs_long_gate_run } from "./app_learn_js_program_step_loop_runs_long_gate_run.mjs";
-import { reply_bible_references_closed_cases_gate_run } from "./reply_bible_references_closed_cases_gate_run.mjs";
-import { reply_bible_verses_cases_gate_run } from "./reply_bible_verses_cases_gate_run.mjs";
-import { app_learn_js_names_unworded_gate_run } from "./app_learn_js_names_unworded_gate_run.mjs";
-import { calendar_dates_order_gate_run } from "./calendar_dates_order_gate_run.mjs";
-import { calendar_host_instant_gate_run } from "./calendar_host_instant_gate_run.mjs";
-import { bible_glyph_meanings_plain_stale_gate_run } from "./bible_glyph_meanings_plain_stale_gate_run.mjs";
 import { guard_gate_run } from "./guard_gate_run.mjs";
 import { app_bible_sermons_copy_check } from "./app_bible_sermons_copy_check.mjs";
 import { memory_hook_gate_run } from "./memory_hook_gate_run.mjs";
@@ -651,6 +644,7 @@ import { app_learn_eng_gloss_urdu_occurrence_claim_rule_gate_run } from "./app_l
 import { giveaway_psalms_boxes_whole_gate_run } from "./giveaway_psalms_boxes_whole_gate_run.mjs";
 import { app_learn_js_quiz_lines_order_indent_gate_run } from "./app_learn_js_quiz_lines_order_indent_gate_run.mjs";
 import { app_learn_js_program_step_presses_gate_run } from "./app_learn_js_program_step_presses_gate_run.mjs";
+import { app_learn_js_program_step_loop_runs_long_gate_run } from "./app_learn_js_program_step_loop_runs_long_gate_run.mjs";
 import { bible_glyph_chapters_note_glyph_gate_run } from "./bible_glyph_chapters_note_glyph_gate_run.mjs";
 import { functions_outside_direct_gate_run } from "./functions_outside_direct_gate_run.mjs";
 import { app_learn_eng_gloss_urdu_bible_quotes_absent_gate_run } from "./app_learn_eng_gloss_urdu_bible_quotes_absent_gate_run.mjs";
@@ -660,6 +654,15 @@ import { app_index_cards_unserved_gate_run } from "./app_index_cards_unserved_ga
 import { bible_glyph_chapters_marks_sibling_misplaced_gate_run } from "./bible_glyph_chapters_marks_sibling_misplaced_gate_run.mjs";
 import { ebible_language_codes_iso_639_3_renamed_gate_run } from "./ebible_language_codes_iso_639_3_renamed_gate_run.mjs";
 import { ebible_language_codes_iso_639_1_gate_run } from "./ebible_language_codes_iso_639_1_gate_run.mjs";
+import { bible_glyph_meanings_plain_stale_gate_run } from "./bible_glyph_meanings_plain_stale_gate_run.mjs";
+import { calendar_host_instant_gate_run } from "./calendar_host_instant_gate_run.mjs";
+import { calendar_dates_order_gate_run } from "./calendar_dates_order_gate_run.mjs";
+import { calendar_hours_sets_gate_run } from "./calendar_hours_sets_gate_run.mjs";
+import { calendar_meetings_in_days_gate_run } from "./calendar_meetings_in_days_gate_run.mjs";
+import { calendar_meetings_zone_align_gate_run } from "./calendar_meetings_zone_align_gate_run.mjs";
+import { app_learn_js_names_unworded_gate_run } from "./app_learn_js_names_unworded_gate_run.mjs";
+import { reply_bible_verses_cases_gate_run } from "./reply_bible_verses_cases_gate_run.mjs";
+import { reply_bible_references_closed_cases_gate_run } from "./reply_bible_references_closed_cases_gate_run.mjs";
 export function qa_gates() {
   "Every gate the repo-wide check runs, gathered in one list, so adding a function here is the whole of wiring a new gate in.";
   let gates = [
@@ -1322,6 +1325,9 @@ export function qa_gates() {
     bible_glyph_meanings_plain_stale_gate_run,
     calendar_host_instant_gate_run,
     calendar_dates_order_gate_run,
+    calendar_hours_sets_gate_run,
+    calendar_meetings_in_days_gate_run,
+    calendar_meetings_zone_align_gate_run,
     app_learn_js_names_unworded_gate_run,
     reply_bible_verses_cases_gate_run,
     reply_bible_references_closed_cases_gate_run,

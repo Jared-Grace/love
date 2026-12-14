@@ -1,61 +1,60 @@
+import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { calendar_e2e_test_ask } from "./calendar_e2e_test_ask.mjs";
 import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
 import { greater_than } from "./greater_than.mjs";
-import { calendar_e2e_test_guest_proven } from "./calendar_e2e_test_guest_proven.mjs";
-import { date_local_iso } from "./date_local_iso.mjs";
-import { calendar_meetings_in_days } from "./calendar_meetings_in_days.mjs";
+import { calendar_e2e_zone_walk_book } from "./calendar_e2e_zone_walk_book.mjs";
+import { less_than } from "./less_than.mjs";
+import { calendar_e2e_zone_walk_away } from "./calendar_e2e_zone_walk_away.mjs";
 export async function calendar_e2e_zone_walk_steps(host, check, keys) {
   arguments_assert(arguments, 3);
   ("The steps of ",
     fn_name("calendar_e2e_zone_walk"),
     ", which sets up the host and sweeps after: host is the walk host, check(step, passed, said) records a step or stops the walk, and each guest key made is pushed onto keys so it is deleted after.");
-  let slug = host.slug;
+  ("One guest books once and another every week, both while the host is in UTC; the host then moves to Manila. Neither zone keeps summer time, so each week of the weekly meeting is exactly seven days of clock time after the one before.");
   async function hours_slots() {
     let free = await calendar_e2e_test_ask(
       "GET",
       "free",
       {
-        host: slug,
+        host: host.slug,
       },
       null,
     );
     let eq = equal(free.status, 200);
     check("free_answers", eq, free);
-    function from_hours(s) {
-      let r = not(s.soon);
-      return r;
+    function lambda(s) {
+      let n = not(s.soon);
+      return n;
     }
-    let r2 = free.body.slots.filter(from_hours);
-    return r2;
+    let r = free.body.slots.filter(lambda);
+    return r;
   }
   let before = await hours_slots();
-  let g = greater_than(before.length, 0);
+  let g = greater_than(before.length, 1);
   check("free_open", g, {
     slots: before.length,
   });
-  let chosen = before[0];
-  let guest = await calendar_e2e_test_guest_proven(
-    slug,
-    host.host_key,
+  let once_slot = before[0];
+  let weekly_slot = before[1];
+  let once_id = await calendar_e2e_zone_walk_book(
+    host,
+    check,
+    keys,
+    once_slot,
+    false,
     "15550000003",
   );
-  let b = equal(guest.key, null);
-  let n = not(b);
-  check("guest_proven", n, guest.said);
-  keys.push(guest.key);
-  let body = {
-    host: slug,
-    timezone: "UTC",
-    day: chosen.day,
-    start_minute: chosen.start_minute,
-    weekly: false,
-    via: "whatsapp",
-  };
-  let booked = await calendar_e2e_test_ask("POST", "book", body, guest.key);
-  check("guest_books", equal(booked.status, 200) && booked.body.ok, booked);
+  let weekly_id = await calendar_e2e_zone_walk_book(
+    host,
+    check,
+    keys,
+    weekly_slot,
+    true,
+    "15550000004",
+  );
   let person = {
     name: "Walk host",
     whatsapp: "15550000000",
@@ -69,54 +68,25 @@ export async function calendar_e2e_zone_walk_steps(host, check, keys) {
   );
   check("host_moves_zone", equal(moved.status, 200) && moved.body.ok, moved);
   let after = await hours_slots();
-  function same_moment(s) {
-    let left = Date.parse(s.start_utc);
-    let right = Date.parse(chosen.start_utc);
-    let r3 = equal(left, right);
-    return r3;
-  }
-  let b2 = after.some(same_moment);
-  let n2 = not(b2);
-  check("booked_moment_still_held", n2, {
-    start_utc: chosen.start_utc,
-  });
   let g2 = greater_than(after.length, 0);
   check("hours_offered_in_new_zone", g2, {
     slots: after.length,
   });
-  let upcoming = await calendar_e2e_test_ask(
-    "GET",
-    "upcoming",
-    {},
-    host.host_key,
-  );
-  check(
-    "host_meetings_answer",
-    equal(upcoming.status, 200) && upcoming.body.ok,
-    upcoming,
-  );
-  let away_day = date_local_iso(new Date(chosen.start_utc));
-  let day_after = date_local_iso(
-    new Date(Date.parse(chosen.start_utc) + 86400000),
-  );
-  let listed = calendar_meetings_in_days(
-    upcoming.body.meetings,
-    away_day,
-    null,
-  );
-  let eq2 = equal(listed.length, 1);
-  check("away_lists_meeting", eq2, {
-    away_day,
-    listed: listed.length,
+  let week = multiply(7, 86400000);
+  let v = Date.parse(once_slot.start_utc);
+  let held = [v];
+  for (let k = 0; less_than(k, 3); k++) {
+    held.push(Date.parse(weekly_slot.start_utc) + multiply(k, week));
+  }
+  function lambda2(s) {
+    let v2 = Date.parse(s.start_utc);
+    let r2 = held.includes(v2);
+    return r2;
+  }
+  let offered = after.filter(lambda2);
+  let eq2 = equal(offered.length, 0);
+  check("booked_moments_still_held", eq2, {
+    offered,
   });
-  let later = calendar_meetings_in_days(
-    upcoming.body.meetings,
-    day_after,
-    null,
-  );
-  let eq3 = equal(later.length, 0);
-  check("away_after_skips_meeting", eq3, {
-    day_after,
-    listed: later.length,
-  });
+  await calendar_e2e_zone_walk_away(host, check, once_slot, once_id, weekly_id);
 }
