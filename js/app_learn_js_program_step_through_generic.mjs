@@ -40,8 +40,8 @@ import { list_get } from "./list_get.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { not } from "./not.mjs";
 import { property_set } from "./property_set.mjs";
-import { greater_than } from "./greater_than.mjs";
 import { list_size } from "./list_size.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { json_to } from "./json_to.mjs";
 import { text_trim } from "./text_trim.mjs";
 import { property_exists } from "./property_exists.mjs";
@@ -402,6 +402,8 @@ export function app_learn_js_program_step_through_generic(
   }
   function solved_key(entry) {
     "what a run of a line is known by, to tell whether it was solved before: its words, the piece of it that runs, and whether it is a function's line pressed as the function called or a line gone back to from a call - those ask different things of the same words";
+    "2026-12-14, at the human's asking, after trying it: a test is known by what it came out as too, true or false, so the first time it comes out false is solved by hand - in their words, if every run of the test condition is done for them, \"they won't really see why it's false the last iteration of the loop\". Not picked: knowing every line by its values, since a line like console.log(n) has new values each run and almost nothing would be saved; and never doing a test for them, which puts every check back in their hands";
+    let condition = property_get_or(entry, "condition", null);
     let line_at = property_get(entry, "line");
     let piece_at = property_get_or(entry, "piece", null);
     let piece_text = null_is(piece_at) ? "" : property_get(piece_at, "text");
@@ -416,6 +418,7 @@ export function app_learn_js_program_step_through_generic(
       piece: piece_text,
       enter: property_exists(entry, "enter"),
       back,
+      condition,
     });
     return key;
   }
