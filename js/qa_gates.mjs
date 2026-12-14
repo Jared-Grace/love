@@ -660,6 +660,7 @@ import { calendar_dates_order_gate_run } from "./calendar_dates_order_gate_run.m
 import { calendar_hours_sets_gate_run } from "./calendar_hours_sets_gate_run.mjs";
 import { calendar_meetings_in_days_gate_run } from "./calendar_meetings_in_days_gate_run.mjs";
 import { calendar_meetings_zone_align_gate_run } from "./calendar_meetings_zone_align_gate_run.mjs";
+import { calendar_meetings_kept_gate_run } from "./calendar_meetings_kept_gate_run.mjs";
 import { app_learn_js_names_unworded_gate_run } from "./app_learn_js_names_unworded_gate_run.mjs";
 import { reply_bible_verses_cases_gate_run } from "./reply_bible_verses_cases_gate_run.mjs";
 import { reply_bible_references_closed_cases_gate_run } from "./reply_bible_references_closed_cases_gate_run.mjs";
@@ -1328,6 +1329,7 @@ export function qa_gates() {
     calendar_hours_sets_gate_run,
     calendar_meetings_in_days_gate_run,
     calendar_meetings_zone_align_gate_run,
+    calendar_meetings_kept_gate_run,
     app_learn_js_names_unworded_gate_run,
     reply_bible_verses_cases_gate_run,
     reply_bible_references_closed_cases_gate_run,

@@ -7,7 +7,7 @@ export async function calendar_meetings_kept_world(now_iso) {
   arguments_assert(arguments, 1);
   ("A whole calendar in memory for ",
     fn_name("calendar_meetings_kept_gate_run"),
-    ": host h (uid host, UTC, open every hour of every day from now_iso's day) and one guest already proven on WhatsApp. Answers {ask, host_key, guest_key}; ask(method, route, body, key, at_iso) goes through ",
+    ": host h (uid fb_host, since only a Facebook or Firebase uid may act as a host; UTC, open every hour of every day from now_iso's day) and one guest already proven on WhatsApp. Answers {ask, host_key, guest_key}; ask(method, route, body, key, at_iso) goes through ",
     fn_name("calendar_api_handle"),
     " as the Worker does, at whatever moment at_iso names, so a test can move the clock forward.");
   let db = calendar_db_memory();
@@ -18,7 +18,7 @@ export async function calendar_meetings_kept_world(now_iso) {
       .run();
   }
   let people = [
-    ["host", "15550000001"],
+    ["fb_host", "15550000001"],
     ["guest", "15550000002"],
   ];
   for (let [uid, whatsapp] of people) {
@@ -28,21 +28,21 @@ export async function calendar_meetings_kept_world(now_iso) {
     );
   }
   await write(
-    "INSERT INTO hosts (uid, slug, block_minutes, meeting_minutes, created_at) VALUES ('host', 'h', 60, 30, ?1)",
+    "INSERT INTO hosts (uid, slug, block_minutes, meeting_minutes, created_at) VALUES ('fb_host', 'h', 60, 30, ?1)",
     [now_iso],
   );
   for (let weekday of [0, 1, 2, 3, 4, 5, 6]) {
     let v = now_iso.slice(0, 10);
     await write(
-      "INSERT INTO openings (host_uid, from_day, weekday, start_minute, end_minute) VALUES ('host', ?1, ?2, 0, 1440)",
+      "INSERT INTO openings (host_uid, from_day, weekday, start_minute, end_minute) VALUES ('fb_host', ?1, ?2, 0, 1440)",
       [v, weekday],
     );
   }
   await write(
-    "INSERT INTO proofs (host_uid, guest_uid, via, whatsapp, code, created_at, confirmed_at) VALUES ('host', 'guest', 'whatsapp', '15550000002', 'code', ?1, ?1)",
+    "INSERT INTO proofs (host_uid, guest_uid, via, whatsapp, code, created_at, confirmed_at) VALUES ('fb_host', 'guest', 'whatsapp', '15550000002', 'code', ?1, ?1)",
     [now_iso],
   );
-  let host_key = await calendar_db_session_create(db, "host", now_iso);
+  let host_key = await calendar_db_session_create(db, "fb_host", now_iso);
   let guest_key = await calendar_db_session_create(db, "guest", now_iso);
   let ids = 0;
   function uid_new() {
