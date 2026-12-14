@@ -24,6 +24,7 @@ export async function calendar_e2e_test_ask(method, route, body, key) {
     "dated_delete",
     "schedule_save",
     "schedule_delete",
+    "person_save",
   ];
   let b = routes.includes(route);
   assert(b);
