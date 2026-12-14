@@ -66,7 +66,8 @@ export async function calendar_db_host_free(
   ("Every check below compares the host's own day and minute, so the meetings are first written in the host's zone now; one booked before the host's zone changed then still holds its moment (",
     fn_name("calendar_meetings_zone_align"),
     "). A day may count a moved week twice toward max_per_day, which keeps a place back but never gives one away.");
-  let weeks = ceil(divide(booking_window.days_ahead, 7)) + 2;
+  let p = divide(booking_window.days_ahead, 7);
+  let weeks = ceil(p) + 2;
   let meetings_aligned = calendar_meetings_zone_align(
     meetings_read.results,
     host.timezone,
