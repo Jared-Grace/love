@@ -1,3 +1,4 @@
+import { app_sandbox_previews_g_doctrine_issues_load } from "./app_sandbox_previews_g_doctrine_issues_load.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_sandbox_previews_code_review_load } from "./app_sandbox_previews_code_review_load.mjs";
 import { property_get } from "./property_get.mjs";
@@ -100,6 +101,7 @@ export function app_sandbox_previews() {
     sermon_sweep: app_sandbox_previews_sermon_sweep_load,
     photo_organizer: app_sandbox_previews_photo_organizer_load,
     picture_trial: app_sandbox_previews_picture_trial_load,
+    g_doctrine_issues: app_sandbox_previews_g_doctrine_issues_load,
   };
   return previews;
 }
