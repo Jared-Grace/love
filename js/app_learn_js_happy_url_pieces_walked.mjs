@@ -142,8 +142,8 @@ export async function app_learn_js_happy_url_pieces_walked(
   }
   async function piece_walk_guarded(piece) {
     try {
-      let trail = await piece_walk(piece);
-      return trail;
+      let guarded_trail = await piece_walk(piece);
+      return guarded_trail;
     } catch (e) {
       aborted = true;
       throw e;
