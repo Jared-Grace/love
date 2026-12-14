@@ -1,6 +1,10 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_host_window } from "./calendar_host_window.mjs";
+import { fn_name } from "./fn_name.mjs";
+import { ceil } from "./ceil.mjs";
+import { divide } from "./divide.mjs";
+import { calendar_meetings_zone_align } from "./calendar_meetings_zone_align.mjs";
 import { subtract } from "./subtract.mjs";
 import { calendar_openings_free } from "./calendar_openings_free.mjs";
 import { calendar_slots_day_limit } from "./calendar_slots_day_limit.mjs";
@@ -54,25 +58,35 @@ export async function calendar_db_host_free(
     .all();
   let meetings_read = await db
     .prepare(
-      "SELECT day, weekday, start_minute, weekly, cancelled_at FROM meetings WHERE host_uid = ? AND cancelled_at IS NULL",
+      "SELECT day, weekday, start_minute, weekly, cancelled_at, host_timezone FROM meetings WHERE host_uid = ? AND cancelled_at IS NULL",
     )
     .bind(host.uid)
     .all();
   let booking_window = calendar_host_window(host);
+  ("Every check below compares the host's own day and minute, so the meetings are first written in the host's zone now; one booked before the host's zone changed then still holds its moment (",
+    fn_name("calendar_meetings_zone_align"),
+    "). A day may count a moved week twice toward max_per_day, which keeps a place back but never gives one away.");
+  let weeks = ceil(divide(booking_window.days_ahead, 7)) + 2;
+  let meetings_aligned = calendar_meetings_zone_align(
+    meetings_read.results,
+    host.timezone,
+    now_iso,
+    weeks,
+  );
   let hours_ahead = subtract(booking_window.notice_hours, hours_grace);
   let open = calendar_openings_free(
     host,
     openings_read.results,
     starts,
     dated_read.results,
-    meetings_read.results,
+    meetings_aligned,
     now_iso,
     hours_ahead,
     booking_window.days_ahead,
   );
   let slots = calendar_slots_day_limit(
     open,
-    meetings_read.results,
+    meetings_aligned,
     host.max_per_day,
   );
   let soon = calendar_soon_slots(
@@ -80,14 +94,14 @@ export async function calendar_db_host_free(
     now_iso,
     soon_minutes,
     hours_grace,
-    meetings_read.results,
+    meetings_aligned,
   );
   let slots2 = soon.concat(slots);
   let r2 = {
     host,
     slots: calendar_slots_weekly_clashes(
       slots2,
-      meetings_read.results,
+      meetings_aligned,
       host.timezone,
     ),
   };
