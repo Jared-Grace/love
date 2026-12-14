@@ -5,6 +5,7 @@ import { calendar_worker_deploy_test } from "./calendar_worker_deploy_test.mjs";
 import { calendar_e2e_life_walk } from "./calendar_e2e_life_walk.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
 import { calendar_e2e_weekly_walk } from "./calendar_e2e_weekly_walk.mjs";
+import { calendar_e2e_zone_walk } from "./calendar_e2e_zone_walk.mjs";
 import { calendar_api_shapes_old_missing } from "./calendar_api_shapes_old_missing.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_saved_rows_check } from "./calendar_saved_rows_check.mjs";
@@ -30,6 +31,10 @@ export async function calendar_worker_deploy_live() {
     " then books every week over a week someone else holds: the taken week must be listed as unavailable, and the phone alarms must hold every meeting and drop a cancelled one.");
   let weekly = await calendar_e2e_weekly_walk();
   true_is_assert_json(weekly.ok, weekly);
+  (fn_name("calendar_e2e_zone_walk"),
+    " then moves a host to another zone after a guest has booked: the booked moment must stay held, and the away warning must still find the meeting.");
+  let zone = await calendar_e2e_zone_walk();
+  true_is_assert_json(zone.ok, zone);
   ('★ AN OLDER PAGE MUST STILL READ EVERYTHING IT USED TO (human, 2026-11-30, chose to test "the old page against the new server"). Every answer the life walk got is held against the record of what the live server has ever sent; a field gone, or changed to another kind of value, throws naming it before the live server is touched. Once live, what was sent is added to the record, which is committed with the next commit.');
   let old_missing = await calendar_api_shapes_old_missing(life.shapes);
   let enabled = equal(old_missing.length, 0);
