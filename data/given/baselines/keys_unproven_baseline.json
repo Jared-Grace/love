@@ -135,19 +135,6 @@
    ]
   },
   {
-   "name": "app_g_verify_home_book_row",
-   "keys": [
-    "book",
-    "i"
-   ]
-  },
-  {
-   "name": "app_g_verify_home_chapter_grid",
-   "keys": [
-    "book"
-   ]
-  },
-  {
    "name": "app_g_verify_home_highlight_selected",
    "keys": [
     "k"

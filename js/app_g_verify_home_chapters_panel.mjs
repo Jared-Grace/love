@@ -2,6 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_bible_panel_open } from "./app_shared_bible_panel_open.mjs";
 import { g_verify_book_name } from "./g_verify_book_name.mjs";
 import { app_g_verify_chapter_go } from "./app_g_verify_chapter_go.mjs";
+import { property_get_or } from "./property_get_or.mjs";
 import { app_shared_bible_chapters_card } from "./app_shared_bible_chapters_card.mjs";
 export function app_g_verify_home_chapters_panel(
   panel,
@@ -20,7 +21,7 @@ export function app_g_verify_home_chapters_panel(
     app_g_verify_chapter_go(code, chapter_code);
     close();
   }
-  let chapters = book_chapters[book_code] || [];
+  let chapters = property_get_or(book_chapters, book_code, []);
   app_shared_bible_chapters_card(
     content,
     book_name,
