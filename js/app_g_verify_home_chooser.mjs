@@ -1,6 +1,3 @@
-import { subtract } from "./subtract.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div_centered } from "./html_div_centered.mjs";
 import { app_shared_spaced_small_gap } from "./app_shared_spaced_small_gap.mjs";
@@ -8,10 +5,13 @@ import { html_style_margin_bottom } from "./html_style_margin_bottom.mjs";
 import { app_g_verify_home_books_chapters } from "./app_g_verify_home_books_chapters.mjs";
 import { g_verify_book_name } from "./g_verify_book_name.mjs";
 import { ebible_chapter_code_to_name } from "./ebible_chapter_code_to_name.mjs";
+import { list_get_or_null } from "./list_get_or_null.mjs";
+import { subtract } from "./subtract.mjs";
 import { app_g_verify_chapter_go } from "./app_g_verify_chapter_go.mjs";
 import { app_g_verify_home_books_panel } from "./app_g_verify_home_books_panel.mjs";
 import { app_g_verify_home_panel } from "./app_g_verify_home_panel.mjs";
 import { app_g_verify_home_chapters_panel } from "./app_g_verify_home_chapters_panel.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { app_shared_button_arrow_previous_notext } from "./app_shared_button_arrow_previous_notext.mjs";
 import { app_shared_button } from "./app_shared_button.mjs";
 import { app_shared_button_arrow_next_notext } from "./app_shared_button_arrow_next_notext.mjs";
@@ -30,8 +30,9 @@ export function app_g_verify_home_chooser(wrap, chapter_codes, chapter_code) {
   let destination = book_name + " " + chapter_name;
   ("indexOf rather than a throwing lookup: a chapter opened by its address before anything was written in it is still a place to stand, with every written chapter ahead of it");
   let index = ordered.indexOf(chapter_code);
-  let previous = ordered[subtract(index, 1)];
-  let next = ordered[index + 1];
+  let index2 = subtract(index, 1);
+  let previous = list_get_or_null(ordered, index2);
+  let next = list_get_or_null(ordered, index + 1);
   function previous_go() {
     app_g_verify_chapter_go(previous, chapter_code);
   }
@@ -51,12 +52,12 @@ export function app_g_verify_home_chooser(wrap, chapter_codes, chapter_code) {
       chapter_code,
     );
   }
-  if (greater_than(index, 0)) {
+  if (not_equal(previous, null)) {
     app_shared_button_arrow_previous_notext(bar, previous_go);
   }
   app_shared_button(bar, book_name, on_book);
   app_shared_button(bar, chapter_name, on_chapter);
-  if (not_equal(next, undefined)) {
+  if (not_equal(next, null)) {
     app_shared_button_arrow_next_notext(bar, next_go);
   }
 }
