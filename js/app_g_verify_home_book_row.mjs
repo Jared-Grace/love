@@ -8,10 +8,7 @@ import { html_style_font_size } from "./html_style_font_size.mjs";
 import { html_margin_em } from "./html_margin_em.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { g_verify_chapter_url } from "./g_verify_chapter_url.mjs";
-import { app_shared_button_list_centered } from "./app_shared_button_list_centered.mjs";
-import { equal } from "./equal.mjs";
-import { app_shared_verse_selected_background_color } from "./app_shared_verse_selected_background_color.mjs";
-import { html_style_background_color_set } from "./html_style_background_color_set.mjs";
+import { app_shared_bible_chapters_render } from "./app_shared_bible_chapters_render.mjs";
 export function app_g_verify_home_book_row(
   book,
   cbar,
@@ -27,28 +24,16 @@ export function app_g_verify_home_book_row(
   let value = app_shared_font_size_label();
   html_style_font_size(book_label, value);
   html_margin_em(book_label, "0");
-  function lambda4(code) {
-    let v = code.slice(3);
-    let v5 = Number(v);
-    let r = String(v5);
-    return r;
-  }
-  function lambda5(code) {
+  function chapter_open(code) {
     if (not_equal(code, chapter_code)) {
       location.href = g_verify_chapter_url(location.pathname, code);
     }
   }
-  let buttons = app_shared_button_list_centered(
+  ("the chapter buttons are the Bible readers' own, so a chapter looks and marks the same here as there");
+  app_shared_bible_chapters_render(
     row,
     book_chapters[book],
-    lambda4,
-    lambda5,
+    chapter_open,
+    chapter_code,
   );
-  function lambda6(code, i) {
-    if (equal(code, chapter_code)) {
-      let background = app_shared_verse_selected_background_color();
-      html_style_background_color_set(buttons[i], background);
-    }
-  }
-  book_chapters[book].forEach(lambda6);
 }
