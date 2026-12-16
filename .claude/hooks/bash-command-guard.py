@@ -4799,6 +4799,12 @@ def find_sandbox_path_near_miss(command):
         path = sandbox_read_path_near_miss(words)
         if path is not None and path != REPO_ROOT:
             return path
+        # Nor can a loop value repair the script word: a bare `l2_conv.mjs`
+        # run after a cd into scripts/temp asked the human on 2026-12-16,
+        # where the same loop spelling scripts/temp/l2_conv.mjs is approved.
+        plain = sandbox_words_plain(words)
+        if path == REPO_ROOT and len(plain) > 7 and plain[7] != "-e" and "$" not in plain[7] and not is_safe_temp_script_path(plain[7]):
+            return path
     return None
 
 
