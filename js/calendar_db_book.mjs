@@ -2,8 +2,8 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { calendar_db_host_free } from "./calendar_db_host_free.mjs";
 import { equal } from "./equal.mjs";
-import { calendar_weekly_series_plan } from "./calendar_weekly_series_plan.mjs";
 import { property_get_or } from "./property_get_or.mjs";
+import { calendar_weekly_series_plan } from "./calendar_weekly_series_plan.mjs";
 import { not } from "./not.mjs";
 import { list_map } from "./list_map.mjs";
 import { calendar_db_book_row } from "./calendar_db_book_row.mjs";
@@ -108,6 +108,7 @@ export async function calendar_db_book(
       row.weekly,
       now_iso,
       row_max,
+      host_row.meeting_minutes,
     );
     if (not(landed)) {
       for (let written_id of ids) {
