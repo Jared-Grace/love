@@ -1,4 +1,5 @@
 import { arguments_assert } from "./arguments_assert.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { not } from "./not.mjs";
 import { equal } from "./equal.mjs";
 export async function calendar_db_book_row(
@@ -12,8 +13,12 @@ export async function calendar_db_book_row(
   weekly,
   now_iso,
   max_per_day,
+  meeting_minutes,
 ) {
-  arguments_assert(arguments, 10);
+  arguments_assert(arguments, 11);
+  ("A meeting already there clashes when it overlaps this one's minutes, meeting_minutes long, not only when it starts at the same minute (see ",
+    fn_name("calendar_meeting_minutes_overlap"),
+    ").");
   ("Writes one meeting row - once on day, or every week from it when weekly is 1 - and answers whether it was written. max_per_day is the host's cap to check on that day, or null to skip it.");
   ("★ THE CLASH CHECK AND THE WRITE ARE ONE STATEMENT. Checking first and writing after lets two guests both pass the check; an INSERT that only writes when no clashing meeting exists cannot be split, and the unique indexes back it up. The clashes: the same day, an earlier weekly meeting reaching this day, or - for a weekly row - any meeting on this weekday at or after its first day. The cap is counted in the same statement, so two guests taking the last place of a day cannot both get it.");
   ("★ THE ROW IS CONFIRMED IN THE SAME STATEMENT THAT WRITES IT (human, 2026-12-14: \"don't want people's scheduled meetings getting missed\"). Only a proven guest can book, so every meeting is confirmed the moment it exists; a second statement marking it confirmed could fail after the first landed, and the meeting would then never ring the host's phone and would be cancelled 24 hours later as an unconfirmed booking.");
@@ -26,7 +31,7 @@ export async function calendar_db_book_row(
 SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9
 WHERE NOT EXISTS (
   SELECT 1 FROM meetings
-  WHERE host_uid = ?2 AND cancelled_at IS NULL AND start_minute = ?7
+  WHERE host_uid = ?2 AND cancelled_at IS NULL AND start_minute < ?7 + ?11 AND ?7 < start_minute + ?11
     AND (day = ?5
       OR (weekly = 1 AND weekday = ?6 AND day <= ?5)
       OR (?8 = 1 AND weekday = ?6 AND day >= ?5)))
@@ -46,6 +51,7 @@ WHERE NOT EXISTS (
         weekly,
         now_iso,
         max_per_day,
+        meeting_minutes,
       )
       .run();
   } catch (e) {
