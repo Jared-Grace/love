@@ -1,5 +1,3 @@
-import { round } from "./round.mjs";
-import { divide } from "./divide.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_text_set } from "./html_text_set.mjs";
 import { firebase_auth_ensure } from "./firebase_auth_ensure.mjs";
@@ -7,6 +5,7 @@ import { app_bible_record_takes_uploaded_free } from "./app_bible_record_takes_u
 import { catch_null_async } from "./catch_null_async.mjs";
 import { null_is } from "./null_is.mjs";
 import { property_get } from "./property_get.mjs";
+import { divide_round } from "./divide_round.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { app_shared_button_wide } from "./app_shared_button_wide.mjs";
 export function app_bible_record_settings_entries(container) {
@@ -23,8 +22,8 @@ export function app_bible_record_settings_entries(container) {
     html_text_set(button, "⏳ Freeing space...");
     async function work() {
       await firebase_auth_ensure(container);
-      let counts = await app_bible_record_takes_uploaded_free();
-      return counts;
+      let answer = await app_bible_record_takes_uploaded_free();
+      return answer;
     }
     let counts = await catch_null_async(work);
     busy = false;
@@ -34,8 +33,7 @@ export function app_bible_record_settings_entries(container) {
     }
     let freed = property_get(counts, "freed");
     let bytes = property_get(counts, "bytes");
-    let n = divide(bytes, 1000000);
-    let megabytes = round(n);
+    let megabytes = divide_round(bytes, 1000000);
     let v = String(freed);
     let v2 = String(megabytes);
     let said = text_combine_multiple([
