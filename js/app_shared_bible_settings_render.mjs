@@ -15,6 +15,7 @@ import { app_shared_data_delete_request_button } from "./app_shared_data_delete_
 import { app_shared_bible_settings_sign_in_key } from "./app_shared_bible_settings_sign_in_key.mjs";
 import { property_get_or_null } from "./property_get_or_null.mjs";
 import { app_shared_bible_settings_sign_in } from "./app_shared_bible_settings_sign_in.mjs";
+import { app_shared_bible_settings_entries_key } from "./app_shared_bible_settings_entries_key.mjs";
 import { app_shared_native_update_is } from "./app_shared_native_update_is.mjs";
 import { app_shared_native_update_text } from "./app_shared_native_update_text.mjs";
 import { app_shared_native_update } from "./app_shared_native_update.mjs";
@@ -65,6 +66,12 @@ export async function app_shared_bible_settings_render({
   let sign_in = property_get_or_null(context, sign_in_key);
   if (null_not_is(sign_in)) {
     await app_shared_bible_settings_sign_in(container, sign_in);
+  }
+  ("The entries only this app offers come after the ones every app shares.");
+  let entries_key = app_shared_bible_settings_entries_key();
+  let entries = property_get_or_null(context, entries_key);
+  if (null_not_is(entries)) {
+    await entries(container);
   }
   ("Update app comes after everything else, and only inside one of our Android apps: a browser has nothing to update, so it is never offered there (human 2026-11-23: updating should not mean opening the camera first).");
   if (app_shared_native_update_is()) {
