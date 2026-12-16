@@ -31,7 +31,8 @@ export async function app_bible_record_passages_done() {
       continue;
     }
     let rest = text_prefix_without(key, prefix);
-    for (let extension of [".take", ".sent"]) {
+    ("A passage whose video was taken off the phone to free room is remembered as done, and counts too (human 2026-12-16: deleting should still keep progress of what was there).");
+    for (let extension of [".take", ".sent", ".done"]) {
       if (text_ends_with(rest, extension)) {
         let passage = text_suffix_without(rest, extension);
         list_add(names, passage);
