@@ -1,15 +1,24 @@
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
+import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { equal } from "./equal.mjs";
+import { calendar_meeting_minutes_overlap } from "./calendar_meeting_minutes_overlap.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { less_than } from "./less_than.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
 import { list_map } from "./list_map.mjs";
-export function calendar_slots_weekly_clashes(slots, meetings, timezone) {
-  arguments_assert(arguments, 3);
+export function calendar_slots_weekly_clashes(
+  slots,
+  meetings,
+  timezone,
+  meeting_minutes,
+) {
+  arguments_assert(arguments, 4);
+  ("A meeting is in the way when it overlaps the slot's minutes, meeting_minutes long, not only when it starts at the same minute (see ",
+    fn_name("calendar_meeting_minutes_overlap"),
+    ").");
   (text_combine_multiple([
-    "Each open slot with weekly_clashes added: the meetings already booked at the same weekday and minute on a later day, soonest first, each {day, start_utc, weekly} - day is the host's day, which ",
+    "Each open slot with weekly_clashes added: the meetings already booked on the same weekday, overlapping its minutes, on a later day, soonest first, each {day, start_utc, weekly} - day is the host's day, which ",
     fn_name("calendar_weekly_series_plan"),
     " works in. These are exactly the meetings an every-week booking has to step around, skipping a single one's week or stopping at a repeating one (",
   ]),
@@ -21,7 +30,11 @@ export function calendar_slots_weekly_clashes(slots, meetings, timezone) {
     function later_same(m) {
       let r =
         equal(m.weekday, weekday) &&
-        equal(m.start_minute, s.start_minute) &&
+        calendar_meeting_minutes_overlap(
+          m.start_minute,
+          s.start_minute,
+          meeting_minutes,
+        ) &&
         greater_than(m.day, s.day);
       return r;
     }
