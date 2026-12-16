@@ -1,8 +1,8 @@
-import { less_than } from "./less_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { calendar_meetings_kept_world } from "./calendar_meetings_kept_world.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
+import { less_than } from "./less_than.mjs";
 import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
 export async function calendar_meetings_no_overlap_gate_run() {
@@ -18,7 +18,7 @@ export async function calendar_meetings_no_overlap_gate_run() {
       max: "",
       max_guest: "",
       notice: "24",
-      days_ahead: "14",
+      days_ahead: "30",
       meeting_minutes: String(meeting),
       block_minutes: String(block),
     };
@@ -35,12 +35,16 @@ export async function calendar_meetings_no_overlap_gate_run() {
     });
   }
   async function book(minute) {
+    let r3 = await book_on("2026-12-16", minute, false);
+    return r3;
+  }
+  async function book_on(day, minute, weekly) {
     let body = {
       host: "h",
       timezone: "UTC",
-      day: "2026-12-16",
+      day,
       start_minute: minute,
-      weekly: false,
+      weekly,
       via: "whatsapp",
     };
     let booked = await world.ask("POST", "book", body, world.guest_key, start);
@@ -50,6 +54,10 @@ export async function calendar_meetings_no_overlap_gate_run() {
   await rules(30, 30);
   true_is_assert_json((await book(600)) && (await book(630)), {
     step: "booked_10_and_10_30",
+  });
+  let enabled3 = await book_on("2026-12-24", 630, false);
+  true_is_assert_json(enabled3, {
+    step: "booked_thursday_10_30",
   });
   await rules(60, 60);
   let free = await world.ask(
@@ -88,5 +96,43 @@ export async function calendar_meetings_no_overlap_gate_run() {
   let nine = await book(540);
   true_is_assert_json(nine, {
     step: "nine_still_open",
+  });
+  ("A weekly 10:00 on Thursdays must step around the single Thursday meeting at 10:30 a week later, which its hour overlaps.");
+  function lambda2(s) {
+    let r4 = equal(s.day, "2026-12-17") && equal(s.start_minute, 600);
+    return r4;
+  }
+  let thursday = free.body.slots.find(lambda2);
+  function lambda3(c) {
+    let r5 = c.day;
+    return r5;
+  }
+  let clash_days = thursday.weekly_clashes.map(lambda3);
+  let enabled4 = clash_days.includes("2026-12-24");
+  true_is_assert_json(enabled4, {
+    step: "weekly_sees_later_overlap",
+    thursday,
+  });
+  let enabled5 = await book_on("2026-12-17", 600, true);
+  true_is_assert_json(enabled5, {
+    step: "weekly_booked",
+  });
+  let after = await world.ask(
+    "GET",
+    "free",
+    {
+      host: "h",
+    },
+    world.guest_key,
+    start,
+  );
+  function lambda4(s) {
+    let r6 = equal(s.day, "2026-12-31") && equal(s.start_minute, 600);
+    return r6;
+  }
+  let thursday_later = after.body.slots.filter(lambda4);
+  let enabled6 = equal(thursday_later.length, 0);
+  true_is_assert_json(enabled6, {
+    step: "weekly_holds_after_the_skip",
   });
 }

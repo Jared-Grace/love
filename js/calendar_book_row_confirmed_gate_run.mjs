@@ -39,6 +39,7 @@ export async function calendar_book_row_confirmed_gate_run() {
     0,
     now_iso,
     null,
+    30,
   );
   true_is_assert_json(written, {
     step: "written",
