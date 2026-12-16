@@ -3021,6 +3021,7 @@
       "Bash(node scripts/ai.mjs g_verify_loop_check_held_watch:*)",
       "Bash(node scripts/ai.mjs g_verify_loop_check_held_3_watch:*)",
       "Bash(node scripts/ai.mjs g_arc_write_temp:*)",
+      "Bash(node scripts/ai.mjs g_verify_status_read:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5904,7 +5905,8 @@
       "Bash(node scripts/aig.mjs g_verify_loop_check_held_2_watch:*)",
       "Bash(node scripts/aig.mjs g_verify_loop_check_held_watch:*)",
       "Bash(node scripts/aig.mjs g_verify_loop_check_held_3_watch:*)",
-      "Bash(node scripts/aig.mjs g_arc_write_temp:*)"
+      "Bash(node scripts/aig.mjs g_arc_write_temp:*)",
+      "Bash(node scripts/aig.mjs g_verify_status_read:*)"
     ],
     "defaultMode": "acceptEdits"
   },
