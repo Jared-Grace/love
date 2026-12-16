@@ -2,7 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { cloudflare_site_page_url } from "./cloudflare_site_page_url.mjs";
 import { app_learn_js_happy_pieces_public } from "./app_learn_js_happy_pieces_public.mjs";
 import { app_learn_js_happy_url_pieces_walked } from "./app_learn_js_happy_url_pieces_walked.mjs";
-export async function cloudflare_site_app_code_happy_pieces_walked() {
+export async function app_learn_js_tests_run_e2e_happy_prod() {
   arguments_assert(arguments, 0);
   ("Clicks through the code course on christarose.org as somebody who gets every question right, at the bare address a visitor opens, a lesson at a time in several browsers at once - the walk before a send, taken again on what was sent.");
   ("2026-12-16, at the human's asking: shared out the way the walk before a send is. Walked whole in one browser, the course took its whole allowance of presses in nineteen hours and stopped at lesson 438 of 674. The lessons are read off this folder and the course off the site, so it is for right after a sending, before the folder's list of lessons has moved on; a piece that cannot find its lesson says so.");
