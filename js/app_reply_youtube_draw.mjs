@@ -4,7 +4,7 @@ import { html_insert } from "./html_insert.mjs";
 import { property_set } from "./property_set.mjs";
 import { property_get_invoke } from "./property_get_invoke.mjs";
 import { app_shared_button } from "./app_shared_button.mjs";
-export function app_reply_jewish_youtube_draw(
+export function app_reply_youtube_draw(
   root,
   testament_held,
   languages_show_held,
