@@ -2,8 +2,8 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_host_window } from "./calendar_host_window.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { ceil } from "./ceil.mjs";
 import { divide } from "./divide.mjs";
+import { ceil } from "./ceil.mjs";
 import { calendar_meetings_zone_align } from "./calendar_meetings_zone_align.mjs";
 import { subtract } from "./subtract.mjs";
 import { calendar_openings_free } from "./calendar_openings_free.mjs";
@@ -104,6 +104,7 @@ export async function calendar_db_host_free(
       slots2,
       meetings_aligned,
       host.timezone,
+      host.meeting_minutes,
     ),
   };
   return r2;
