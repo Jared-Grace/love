@@ -1,3 +1,4 @@
+import { not } from "./not.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { g_arc_chapter_passages_role } from "./g_arc_chapter_passages_role.mjs";
 import { g_sermon_chapter_verses_text } from "./g_sermon_chapter_verses_text.mjs";
@@ -14,6 +15,7 @@ import { g_profiles_dealt_rounds } from "./g_profiles_dealt_rounds.mjs";
 import { list_get } from "./list_get.mjs";
 import { g_arc_written_chapter } from "./g_arc_written_chapter.mjs";
 import { g_arc_prompt_written } from "./g_arc_prompt_written.mjs";
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { g_arc_prompt } from "./g_arc_prompt.mjs";
 export async function g_arc_prompt_chapter_role(chapter, leader, index) {
   "The arc prompt for one written chapter, as one string - what actually gets sent to write a person, with every argument filled from the repo rather than made up here.";
@@ -55,7 +57,12 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
   }
   let profile = list_get(dealt, deal_index);
   let written = await g_arc_written_chapter(chapter);
-  let written_text = g_arc_prompt_written(written, passages);
+  ("A CONVERT'S WRITTEN ARCS MAY CITE THE CHAPTER ON EITHER SIDE, so they are counted against those passages too. Counted against this chapter's alone, the first arc filed with a borrowed verse made every later prompt for the chapter throw - and with it every check that reads the prompt for its verses.");
+  let tallied = passages;
+  if (not(leader)) {
+    tallied = await g_arc_chapter_passages_neighbours(chapter);
+  }
+  let written_text = g_arc_prompt_written(written, tallied);
   let prompt = g_arc_prompt(
     chapter,
     verses_text,
