@@ -1,5 +1,5 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { file_read_json } from "./file_read_json.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { g_arc_review_round_trip_assert } from "./g_arc_review_round_trip_assert.mjs";
 export async function g_arc_review_chapter_round_trip_assert(
   arc_path,

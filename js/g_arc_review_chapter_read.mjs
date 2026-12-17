@@ -1,6 +1,6 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { file_read_uncached } from "./file_read_uncached.mjs";
 import { g_arc_review_text_parse } from "./g_arc_review_text_parse.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { property_get } from "./property_get.mjs";
 import { g_arc_answer_passage } from "./g_arc_answer_passage.mjs";
 import { add } from "./add.mjs";

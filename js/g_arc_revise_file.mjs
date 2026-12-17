@@ -1,3 +1,7 @@
+import { g_arc_turns_numbered } from "./g_arc_turns_numbered.mjs";
+import { property_equals } from "./property_equals.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { not_equal } from "./not_equal.mjs";
 import { g_arc_revise_allowed } from "./g_arc_revise_allowed.mjs";
 import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { list_map } from "./list_map.mjs";
@@ -74,7 +78,20 @@ export async function g_arc_revise_file(answer_path, chapter_code, nickname) {
       });
       let parts_reference = text_split(key, ".");
       let item = number_from_text(parts_reference[0]);
-      list_add(references_changed, item);
+      for (let entry of g_arc_turns_numbered(found)) {
+        let same_turn = property_equals(entry, "number", item);
+        if (same_turn) {
+          let reference_before = property_path_get_2(
+            entry,
+            "turn",
+            "reference",
+          );
+          let swapped = not_equal(reference_before, reference);
+          if (swapped) {
+            list_add(references_changed, item);
+          }
+        }
+      }
     }
   }
   for (let address of faulted) {
