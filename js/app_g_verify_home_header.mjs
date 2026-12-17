@@ -1,3 +1,4 @@
+import { app_g_verify_chapter_go } from "./app_g_verify_chapter_go.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_g_verify_home_chooser } from "./app_g_verify_home_chooser.mjs";
 import { html_p_text } from "./html_p_text.mjs";
@@ -11,7 +12,10 @@ import { app_g_verify_hint_p } from "./app_g_verify_hint_p.mjs";
 export function app_g_verify_home_header(wrap, chapter_codes, chapter_code) {
   "Everything above the passage on the verify screen: the Bible readers' row for choosing a book and chapter, the line naming which chapter is open, and the sentence telling a reviewer what hovering a line or a word will show them.";
   arguments_assert(arguments, 3);
-  app_g_verify_home_chooser(wrap, chapter_codes, chapter_code);
+  function go(code) {
+    app_g_verify_chapter_go(code, chapter_code);
+  }
+  app_g_verify_home_chooser(wrap, chapter_codes, chapter_code, go);
   let title = html_p_text(wrap, "Sermon coverage &mdash; " + chapter_code);
   let value = app_shared_font_serif();
   html_font_set(title, value);
