@@ -3,7 +3,7 @@ import { app_shared_bible_panel_open } from "./app_shared_bible_panel_open.mjs";
 import { g_verify_book_name } from "./g_verify_book_name.mjs";
 import { property_get_or } from "./property_get_or.mjs";
 import { app_shared_bible_chapters_card } from "./app_shared_bible_chapters_card.mjs";
-export function app_g_verify_home_chapters_panel(
+export function app_g_chapter_chooser_chapters_panel(
   panel,
   destination,
   book_chapters,

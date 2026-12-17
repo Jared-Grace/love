@@ -1,10 +1,10 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { app_g_verify_home_panel } from "./app_g_verify_home_panel.mjs";
+import { app_g_chapter_chooser_panel } from "./app_g_chapter_chooser_panel.mjs";
 import { app_shared_bible_panel_open } from "./app_shared_bible_panel_open.mjs";
 import { g_verify_book_name } from "./g_verify_book_name.mjs";
-import { app_g_verify_home_chapters_panel } from "./app_g_verify_home_chapters_panel.mjs";
+import { app_g_chapter_chooser_chapters_panel } from "./app_g_chapter_chooser_chapters_panel.mjs";
 import { app_shared_bible_books_search_render } from "./app_shared_bible_books_search_render.mjs";
-export function app_g_verify_home_books_panel(
+export function app_g_chapter_chooser_books_panel(
   destination,
   books_chapters,
   chapter_code,
@@ -12,7 +12,7 @@ export function app_g_verify_home_books_panel(
 ) {
   "The book picker of the verify page: the Bible readers' own searchable canon, offering only the books that have a sermon written; choosing one goes on to its chapters on the same sheet.";
   arguments_assert(arguments, 4);
-  let panel = app_g_verify_home_panel();
+  let panel = app_g_chapter_chooser_panel();
   let content = panel.content;
   app_shared_bible_panel_open(content, destination, panel.close);
   let book_codes = books_chapters.books;
@@ -27,7 +27,7 @@ export function app_g_verify_home_books_panel(
   }
   let books = book_codes.map(book_entry);
   function on_open(book) {
-    app_g_verify_home_chapters_panel(
+    app_g_chapter_chooser_chapters_panel(
       panel,
       destination,
       book_chapters,

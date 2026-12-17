@@ -1,6 +1,6 @@
 import { app_g_verify_chapter_go } from "./app_g_verify_chapter_go.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { app_g_verify_home_chooser } from "./app_g_verify_home_chooser.mjs";
+import { app_g_chapter_chooser } from "./app_g_chapter_chooser.mjs";
 import { html_p_text } from "./html_p_text.mjs";
 import { app_shared_font_serif } from "./app_shared_font_serif.mjs";
 import { html_font_set } from "./html_font_set.mjs";
@@ -15,7 +15,7 @@ export function app_g_verify_home_header(wrap, chapter_codes, chapter_code) {
   function go(code) {
     app_g_verify_chapter_go(code, chapter_code);
   }
-  app_g_verify_home_chooser(wrap, chapter_codes, chapter_code, go);
+  app_g_chapter_chooser(wrap, chapter_codes, chapter_code, go);
   let title = html_p_text(wrap, "Sermon coverage &mdash; " + chapter_code);
   let value = app_shared_font_serif();
   html_font_set(title, value);

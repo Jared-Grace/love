@@ -5,7 +5,7 @@ import { property_get } from "./property_get.mjs";
 import { ebible_book_codes } from "./ebible_book_codes.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { not } from "./not.mjs";
-export function app_g_verify_home_books_chapters(chapter_codes) {
+export function app_g_chapter_chooser_books_chapters(chapter_codes) {
   "The written chapters sorted under their books: the books that have any sermon written, in Bible order, each with the chapters written in it, and every written chapter in one line in that same order.";
   "books run in Bible order, the order the Bible readers list them in; a book that order does not know still comes, after the rest, so no written chapter goes unreachable";
   arguments_assert(arguments, 1);
