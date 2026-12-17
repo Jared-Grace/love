@@ -1,3 +1,8 @@
+import { g_arc_revise_allowed } from "./g_arc_revise_allowed.mjs";
+import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
+import { list_map } from "./list_map.mjs";
+import { g_passage_reference } from "./g_passage_reference.mjs";
+import { text_ends_with } from "./text_ends_with.mjs";
 import { file_read_json } from "./file_read_json.mjs";
 import { g_npc_nickname_index } from "./g_npc_nickname_index.mjs";
 import { g_arc_written_person_assert } from "./g_arc_written_person_assert.mjs";
@@ -30,6 +35,8 @@ export async function g_arc_revise_file(answer_path, chapter_code, nickname) {
   "WHAT WAS ASKED IS KEPT BEFORE THE NOTES ARE DROPPED, and it is the only thing standing between a reader and being told nothing. A line may be answered by writing it back word for word - the checks above ask that every faulted address is given, never that its wording differs - and that is a real answer, because a reviser who reads a note and judges the line right is answering it. But it leaves no trace: the note is gone from the queue and the arc that was replaced says the line did not move, so the reader who filed it comes back to a page that mentions neither. Kept here, the addresses that were asked about sit beside the arc that was replaced, and the two together say which asks a rewrite answered and which were answered by leaving the line alone.";
   "IT IS WRITTEN AFTER THE ARC AND BEFORE THE NOTES for the reason the notes go last. Written first it would claim a wave that a refusal further down never installed; written after the clearing it would be lost with the notes if anything threw between the two.";
   "THE PERSON IS NAMED, and the name is turned into their pool number here. This is the step that writes over an arc, so reaching the wrong person costs a whole reading rather than a wasted run - and a name nobody in the pool answers to throws, where a number one too high installs somebody else's answers over writing that was never faulted.";
+  "A FAULTED TURN IS OPEN WHOLE, and nothing outside it is. A note says a line breaks a rule, and the mend that reads naturally is often not in that line alone: the line may fit better under another passage, or the afterward line may have to follow the new words. So every line of a turn that carries a note may be written again, and its passage may be swapped for another of the chapter's. Turns with no note stay shut, because they passed a reading and a change there would go unread.";
+  "A SWAPPED PASSAGE IS NAMED IN WHAT COMES BACK, because the wrong choice picked for that turn - and for the turn after it, which may not show the turn before's answer - was picked against the old passage and has to be checked again.";
   let answer = await file_read_json(answer_path);
   let index = await g_npc_nickname_index(nickname);
   let found = await g_arc_written_person_assert(chapter_code, index);
@@ -45,13 +52,30 @@ export async function g_arc_revise_file(answer_path, chapter_code, nickname) {
       list_add(faulted, address);
     }
   }
+  let allowed = g_arc_revise_allowed(found, faulted);
+  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let references = list_map(passages, g_passage_reference);
   let given = object_property_names(answer);
+  let references_changed = [];
   for (let key of given) {
-    let asked_for = list_includes(faulted, key);
+    let asked_for = list_includes(allowed, key);
     assert_json(asked_for, {
       key,
-      hint: "that line carries no note, so it was not asked for and must not be rewritten",
+      hint: "that line is in no turn that carries a note, so it was not asked for and must not be rewritten",
     });
+    let reference_key = text_ends_with(key, ".reference");
+    if (reference_key) {
+      let reference = property_get(answer, key);
+      let in_chapter = list_includes(references, reference);
+      assert_json(in_chapter, {
+        key,
+        reference,
+        hint: "a turn may only be answered by a passage of this chapter, named exactly as it is written there",
+      });
+      let parts_reference = text_split(key, ".");
+      let item = number_from_text(parts_reference[0]);
+      list_add(references_changed, item);
+    }
   }
   for (let address of faulted) {
     let answered = list_includes(given, address);
@@ -76,6 +100,7 @@ export async function g_arc_revise_file(answer_path, chapter_code, nickname) {
     index,
     revised: list_size(given),
     dropped: property_get(cleared, "dropped"),
+    references_changed,
   };
   return r;
 }
