@@ -1,10 +1,14 @@
-import {Output, Mp4OutputFormat, BufferTarget, VideoSampleSink, AudioSampleSink, VideoSampleSource, AudioSampleSource, canEncodeVideo, canEncodeAudio, QUALITY_HIGH} from "mediabunny";
+import {Mp4OutputFormat, VideoSampleSink, AudioSampleSink, VideoSampleSource, AudioSampleSource, canEncodeVideo, canEncodeAudio, QUALITY_HIGH} from "mediabunny";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { not } from "./not.mjs";
 import { list_first } from "./list_first.mjs";
 import { null_is } from "./null_is.mjs";
+import { html_video_output_start } from "./html_video_output_start.mjs";
 import { html_video_pieces_samples_add } from "./html_video_pieces_samples_add.mjs";
+import { html_video_piece_video } from "./html_video_piece_video.mjs";
+import { html_video_piece_audio } from "./html_video_piece_audio.mjs";
+import { html_video_output_finish_blob } from "./html_video_output_finish_blob.mjs";
 export async function html_video_pieces_join_encode_or_null(pieces) {
   "$plain pieces";
   ("The pieces (see ",
@@ -51,10 +55,6 @@ export async function html_video_pieces_join_encode_or_null(pieces) {
   let format = new Mp4OutputFormat({
     fastStart: "in-memory",
   });
-  let output = new Output({
-    format,
-    target: new BufferTarget(),
-  });
   ("A recording a different size from the first is fitted inside it, whole, rather than stopping the download.");
   let video_source = new VideoSampleSource({
     codec: video_codec,
@@ -65,22 +65,15 @@ export async function html_video_pieces_join_encode_or_null(pieces) {
     codec: audio_codec,
     quality: QUALITY_HIGH,
   });
-  output.addVideoTrack(video_source, {
-    rotation: first.video.rotation,
-  });
-  output.addAudioTrack(audio_source);
-  await output.start();
-  function video_get(piece) {
-    let r = piece.video;
-    return r;
-  }
-  function audio_get(piece) {
-    let r2 = piece.audio;
-    return r2;
-  }
+  let output = await html_video_output_start(
+    format,
+    video_source,
+    audio_source,
+    first.video.rotation,
+  );
   function video_sink(track) {
-    let r3 = new VideoSampleSink(track);
-    return r3;
+    let r = new VideoSampleSink(track);
+    return r;
   }
   function audio_sink(track) {
     let r4 = new AudioSampleSink(track);
@@ -89,20 +82,17 @@ export async function html_video_pieces_join_encode_or_null(pieces) {
   ("Picture first, then sound: the file weaves the two together, so it holds all of the picture until the sound arrives. For one download that fits in memory, and was checked not to stall.");
   let v = await html_video_pieces_samples_add(
     pieces,
-    video_get,
+    html_video_piece_video,
     video_sink,
     video_source,
   );
   let v2 = await html_video_pieces_samples_add(
     pieces,
-    audio_get,
+    html_video_piece_audio,
     audio_sink,
     audio_source,
   );
   await Promise.all([v, v2]);
-  await output.finalize();
-  let joined = new Blob([output.target.buffer], {
-    type: format.mimeType,
-  });
+  let joined = await html_video_output_finish_blob(output);
   return joined;
 }

@@ -1,11 +1,15 @@
-import {Output, Mp4OutputFormat, WebMOutputFormat, BufferTarget, EncodedPacketSink, EncodedVideoPacketSource, EncodedAudioPacketSource} from "mediabunny";
+import {Mp4OutputFormat, WebMOutputFormat, EncodedPacketSink, EncodedVideoPacketSource, EncodedAudioPacketSource} from "mediabunny";
 import { fn_name } from "./fn_name.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_first } from "./list_first.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { null_is } from "./null_is.mjs";
+import { html_video_output_start } from "./html_video_output_start.mjs";
 import { html_video_pieces_packets_add } from "./html_video_pieces_packets_add.mjs";
+import { html_video_piece_video } from "./html_video_piece_video.mjs";
+import { html_video_piece_audio } from "./html_video_piece_audio.mjs";
+import { html_video_output_finish_blob } from "./html_video_output_finish_blob.mjs";
 export async function html_video_pieces_join_copy_or_null(pieces) {
   "$plain pieces";
   ("The pieces (see ",
@@ -61,25 +65,14 @@ export async function html_video_pieces_join_copy_or_null(pieces) {
     }
     begins.push(key.timestamp);
   }
-  let output = new Output({
-    format,
-    target: new BufferTarget(),
-  });
   let video_source = new EncodedVideoPacketSource(video_codec);
   let audio_source = new EncodedAudioPacketSource(audio_codec);
-  output.addVideoTrack(video_source, {
-    rotation: first.video.rotation,
-  });
-  output.addAudioTrack(audio_source);
-  await output.start();
-  function video_get(piece) {
-    let r = piece.video;
-    return r;
-  }
-  function audio_get(piece) {
-    let r2 = piece.audio;
-    return r2;
-  }
+  let output = await html_video_output_start(
+    format,
+    video_source,
+    audio_source,
+    first.video.rotation,
+  );
   let video_config = await first.video.getDecoderConfig();
   let audio_config = await first.audio.getDecoderConfig();
   ("Picture first, then sound, for the reason ",
@@ -87,22 +80,19 @@ export async function html_video_pieces_join_copy_or_null(pieces) {
     " gives.");
   let v = await html_video_pieces_packets_add(
     pieces,
-    video_get,
+    html_video_piece_video,
     begins,
     video_source,
     video_config,
   );
   let v2 = await html_video_pieces_packets_add(
     pieces,
-    audio_get,
+    html_video_piece_audio,
     begins,
     audio_source,
     audio_config,
   );
   await Promise.all([v, v2]);
-  await output.finalize();
-  let joined = new Blob([output.target.buffer], {
-    type: format.mimeType,
-  });
+  let joined = await html_video_output_finish_blob(output);
   return joined;
 }

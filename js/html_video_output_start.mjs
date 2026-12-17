@@ -1,3 +1,4 @@
+import {Output, BufferTarget} from "mediabunny";
 import { arguments_assert } from "./arguments_assert.mjs";
 export async function html_video_output_start(
   format,
