@@ -1,3 +1,4 @@
+import { g_passage_verses_apart } from "./g_passage_verses_apart.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_find_property } from "./list_find_property.mjs";
 import { property_get } from "./property_get.mjs";
@@ -5,10 +6,8 @@ import { g_arc_answer_passage } from "./g_arc_answer_passage.mjs";
 import { g_passage_reference } from "./g_passage_reference.mjs";
 import { assert_json } from "./assert_json.mjs";
 import { list_find_property_or_null } from "./list_find_property_or_null.mjs";
-import { abs } from "./abs.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { subtract } from "./subtract.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
 export function g_arc_wrong_pick(passages, numbered, number, reference) {
   "One hand-picked wrong passage for one numbered turn, checked against every rule a program can check and handed back in the shape it is kept in: the wrong citation, the right one, and what the turn said when the pick was made.";
   "THE RULES CHECKED HERE ARE THE ONES THAT NEED NO JUDGMENT. The passage must be one the chapter offers; it must not be the turn's own answer; it must not be the answer the turn before was given, which the player has just seen marked right; and none of its verses may sit next to or among the answer's verses, where the two would often say one thing. Whether its POINT is clearly different from what the person said is the one rule left to the person picking, because only reading decides that.";
@@ -42,20 +41,7 @@ export function g_arc_wrong_pick(passages, numbered, number, reference) {
       hint: "the wrong passage is the answer the turn before was given, which the player has just seen marked right",
     });
   }
-  let answer_verses = property_get(answer_passage, "verse_numbers");
-  let wrong_verses = property_get(wrong_passage, "verse_numbers");
-  let apart = true;
-  for (let a of answer_verses) {
-    for (let w of wrong_verses) {
-      let left = Number(a);
-      let right = Number(w);
-      let n = subtract(left, right);
-      let distance = abs(n);
-      if (less_than_equal(distance, 1)) {
-        apart = false;
-      }
-    }
-  }
+  let apart = g_passage_verses_apart(answer_passage, wrong_passage);
   assert_json(apart, {
     number,
     reference,
