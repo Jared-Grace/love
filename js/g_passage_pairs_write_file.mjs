@@ -21,7 +21,8 @@ export async function g_passage_pairs_write_file(chapter_code, file_path) {
   "the code is a chapter's name, like 1JN01, chosen from the Bible's own book and chapter numbering. It names a store entry and nothing that runs.";
   "$path file_path";
   "the file is a draft a person or a model wrote: an object keyed by two of the chapter's citations joined by a bar, each holding how far apart the two passages' points are. It is read as data and nothing in it runs.";
-  "Keep how far apart every two passages of one chapter are, judged by reading: 0 when either could pass as the answer where the other is right, 1 when they share a point, 2 when they lean the same way, 3 when no reader could take one for the other.";
+  "Keep how far apart every two passages of one chapter are, judged by reading: 0 when either could pass as the answer where the other is right, 1 when they share a point, 2 when they share a topic but make different points, 3 when they are unrelated.";
+  "STANDING NEAR EACH OTHER IS NOT SHARING A POINT. Two passages from one list - the qualities of an elder, say - can make points nobody would mix up, and scoring them close for where they sit took a fair choice off every turn that could have used it.";
   "IT IS JUDGED ONCE PER PAIR AND NEVER PER TURN. Scripture does not change while the arcs are still being rewritten, so a pair judged today holds through every rewrite; and a chapter of a dozen passages has under a hundred pairs against hundreds of turns, so the reading is spent where it lasts.";
   "EVERY PAIR OR NOTHING. A chapter with one pair missing would let a picker treat the missing pair as unjudged and so as safe, which is the one reading it must never get; so the draft has to name every pair exactly once, in the order the chapter gives them, and nothing is written otherwise.";
   arguments_assert(arguments, 2);
