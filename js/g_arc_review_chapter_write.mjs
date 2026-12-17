@@ -1,5 +1,5 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { file_read_json } from "./file_read_json.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { g_arc_review_text } from "./g_arc_review_text.mjs";
 import { file_overwrite } from "./file_overwrite.mjs";
 import { text_size } from "./text_size.mjs";
