@@ -4216,6 +4216,54 @@ def find_constant_loop(command):
     return not CONSTANT_LOOP_ESCAPE_TEXT.search(unquoted)
 
 
+# A command that takes a file path can never be granted - one grant would
+# cover any file - so each of these has a granted twin that takes only the
+# names and reads a fixed scratch file. Handed exactly that file, the path
+# form is the twin spelled the long way, and asked the human every chapter
+# (twice for the notes one on 2026-12-17, after its twin was granted). Each
+# row: the path-taking command, the file it is handed as a pattern over its
+# own name arguments, and the twin's command line built from those names.
+FIXED_PATH_TWINS = (
+    (
+        re.compile(
+            r"(?:^|[;&|]\s*)node\s+(?:\S*/)?scripts/ai\.mjs\s+"
+            r"g_arc_feedback_add_chapter_file\s+([A-Z0-9]+)\s+"
+            r"(?:\S*/)?scripts/temp/fit_notes_([A-Z0-9]+)\.json(?=\s|$|[;&|])"
+        ),
+        lambda m: f"node scripts/ai.mjs g_arc_feedback_add_chapter_temp {m.group(1)}"
+        if m.group(1) == m.group(2) else None,
+    ),
+    (
+        re.compile(
+            r"(?:^|[;&|]\s*)node\s+(?:\S*/)?scripts/ai\.mjs\s+g_arc_write_file\s+"
+            r"(?:\S*/)?scripts/temp/arc_([A-Z0-9]+)_([A-Za-z]+)\.json\s+"
+            r"([A-Z0-9]+)\s+([A-Za-z]+)(?=\s|$|[;&|])"
+        ),
+        lambda m: f"node scripts/ai.mjs g_arc_write_temp {m.group(3)} {m.group(4)}"
+        if (m.group(1), m.group(2)) == (m.group(3), m.group(4)) else None,
+    ),
+)
+
+
+def find_fixed_path_twin(command):
+    """The twin's command line when `command` hands a path-taking command
+    exactly the scratch file its granted twin reads, else None."""
+    for pattern, twin in FIXED_PATH_TWINS:
+        for match in pattern.finditer(command):
+            line = twin(match)
+            if line:
+                return line
+    return None
+
+
+def fixed_path_twin_deny_reason(line):
+    return (
+        f"Run `{line}` instead. It is granted and reads that same scratch "
+        "file itself; the form handed a path can never be granted, because "
+        "one grant would cover any file, so it asks the human on every run."
+    )
+
+
 # A sleep loop that polls `ai.mjs <name>_line` and greps its action is a
 # monitor typed out in the shell. Its `$(...)` is unreadable here, so it asks
 # the human on every run - three times in one day for the held-books writer on
@@ -7475,6 +7523,12 @@ def main():
     # arrived at more simply. See find_constant_loop.
     if find_constant_loop(command):
         return decide("deny", CONSTANT_LOOP_DENY_REASON)
+
+    # A path-taking command handed exactly the fixed scratch file its granted
+    # twin reads. See find_fixed_path_twin.
+    twin = find_fixed_path_twin(command)
+    if twin:
+        return decide("deny", fixed_path_twin_deny_reason(twin))
 
     # A sleep loop polling a `_line` command that has a `_watch` twin: the
     # twin is that loop, approved once. See find_line_poll_watch.
