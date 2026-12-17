@@ -1,3 +1,9 @@
+import { json_equal } from "./json_equal.mjs";
+import { list_any } from "./list_any.mjs";
+import { list_get } from "./list_get.mjs";
+import { property_path_get_2 } from "./property_path_get_2.mjs";
+import { text_includes } from "./text_includes.mjs";
+import { subtract } from "./subtract.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { not } from "./not.mjs";
@@ -25,6 +31,8 @@ export async function g_arc_feedback_add_chapter_file(chapter_code, file_path) {
   "IT EXISTS BECAUSE ONE READING FAULTS MANY LINES. Filing them one command at a time is a loop of the same command, and a loop has no single message to commit under; one file is one reading and one write.";
   "ONLY THE BEFORE LINE, because that is the line a passage answers. A reading that asks whether the answer is plain faults what the person said, and the reviser rewords that line to fit the passage - the passage stays, so the wrong choices already picked against it stay right.";
   "ALL OR NOTHING. A person nobody is filed under, or a turn their arc does not reach, is gathered with every other refusal and nothing is written, so a draft is never half filed.";
+  "A CATCH-UP THAT REPEATS A NOTED LINE IS NOTED TOO. The first turn of a conversation is often said twice, once in the catch-up and once as the line itself, and the reviser may rewrite only what carries a note - so without this the line changes and its catch-up keeps the old words.";
+  "A NOTE ALREADY STANDING IS NOT FILED AGAIN, so the same draft can be run twice and the second run adds only what the first did not.";
   "THE NOTES ARE MARKED AS A READER'S AND NOT A CHECK'S. A check's notes come back exactly when it runs again, so they are safe to throw away; a reading by a model does not come back the same, so it is kept like a person's.";
   arguments_assert(arguments, 2);
   let drafted = await file_read_json(file_path);
@@ -32,6 +40,25 @@ export async function g_arc_feedback_add_chapter_file(chapter_code, file_path) {
   let notes = await g_arc_feedback_chapter(chapter_code);
   let refused = [];
   let added = 0;
+  function note_add(index, turn, field, note) {
+    let wanted = {
+      index,
+      turn,
+      field,
+      note,
+      checked: false,
+    };
+    function same(standing) {
+      let eq = json_equal(standing, wanted);
+      return eq;
+    }
+    let standing_already = list_any(notes, same);
+    if (standing_already) {
+      return;
+    }
+    list_add(notes, wanted);
+    added = added + 1;
+  }
   for (let index_text of object_property_names(drafted)) {
     let index = number_from_text(index_text);
     let arc = g_arc_chapter_person_or_null(arcs, index);
@@ -57,14 +84,24 @@ export async function g_arc_feedback_add_chapter_file(chapter_code, file_path) {
         });
         continue;
       }
-      list_add(notes, {
-        index,
-        turn,
-        field: "before",
-        note: property_get(turns, number_text),
-        checked: false,
-      });
-      added = added + 1;
+      let note = property_get(turns, number_text);
+      note_add(index, turn, "before", note);
+      let index2 = subtract(turn, 1);
+      let entry = list_get(list, index2);
+      let opening = property_get(entry, "conversation_first");
+      if (opening) {
+        let before = property_path_get_2(entry, "turn", "before");
+        let catch_up = property_path_get_2(entry, "conversation", "catch_up");
+        let repeats = text_includes(catch_up, before);
+        if (repeats) {
+          note_add(
+            index,
+            turn,
+            "catch_up",
+            "This catch-up repeats the before line beneath it, which is being written again. Write it again so it still repeats that line.",
+          );
+        }
+      }
     }
   }
   let passed = list_empty_is(refused);
