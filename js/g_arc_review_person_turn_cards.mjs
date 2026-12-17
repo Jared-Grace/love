@@ -12,9 +12,10 @@ export function g_arc_review_person_turn_cards(
   passages,
   notes,
   index,
+  picked,
 ) {
   "THE TWO MAPS ARE WALKED THE SAME WAY AND NEITHER IS DERIVED FROM THE OTHER. What moved and what was asked about and kept are complements over the lines that were asked about, and not over the arc - most lines are in neither, because nobody wrote a note against them. A turn missing from one says nothing about the other, so each is looked up on its own and each answers with an empty record when it holds nothing for this turn.";
-  arguments_assert(arguments, 6);
+  arguments_assert(arguments, 7);
   let numbered = g_arc_turns_numbered(arc);
   let turns = [];
   for (let one of numbered) {
@@ -37,6 +38,7 @@ export function g_arc_review_person_turn_cards(
       index,
       turn_moved,
       turn_held,
+      picked,
     );
     list_add(turns, card);
   }

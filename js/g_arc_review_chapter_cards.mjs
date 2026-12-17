@@ -1,3 +1,5 @@
+import { g_arc_wrong_chapter } from "./g_arc_wrong_chapter.mjs";
+import { equal } from "./equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { g_arc_written_chapter } from "./g_arc_written_chapter.mjs";
 import { g_arc_reviewed_chapter } from "./g_arc_reviewed_chapter.mjs";
@@ -40,6 +42,7 @@ export async function g_arc_review_chapter_cards(chapter_code) {
   let approved_arcs = await g_arc_approved_chapter(chapter_code);
   let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
   let notes = await g_arc_feedback_chapter(chapter_code);
+  let wrongs = await g_arc_wrong_chapter(chapter_code);
   let dealt = await g_npc_cast_dealt();
   let nicknames = g_npc_cast_dealt_nicknames(dealt);
   ("THE PEOPLE COME BACK IN POOL ORDER AND NOT IN THE ORDER THEY WERE LAST WRITTEN. The store keeps a person by dropping their entry and adding it again, so whoever was revised most recently sits at the end of it - and the tabs across the top of the bench, which are drawn straight from this list, shuffled every time anybody answered a note. A reviewer coming back to the page found the person they were reading in a different place, and the one place it moved them to was the far end, which is where somebody who has just been revised is least likely to be looked for. Sorting on the pool's own number makes the order a fact about the chapter rather than a record of what was touched last, so it is the same on every drawing of the page.");
@@ -58,6 +61,11 @@ export async function g_arc_review_chapter_cards(chapter_code) {
     let base = g_arc_review_base(reviewed, previous, backup, wanted);
     let asked = g_arc_noted_person(noted, wanted);
     let approved_arc = g_arc_chapter_person_or_null(approved_arcs, wanted);
+    let picked = g_arc_chapter_person_or_null(wrongs, wanted);
+    let unpicked = equal(picked, null);
+    if (unpicked) {
+      picked = {};
+    }
     let person = g_arc_review_person_cards(
       entry,
       passages,
@@ -68,6 +76,7 @@ export async function g_arc_review_chapter_cards(chapter_code) {
         base,
         asked,
         approved_arc,
+        picked,
       },
     );
     list_add(people, person);

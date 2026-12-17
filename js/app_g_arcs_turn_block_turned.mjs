@@ -1,3 +1,4 @@
+import { app_g_arcs_wrong_draw } from "./app_g_arcs_wrong_draw.mjs";
 import { each } from "./each.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { not_equal } from "./not_equal.mjs";
@@ -25,6 +26,7 @@ export function app_g_arcs_turn_block_turned({
   before,
   reference,
   scripture,
+  wrong,
   after,
   believes,
 }) {
@@ -101,6 +103,7 @@ export function app_g_arcs_turn_block_turned({
     "scripture",
     voice_color,
   );
+  app_g_arcs_wrong_draw(block, wrong, voice_color);
   let reacted = text_empty_not_is(after);
   if (reacted) {
     app_g_arcs_turn_field({

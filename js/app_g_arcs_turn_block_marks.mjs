@@ -22,6 +22,7 @@ export function app_g_arcs_turn_block_marks({
   let moved = property_get(card, "moved");
   let held = property_get(card, "held");
   let unechoed = property_get(card, "passage_unechoed");
+  let wrong = property_get(card, "wrong");
   let block = app_g_arcs_depth_block(parent, 2);
   let v = String(number);
   let moved_count = properties_size(moved);
@@ -42,6 +43,7 @@ export function app_g_arcs_turn_block_marks({
     before,
     reference,
     scripture,
+    wrong,
     after,
     believes,
   });
