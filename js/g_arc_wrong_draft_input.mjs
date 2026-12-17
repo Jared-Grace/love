@@ -1,5 +1,5 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { list_add } from "./list_add.mjs";
 import { g_passage_reference } from "./g_passage_reference.mjs";
 import { property_get } from "./property_get.mjs";

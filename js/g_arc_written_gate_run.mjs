@@ -1,8 +1,8 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { g_arc_written_files_or_null } from "./g_arc_written_files_or_null.mjs";
 import { null_is } from "./null_is.mjs";
 import { file_read_json } from "./file_read_json.mjs";
 import { property_get } from "./property_get.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { g_arc_person_assert } from "./g_arc_person_assert.mjs";
 import { add_1 } from "./add_1.mjs";
 import { add } from "./add.mjs";
