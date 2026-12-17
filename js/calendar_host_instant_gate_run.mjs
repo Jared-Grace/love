@@ -50,7 +50,7 @@ export async function calendar_host_instant_gate_run() {
     ["proven_elsewhere", "host_b", "a", "whatsapp", number, now_iso, null],
     ["not_this_host", "host_b", "b", "whatsapp", number, now_iso, null],
     ["short", "host_short", "short", "whatsapp", "1 2345", now_iso, null],
-    ["test_worker", "host_a", "a", "whatsapp", "15550000003", now_iso, 5],
+    ["test_worker", "host_b", "b", "whatsapp", "15550000003", now_iso, 5],
     ["host_number", "host_a", "a", "whatsapp", number, now_iso, null],
   ];
   function yes() {
@@ -128,6 +128,22 @@ export async function calendar_host_instant_gate_run() {
       booked,
     });
   }
+  ("A quick time inside a test call already booked is not shown (human, 2026-12-16, choosing that test calls follow the overlap rule): test_worker holds 10:05 for 25 minutes, so 10:15 is not offered.");
+  let again_key = await calendar_db_session_create(db, "test_worker", now_iso);
+  let again = await ask(
+    "GET",
+    "free",
+    {
+      host: "b",
+    },
+    again_key,
+    15,
+  );
+  let enabled = equal(again.body.slots.length, 0);
+  true_is_assert_json(enabled, {
+    case: "inside_test_call",
+    again,
+  });
   let stranger = await ask(
     "GET",
     "free",

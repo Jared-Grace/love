@@ -96,6 +96,7 @@ export async function calendar_db_host_free(
     soon_minutes,
     hours_grace,
     meetings_aligned,
+    host.meeting_minutes,
   );
   let slots2 = soon.concat(slots);
   let r2 = {
