@@ -1,7 +1,7 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { equal } from "./equal.mjs";
 import { file_read_json } from "./file_read_json.mjs";
 import { g_npc_nickname_index } from "./g_npc_nickname_index.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { g_arc_person_assert } from "./g_arc_person_assert.mjs";
 export async function g_arc_file_check(arc_path, chapter_code, nickname) {
   "Ask whether one drafted arc would be filed, without filing it - the same checks the filing makes, with their refusal handed back as an answer rather than thrown.";

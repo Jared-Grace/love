@@ -1,10 +1,10 @@
+import { g_arc_chapter_passages_neighbours } from "./g_arc_chapter_passages_neighbours.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { g_arc_person_replaced_write } from "./g_arc_person_replaced_write.mjs";
 import { g_arc_previous_write } from "./g_arc_previous_write.mjs";
 import { g_arc_write_path } from "./g_arc_write_path.mjs";
 import { g_arc_written_chapter } from "./g_arc_written_chapter.mjs";
 import { g_arc_person_assert } from "./g_arc_person_assert.mjs";
-import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_filter } from "./list_filter.mjs";
 export async function g_arc_write(chapter_code, index, arc) {
