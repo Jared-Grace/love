@@ -1,3 +1,4 @@
+import { g_arc_prompt_fit_lines } from "./g_arc_prompt_fit_lines.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_join_space } from "./list_join_space.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
@@ -81,6 +82,8 @@ export function g_arc_prompt_lines({
   let style_lines = g_arc_style_lines();
   let style = list_join_newline(style_lines);
   let json = json_format_to(profile);
+  let list = g_arc_prompt_fit_lines();
+  let joined3 = list_join_newline(list);
   let lines = [
     "This is a Christian game about sharing the gospel.",
     "The setting is 1st-2nd century while Rome is persecuting Christians.",
@@ -107,13 +110,7 @@ export function g_arc_prompt_lines({
     "",
     "CHOOSING PASSAGES",
     "Goal is each passage is used an equal number of times, and closer to equality is better than further.",
-    "Relevance and appropriateness are more important than equally using each passage - do not use passages by force.",
-    "There are far more turns than there are passages, so you will answer with the same passages many times over. That is expected and is not a failure.",
-    "One passage answers one turn, and the fit has to be obvious. Somebody who has never read the Bible plays this game. So write each thing the person says so that a single passage above is plainly the answer to it - not true-but-sideways or indirect or through inferencing, and not an answer that corrects how they are reasoning rather than what they said.",
-    "Be explicit. Name the thing in the same plain terms the passage uses for it, rather than gesturing at it - a reader should be able to point at what in the person's line the passage answers, without having to be told.",
-    "Every pronoun must be unmistakable, with whoever or whatever it stands for named in the same sentence. So must every phrase that stands in for a thing without naming it - what is actually mine, the rest of it, all of that - which reads as though the thing were named somewhere and leaves the player hunting for where. Name the thing. The player reads one line at a time and has nobody to ask what was meant.",
-    "Where a passage speaks in an image, what the person says connects to what that passage plainly says, and never to what the image suggests anywhere else.",
-    "What the person says should rely on what the passage plainly means, never on the precise sense of a single word if that sense in English disagrees with the Greek/Hebrew/Aramaic meaning.",
+    joined3,
     written_said,
     "LENGTH",
     joined9,
