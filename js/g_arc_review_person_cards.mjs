@@ -19,7 +19,7 @@ export function g_arc_review_person_cards(
   notes,
   nickname,
   gender,
-  { base, asked, approved_arc },
+  { base, asked, approved_arc, picked },
 ) {
   "$plain nickname";
   "$plain gender";
@@ -79,6 +79,7 @@ export function g_arc_review_person_cards(
     passages,
     notes,
     index,
+    picked,
   );
   let theirs = g_arc_review_notes_person(notes, index);
   let notes_count = list_size(theirs);
