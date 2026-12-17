@@ -1,3 +1,8 @@
+import { html_hash_name_second_or_empty } from "./html_hash_name_second_or_empty.mjs";
+import { text_empty_not_is } from "./text_empty_not_is.mjs";
+import { ebible_chapter_code_normalize } from "./ebible_chapter_code_normalize.mjs";
+import { property_set } from "./property_set.mjs";
+import { html_hash_name_second_set } from "./html_hash_name_second_set.mjs";
 import { app_shared_dev_overlay_status } from "./app_shared_dev_overlay_status.mjs";
 import { property_get } from "./property_get.mjs";
 import { app_g_arcs_row } from "./app_g_arcs_row.mjs";
@@ -36,6 +41,13 @@ export async function app_g_arcs() {
     chapter_code: null,
     nickname: null,
   };
+  ("THE CHAPTER LIVES IN THE LINK, after the slash. Kept only in memory, every refresh opened the first chapter written, which had no wrong passages picked - so the wrong passages of the chapter actually being read looked missing.");
+  let linked = html_hash_name_second_or_empty();
+  let linked_some = text_empty_not_is(linked);
+  if (linked_some) {
+    let linked_code = ebible_chapter_code_normalize(linked);
+    property_set(chosen, "chapter_code", linked_code);
+  }
   async function render() {
     "the store is asked before anything is cleared, so a seam that is down leaves the page standing as it was rather than blanking it.";
     let codes = await app_shared_api_named(
@@ -49,6 +61,7 @@ export async function app_g_arcs() {
       return;
     }
     let chapter_code = app_g_arcs_chapter_code(chosen, codes);
+    html_hash_name_second_set(chapter_code);
     let read = await app_shared_api_named(
       fn_name("g_arc_review_chapter_cards"),
       [chapter_code],

@@ -1,8 +1,8 @@
+import { html_hash_name_first } from "./html_hash_name_first.mjs";
 import { app_shared_dev_shown_is } from "./app_shared_dev_shown_is.mjs";
 import { not } from "./not.mjs";
 import { app_shared_g_dev_index_hash_name } from "./app_shared_g_dev_index_hash_name.mjs";
 import { app_g_dev_links } from "./app_g_dev_links.mjs";
-import { html_hash_name_get } from "./html_hash_name_get.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
 import { app_g_dev_routes } from "./app_g_dev_routes.mjs";
@@ -22,7 +22,8 @@ export async function app_g_dev_if(div_map) {
   if (not(shown)) {
     return;
   }
-  let name = html_hash_name_get();
+  ("THE ROUTE IS THE PART OF THE LINK IN FRONT OF THE SLASH, so a screen can keep its own choice after it - #arcs/TIT01 opens the arcs screen on Titus 1 - and a refresh or a sent link lands where the reader was.");
+  let name = html_hash_name_first();
   let right = app_shared_g_dev_index_hash_name();
   if (equal(name, right)) {
     app_g_dev_index();
