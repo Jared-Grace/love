@@ -1,14 +1,10 @@
+import { g_arc_wrong_pick } from "./g_arc_wrong_pick.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { g_arc_written_person_nicknamed_assert } from "./g_arc_written_person_nicknamed_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { g_sermon_chapter_passages_chaptered } from "./g_sermon_chapter_passages_chaptered.mjs";
 import { g_arc_turns_numbered } from "./g_arc_turns_numbered.mjs";
 import { number_from_text } from "./number_from_text.mjs";
-import { list_find_property } from "./list_find_property.mjs";
-import { g_arc_answer_passage } from "./g_arc_answer_passage.mjs";
-import { g_passage_reference } from "./g_passage_reference.mjs";
-import { not_equal } from "./not_equal.mjs";
-import { assert_json } from "./assert_json.mjs";
 import { g_arc_wrong_chapter } from "./g_arc_wrong_chapter.mjs";
 import { g_arc_chapter_person_or_null } from "./g_arc_chapter_person_or_null.mjs";
 import { equal } from "./equal.mjs";
@@ -35,22 +31,7 @@ export async function g_arc_wrong_write(
   let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
   let numbered = g_arc_turns_numbered(arc);
   let number = number_from_text(turn_number);
-  let entry = list_find_property(numbered, "number", number);
-  let turn = property_get(entry, "turn");
-  let before = property_get(turn, "before");
-  let answer_written = property_get(turn, "reference");
-  let answer_passage = g_arc_answer_passage(passages, answer_written);
-  let answer = g_passage_reference(answer_passage);
-  let wrong_passage = g_arc_answer_passage(passages, reference);
-  let wrong = g_passage_reference(wrong_passage);
-  let different = not_equal(wrong, answer);
-  assert_json(different, {
-    chapter_code,
-    nickname,
-    turn_number,
-    reference,
-    hint: "the wrong passage is the one the turn is answered by, so the player would be shown the right answer twice",
-  });
+  let pick = g_arc_wrong_pick(passages, numbered, number, reference);
   let chapter = await g_arc_wrong_chapter(chapter_code);
   let picked = g_arc_chapter_person_or_null(chapter, index);
   let first = equal(picked, null);
@@ -58,11 +39,7 @@ export async function g_arc_wrong_write(
     picked = {};
   }
   let key = String(number);
-  picked[key] = {
-    reference: wrong,
-    answer,
-    before,
-  };
+  picked[key] = pick;
   let path = g_arc_wrong_write_path(chapter_code);
   let written = await g_arc_person_replaced_write(
     path,
