@@ -35,7 +35,7 @@ export async function g_arc_person_review_write(chapter_code, index) {
       " how many there are",
     ]),
   });
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let text = g_arc_review_text(found, passages);
   let lowered = text_lower_to(chapter_code);
   let file_name = text_combine_multiple([

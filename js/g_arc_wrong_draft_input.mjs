@@ -13,7 +13,7 @@ export async function g_arc_wrong_draft_input(chapter_code) {
   "IT IS SHORT ON PURPOSE. The review cards carry notes, marks and history a picker never reads, and a chapter holds hundreds of turns, so handing those over would spend most of the reading on things that do not decide a pick.";
   "PEOPLE ARE KEYED BY THE NUMBER THE STORE FILES THEM UNDER, the same number the batch writer takes back, so a pick cannot land on a different person who happens to share a name.";
   arguments_assert(arguments, 1);
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let offered = [];
   for (let passage of passages) {
     list_add(offered, {

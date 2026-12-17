@@ -26,7 +26,7 @@ export async function g_arc_written_gate_run() {
   for (let file of files) {
     let chapter = await file_read_json(file);
     let chapter_code = property_get(chapter, "chapter_code");
-    let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+    let passages = await g_arc_chapter_passages_neighbours(chapter_code);
     let arcs = property_get(chapter, "arcs");
     chapters = add_1(chapters);
     for (let written of arcs) {

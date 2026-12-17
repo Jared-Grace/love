@@ -40,7 +40,7 @@ export async function g_arc_review_chapter_cards(chapter_code) {
   let noted = await g_arc_noted_chapter(chapter_code);
   let backup = await g_arc_backup_chapter(chapter_code);
   let approved_arcs = await g_arc_approved_chapter(chapter_code);
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let notes = await g_arc_feedback_chapter(chapter_code);
   let wrongs = await g_arc_wrong_chapter(chapter_code);
   let dealt = await g_npc_cast_dealt();

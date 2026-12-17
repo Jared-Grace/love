@@ -27,7 +27,7 @@ export async function g_arc_wrong_candidates(chapter_code, count) {
   "WHAT THE PERSON SAID IS NOT CHECKED HERE. A passage far from the answer can still fit the words of the turn - 'Who is our Saviour?' answered by one verse naming the Savior, while another verse names Him too - and only reading decides that; so this hands over the turn's words with its candidates for that reading to be made.";
   arguments_assert(arguments, 2);
   let wanted = number_from_text(count);
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let references = list_map(passages, g_passage_reference);
   let pairs = await g_passage_pairs_chapter(chapter_code);
   let arcs = await g_arc_written_chapter(chapter_code);

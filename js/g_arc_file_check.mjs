@@ -9,7 +9,7 @@ export async function g_arc_file_check(arc_path, chapter_code, nickname) {
   "IT ASKS THE FILING'S OWN CHECK RATHER THAN A COPY OF IT, so whatever the filing refuses this refuses too - a passage not offered as written, a wrong turn count, an opener out of order - and a rule added to the filing later reaches here without anything changing.";
   let arc = await file_read_json(arc_path);
   let index = await g_npc_nickname_index(nickname);
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let refusal = null;
   try {
     await g_arc_person_assert(index, arc, passages);

@@ -20,7 +20,7 @@ export async function g_arc_review_chapter_read(
   let read = g_arc_review_text_parse(review_text);
   let arc = property_get(read, "arc");
   let notes = property_get(read, "notes");
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   let turns = 0;
   let conversations = property_get(arc, "conversations");
   for (let conversation of conversations) {

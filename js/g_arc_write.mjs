@@ -15,7 +15,7 @@ export async function g_arc_write(chapter_code, index, arc) {
   "THE ARC IS CHECKED BEFORE IT IS STORED. A written arc that names a passage nobody offered, or an opener the player is never given, is not something to keep and correct later - stored, it becomes a file that reads as content until somebody plays it. Checked here, the store cannot hold one.";
   "The person's number is what ties the arc back to the pool entry that fixed how many turns it may have. Written anywhere else it would be an arc for nobody, and the turn counts it was written against would have nothing to attach to.";
   "WHAT IT REPLACES IS KEPT BEFORE IT IS REPLACED. Arcs live outside the repo, so an arc written over used to be gone with nothing recording that it had ever said anything else - and the reader who has to judge whether a rewrite helped was then handed a whole arc to read rather than the part that moved. Keeping happens here rather than at the caller because there is no other door into the store: a caller that forgot would destroy the comparison silently, and the loss is only noticed later, when the comparison is wanted and cannot be made.";
-  let passages = await g_sermon_chapter_passages_chaptered(chapter_code);
+  let passages = await g_arc_chapter_passages_neighbours(chapter_code);
   await g_arc_person_assert(index, arc, passages);
   let path = g_arc_write_path(chapter_code);
   let arcs = await g_arc_written_chapter(chapter_code);
