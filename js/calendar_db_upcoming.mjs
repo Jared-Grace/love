@@ -1,4 +1,3 @@
-import { not } from "./not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -8,6 +7,7 @@ import { list_map } from "./list_map.mjs";
 import { calendar_weekly_unavailable_utc } from "./calendar_weekly_unavailable_utc.mjs";
 import { calendar_weekly_closed_utc } from "./calendar_weekly_closed_utc.mjs";
 import { calendar_meeting_next_utcs } from "./calendar_meeting_next_utcs.mjs";
+import { not } from "./not.mjs";
 import { calendar_send_url } from "./calendar_send_url.mjs";
 import { less_than } from "./less_than.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -34,17 +34,21 @@ WHERE meetings.cancelled_at IS NULL AND (meetings.host_uid = ?1 OR meetings.gues
     ("A weekly meeting carries the earlier weeks it skips, worked out from the one-time meetings someone else holds at this host and time (",
       fn_name("calendar_weekly_unavailable_utc"),
       "); never whose they are. Empty for a one-time meeting.");
+    ("Someone else's meeting counts when it overlaps this one's minutes, not only when it starts at the same minute, the same rule the booking steps around (",
+      fn_name("calendar_meeting_minutes_overlap"),
+      ").");
     let unavailable_utc = [];
     if (equal(meeting.weekly, 1) && not_equal(next_utc, null)) {
       let others = await db
         .prepare(
-          "SELECT day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute = ?3 AND weekly = 0 AND cancelled_at IS NULL AND day < ?4",
+          "SELECT day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute < ?3 + ?5 AND ?3 < start_minute + ?5 AND weekly = 0 AND cancelled_at IS NULL AND day < ?4",
         )
         .bind(
           meeting.host_uid,
           meeting.guest_uid,
           meeting.start_minute,
           meeting.day,
+          meeting.meeting_minutes,
         )
         .all();
       function other_day(o) {
