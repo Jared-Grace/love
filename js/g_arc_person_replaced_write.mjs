@@ -19,12 +19,7 @@ export async function g_arc_person_replaced_write(
   "REPLACING IS DONE BY DROPPING AND ADDING, NOT BY WRITING OVER A PLACE IN THE LIST. A person may have no arc in the chapter yet, and the same run has to answer for that; a write by position would need to know whether it is adding or replacing before it could start, and getting that wrong puts a second arc for one person in a store every reader assumes holds one.";
   "The person that is dropped is found by number, so the number has to be the number the store spells and not one read off a screen. A number that never matches drops nothing and adds one, which is a store quietly holding two arcs for one person - the same failure as above, reached from the other side.";
   arguments_assert(arguments, 5);
-  function arc_other(other) {
-    let left = property_get(other, "index");
-    let neq = not_equal(left, index);
-    return neq;
-  }
-  let others = list_filter(arcs, arc_other);
+  let others = g_arc_person_dropped(arcs, index);
   list_add(others, {
     index,
     arc,
