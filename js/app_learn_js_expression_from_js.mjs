@@ -115,6 +115,14 @@ export function app_learn_js_expression_from_js(node, values) {
     let held_by_type = js_node_type(held_by);
     if (equal(held_by_type, "Identifier")) {
       let array_name = property_get(held_by, "name");
+      ("2026-12-18, seen by the human in i < a.length of a for stepped through, asked What is 1 < 3? rather than pressed in order: a program's line reads a.length as one name, so values holds it under a.length and may hold no a at all. A property values holds whole is that name, so it is taken before the array is looked for");
+      let read_whole = js_unparse(node);
+      let b = property_get(node, "computed");
+      let whole_is = not(b) && property_exists(values, read_whole);
+      if (whole_is) {
+        let named_whole = property_get(values, read_whole);
+        return named_whole;
+      }
       let held = property_get(values, array_name);
       let items = held;
       if (app_learn_js_expression_name_is(held)) {

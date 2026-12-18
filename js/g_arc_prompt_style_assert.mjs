@@ -1,4 +1,6 @@
 import { g_arc_chapter_audience_text } from "./g_arc_chapter_audience_text.mjs";
+import { g_arc_passages_audience_text } from "./g_arc_passages_audience_text.mjs";
+import { list_join_newline } from "./list_join_newline.mjs";
 import { g_arc_prompt_written } from "./g_arc_prompt_written.mjs";
 import { g_arc_answer_example } from "./g_arc_answer_example.mjs";
 import { list_add_multiple } from "./list_add_multiple.mjs";
@@ -41,7 +43,22 @@ export function g_arc_prompt_style_assert() {
     [],
   );
   ("The leaders section is rendered in, so its words are held to the same style as every other line.");
-  let audience_text = g_arc_chapter_audience_text("leaders");
+  let leaders_text = g_arc_chapter_audience_text("leaders");
+  ("One passage for men and one for women, so whoever the stand-in is, both halves of the passages section are rendered and held to the style too.");
+  let passages_text = g_arc_passages_audience_text(
+    [
+      {
+        reference: "Titus 2:3",
+        audience: "women",
+      },
+      {
+        reference: "Titus 2:2",
+        audience: "leaders",
+      },
+    ],
+    profile,
+  );
+  let audience_text = list_join_newline([leaders_text, "", passages_text]);
   let s = json_format_to(profile);
   let example = g_arc_answer_example();
   let blocks = [s, example];

@@ -1,3 +1,6 @@
+import { g_arc_passages_speaker_missing_chapter } from "./g_arc_passages_speaker_missing_chapter.mjs";
+import { g_arc_passages_speaker_skipped } from "./g_arc_passages_speaker_skipped.mjs";
+import { null_not_is } from "./null_not_is.mjs";
 import { g_arc_chapter_audience } from "./g_arc_chapter_audience.mjs";
 import { g_arc_audience_skipped } from "./g_arc_audience_skipped.mjs";
 import { g_profiles_balance_next_skip } from "./g_profiles_balance_next_skip.mjs";
@@ -19,6 +22,12 @@ export async function g_arc_person_next(chapter_code) {
   ("A CHAPTER WRITTEN TO ONE GROUP IS PICKED FROM THAT GROUP. Titus 1 was written in pool order to a teenage wife and a quick-tempered mother, and every passage about what an elder must be then had to be bent to answer somebody it was never written to.");
   let audience = g_arc_chapter_audience(chapter_code);
   let skipped = g_arc_audience_skipped(cast, written, audience);
+  ("A PASSAGE WITH NO SPEAKER OF ITS OWN COMES FIRST, ahead of who the chapter is mostly for. The goal is every verse covered by somebody it speaks to, so a command to women in a chapter about elders asks for a woman; once every passage has its speaker the chapter's own group decides again.");
+  let missing = await g_arc_passages_speaker_missing_chapter(chapter_code);
+  let steered = g_arc_passages_speaker_skipped(cast, written, missing);
+  if (null_not_is(steered)) {
+    skipped = steered;
+  }
   let r = g_profiles_balance_next_skip(cast, written, skipped);
   return r;
 }
