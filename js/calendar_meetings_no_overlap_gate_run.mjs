@@ -135,4 +135,21 @@ export async function calendar_meetings_no_overlap_gate_run() {
   true_is_assert_json(enabled6, {
     step: "weekly_holds_after_the_skip",
   });
+  ("The guest sees the skipped week listed as unavailable on their weekly meeting.");
+  let listed = await world.ask("GET", "upcoming", {}, world.guest_key, start);
+  function lambda5(m) {
+    let r7 = m.weekly;
+    return r7;
+  }
+  let weekly = listed.body.meetings.filter(lambda5);
+  function lambda6(m) {
+    let r8 = m.unavailable_utc;
+    return r8;
+  }
+  let skipped = weekly.flatMap(lambda6);
+  let enabled7 = skipped.includes("2026-12-24T10:00:00.000Z");
+  true_is_assert_json(enabled7, {
+    step: "skipped_week_shown",
+    weekly,
+  });
 }
