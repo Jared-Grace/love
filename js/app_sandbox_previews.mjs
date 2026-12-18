@@ -1,3 +1,4 @@
+import { app_sandbox_previews_g_ot_flags_load } from "./app_sandbox_previews_g_ot_flags_load.mjs";
 import { app_sandbox_previews_g_doctrine_issues_load } from "./app_sandbox_previews_g_doctrine_issues_load.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_sandbox_previews_code_review_load } from "./app_sandbox_previews_code_review_load.mjs";
@@ -102,6 +103,7 @@ export function app_sandbox_previews() {
     photo_organizer: app_sandbox_previews_photo_organizer_load,
     picture_trial: app_sandbox_previews_picture_trial_load,
     g_doctrine_issues: app_sandbox_previews_g_doctrine_issues_load,
+    g_ot_flags: app_sandbox_previews_g_ot_flags_load,
   };
   return previews;
 }
