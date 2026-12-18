@@ -4,6 +4,7 @@ export function g_arc_chapter_audiences() {
   "A CHAPTER NOT LISTED IS WRITTEN TO EVERYONE, because nearly every chapter is, and an unlisted chapter is then picked for exactly as it was before this existed. A leader chapter missed here gets the old behaviour back, not a wrong new one.";
   "leaders - the chapter is about church leaders: what an elder or overseer must be, and the people they must answer. People are picked who could become one, and their stories are about wanting to, being weighed for it, or growing into it.";
   let r = {
+    "1TI03": "leaders",
     TIT01: "leaders",
   };
   return r;
