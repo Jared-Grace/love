@@ -1,0 +1,53 @@
+# g arcs: method, passes, and how to repeat them
+
+An **arc** is one person in one chapter: their trouble, then conversations where each turn is an opener, what they say, a passage that answers it, and what they say after. Stored outside git at `/home/j/a/user/storage/function/g_arc_write/<CH>.json` as `{chapter_code, arcs:[{index, arc}]}`. Filing the same index again **replaces** that person (the old one is kept as a previous version).
+
+This note is the durable copy of the method. Working copies live in `scripts/temp/` (gitignored, cleared by `scripts_temp_delete`) — if they are gone, rebuild them from what is written here.
+
+## Rules that decide content (the human's rulings)
+
+- **Fit:** `js/g_arc_prompt_fit_lines.mjs` is the list of how a passage must fit what a person says. Read the file itself; it grows. The person never recites the passage — they say the plain, everyday version.
+- **Quote marks mean word-for-word** (2026-12-16): text in "double quotes" is one unbroken piece of the turn's referenced verse. Any word, even a banned one, may stay inside such a quote; your own words follow the word lists.
+- **Neighbour chapters** (2026-12-17): a person filed under X may cite X and the chapter on either side in the same book (`g_arc_chapter_codes_neighbours`, `g_arc_chapter_passages_neighbours`). Use X's own usable verses first.
+- **Hard passages:** skip genealogies, name lists, greetings, and anything unsuited to a child or to the no-persecution / no-ruler rules. Fewer people only where gentle verses run out — never to save tokens.
+- **Names are not fixed to a person** (2026-12-17): the pool index's nickname is a label; a game picks names when it places arcs.
+- **Review is breadth-first:** one pass over every arc, faults queued, the next pass only after every arc has had the one before.
+
+## Arc shape and style
+
+`{occupation, trouble, summary, conversations:[{catch_up, turns:[{opener, before, reference, after, believes}]}]}`. Conversation 1 uses unbeliever openers in order ("how are you", "what do you believe", "the gospel"); later ones use disciple openers ("how are you", "how is your walk with God", "how is ministering to your neighbour going"). Same-opener turns sit back to back. Exactly one turn has believes "yes": the last gospel turn of conversation 1. First catch_up is "". `reference` is copied exactly from the offered passage groupings. The turn count must equal the prompt's "Aim for" line.
+
+Readable by a child of 6, 1–2 sentences. No names of people or places, no time of day, weather, persecution, soldiers or rulers; nothing about the player; the player never saw Jesus. Each person in a chapter has a distinct trouble and a distinct central passage. Banned words, with plain twins: `js/words_reached_for_plain.mjs`; also flagged: night, morning, evening, today, yesterday, tomorrow, rain, sun, soldier(s), king, ruler(s).
+
+## Writing one person (repeatable steps)
+
+1. People count = `npcs` from `g_arc_lengths`. Next index: `node scripts/ai.mjs g_arc_person_next <CH>`; nickname: `g_npc_nickname <index>`.
+2. Prompt: `node scripts/ai.mjs g_arc_prompt_chapter <CH> <Nick>` (passages in `[ref] text` lines, the person's facts, the "Aim for" turn count).
+3. Draft to `scripts/temp/arc_<CH>_<Nick>.json`.
+4. Check (style, quotes, filing) — see *Checkers*; all must be clean.
+5. File: `node scripts/ai.mjs g_arc_write_temp <CH> <Nick>` (reads that exact path). Confirm with `g_arc_written_indexes <CH>`.
+
+## Checkers
+
+Repo functions (durable): `g_arc_file_check` (what filing would refuse), `g_arc_written_gate_run` (every stored arc still files), `g_arc_shared_steps_gate_run` (repeated scenes, below).
+
+Still sandboxed scripts in `scripts/temp/` — rebuild from these descriptions if lost, and promote them to functions when touched:
+- `arc_check.mjs <file>` — banned/flagged words outside quotes (with endings s/d/ed/ing/ly/es), in turns, summary, trouble and catch_up; arc shape.
+- `arc_quote_check_store.mjs [CH…]` — every quoted span in before/after must appear, normalised (lowercase, letters/digits/apostrophes), inside the referenced verse's text (`scripture` of the passage from `g_arc_chapter_passages_neighbours`, keyed by `g_passage_reference`). `arc_quote_check.mjs <file>` is the per-draft version.
+- `arc_shared_check.mjs <CH…>` — `g_arc_shared_steps_gate_run` for chosen chapters, with nicknames.
+- `arc_npcs_vs_written.mjs` — chapters whose filed people count differs from `npcs`. `arc_combine_todo.mjs` — skipped and short chapters.
+- `arc_refs_used.mjs <CH>` — how often each passage is already used in a chapter.
+- `arc_banned_scan.mjs` — the word lists over the whole store.
+
+## Passes so far
+
+| # | Dates | What | Result |
+|---|---|---|---|
+| 1 | to 2026-12-17 | First draft, NT then OT, chapter by chapter, background agents | 1119 of 1189 chapters; 70 skipped as hard |
+| 1b | 2026-12-17 | Skipped chapters filled using neighbour chapters | 1189 of 1189; `g_arc_written_gate_run` clean |
+| 1c | 2026-12-18 | Inexact quotes made exact (or quote marks dropped) | 467 → 0 (`arc_quote_check_store.mjs`) |
+| 2a | 2026-12-18 | Repeated scenes: trial on 10 chapters | in progress |
+
+**Open after pass 1:** 481 chapters are short of their `npcs` (1390 people); `g_arc_shared_steps_gate_run` fails 4726 pairs in 973 chapters (two people walked through the same openers answered by the same passages, back to back, past the chance limit). The model's own queue of pass-two items is in the memory note `project_arc_review_two_passes`.
+
+**How each pass is run:** one brief (this note plus the pass's own goal), handed to one background agent per slice of chapters; the agent edits only the turns its pass is about, re-runs the pass's checker per chapter until clean, and files with `g_arc_write_temp`. Add a row above when a pass finishes, with the checker that proves it.
