@@ -56,24 +56,35 @@ export async function calendar_e2e_rules_clash_walk() {
       },
       null,
     );
-    check("free_answers", equal(free.status, 200), free);
-    let later = free.body.slots.filter((s) => not(s.soon));
+    let eq = equal(free.status, 200);
+    check("free_answers", eq, free);
+    function lambda(s) {
+      let n = not(s.soon);
+      return n;
+    }
+    let later = free.body.slots.filter(lambda);
     function pair_start(s) {
-      let r2 = later.some(
-        (t) =>
-          equal(t.day, s.day) && equal(t.start_minute, s.start_minute + 30),
-      );
+      function lambda2(t) {
+        let r3 =
+          equal(t.day, s.day) && equal(t.start_minute, s.start_minute + 30);
+        return r3;
+      }
+      let r2 = later.some(lambda2);
       return r2;
     }
     let first = later.find(pair_start);
-    check("free_back_to_back", not(equal(first, undefined)), {
+    let b = equal(first, undefined);
+    let n2 = not(b);
+    check("free_back_to_back", n2, {
       slots: later.length,
     });
-    let second = later.find(
-      (t) =>
+    function lambda3(t) {
+      let r4 =
         equal(t.day, first.day) &&
-        equal(t.start_minute, first.start_minute + 30),
-    );
+        equal(t.start_minute, first.start_minute + 30);
+      return r4;
+    }
+    let second = later.find(lambda3);
     await calendar_e2e_zone_walk_book(
       host,
       check,
@@ -92,9 +103,12 @@ export async function calendar_e2e_rules_clash_walk() {
     );
     await rules(60);
     let seen = await calendar_e2e_rules_clash_walk_page(host);
-    check("page_no_errors", equal(seen.errors.length, 0), seen);
-    check("warning_shown", greater_than(seen.warned, 0), seen);
-    check("both_cards_shown", equal(seen.cards, 2), seen);
+    let eq2 = equal(seen.errors.length, 0);
+    check("page_no_errors", eq2, seen);
+    let g = greater_than(seen.warned, 0);
+    check("warning_shown", g, seen);
+    let eq3 = equal(seen.cards, 2);
+    check("both_cards_shown", eq3, seen);
   } catch (e) {
     if (equal(failed, null)) {
       failed = {
