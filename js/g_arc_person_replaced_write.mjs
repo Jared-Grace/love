@@ -1,10 +1,8 @@
+import { g_arc_person_dropped } from "./g_arc_person_dropped.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { property_get } from "./property_get.mjs";
-import { list_filter } from "./list_filter.mjs";
 import { list_add } from "./list_add.mjs";
 import { json_format_to } from "./json_format_to.mjs";
 import { file_overwrite_uncached } from "./file_overwrite_uncached.mjs";
-import { not_equal } from "./not_equal.mjs";
 export async function g_arc_person_replaced_write(
   path,
   arcs,
