@@ -2898,6 +2898,7 @@ export function permission_grant_names() {
     fn_name("g_arc_feedback_add_chapter_temp"),
     fn_name("g_arc_prompt_fit_lines"),
     fn_name("g_arc_feedback_add_chapter_notes_temp"),
+    fn_name("app_learn_js_tests_run_e2e_happy_prod"),
   ];
   return names;
 }
