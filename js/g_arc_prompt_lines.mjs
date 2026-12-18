@@ -16,6 +16,7 @@ export function g_arc_prompt_lines({
   reached_for,
   leader,
   written_text,
+  audience_text,
   profile,
   joined,
   verses_text,
@@ -79,6 +80,12 @@ export function g_arc_prompt_lines({
   if (written_any) {
     written_said = list_join_newline(["", written_text, ""]);
   }
+  ("Who the chapter is for is left out the same way, so a chapter written to everyone renders exactly the prompt it rendered before the section existed.");
+  let audience_said = "";
+  let audience_any = text_empty_not_is(audience_text);
+  if (audience_any) {
+    audience_said = list_join_newline(["", audience_text, ""]);
+  }
   let style_lines = g_arc_style_lines();
   let style = list_join_newline(style_lines);
   let json = json_format_to(profile);
@@ -98,7 +105,7 @@ export function g_arc_prompt_lines({
     "Here is JSON about the person:",
     json,
     "These facts are settled. Do not change them. Do not create a hateful caricature. It is okay if their speech lovingly reflects the JSON and setting.",
-    "",
+    audience_said,
     "THE TURNS",
     "The player chooses an opener. Then the person answers the opener, then the player answers them with a passage chosen from a list, then the person says something afterward. Those three are one turn.",
     "One opener can take more than one turn. On every turn after the first, the person is still answering that same opener - they bring up the next thing they have to say about it, and the player answers that with a passage too.",

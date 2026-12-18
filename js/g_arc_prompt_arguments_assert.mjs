@@ -13,6 +13,7 @@ export function g_arc_prompt_arguments_assert(
   profile,
   leader,
   written_text,
+  audience_text,
 ) {
   "Every argument the arc prompt is handed, checked before a word of the prompt is written.";
   "A PROMPT NEVER FAILS, which is the whole reason this exists. All five arguments are dropped into the text unchecked, so a missing one leaves a hole that still reads as finished prose - `The player is answering from .`, and a heading saying here is JSON about the person with nothing under it. The writing call then answers something anyway, and nothing anywhere goes red.";
@@ -53,5 +54,10 @@ export function g_arc_prompt_arguments_assert(
   assert_json(ti, {
     written_text,
     hint: "who has already been written for this chapter and how the passages stand so far, as the text that section is rendered to - empty when nobody has been written yet",
+  });
+  let ai = text_is(audience_text);
+  assert_json(ai, {
+    audience_text,
+    hint: "who the chapter is written to, as the text that section is rendered to - empty for a chapter written to everyone",
   });
 }

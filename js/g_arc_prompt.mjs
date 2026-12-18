@@ -15,9 +15,11 @@ export function g_arc_prompt(
   profile,
   leader,
   written_text,
+  audience_text,
 ) {
   "$plain profile";
   "$plain written_text";
+  "$plain audience_text";
   "$plain chapter_code";
   "The LLM prompt that writes one person/arc, as one string ready to send.";
   "ONE PERSON A CALL, not the whole chapter's cast (fewer tokens - higher LLM quality)";
@@ -42,6 +44,7 @@ export function g_arc_prompt(
     profile,
     leader,
     written_text,
+    audience_text,
   );
   let list = g_openers_unbeliever();
   let unbeliever_lines = g_openers_lines(list);
@@ -65,6 +68,7 @@ export function g_arc_prompt(
     reached_for,
     leader,
     written_text,
+    audience_text,
     profile,
     joined,
     verses_text,

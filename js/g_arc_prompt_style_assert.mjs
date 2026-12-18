@@ -1,3 +1,4 @@
+import { g_arc_chapter_audience_text } from "./g_arc_chapter_audience_text.mjs";
 import { g_arc_prompt_written } from "./g_arc_prompt_written.mjs";
 import { g_arc_answer_example } from "./g_arc_answer_example.mjs";
 import { list_add_multiple } from "./list_add_multiple.mjs";
@@ -39,6 +40,8 @@ export function g_arc_prompt_style_assert() {
     ],
     [],
   );
+  ("The leaders section is rendered in, so its words are held to the same style as every other line.");
+  let audience_text = g_arc_chapter_audience_text("leaders");
   let s = json_format_to(profile);
   let example = g_arc_answer_example();
   let blocks = [s, example];
@@ -57,6 +60,7 @@ export function g_arc_prompt_style_assert() {
       profile,
       leader,
       written_text,
+      audience_text,
     );
     let lines = text_split_newline(prompt);
     function check_line(line) {

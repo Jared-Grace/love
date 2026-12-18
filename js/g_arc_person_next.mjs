@@ -1,6 +1,8 @@
+import { g_arc_chapter_audience } from "./g_arc_chapter_audience.mjs";
+import { g_arc_audience_skipped } from "./g_arc_audience_skipped.mjs";
+import { g_profiles_balance_next_skip } from "./g_profiles_balance_next_skip.mjs";
 import { g_arc_written_indexes } from "./g_arc_written_indexes.mjs";
 import { g_npc_cast_dealt } from "./g_npc_cast_dealt.mjs";
-import { g_profiles_balance_next } from "./g_profiles_balance_next.mjs";
 export async function g_arc_person_next(chapter_code) {
   "Which person to write next for one chapter: the one whose profile leaves the arcs written so far closest to the spread the cast is supposed to have.";
   "$plain chapter_code";
@@ -14,6 +16,9 @@ export async function g_arc_person_next(chapter_code) {
   "THE CHOOSING IS NOT DONE HERE. All this does is find the two lists and hand them over, because a function that reads a store cannot be shown a made-up store to answer about - and the thing worth checking is the choice.";
   let written = await g_arc_written_indexes(chapter_code);
   let cast = await g_npc_cast_dealt();
-  let r = g_profiles_balance_next(cast, written);
+  ("A CHAPTER WRITTEN TO ONE GROUP IS PICKED FROM THAT GROUP. Titus 1 was written in pool order to a teenage wife and a quick-tempered mother, and every passage about what an elder must be then had to be bent to answer somebody it was never written to.");
+  let audience = g_arc_chapter_audience(chapter_code);
+  let skipped = g_arc_audience_skipped(cast, written, audience);
+  let r = g_profiles_balance_next_skip(cast, written, skipped);
   return r;
 }

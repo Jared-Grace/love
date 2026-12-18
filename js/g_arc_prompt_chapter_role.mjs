@@ -1,3 +1,5 @@
+import { g_arc_chapter_audience } from "./g_arc_chapter_audience.mjs";
+import { g_arc_chapter_audience_text } from "./g_arc_chapter_audience_text.mjs";
 import { not } from "./not.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { g_arc_chapter_passages_role } from "./g_arc_chapter_passages_role.mjs";
@@ -63,6 +65,12 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
     tallied = await g_arc_chapter_passages_neighbours(chapter);
   }
   let written_text = g_arc_prompt_written(written, tallied);
+  ("WHO THE CHAPTER IS FOR IS SAID TO A CONVERT ONLY. The elder stands on the whole book so far and is already written as becoming an elder, so a chapter's audience has nothing to add to that prompt.");
+  let audience_text = "";
+  if (not(leader)) {
+    let audience = g_arc_chapter_audience(chapter);
+    audience_text = g_arc_chapter_audience_text(audience);
+  }
   let prompt = g_arc_prompt(
     chapter,
     verses_text,
@@ -70,6 +78,7 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
     profile,
     leader,
     written_text,
+    audience_text,
   );
   return prompt;
 }
