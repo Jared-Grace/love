@@ -1,7 +1,7 @@
+import { app_learn_js_happy_url_pieces_walked_every } from "./app_learn_js_happy_url_pieces_walked_every.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { cloudflare_site_page_url } from "./cloudflare_site_page_url.mjs";
 import { app_learn_js_happy_pieces_public } from "./app_learn_js_happy_pieces_public.mjs";
-import { app_learn_js_happy_url_pieces_walked } from "./app_learn_js_happy_url_pieces_walked.mjs";
 export async function app_learn_js_tests_run_e2e_happy_prod() {
   arguments_assert(arguments, 0);
   ("Clicks through the code course on christarose.org as somebody who gets every question right, at the bare address a visitor opens, a lesson at a time in several browsers at once - the walk before a send, taken again on what was sent.");
@@ -10,7 +10,8 @@ export async function app_learn_js_tests_run_e2e_happy_prod() {
   let url = cloudflare_site_page_url("code");
   let pieces = app_learn_js_happy_pieces_public();
   async function page_prepare(page) {}
-  let walked = await app_learn_js_happy_url_pieces_walked(
+  ("2026-12-18: every lesson is walked even after one fails, so one run names everything that is broken.");
+  let walked = await app_learn_js_happy_url_pieces_walked_every(
     url,
     page_prepare,
     pieces,
