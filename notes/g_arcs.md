@@ -47,7 +47,9 @@ Still sandboxed scripts in `scripts/temp/` — rebuild from these descriptions i
 | 1 | to 2026-12-17 | First draft, NT then OT, chapter by chapter, background agents | 1119 of 1189 chapters; 70 skipped as hard |
 | 1b | 2026-12-17 | Skipped chapters filled using neighbour chapters | 1189 of 1189; `g_arc_written_gate_run` clean |
 | 1c | 2026-12-18 | Inexact quotes made exact (or quote marks dropped) | 467 → 0 (`arc_quote_check_store.mjs`) |
-| 2a | 2026-12-18 | Repeated scenes: trial on 10 chapters | in progress |
+| 2a | 2026-12-18 | Repeated scenes: trial on 10 chapters (JAS05 GEN22 PSA023 MAT05 ROM08 JHN03 LUK15 EXO14 1SA17 RUT01) — break a run by giving one person a different fitting passage, or by reordering same-opener turns; re-check, since fixing one run uncovers the next | 41 → 0 (`arc_shared_check.mjs`); ~41 turns changed; ~120k tokens |
+
+Trial findings: the runs come from shared templates (gospel: "Jesus died? / Jesus rose?"; neighbour: "asked about Jesus / believes now / we pray"). The weaker problem the run check can't see: after the first conversation, some passages don't answer the line at all (RUT01: "Jesus rose?" answered with the barley harvest, 1:22). An empty `after` is by design (`g_arc_answer_fields`: empty when the person carries straight on), not a fault.
 
 **Open after pass 1:** 481 chapters are short of their `npcs` (1390 people); `g_arc_shared_steps_gate_run` fails 4726 pairs in 973 chapters (two people walked through the same openers answered by the same passages, back to back, past the chance limit). The model's own queue of pass-two items is in the memory note `project_arc_review_two_passes`.
 
