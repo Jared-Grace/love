@@ -4233,6 +4233,17 @@ FIXED_PATH_TWINS = (
         lambda m: f"node scripts/ai.mjs g_arc_feedback_add_chapter_temp {m.group(1)}"
         if m.group(1) == m.group(2) else None,
     ),
+    # The same notes in other kinds - weight_notes_, and whatever reading comes
+    # next - each asked again until the kind became an argument (2026-12-18).
+    (
+        re.compile(
+            r"(?:^|[;&|]\s*)node\s+(?:\S*/)?scripts/ai\.mjs\s+"
+            r"g_arc_feedback_add_chapter_file\s+([A-Z0-9]+)\s+"
+            r"(?:\S*/)?scripts/temp/([a-z0-9]+)_notes_([A-Z0-9]+)\.json(?=\s|$|[;&|])"
+        ),
+        lambda m: f"node scripts/ai.mjs g_arc_feedback_add_chapter_notes_temp {m.group(1)} {m.group(2)}"
+        if m.group(1) == m.group(3) else None,
+    ),
     (
         re.compile(
             r"(?:^|[;&|]\s*)node\s+(?:\S*/)?scripts/ai\.mjs\s+g_arc_write_file\s+"
