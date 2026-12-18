@@ -1,8 +1,7 @@
+import { g_arc_store_write } from "./g_arc_store_write.mjs";
 import { g_arc_person_dropped } from "./g_arc_person_dropped.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_add } from "./list_add.mjs";
-import { json_format_to } from "./json_format_to.mjs";
-import { file_overwrite_uncached } from "./file_overwrite_uncached.mjs";
 export async function g_arc_person_replaced_write(
   path,
   arcs,
@@ -22,10 +21,6 @@ export async function g_arc_person_replaced_write(
     index,
     arc,
   });
-  let contents = json_format_to({
-    chapter_code,
-    arcs: others,
-  });
-  await file_overwrite_uncached(path, contents);
-  return path;
+  let written = await g_arc_store_write(path, chapter_code, others);
+  return written;
 }
