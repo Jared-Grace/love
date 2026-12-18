@@ -53,15 +53,15 @@ export function g_arc_prompt_style_assert() {
   each(blocks, block_add);
   let faults = [];
   function check_prompt(leader) {
-    let prompt = g_arc_prompt(
-      "JHN04",
-      "verses",
-      36,
+    let prompt = g_arc_prompt({
+      chapter_code: "JHN04",
+      verses_text: "verses",
+      turn_target: 36,
       profile,
       leader,
       written_text,
       audience_text,
-    );
+    });
     let lines = text_split_newline(prompt);
     function check_line(line) {
       if (list_includes(injected, line)) {

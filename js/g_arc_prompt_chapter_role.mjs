@@ -71,14 +71,14 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
     let audience = g_arc_chapter_audience(chapter);
     audience_text = g_arc_chapter_audience_text(audience);
   }
-  let prompt = g_arc_prompt(
-    chapter,
+  let prompt = g_arc_prompt({
+    chapter_code: chapter,
     verses_text,
     turn_target,
     profile,
     leader,
     written_text,
     audience_text,
-  );
+  });
   return prompt;
 }

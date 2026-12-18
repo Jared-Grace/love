@@ -6,7 +6,7 @@ import { object_is } from "./object_is.mjs";
 import { boolean_is } from "./boolean_is.mjs";
 import { assert_json } from "./assert_json.mjs";
 import { fn_name } from "./fn_name.mjs";
-export function g_arc_prompt_arguments_assert(
+export function g_arc_prompt_arguments_assert({
   chapter_code,
   verses_text,
   turn_target,
@@ -14,7 +14,7 @@ export function g_arc_prompt_arguments_assert(
   leader,
   written_text,
   audience_text,
-) {
+}) {
   "Every argument the arc prompt is handed, checked before a word of the prompt is written.";
   "A PROMPT NEVER FAILS, which is the whole reason this exists. All five arguments are dropped into the text unchecked, so a missing one leaves a hole that still reads as finished prose - `The player is answering from .`, and a heading saying here is JSON about the person with nothing under it. The writing call then answers something anyway, and nothing anywhere goes red.";
   "That is not hypothetical. It was found by a person reading a rendered prompt and noticing the JSON was absent, which is the most expensive way this repo has to find anything.";

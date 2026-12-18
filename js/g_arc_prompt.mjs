@@ -8,7 +8,7 @@ import { fn_name } from "./fn_name.mjs";
 import { list_join_newline } from "./list_join_newline.mjs";
 import { g_openers_unbeliever } from "./g_openers_unbeliever.mjs";
 import { g_openers_disciple_arc } from "./g_openers_disciple_arc.mjs";
-export function g_arc_prompt(
+export function g_arc_prompt({
   chapter_code,
   verses_text,
   turn_target,
@@ -16,7 +16,7 @@ export function g_arc_prompt(
   leader,
   written_text,
   audience_text,
-) {
+}) {
   "$plain profile";
   "$plain written_text";
   "$plain audience_text";
@@ -37,7 +37,7 @@ export function g_arc_prompt(
   ("It comes in AS TEXT rather than as the arcs themselves, because reading arcs is the one thing this function must not do. It is handed everything it says and so can be rendered for any arguments at all, which is what lets a gate check the shape of a prompt on a machine where nothing has been generated.");
   ("EMPTY IS THE FIRST PERSON of a chapter and the section is left out whole. Nobody written and every passage at zero is a paragraph saying nothing, and the writer would weigh it anyway.");
   ("Converts are written before the leader for the same reason: the elder's turns are one per sermon line of the plant, so that arc is the largest single lever on coverage and wants the fullest count to aim with.");
-  g_arc_prompt_arguments_assert(
+  g_arc_prompt_arguments_assert({
     chapter_code,
     verses_text,
     turn_target,
@@ -45,7 +45,7 @@ export function g_arc_prompt(
     leader,
     written_text,
     audience_text,
-  );
+  });
   let list = g_openers_unbeliever();
   let unbeliever_lines = g_openers_lines(list);
   ("The disciple openers arrive WITHOUT the Bible question door. A question is one turn with no floor, drawn from a pool that is subtracted from the chapter's matches before arcs are sized at all, so a question turn written into an arc is a turn already paid for elsewhere. The list not offering it is what keeps it out.");
