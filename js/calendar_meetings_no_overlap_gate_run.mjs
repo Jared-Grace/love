@@ -35,10 +35,10 @@ export async function calendar_meetings_no_overlap_gate_run() {
     });
   }
   async function book(minute) {
-    let r3 = await book_on("2026-12-16", minute, false);
+    let r3 = await book_on(world.guest_key, "2026-12-16", minute, false);
     return r3;
   }
-  async function book_on(day, minute, weekly) {
+  async function book_on(key, day, minute, weekly) {
     let body = {
       host: "h",
       timezone: "UTC",
@@ -47,7 +47,7 @@ export async function calendar_meetings_no_overlap_gate_run() {
       weekly,
       via: "whatsapp",
     };
-    let booked = await world.ask("POST", "book", body, world.guest_key, start);
+    let booked = await world.ask("POST", "book", body, key, start);
     let r2 = booked.body.ok;
     return r2;
   }
@@ -55,7 +55,8 @@ export async function calendar_meetings_no_overlap_gate_run() {
   true_is_assert_json((await book(600)) && (await book(630)), {
     step: "booked_10_and_10_30",
   });
-  let enabled3 = await book_on("2026-12-24", 630, false);
+  ("Someone else books this one: a weekly meeting lists only other people's meetings as the weeks it skips.");
+  let enabled3 = await book_on(world.other_key, "2026-12-24", 630, false);
   true_is_assert_json(enabled3, {
     step: "booked_thursday_10_30",
   });
@@ -113,7 +114,7 @@ export async function calendar_meetings_no_overlap_gate_run() {
     step: "weekly_sees_later_overlap",
     thursday,
   });
-  let enabled5 = await book_on("2026-12-17", 600, true);
+  let enabled5 = await book_on(world.guest_key, "2026-12-17", 600, true);
   true_is_assert_json(enabled5, {
     step: "weekly_booked",
   });

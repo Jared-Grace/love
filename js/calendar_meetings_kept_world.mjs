@@ -7,7 +7,7 @@ export async function calendar_meetings_kept_world(now_iso) {
   arguments_assert(arguments, 1);
   ("A whole calendar in memory for ",
     fn_name("calendar_meetings_kept_gate_run"),
-    ": host h (uid fb_host, since only a Facebook or Firebase uid may act as a host; UTC, open every hour of every day from now_iso's day) and one guest already proven on WhatsApp. Answers {ask, host_key, guest_key}; ask(method, route, body, key, at_iso) goes through ",
+    ": host h (uid fb_host, since only a Facebook or Firebase uid may act as a host; UTC, open every hour of every day from now_iso's day) and two guests already proven on WhatsApp, guest and other. Answers {ask, host_key, guest_key, other_key}; ask(method, route, body, key, at_iso) goes through ",
     fn_name("calendar_api_handle"),
     " as the Worker does, at whatever moment at_iso names, so a test can move the clock forward.");
   let db = calendar_db_memory();
@@ -20,6 +20,7 @@ export async function calendar_meetings_kept_world(now_iso) {
   let people = [
     ["fb_host", "15550000001"],
     ["guest", "15550000002"],
+    ["other", "15550000004"],
   ];
   for (let [uid, whatsapp] of people) {
     await write(
@@ -38,12 +39,16 @@ export async function calendar_meetings_kept_world(now_iso) {
       [v, weekday],
     );
   }
-  await write(
-    "INSERT INTO proofs (host_uid, guest_uid, via, whatsapp, code, created_at, confirmed_at) VALUES ('fb_host', 'guest', 'whatsapp', '15550000002', 'code', ?1, ?1)",
-    [now_iso],
-  );
+  ("A second proven guest, other, is there for what only counts someone else's meetings, such as the weeks a weekly meeting skips.");
+  for (let [uid, whatsapp] of people.slice(1)) {
+    await write(
+      "INSERT INTO proofs (host_uid, guest_uid, via, whatsapp, code, created_at, confirmed_at) VALUES ('fb_host', ?1, 'whatsapp', ?2, 'code', ?3, ?3)",
+      [uid, whatsapp, now_iso],
+    );
+  }
   let host_key = await calendar_db_session_create(db, "fb_host", now_iso);
   let guest_key = await calendar_db_session_create(db, "guest", now_iso);
+  let other_key = await calendar_db_session_create(db, "other", now_iso);
   let ids = 0;
   function uid_new() {
     ids = ids + 1;
@@ -75,6 +80,7 @@ export async function calendar_meetings_kept_world(now_iso) {
     ask,
     host_key,
     guest_key,
+    other_key,
   };
   return r3;
 }
