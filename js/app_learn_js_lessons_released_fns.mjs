@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_statement_name_negative } from "./app_learn_js_lesson_statement_name_negative.mjs";
+import { app_learn_js_lesson_statement_name_digit_second_last } from "./app_learn_js_lesson_statement_name_digit_second_last.mjs";
 import { app_learn_js_lesson_function_square } from "./app_learn_js_lesson_function_square.mjs";
 import { app_learn_js_lesson_function_average } from "./app_learn_js_lesson_function_average.mjs";
 import { app_learn_js_lesson_function_return_compare } from "./app_learn_js_lesson_function_return_compare.mjs";
@@ -789,6 +791,7 @@ export function app_learn_js_lessons_released_fns() {
   "2026-12-01, at the human's asking - release all lessons, over 600: every lesson latest shows that prod did not, 153 of them - the array and string lessons still out, both where are lessons, and the twelve function lessons - except the Objects group. Eighteen object lessons are still held back from latest for the human's first read, and eleven others on latest stand on them, so all twenty-nine wait together, the way the ten array lessons waited on 2026-11-21. Not picked: releasing exactly what latest shows, which would hand a learner the second half of Objects without its first. The function lessons come after Objects in the course but use no object, so they go out.";
   "2026-12-02, at the human's asking - the object lessons should be released, they come before functions: all twenty-nine Objects lessons, so every lesson of the course is released.";
   "2026-12-03, at the human's asking - the goal is that all the lessons are released: the eight function practice lessons added since, so once more every lesson of the course is released.";
+  "2026-12-18, at the human's asking, after looking at both: name_negative and name_digit_second_last, the last two not named here, so once more every lesson of the course is released.";
   let fns = [
     app_learn_js_lesson_symbols_digits_numbered,
     app_learn_js_lesson_symbols_digit_number,
@@ -984,6 +987,7 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_statement_name_equal,
     app_learn_js_lesson_statement_name_not_equal,
     app_learn_js_lesson_statement_name_not,
+    app_learn_js_lesson_statement_name_negative,
     app_learn_js_lesson_statement_name_or,
     app_learn_js_lesson_statement_name_and,
     app_learn_js_lesson_statement_name_remainder,
@@ -996,6 +1000,7 @@ export function app_learn_js_lessons_released_fns() {
     app_learn_js_lesson_statement_name_sum_to,
     app_learn_js_lesson_statement_name_digit_split,
     app_learn_js_lesson_statement_name_digit_rest,
+    app_learn_js_lesson_statement_name_digit_second_last,
     app_learn_js_lesson_statement_name_digit_append,
     app_learn_js_lesson_statement_name_clock_face,
     app_learn_js_lesson_statement_name_clock_next,
