@@ -12,6 +12,7 @@ export function g_arc_prompt_fit_lines() {
     "Match the weight of the passage to the weight of what the person did. A passage that condemns - calling people detestable, evil, liars, unfit, people to be silenced - answers only a person doing or claiming that very thing, as seriously as the passage means it. Never answer an ordinary fault, such as being lazy or tired or eating too many sweets, with a passage written against false teachers or the wicked: that accuses the person of far more than they did. Answer it with the passage that shows the good way instead.",
     "Where a passage speaks in an image, what the person says connects to what that passage plainly says, and never to what the image suggests anywhere else.",
     "What the person says should rely on what the passage plainly means, never on the precise sense of a single word if that sense in English disagrees with the Greek/Hebrew/Aramaic meaning.",
+    "Follow what the Bible plainly says, and where it is unclear, take no side. God makes a way of escape with every temptation, and whoever has suffered in the flesh has ceased from sin - so nobody ends their story agreeing that we cannot help sinning, cannot choose to do right, or will always be a little bit of a sinner no matter what. A person may say such a thing before a passage answers it, and the answer must then correct it, never accept it. Where the Bible leaves a question open - such as whether the households that were baptized included babies - nobody says which way it goes.",
   ];
   return r;
 }
