@@ -10,6 +10,7 @@ import { facebook_composer_ai_label_state } from "./facebook_composer_ai_label_s
 import { facebook_composer_labels_public_is } from "./facebook_composer_labels_public_is.mjs";
 import { facebook_reel_cover_upload } from "./facebook_reel_cover_upload.mjs";
 import { facebook_dialog_click } from "./facebook_dialog_click.mjs";
+import { facebook_failure_picture_take } from "./facebook_failure_picture_take.mjs";
 export async function facebook_video_post_generic(
   file_path,
   text,
@@ -164,7 +165,11 @@ export async function facebook_video_post_generic(
     return r;
   } catch (e) {
     if (page) {
-      await picture_take();
+      let failed = await facebook_failure_picture_take(
+        page,
+        fn_name("facebook_video_post"),
+      );
+      steps.push(step + " " + failed);
     }
     throw new Error(
       "facebook post stopped at step '" +

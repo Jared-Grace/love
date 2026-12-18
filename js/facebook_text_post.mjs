@@ -1,3 +1,4 @@
+import { fn_name } from "./fn_name.mjs";
 import { facebook_page_open } from "./facebook_page_open.mjs";
 import { folder_gitignore_join } from "./folder_gitignore_join.mjs";
 import { facebook_composer_open } from "./facebook_composer_open.mjs";
@@ -6,6 +7,7 @@ import { facebook_composer_type } from "./facebook_composer_type.mjs";
 import { facebook_composer_public_ai_off_assert } from "./facebook_composer_public_ai_off_assert.mjs";
 import { facebook_dialog_post_press } from "./facebook_dialog_post_press.mjs";
 import { facebook_dialog_post_gone_wait } from "./facebook_dialog_post_gone_wait.mjs";
+import { facebook_failure_picture_take } from "./facebook_failure_picture_take.mjs";
 export async function facebook_text_post(text) {
   "$plain text";
   "Posts words with no film to the facebook profile the page profile is signed in to, publicly, and answers the steps it took. Every step leaves a picture, numbered in order.";
@@ -110,7 +112,11 @@ export async function facebook_text_post(text) {
     };
     return r;
   } catch (e) {
-    await picture_take();
+    let failed = await facebook_failure_picture_take(
+      page,
+      fn_name("facebook_text_post"),
+    );
+    steps.push(step + " " + failed);
     throw new Error(
       "facebook text post stopped at step '" +
         step +
