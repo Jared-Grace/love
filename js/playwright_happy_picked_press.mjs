@@ -4,7 +4,8 @@ import { catch_null_async } from "./catch_null_async.mjs";
 import { catch_error_text_or_null_async } from "./catch_error_text_or_null_async.mjs";
 import { null_is } from "./null_is.mjs";
 import { null_not_is } from "./null_not_is.mjs";
-import { html_press_clear_position_browser } from "./html_press_clear_position_browser.mjs";
+import { html_controls_inside_rects_browser } from "./html_controls_inside_rects_browser.mjs";
+import { rects_press_clear_position } from "./rects_press_clear_position.mjs";
 export async function playwright_happy_picked_press(picked, url) {
   "press the first of the controls picked out of a screen and say what happened - the words on it, whether the press landed, and what stopped it if it did not";
   "The FIRST of them is pressed when there are several. Several is what an answer given in order looks like - the tokens of a line being put back together - and there the order is the answer, so the earliest is the only right one to press. A screen with several unordered ways on is a screen where either would do.";
@@ -20,7 +21,8 @@ export async function playwright_happy_picked_press(picked, url) {
   let text = await catch_null_async(words_read);
   ("a press goes to the middle of the control unless a smaller control stands there, which would take the press for itself");
   async function position_read() {
-    let found = await way.evaluate(html_press_clear_position_browser);
+    let rects = await way.evaluate(html_controls_inside_rects_browser);
+    let found = rects_press_clear_position(rects.box, rects.inside);
     return found;
   }
   let position = await catch_null_async(position_read);
