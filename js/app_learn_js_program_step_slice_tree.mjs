@@ -42,7 +42,7 @@ export function app_learn_js_program_step_slice_tree(
     calls_given,
   );
   let calleds = app_learn_js_expression_calleds(apart);
-  ("a call in the slice that is not among operators is one the line never reached: every call operators holds starts at a place of its own inside the slice, so there is one such call exactly when the shape holds more calls than operators gave back. Such a line is left asked as before rather than pressed");
+  ("a call in the slice that is not among operators is one the line never reached: every call operators holds starts at a place of its own inside the slice, so there is one such call exactly when the shape holds more calls than operators gave back. Such a line is left asked as before rather than pressed. 2026-12-19: but a call on the right of an && or an || the left side decided stands unread inside that right side, as it is written, so it is not counted and the line is pressed");
   let given_count = properties_size(calls_given);
   let b = list_size_equal(calleds, given_count);
   if (not(b)) {

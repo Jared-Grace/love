@@ -25,6 +25,7 @@ import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_
 import { app_learn_js_expression_values_written_is } from "./app_learn_js_expression_values_written_is.mjs";
 import { app_learn_js_expression_value } from "./app_learn_js_expression_value.mjs";
 import { undefined_is } from "./undefined_is.mjs";
+import { json_equal_not } from "./json_equal_not.mjs";
 import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { object_copy_assign } from "./object_copy_assign.mjs";
 import { list_get } from "./list_get.mjs";
@@ -188,11 +189,12 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     }
     let worked = property_get(worked_box, "worked_out");
     let right = property_get(root, "value");
-    if (not_equal(worked, right)) {
+    ("2026-12-09, for a loop reading one past the end of an array, as list[2] is in a wrong program looping while i <= list.length: an expression coming to undefined is asked as before, on its own, since the pressed line has nothing to write undefined as");
+    if (undefined_is(right) || undefined_is(worked)) {
       return false;
     }
-    ("2026-12-09, for a loop reading one past the end of an array, as list[2] is in a wrong program looping while i <= list.length: an expression coming to undefined is asked as before, on its own, since the pressed line has nothing to write undefined as");
-    if (undefined_is(right)) {
+    ('2026-12-19: compared by what is written out, not by being the same thing, since s.split(" ") worked out twice gives two arrays holding the same items, and the line would be asked for that alone');
+    if (json_equal_not(worked, right)) {
       return false;
     }
     let whole = app_learn_js_expression_code(tree);

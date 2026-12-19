@@ -11,6 +11,7 @@ import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_
 import { property_get } from "./property_get.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { list_all } from "./list_all.mjs";
+import { app_learn_js_expression_node_settles_is } from "./app_learn_js_expression_node_settles_is.mjs";
 import { app_learn_js_expression_node_before_is } from "./app_learn_js_expression_node_before_is.mjs";
 export function app_learn_js_expression_values_written_is(item) {
   arguments_assert(arguments, 1);
@@ -53,6 +54,10 @@ export function app_learn_js_expression_values_written_is(item) {
   }
   let left = property_get(item, "left");
   let left_written = app_learn_js_expression_values_written_is(left);
+  if (app_learn_js_expression_node_settles_is(item)) {
+    ("2026-12-19: a right side the left decides without is never worked out, so it stays in the line as it is written and needs no value");
+    return left_written;
+  }
   let both = left_written && right_written;
   return both;
 }

@@ -12,6 +12,7 @@ import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
 import { app_learn_js_operators_called_two } from "./app_learn_js_operators_called_two.mjs";
 import { list_includes } from "./list_includes.mjs";
+import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
 import { app_learn_js_expression_node_property_is } from "./app_learn_js_expression_node_property_is.mjs";
 import { app_learn_js_operator_rank } from "./app_learn_js_operator_rank.mjs";
 import { app_learn_js_expression_paint_side } from "./app_learn_js_expression_paint_side.mjs";
@@ -114,6 +115,27 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     let key_read = property_get(item, "right");
     let property_piece = html_span_text(node_span, symbol + key_read);
     on_operator(item, property_piece, node_span);
+    return;
+  }
+  let methods = app_learn_js_operators_method();
+  if (list_includes(methods, symbol)) {
+    ("2026-12-19: an action reached by a dot, as b.includes(a[i]), is written the way ",
+      fn_name("app_learn_js_expression_code"),
+      " writes it: what it acts on, gathered only if something weaker stands there, then .includes as the piece pressed, then its input whole in the brackets. Without this it would be written between its sides, b .includes a[i], which is not code");
+    let rank_action = app_learn_js_operator_rank(symbol);
+    let acted = property_get(item, "left");
+    app_learn_js_expression_paint_side(
+      node_span,
+      acted,
+      rank_action,
+      on_operator,
+    );
+    let action_piece = html_span_text(node_span, symbol);
+    html_span_text(node_span, "(");
+    let handed = property_get(item, "right");
+    app_learn_js_expression_paint(node_span, handed, on_operator);
+    html_span_text(node_span, ")");
+    on_operator(item, action_piece, node_span);
     return;
   }
   let before_is = app_learn_js_expression_node_before_is(item);

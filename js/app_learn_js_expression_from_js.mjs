@@ -25,6 +25,7 @@ import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
 import { error } from "./error.mjs";
+import { app_learn_js_operators_method } from "./app_learn_js_operators_method.mjs";
 export function app_learn_js_expression_from_js(node, values) {
   arguments_assert(arguments, 2);
   ("the expression shape a line of javascript reads as, once javascript itself has read it, with every name standing as the value values holds for it: a + b * 2, with a 1 and b 3, gives the shape 1 + 3 * 2");
@@ -107,6 +108,28 @@ export function app_learn_js_expression_from_js(node, values) {
       let second = app_learn_js_expression_from_js(node6, values);
       let call_two = app_learn_js_expression_node(first, name_called, second);
       return call_two;
+    }
+    ('2026-12-19, at the human\'s asking, whose words of i < a.length were: expecting full interactive solver where they solve each part. So an action reached by a dot with one input, as b.includes(a[i]) or s.split(" "), is read as the expression lessons already shape one: what it acts on to its left, its input to its right. Before this such a line could not be read, so a program asked b, then i, then a[i], then the answer. Not picked: actions of two inputs, as s.slice(1, 3), whose shape keeps both inputs as one pair of values, with no place for a name still to be read');
+    let dotted =
+      equal(callee_type, "MemberExpression") &&
+      not(property_get(ast, "computed")) &&
+      list_size_equal(handed, 1);
+    if (dotted) {
+      let action_node = property_get(ast, "property");
+      let action_symbol = "." + property_get(action_node, "name");
+      let methods = app_learn_js_operators_method();
+      if (list_includes(methods, action_symbol)) {
+        let acted_node = property_get(ast, "object");
+        let acted = app_learn_js_expression_from_js(acted_node, values);
+        let node7 = list_get(handed, 0);
+        let handed_shape = app_learn_js_expression_from_js(node7, values);
+        let action = app_learn_js_expression_node(
+          acted,
+          action_symbol,
+          handed_shape,
+        );
+        return action;
+      }
     }
   }
   if (equal(type, "MemberExpression")) {
