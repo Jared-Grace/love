@@ -1,3 +1,4 @@
+import { g_passages_combine } from "./g_passages_combine.mjs";
 import { g_arc_prompt_audience_text } from "./g_arc_prompt_audience_text.mjs";
 import { not } from "./not.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -59,9 +60,11 @@ export async function g_arc_prompt_chapter_role(chapter, leader, index) {
   let profile = list_get(dealt, deal_index);
   let written = await g_arc_written_chapter(chapter);
   ("A CONVERT'S WRITTEN ARCS MAY CITE THE CHAPTER ON EITHER SIDE, so they are counted against those passages too. Counted against this chapter's alone, the first arc filed with a borrowed verse made every later prompt for the chapter throw - and with it every check that reads the prompt for its verses.");
-  let tallied = passages;
-  if (not(leader)) {
-    tallied = await g_arc_chapter_passages_neighbours(chapter);
+  ("A LEADER IS TALLIED OVER ITS REACH AND THE CONVERTS' NEIGHBOURS TOGETHER. The converts already written for the chapter may cite the chapter on either side, which a leader's reach need not hold - ACT10's reach is ACT10 alone - so counting them against the reach alone threw on the first borrowed verse and no leader prompt could be rendered for that chapter.");
+  let neighbours = await g_arc_chapter_passages_neighbours(chapter);
+  let tallied = neighbours;
+  if (leader) {
+    tallied = g_passages_combine(passages, neighbours);
   }
   let written_text = g_arc_prompt_written(written, tallied);
   ("WHO THE CHAPTER IS FOR IS SAID TO A CONVERT ONLY. The elder stands on the whole book so far and is already written as becoming an elder, so a chapter's audience has nothing to add to that prompt.");
