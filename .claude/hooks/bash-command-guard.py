@@ -2188,6 +2188,13 @@ def is_safe_claude_temp_mv(words):
         return False
     if all(is_safe_claude_temp_path(p) for p in paths[:-1]) and is_safe_scripts_temp_mv_target(paths[-1]):
         return True
+    # One scripts/temp file onto another: a sandboxed script can only write
+    # through `>`, and `>` empties its own input first, so every in-place round
+    # writes `<name>_new` and moves it back - asked four times by 2026-12-19.
+    # The human approved letting it through. Both ends hold the same rule, so
+    # nothing leaves the folder and nothing outside it is brought in.
+    if len(paths) == 2 and all(is_safe_scripts_temp_mv_target(p) for p in paths):
+        return True
     return all(is_safe_claude_temp_path(p) for p in paths)
 
 
@@ -2196,7 +2203,10 @@ def is_safe_scripts_temp_mv_target(path):
     and Write/Edit on it are already allow-listed, so a file landing there
     is one Claude could have written anyway. Only a direct child, spelled
     relative and plain, and never one that already is a folder or a link -
-    `mv` into either would carry the file wherever it points."""
+    `mv` into either would carry the file wherever it points. The absolute
+    spelling of this repo's own scripts/temp is taken as its relative tail."""
+    if path.startswith(SCRIPTS_TEMP_PREFIX_ABSOLUTE):
+        path = SCRIPTS_TEMP_PREFIX + path[len(SCRIPTS_TEMP_PREFIX_ABSOLUTE):]
     if not SAFE_TEMP_SCRIPT_PATH_RE.match(path) or os.path.normpath(path) != path:
         return False
     if not path.startswith(SCRIPTS_TEMP_PREFIX) or "/" in path[len(SCRIPTS_TEMP_PREFIX):]:
