@@ -32,6 +32,7 @@ export function g_arc_prompt_becoming(leader) {
     "THIS PERSON IS THE LEADER.",
     "The player is planting a house church. The player will leave the plant. Then this person will be the leader of the plant. This is the leader of the others who assemble at the plant, so the arc goes further than believing in and following Jesus to somebody who can teach the rest and hold them together.",
     "",
+    "They come to believe early in the arc, so that most of it is discipling before they are left to lead. A leader is not a new convert.",
     "Early on they ask about their own trouble. Later they ask how to answer somebody else's, what to do if one of them falls away as Scripture talks about, and how to keep going once the player is gone. So the later conversations turn outward.",
     "They still need answering from these passages. Do not write them as somebody who has outgrown Scripture - for we live by every word that proceeds out of the mouth of God every day of our lives.",
     "",
