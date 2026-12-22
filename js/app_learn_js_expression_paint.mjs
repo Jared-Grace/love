@@ -1,3 +1,4 @@
+import { html_wbr } from "./html_wbr.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { app_learn_js_operator_method_two_dotted } from "./app_learn_js_operator_method_two_dotted.mjs";
@@ -143,6 +144,7 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
       on_operator,
     );
     let dotted = app_learn_js_operator_method_two_dotted(symbol);
+    html_wbr(node_span);
     let action_two_piece = html_span_text(node_span, dotted);
     html_span_text(node_span, "(");
     let inputs_two = property_get(item, "right");
@@ -173,6 +175,8 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
       rank_action,
       on_operator,
     );
+    ('2026-12-22: the line may break just before the dot. Found when the walk of Replace by hand drew let i = "peace, joy, love".indexOf(", "); wider than a phone: once its sides are values, an action by a dot has no space outside a string to break at. Not picked: letting a string break at its own spaces, which splits a value the learner reads as one');
+    html_wbr(node_span);
     let action_piece = html_span_text(node_span, symbol);
     html_span_text(node_span, "(");
     let handed = property_get(item, "right");
