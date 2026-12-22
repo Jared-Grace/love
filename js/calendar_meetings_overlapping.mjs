@@ -3,8 +3,8 @@ import { fn_name } from "./fn_name.mjs";
 import { multiply } from "./multiply.mjs";
 import { not } from "./not.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
-import { less_than } from "./less_than.mjs";
 import { equal } from "./equal.mjs";
+import { less_than } from "./less_than.mjs";
 export function calendar_meetings_overlapping(meetings) {
   arguments_assert(arguments, 1);
   ("The meetings, as the upcoming route sends them, that share some minute with another of them, each counted at its own meeting_minutes as the host now sets it. Booking never offers an overlapping time, but a host who makes meetings longer, or moves to a zone half an hour off, can turn meetings already booked into ones that overlap; this finds those so the host can be told (human, 2026-12-18, chose warning the host over refusing the change).");
@@ -38,16 +38,24 @@ export function calendar_meetings_overlapping(meetings) {
     }
     return list;
   }
-  let each = meetings.map(times);
+  function timed_of(m) {
+    let r4 = {
+      m,
+      at: times(m),
+    };
+    return r4;
+  }
+  let timed = meetings.map(timed_of);
   function clashes(m, i) {
     let length_a = multiply(m.meeting_minutes, minute);
-    for (let j = 0; less_than(j, meetings.length); j++) {
+    let mine = timed.at(i).at;
+    for (let [j, other] of timed.entries()) {
       if (equal(i, j)) {
         continue;
       }
-      let length_b = multiply(meetings[j].meeting_minutes, minute);
-      for (let a of each[i]) {
-        for (let b of each[j]) {
+      let length_b = multiply(other.m.meeting_minutes, minute);
+      for (let a of mine) {
+        for (let b of other.at) {
           if (less_than(a, b + length_b) && less_than(b, a + length_a)) {
             return true;
           }
