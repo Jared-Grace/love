@@ -9,6 +9,12 @@ export async function facebook_composer_open(page) {
   if (!opened) {
     throw new Error("no 'What's on your mind' box");
   }
-  await page.waitForSelector('[role=dialog][aria-label="Create post"]');
+  ("★ THE BOX NOW OPENS AS A PAGE OF ITS OWN, AND THE WAIT IS TRIED AGAIN ONCE. Since 2026-12 pressing the box loads /post/create, a whole page whose body is still a dialog labelled 'Create post' (all five looks on 2026-12-22 found it). A wait begun on the old page can fail while the new one loads - twice a post stopped here with the finished box on screen - so a failed wait waits once more on the new page before giving up.");
+  try {
+    await page.waitForSelector('[role=dialog][aria-label="Create post"]');
+  } catch (e) {
+    await sleep(5000);
+    await page.waitForSelector('[role=dialog][aria-label="Create post"]');
+  }
   await sleep(3000);
 }
