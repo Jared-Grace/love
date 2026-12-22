@@ -1,3 +1,7 @@
+import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
+import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
+import { app_learn_js_operator_pair_symbol } from "./app_learn_js_operator_pair_symbol.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_node_type } from "./js_node_type.mjs";
 import { equal } from "./equal.mjs";
@@ -129,6 +133,43 @@ export function app_learn_js_expression_from_js(node, values) {
           handed_shape,
         );
         return action;
+      }
+    }
+    ("2026-12-22, at the human's asking: an action reached by a dot with two inputs, as s.slice(i, i + sep.length), is read as what it acts on to its left and its two inputs to its right, the pair the expression lessons hand it; while either input is still to be worked out the two stand as a pair of their own, so each is pressed in its turn, left to right, before the action is");
+    let dotted_two =
+      equal(callee_type, "MemberExpression") &&
+      not(property_get(ast, "computed")) &&
+      list_size_equal(handed, 2);
+    if (dotted_two) {
+      let action_node_two = property_get(ast, "property");
+      let action_name_two = property_get(action_node_two, "name");
+      let symbol_two = app_learn_js_operator_method_two_symbol(action_name_two);
+      let methods_two = app_learn_js_operators_method_two_symbols();
+      if (list_includes(methods_two, symbol_two)) {
+        let acted_node_two = property_get(ast, "object");
+        let acted_two = app_learn_js_expression_from_js(acted_node_two, values);
+        let first_node = list_get(handed, 0);
+        let first_input = app_learn_js_expression_from_js(first_node, values);
+        let second_node = list_get(handed, 1);
+        let second_input = app_learn_js_expression_from_js(second_node, values);
+        let waiting =
+          app_learn_js_expression_node_is(first_input) ||
+          app_learn_js_expression_node_is(second_input);
+        let inputs_two = [first_input, second_input];
+        if (waiting) {
+          let symbol2 = app_learn_js_operator_pair_symbol();
+          inputs_two = app_learn_js_expression_node(
+            first_input,
+            symbol2,
+            second_input,
+          );
+        }
+        let action_two = app_learn_js_expression_node(
+          acted_two,
+          symbol_two,
+          inputs_two,
+        );
+        return action_two;
       }
     }
   }

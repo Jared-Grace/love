@@ -1,3 +1,4 @@
+import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { equal } from "./equal.mjs";
 import { app_learn_js_expression_name_is } from "./app_learn_js_expression_name_is.mjs";
@@ -83,6 +84,15 @@ export function app_learn_js_expression_solved(item, node) {
   let right = property_get(item, "right");
   let right_new = app_learn_js_expression_solved(right, node);
   ("every mark the lesson put on an operator survives every step - the parentheses it wrote, so a line the learner is working through does not quietly lose the pair it was showing them, and any other - because the node is copied with only its two sides replaced. Not picked, 2026-10-17: building it afresh and carrying each mark across by name, which a new mark would be silently dropped by");
+  ("2026-12-22: the two inputs of an action, once both are values, stand as the pair of them, the way the expression lessons hand an action its two inputs, so the pair itself is never a press");
+  let pair_done =
+    app_learn_js_expression_node_pair_is(item) &&
+    not(app_learn_js_expression_node_is(left_new)) &&
+    not(app_learn_js_expression_node_is(right_new));
+  if (pair_done) {
+    let pair = [left_new, right_new];
+    return pair;
+  }
   let sides = {
     left: left_new,
     right: right_new,

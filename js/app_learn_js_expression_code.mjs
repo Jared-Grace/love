@@ -1,3 +1,8 @@
+import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
+import { app_learn_js_expression_pair_items } from "./app_learn_js_expression_pair_items.mjs";
+import { list_map } from "./list_map.mjs";
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
+import { app_learn_js_operator_method_two_dotted } from "./app_learn_js_operator_method_two_dotted.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
 import { not } from "./not.mjs";
@@ -107,6 +112,26 @@ export function app_learn_js_expression_code(item) {
     let both_code = first_code + ", " + second_code;
     let code_called_two = js_code_called(symbol, both_code);
     return code_called_two;
+  }
+  ("2026-12-22: s.slice(i, i + 1): what it acts on, gathered only if something weaker stands there, then .slice, then its two inputs in its brackets, a comma between, each whole since the brackets and the comma keep them apart; the two inputs still to be worked out are written the same way, with no brackets of their own");
+  if (app_learn_js_expression_node_pair_is(item)) {
+    let list = app_learn_js_expression_pair_items(item);
+    let pair_codes = list_map(list, app_learn_js_expression_code);
+    let pair_code = list_join_comma_space(pair_codes);
+    return pair_code;
+  }
+  let methods_two = app_learn_js_operators_method_two_symbols();
+  if (list_includes(methods_two, symbol)) {
+    let rank_two = app_learn_js_operator_rank(symbol);
+    let held_two = property_get(item, "left");
+    let held_two_code = app_learn_js_expression_side_code(held_two, rank_two);
+    let inputs_two = property_get(item, "right");
+    let list2 = app_learn_js_expression_pair_items(inputs_two);
+    let input_two_codes = list_map(list2, app_learn_js_expression_code);
+    let inputs_two_code = list_join_comma_space(input_two_codes);
+    let dotted = app_learn_js_operator_method_two_dotted(symbol);
+    let code_two = js_code_called(held_two_code + dotted, inputs_two_code);
+    return code_two;
   }
   let rank_left = app_learn_js_operator_rank_least_left(symbol);
   let left = property_get(item, "left");

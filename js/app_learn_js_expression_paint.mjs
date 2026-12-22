@@ -1,3 +1,8 @@
+import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
+import { app_learn_js_operator_method_two_dotted } from "./app_learn_js_operator_method_two_dotted.mjs";
+import { list_map } from "./list_map.mjs";
+import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
@@ -115,6 +120,44 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     let key_read = property_get(item, "right");
     let property_piece = html_span_text(node_span, symbol + key_read);
     on_operator(item, property_piece, node_span);
+    return;
+  }
+  ("2026-12-22: the two inputs of an action, still to be worked out, are written with a comma between and no piece of their own to press, since the pair does nothing; each input is pressed in its turn");
+  if (app_learn_js_expression_node_pair_is(item)) {
+    let pair_first = property_get(item, "left");
+    app_learn_js_expression_paint(node_span, pair_first, on_operator);
+    html_span_text(node_span, ", ");
+    let pair_second = property_get(item, "right");
+    app_learn_js_expression_paint(node_span, pair_second, on_operator);
+    return;
+  }
+  let methods_two = app_learn_js_operators_method_two_symbols();
+  if (list_includes(methods_two, symbol)) {
+    ("2026-12-22: an action with two inputs, as s.slice(i, i + 1), is written as the one with one input is, its name the piece pressed, its two inputs in the brackets");
+    let rank_two = app_learn_js_operator_rank(symbol);
+    let acted_two = property_get(item, "left");
+    app_learn_js_expression_paint_side(
+      node_span,
+      acted_two,
+      rank_two,
+      on_operator,
+    );
+    let dotted = app_learn_js_operator_method_two_dotted(symbol);
+    let action_two_piece = html_span_text(node_span, dotted);
+    html_span_text(node_span, "(");
+    let inputs_two = property_get(item, "right");
+    if (app_learn_js_expression_node_pair_is(inputs_two)) {
+      app_learn_js_expression_paint(node_span, inputs_two, on_operator);
+    } else {
+      let input_two_codes = list_map(
+        inputs_two,
+        app_learn_js_expression_value_code,
+      );
+      let text2 = list_join_comma_space(input_two_codes);
+      html_span_text(node_span, text2);
+    }
+    html_span_text(node_span, ")");
+    on_operator(item, action_two_piece, node_span);
     return;
   }
   let methods = app_learn_js_operators_method();

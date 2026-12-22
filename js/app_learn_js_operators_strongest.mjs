@@ -1,3 +1,4 @@
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_operator_bang_symbol } from "./js_operator_bang_symbol.mjs";
 import { app_learn_js_operators_called } from "./app_learn_js_operators_called.mjs";
@@ -27,6 +28,9 @@ export function app_learn_js_operators_strongest() {
   let with_methods = list_concat(with_index, methods);
   ('2026-12-08: a call taking two inputs, as Math.max(a, b) and Object.hasOwn(counts, "joy"), ranks here too, as Math.floor does; its brackets gather both inputs, so its rank only says that nothing outside goes first. Found when Object.hasOwn(counts, w) was first pressed in order inside a longer line, and printing the line back asked how strong it was');
   let called_two = app_learn_js_operators_called_two();
-  let symbols = list_concat(with_methods, called_two);
+  let with_called_two = list_concat(with_methods, called_two);
+  ("2026-12-22: an action reached by a dot with two inputs, as s.slice(i, i + 1), ranks there with the one-input actions, as JavaScript ranks it, now that a line pressed in order prints one back");
+  let methods_two = app_learn_js_operators_method_two_symbols();
+  let symbols = list_concat(with_called_two, methods_two);
   return symbols;
 }
