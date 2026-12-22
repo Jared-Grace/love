@@ -40,12 +40,29 @@ export async function app_bible_record_inline_path_backup(
     property_set(state, "percent", percent);
     app_bible_record_backup_draw();
   }
+  ("CHECKING COUNTS TOO (human 2026-12-22: backing up 934 took a while before video 844 was being backed up - can it show progress before it uploads?): before anything is sent, storage is asked which videos it already has, and the bar fills as it answers.");
+  function checking(finished, total) {
+    let v6 = String(finished);
+    let v7 = String(total);
+    let words = text_combine_multiple([
+      "⏳ Checking which are backed up: ",
+      v6,
+      " of ",
+      v7,
+      "...",
+    ]);
+    let p = multiply_divide(100, finished, total);
+    let percent = floor(p);
+    property_set(state, "said", words);
+    property_set(state, "percent", percent);
+    app_bible_record_backup_draw();
+  }
   ("SHOWN ON EVERY PASSAGE (human 2026-12-02: can the progress keep showing on other passages?): the progress is kept page-wide and drawn on every Back up button, so moving to another passage still shows it, and no second backup can start meanwhile.");
   let state = app_bible_record_backup_state();
   async function work() {
     property_set(state, "running", true);
     try {
-      counts = await app_bible_record_drafts_upload_all(progress);
+      counts = await app_bible_record_drafts_upload_all(progress, checking);
     } finally {
       property_set(state, "running", false);
       property_set(state, "percent", 0);
