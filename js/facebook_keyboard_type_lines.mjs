@@ -10,6 +10,16 @@ export async function facebook_keyboard_type_lines(page, text) {
   let i = 0;
   while (less_than(i, lines.length)) {
     if (greater_than(i, 0)) {
+      ("★ AN OPEN SUGGESTION LIST TAKES THE LINE BREAK. Typing 'gospel' made facebook offer a page called Gospel Hub, and Shift+Enter picked it: the box held 'Gospel Hub30' where the text had 'gospel', a break, '30'. So a list still showing is closed with Escape first, and only when one shows, because Escape with nothing to close may close the post box itself.");
+      let open = await page.evaluate(
+        "(function(){var a=document.activeElement;if(a&&a.getAttribute('aria-expanded')==='true')return true;var l=document.querySelectorAll('[role=listbox]');for(var k=0;k<l.length;k++){var r=l[k].getBoundingClientRect();if(r.width>0&&r.height>0)return true}return false})()",
+      );
+      if (open) {
+        await page.keyboard.press("Escape");
+        await new Promise(function lambda(resolve) {
+          setTimeout(resolve, 500);
+        });
+      }
       await page.keyboard.down("Shift");
       await page.keyboard.press("Enter");
       await page.keyboard.up("Shift");
