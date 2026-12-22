@@ -9,6 +9,7 @@ import { app_bible_record_backup_draw } from "./app_bible_record_backup_draw.mjs
 import { app_bible_record_backup_state } from "./app_bible_record_backup_state.mjs";
 import { app_bible_record_drafts_upload_all } from "./app_bible_record_drafts_upload_all.mjs";
 import { property_get } from "./property_get.mjs";
+import { add } from "./add.mjs";
 export async function app_bible_record_inline_path_backup(
   sign_in,
   busy,
@@ -73,11 +74,28 @@ export async function app_bible_record_inline_path_backup(
   await busy(backup_button, "⏳ Backing up the videos...", work);
   let backed_up = property_get(counts, "backed_up");
   let failed = property_get(counts, "failed");
+  ("SAYS IT FINISHED, OUT OF HOW MANY (human 2026-12-22: after it finishes uploading, a message like all x of x videos uploaded successfully - so coming back later you know it finished). It stays until the page redraws, as when the passage changes or a video is recorded.");
   let v = String(backed_up);
-  let said = text_combine_multiple(["✅ ", v, " backed up"]);
+  let sum = add(backed_up, failed);
+  let v8 = String(sum);
+  let said = text_combine_multiple([
+    "✅ All ",
+    v,
+    " of ",
+    v8,
+    " videos backed up successfully",
+  ]);
   if (greater_than(failed, 0)) {
     let v4 = String(failed);
-    said = text_combine_multiple([said, ", ", v4, " failed - try again"]);
+    said = text_combine_multiple([
+      "⚠️ ",
+      v,
+      " of ",
+      v8,
+      " videos backed up, ",
+      v4,
+      " failed - try again",
+    ]);
   }
   property_set(state, "said", said);
   app_bible_record_backup_draw();
