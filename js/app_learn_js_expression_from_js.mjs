@@ -25,7 +25,6 @@ import { js_code_length } from "./js_code_length.mjs";
 import { list_size } from "./list_size.mjs";
 import { app_learn_js_expression_name } from "./app_learn_js_expression_name.mjs";
 import { object_is } from "./object_is.mjs";
-import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { not } from "./not.mjs";
 import { app_learn_js_operator_property_symbol } from "./app_learn_js_operator_property_symbol.mjs";
 import { error } from "./error.mjs";
@@ -212,11 +211,13 @@ export function app_learn_js_expression_from_js(node, values) {
       }
       ('2026-12-10, at the human\'s asking, of counts.joy = counts.joy + 1; in prop_increment, asked "What is counts?" one name at a time: "should user click and choose to solve expression? rather than it ask?" So a property read by its name off an object held by a plain name, as counts.joy, is one name holding that property\'s value, one press, as a.length is, and a line holding it is pressed in the order the learner chooses. Not picked: reading counts first and .joy after, two presses for one idea already taught in prop_bracket; and buttons asking which part is solved first, a second way of choosing beside the one the expression lessons teach');
       if (object_is(items) && property_exists(items, read_name)) {
-        let property_code = text_combine_multiple([array_name, ".", read_name]);
-        let property_value = property_get(items, read_name);
-        let property_read = app_learn_js_expression_name(
-          property_code,
-          property_value,
+        ("2026-12-22, at the human's asking, whose words of i < a.length were: expecting full interactive solver where they solve each part, and of p.name on 2026-12-09: should it replace the p first? So a property read off an object held by a plain name, as counts.joy, is two presses, the name and then .joy, as people[1].first already is; a line holding one alone, as console.log(p.name);, is then pressed rather than asked. Not picked: one press for the read, chosen 2026-12-10, which left a lone read asked and taught the . one way in a longer line and another alone");
+        let object_read = app_learn_js_expression_from_js(held_by, values);
+        let property_symbol_read = app_learn_js_operator_property_symbol();
+        let property_read = app_learn_js_expression_node(
+          object_read,
+          property_symbol_read,
+          read_name,
         );
         return property_read;
       }
