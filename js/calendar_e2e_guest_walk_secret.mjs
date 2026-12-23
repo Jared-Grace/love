@@ -1,11 +1,13 @@
+import { fn_name } from "./fn_name.mjs";
 import { equal } from "./equal.mjs";
 import { less_than } from "./less_than.mjs";
 import { not } from "./not.mjs";
 import { calendar_e2e_walk_page_secret } from "./calendar_e2e_walk_page_secret.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
 import { playwright_test_blank } from "./playwright_test_blank.mjs";
 import { playwright_test_blank_device } from "./playwright_test_blank_device.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { sleep_seconds } from "./sleep_seconds.mjs";
 export async function calendar_e2e_guest_walk_secret(url, walk_secret) {
   "$plain url";
   ("walk_secret is null for a page whose spam check passes in a headless browser anyway (the dev build on the test Worker), or the calendar walk secret for the LIVE page: each page then sends it to the calendar server and gets a spam check that passes at once - see ",
@@ -85,17 +87,25 @@ export async function calendar_e2e_guest_walk_secret(url, walk_secret) {
     throw new Error("the spam check never passed");
   }
   async function guest_delete(key) {
-    let answer = await fetch(api_base + "delete_me", {
-      method: "POST",
-      headers: {
-        authorization: "Bearer " + key,
-        "content-type": "application/json",
-      },
-      body: "{}",
-    });
-    let read = await answer.json();
-    let r3 = read.ok;
-    return r3;
+    "Answers null when the guest was deleted, otherwise why not: the status and what the server said, or the network error.";
+    try {
+      let answer = await fetch(api_base + "delete_me", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer " + key,
+          "content-type": "application/json",
+        },
+        body: "{}",
+      });
+      let body_text = await answer.text();
+      let read = JSON.parse(body_text);
+      let deleted = equal(read.ok, true);
+      let r3 = deleted ? null : answer.status + " " + body_text.slice(0, 200);
+      return r3;
+    } catch (err) {
+      let r5 = String(err).slice(0, 200);
+      return r5;
+    }
   }
   async function prove_walk(via, device_name) {
     "device_name is a phone from Playwright's device list, walked in the engine that phone runs, or \"desktop\" for a plain desktop Chromium. Guests mostly open the link from a chat on a phone, so phones are walked too (human: \"goal with testing is no issue for other people\").";
@@ -206,14 +216,21 @@ export async function calendar_e2e_guest_walk_secret(url, walk_secret) {
       await playwright_test_blank_device(device_name, on_page);
     }
     if (key) {
-      function lambda() {
-        return false;
+      ("A delete that fails is tried once more after 5 seconds: one network blip after a live deploy should not fail the whole walk. If it fails twice, the failure carries what the server said, so the cause can be read instead of guessed.");
+      let first_why = await guest_delete(key);
+      let second_why = first_why;
+      if (not_equal(first_why, null)) {
+        await sleep_seconds(5);
+        second_why = await guest_delete(key);
       }
-      let deleted = await guest_delete(key).catch(lambda);
-      if (not(deleted)) {
+      if (not_equal(second_why, null)) {
         failures.push(
           flow.via +
-            ": the E2E Test guest could not be deleted, so the host sees it waiting",
+            ": the E2E Test guest could not be deleted, so the host sees it waiting (" +
+            first_why +
+            " / then " +
+            second_why +
+            ")",
         );
       }
     }
