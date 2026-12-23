@@ -1,11 +1,11 @@
+import { list_first } from "./list_first.mjs";
+import { list_skip } from "./list_skip.mjs";
 import { html_display_inline_block } from "./html_display_inline_block.mjs";
 import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { html_wbr } from "./html_wbr.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { app_learn_js_operator_method_two_dotted } from "./app_learn_js_operator_method_two_dotted.mjs";
-import { list_map } from "./list_map.mjs";
-import { list_join_comma_space } from "./list_join_comma_space.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
@@ -155,12 +155,14 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     if (app_learn_js_expression_node_pair_is(inputs_two)) {
       app_learn_js_expression_paint(node_span, inputs_two, on_operator);
     } else {
-      let input_two_codes = list_map(
-        inputs_two,
-        app_learn_js_expression_value_code,
-      );
-      let text2 = list_join_comma_space(input_two_codes);
-      html_span_text(node_span, text2);
+      ('2026-12-23: each input is painted as a value of its own, so one is a box the line cannot break inside, as any value is. Found when the walk of Replace drew .replace(", ", " and ") with ", " torn across two lines. The comma between them stays a place the line may break');
+      let input_first = list_first(inputs_two);
+      app_learn_js_expression_paint(node_span, input_first, on_operator);
+      let inputs_rest = list_skip(inputs_two, 1);
+      for (let input_next of inputs_rest) {
+        html_span_text(node_span, ", ");
+        app_learn_js_expression_paint(node_span, input_next, on_operator);
+      }
     }
     html_span_text(node_span, ")");
     on_operator(item, action_two_piece, node_span);
