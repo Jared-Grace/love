@@ -45,6 +45,8 @@ export function html_wider_than_window_script() {
     "    right: Math.round(e.getBoundingClientRect().right),",
     "    text: e.textContent.slice(0, 80),",
     "    parent_text: e.parentElement.textContent.slice(0, 120),",
+    "    view,",
+    "    ups: (() => { const ups = []; for (let up = e; up && up !== document.body && ups.length < 8; up = up.parentElement) { const s = getComputedStyle(up); ups.push([up.tagName, Math.round(up.getBoundingClientRect().left), Math.round(up.getBoundingClientRect().right), s.display, s.whiteSpace, s.overflowWrap, s.width].join(' ')); } return ups; })(),",
     "  }));",
     "  const scroll_width = document.documentElement.scrollWidth;",
     "  return { scroll_width, view, widest, widest_right, sticking_out, wide };",
