@@ -1,3 +1,4 @@
+import { html_display_inline_block } from "./html_display_inline_block.mjs";
 import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { html_wbr } from "./html_wbr.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
@@ -38,7 +39,9 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
   if (not(node_is)) {
     ("nothing but a value, so there is no operator to offer and the number is written as it stands");
     let text = app_learn_js_expression_value_code(item);
-    html_span_text(parent, text);
+    let value_piece = html_span_text(parent, text);
+    ('2026-12-23: a value is one box, so a line never breaks at a space inside a string. Found when the walk of Count capitals drew "Peter wept bitterly".split(" ") with " " torn across two lines, one quote mark ending the first and the other starting the second. A value wider than the whole line still breaks inside its own box, as the code style lets any piece');
+    html_display_inline_block(value_piece);
     return;
   }
   ("whatever is pressed is written inside a piece of its own, so a lesson can colour the whole of what one press is about to work out and not the pressed symbol alone; every kind below shares this one piece, so no kind can forget it");
