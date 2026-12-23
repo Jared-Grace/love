@@ -25,7 +25,8 @@ export function app_learn_js_title_words_keywords_paint(parent, text) {
   ("Asked for by the human 2026-10-11: if and else in a title name the keyword, so they look like it. A plural or a mark after the word, Two ifs, one name, paints the if and leaves the s and the comma plain. Weighed: Halve if even, whose if reads as English as well, and painted with the rest since its lesson is an if; a title that means the English word is a reason to reword it rather than to look the word up in a list.");
   ("2026-11-02: while too, asked for by the human: a looping title names the keyword just as a branching one does.");
   ("2026-11-12: for too, asked for by the human on An if inside a for. Every title holding the word then, eighteen of them, meant the loop and none the English word");
-  let keywords = ["if", "else", "while", "for"];
+  ("2026-12-23: true and false too, asked for by the human on Give back true or false: t/f should be code format. Every title holding either word then, that one and Values: true, meant the value and none the English word");
+  let keywords = ["if", "else", "while", "for", "true", "false"];
   let words = text_split(text, " ");
   let plain = "";
   let code = "";

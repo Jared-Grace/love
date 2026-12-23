@@ -19,7 +19,11 @@ export function app_learn_js_settings(context) {
   app_shared_screen_set_button(g, context, app_learn_js_home, text_home);
   app_shared_font_size_buttons(g, context);
   let check = emoji_check();
-  let combined = text_combine(check, " Mark all lessons and reviews complete");
+  ("2026-12-23, at the human's asking, whose words were: now it asks for a range, so maybe the text on the button could be clear that it's not necessarily marking all. Since 2026-12-13 the screen it opens marks lessons 1 to a number the learner may change");
+  let combined = text_combine(
+    check,
+    " Mark lessons and reviews complete, up to a lesson you choose",
+  );
   app_shared_screen_set_button(
     g,
     context,
