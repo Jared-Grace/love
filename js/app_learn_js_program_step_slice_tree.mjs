@@ -48,11 +48,7 @@ export function app_learn_js_program_step_slice_tree(
   if (not(b)) {
     error("a call in this line was never reached");
   }
-  let alone =
-    app_learn_js_expression_called_is(apart) && list_size_equal(calleds, 1);
-  if (alone) {
-    error("a call that is all there is to solve has no order to choose");
-  }
+  ("2026-12-23, at the human's asking, whose words were: solve all inputs to primitives, then solve the fn call to its result, and this is all one expression solve. So a line that is a call and nothing else, as is_even(n), is pressed as every other line is: n, then the call, choosing what it gives back. This replaces: a call that is all there is to solve throws and is left asked, since it has no order to choose - which was so only of a call whose inputs are written out, and that is one press, as 2 + 3 is, and pressed since 2026-12-08 as 2 + 3 is");
   ("2026-12-05, at the human's asking: every && and || is marked to stop early, as a line run in parts marks it and as the expression lessons press it, so in a || b the learner presses a before b: the left side decides whether the right is read at all. Before this a line run in one go let b be pressed first");
   let marked = app_learn_js_expression_stops_early_marked(apart);
   return marked;
