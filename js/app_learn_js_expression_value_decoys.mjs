@@ -1,3 +1,10 @@
+import { list_includes } from "./list_includes.mjs";
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
+import { app_learn_js_operator_solve_before } from "./app_learn_js_operator_solve_before.mjs";
+import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
+import { text_lower_to } from "./text_lower_to.mjs";
+import { text_upper_to } from "./text_upper_to.mjs";
+import { list_filter_equal_not } from "./list_filter_equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
 import { app_learn_js_expression_value_decoys_called } from "./app_learn_js_expression_value_decoys_called.mjs";
@@ -80,6 +87,21 @@ export function app_learn_js_expression_value_decoys(current, node) {
     let unchanged = property_get(node, "right");
     let unchanged_list = [unchanged];
     return unchanged_list;
+  }
+  let case_before =
+    app_learn_js_expression_node_before_is(node) &&
+    list_includes(app_learn_js_operators_method_none_symbols(), symbol);
+  if (case_before) {
+    ("2026-12-23, for c.toUpperCase() pressed rather than told: offered the text left as it was, the slip of reading past the call, and the text turned the other way, the slip of mixing up upper and lower. Either is dropped when it is the right answer, as a letter that is already upper is. It has no left side to slip an operator on, and without this every lesson stepping one threw");
+    let cased_from = property_get(node, "right");
+    let cased_value = app_learn_js_operator_solve_before(symbol, cased_from);
+    let right8 = app_learn_js_operator_method_none_symbol("toUpperCase");
+    let cased_other = equal(symbol, right8)
+      ? text_lower_to(cased_from)
+      : text_upper_to(cased_from);
+    let cased_tries = list_unique([cased_from, cased_other]);
+    let cased_wrong = list_filter_equal_not(cased_tries, cased_value);
+    return cased_wrong;
   }
   let left = property_get(node, "left");
   let right = property_get(node, "right");
