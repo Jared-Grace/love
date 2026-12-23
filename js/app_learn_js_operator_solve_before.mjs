@@ -1,3 +1,6 @@
+import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
+import { text_upper_to } from "./text_upper_to.mjs";
+import { text_lower_to } from "./text_lower_to.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_operators_unary } from "./js_operators_unary.mjs";
 import { ceil } from "./ceil.mjs";
@@ -26,7 +29,16 @@ export function app_learn_js_operator_solve_before(symbol, right) {
     operator: "-",
     fn: negative,
   };
-  let operators = list_concat(shared, [ceiling, absolute, minus]);
+  ("2026-12-23: c.toUpperCase() and c.toLowerCase() are solved here too, an action with one side, what it acts on, written after it rather than before");
+  let upper = {
+    operator: app_learn_js_operator_method_none_symbol("toUpperCase"),
+    fn: text_upper_to,
+  };
+  let lower = {
+    operator: app_learn_js_operator_method_none_symbol("toLowerCase"),
+    fn: text_lower_to,
+  };
+  let operators = list_concat(shared, [ceiling, absolute, minus, upper, lower]);
   let operator = list_find_property(operators, "operator", symbol);
   null_not_is_assert_json(operator, {
     symbol,

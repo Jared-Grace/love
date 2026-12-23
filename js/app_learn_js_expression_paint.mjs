@@ -1,3 +1,4 @@
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { html_wbr } from "./html_wbr.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
@@ -189,6 +190,21 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
   if (before_is) {
     ("a one-sided operator is written in front of the one thing it acts on, with no space between them and no side to its left, and how that one thing is gathered depends on how the operator is spelled");
     let rank = app_learn_js_operator_rank(symbol);
+    let methods_none = app_learn_js_operators_method_none_symbols();
+    if (list_includes(methods_none, symbol)) {
+      ("2026-12-23: an action with nothing in its brackets, as .toUpperCase(), is written after what it acts on, the line free to break before its dot, as the other actions by a dot are");
+      let acted_after = property_get(item, "right");
+      app_learn_js_expression_paint_side(
+        node_span,
+        acted_after,
+        rank,
+        on_operator,
+      );
+      html_wbr(node_span);
+      let operator_span_after = html_span_text(node_span, symbol);
+      on_operator(item, operator_span_after, node_span);
+      return;
+    }
     let operator_span_before = html_span_text(node_span, symbol);
     let acted_on = property_get(item, "right");
     app_learn_js_expression_paint_before_side(

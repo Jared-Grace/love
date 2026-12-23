@@ -1,3 +1,6 @@
+import { list_empty_is } from "./list_empty_is.mjs";
+import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
@@ -169,6 +172,30 @@ export function app_learn_js_expression_from_js(node, values) {
           inputs_two,
         );
         return action_two;
+      }
+    }
+    ("2026-12-23, at the human's asking: an action reached by a dot with nothing in its brackets, as c.toUpperCase(), is read as one side, what it acts on, and the action written after it, so it is pressed in its turn as the other actions by a dot are");
+    let dotted_none =
+      equal(callee_type, "MemberExpression") &&
+      not(property_get(ast, "computed")) &&
+      list_empty_is(handed);
+    if (dotted_none) {
+      let action_node_none = property_get(ast, "property");
+      let action_name_none = property_get(action_node_none, "name");
+      let symbol_none =
+        app_learn_js_operator_method_none_symbol(action_name_none);
+      let methods_none = app_learn_js_operators_method_none_symbols();
+      if (list_includes(methods_none, symbol_none)) {
+        let acted_node_none = property_get(ast, "object");
+        let acted_none = app_learn_js_expression_from_js(
+          acted_node_none,
+          values,
+        );
+        let action_none = app_learn_js_expression_node_before(
+          symbol_none,
+          acted_none,
+        );
+        return action_none;
       }
     }
   }

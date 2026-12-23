@@ -1,3 +1,4 @@
+import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { equal } from "./equal.mjs";
@@ -34,7 +35,6 @@ import { js_value_code } from "./js_value_code.mjs";
 import { app_learn_js_program_trace_method_is } from "./app_learn_js_program_trace_method_is.mjs";
 import { app_learn_js_program_trace_pop } from "./app_learn_js_program_trace_pop.mjs";
 import { app_learn_js_program_trace_reverse } from "./app_learn_js_program_trace_reverse.mjs";
-import { app_learn_js_program_trace_case } from "./app_learn_js_program_trace_case.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { app_learn_js_operators_called } from "./app_learn_js_operators_called.mjs";
 import { property_list_size } from "./property_list_size.mjs";
@@ -444,18 +444,27 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     app_learn_js_program_trace_method_is(piece, "toUpperCase") ||
     app_learn_js_program_trace_method_is(piece, "toLowerCase")
   ) {
-    ("2026-11-23, at the human's asking, for the toUpperCase lessons: s.toUpperCase() gives back a new string, one step, and that string is written into the line in its place, as a.reverse() writes its array");
-    let actions_cased = property_get(state, "actions");
-    let value_cased = app_learn_js_program_trace_case(
-      piece,
-      actions_cased,
-      values_held,
+    ("2026-12-23, at the human's asking, whose words were: in this case, choosing the right output is fine? saying what it does is for fns like sort where there's no output? So s.toUpperCase() reads s as its own step and then works the action out, a step of its own, as p.name does, and a line holding it is pressed in order like the rest. This replaces asking which kind s holds and then what the action does, chosen 2026-11-23 when toUpperCase was the first string action, which cut the line in two so what came after it was asked. Not picked: keeping that choice first, which presses s after the action that reads it");
+    let cased_callee = property_get(piece, "callee");
+    let cased_object = property_get(cased_callee, "object");
+    let cased_read = app_learn_js_program_trace_piece(
+      state,
+      cased_object,
+      true,
     );
-    let cased = list_last(actions_cased);
-    property_set(cased, "into", true);
-    property_set(cased, "from", from);
-    property_set(cased, "to", to);
-    app_learn_js_program_trace_record(state, from, to, value_cased);
+    let cased_name = property_path_get_2(cased_callee, "property", "name");
+    let cased_symbol = app_learn_js_operator_method_none_symbol(cased_name);
+    let cased_shape = app_learn_js_expression_node_before(
+      cased_symbol,
+      cased_read,
+    );
+    let value_cased = app_learn_js_program_trace_piece_solved(
+      state,
+      piece,
+      cased_shape,
+      from,
+      to,
+    );
     return value_cased;
   }
   let expression = null;

@@ -1,3 +1,4 @@
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_operator_bang_symbol } from "./js_operator_bang_symbol.mjs";
@@ -31,6 +32,9 @@ export function app_learn_js_operators_strongest() {
   let with_called_two = list_concat(with_methods, called_two);
   ("2026-12-22: an action reached by a dot with two inputs, as s.slice(i, i + 1), ranks there with the one-input actions, as JavaScript ranks it, now that a line pressed in order prints one back");
   let methods_two = app_learn_js_operators_method_two_symbols();
-  let symbols = list_concat(with_called_two, methods_two);
+  let with_methods_two = list_concat(with_called_two, methods_two);
+  ("2026-12-23: an action with nothing in its brackets, as c.toUpperCase(), ranks there with them");
+  let methods_none = app_learn_js_operators_method_none_symbols();
+  let symbols = list_concat(with_methods_two, methods_none);
   return symbols;
 }

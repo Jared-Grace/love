@@ -1,3 +1,4 @@
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { app_learn_js_expression_pair_items } from "./app_learn_js_expression_pair_items.mjs";
 import { list_map } from "./list_map.mjs";
@@ -86,6 +87,12 @@ export function app_learn_js_expression_code(item) {
     }
     let rank = app_learn_js_operator_rank(symbol);
     let acted_on_code = app_learn_js_expression_side_code(acted_on, rank);
+    let methods_none = app_learn_js_operators_method_none_symbols();
+    if (list_includes(methods_none, symbol)) {
+      ("2026-12-23: an action with nothing in its brackets, as .toUpperCase(), is written after what it acts on");
+      let code_after = acted_on_code + symbol;
+      return code_after;
+    }
     let code_before = app_learn_js_operator_code_before(symbol, acted_on_code);
     return code_before;
   }
