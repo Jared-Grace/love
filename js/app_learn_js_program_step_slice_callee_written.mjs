@@ -26,8 +26,8 @@ export function app_learn_js_program_step_slice_callee_written(
   let action = list_last(actions);
   let value = property_get_or(action, "value", null);
   let from = property_get(action, "from");
-  let function_is = equal(typeof value, "function");
-  if (not(function_is) || not_equal(from, slice_from)) {
+  let held_function_is = equal(typeof value, "function");
+  if (not(held_function_is) || not_equal(from, slice_from)) {
     return slice;
   }
   let to = property_get(action, "to");
