@@ -151,7 +151,12 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
         property_set(values, read_name, expression_read_name);
       }
     }
-    let slice = text_slice(code_now, root_from, root_to);
+    let slice_as_written = text_slice(code_now, root_from, root_to);
+    let slice = app_learn_js_program_step_slice_intos_written(
+      slice_as_written,
+      root_from,
+      result,
+    );
     function parse() {
       let shape_read = app_learn_js_program_step_slice_tree(
         slice,
