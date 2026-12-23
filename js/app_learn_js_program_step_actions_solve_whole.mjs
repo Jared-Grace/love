@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_slice_callee_written } from "./app_learn_js_program_step_slice_callee_written.mjs";
 import { app_learn_js_program_step_slice_intos_written } from "./app_learn_js_program_step_slice_intos_written.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_equals } from "./property_equals.mjs";
@@ -82,10 +83,16 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
     for (let action of run) {
       let action_from = property_get(action, "from");
       let b5 = operator_is(action);
-      let leading_is =
+      ("2026-12-23, at the human's asking: a name holding a function, read as the name a call is made by, as test in test(list[i]), is read before the call's inputs, as JavaScript reads it, so it is asked on its own first, and the expression is then pressed reading has_e(list[i])");
+      let callee_is =
         not(b5) &&
-        not(null_is(action_from)) &&
-        less_than_equal(property_get(action, "to"), root_from);
+        equal(action_from, root_from) &&
+        equal(typeof property_get_or(action, "value", null), "function");
+      let leading_is =
+        callee_is ||
+        (not(b5) &&
+          not(null_is(action_from)) &&
+          less_than_equal(property_get(action, "to"), root_from));
       if (not(leading_is)) {
         break;
       }
@@ -153,8 +160,13 @@ export function app_learn_js_program_step_actions_solve_whole(code, actions) {
       }
     }
     let slice_as_written = text_slice(code_now, root_from, root_to);
-    let slice = app_learn_js_program_step_slice_intos_written(
+    let slice_intos = app_learn_js_program_step_slice_intos_written(
       slice_as_written,
+      root_from,
+      result,
+    );
+    let slice = app_learn_js_program_step_slice_callee_written(
+      slice_intos,
       root_from,
       result,
     );
