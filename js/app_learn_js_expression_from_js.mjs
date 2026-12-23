@@ -1,3 +1,4 @@
+import { app_learn_js_expression_from_js_literal } from "./app_learn_js_expression_from_js_literal.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
 import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
@@ -40,6 +41,12 @@ export function app_learn_js_expression_from_js(node, values) {
   if (equal(type, "Literal")) {
     let value = property_get(node, "value");
     return value;
+  }
+  ('2026-12-23, at the human\'s asking, so a.reverse().join("") is pressed rather than asked: a.reverse() is written into the line as the array it gave back, ["e", "p", "o", "h"], and so an array written out of values written out is one value, as a name holding it is. Not picked: an array with something still to work out in it, as [a, b + 1], which no line needs yet and whose items would each want pressing');
+  if (equal(type, "ArrayExpression")) {
+    let elements = property_get(node, "elements");
+    let items = list_map(elements, app_learn_js_expression_from_js_literal);
+    return items;
   }
   if (equal(type, "Identifier")) {
     let name = property_get(node, "name");

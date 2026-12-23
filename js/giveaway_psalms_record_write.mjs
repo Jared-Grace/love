@@ -1,3 +1,4 @@
+import { giveaway_psalms_rows_frozen_kept } from "./giveaway_psalms_rows_frozen_kept.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_psalms_videos_paths } from "./giveaway_psalms_videos_paths.mjs";
 import { giveaway_passage_file_name } from "./giveaway_passage_file_name.mjs";
@@ -93,7 +94,8 @@ export async function giveaway_psalms_record_write(folder_audio) {
   let grouped_rows = await list_map_async(groups, passage_rows);
   let folder_rows = list_concat_multiple(grouped_rows);
   let held = await giveaway_psalms_paintings_rows();
-  let rows = list_concat_multiple([folder_rows, held.rows]);
+  let rows_found = list_concat_multiple([folder_rows, held.rows]);
+  let rows = await giveaway_psalms_rows_frozen_kept(rows_found);
   list_sort_text_property(rows, "name_published");
   let clashes = list_duplicates_by_property(rows, "name_published");
   list_empty_is_assert_json(clashes, {
