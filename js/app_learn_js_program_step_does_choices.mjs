@@ -26,8 +26,8 @@ export function app_learn_js_program_step_does_choices(does) {
   let keeps = {
     has_e: ["have an e", "have no e"],
   };
-  let each = property_get_or(eaches, function_name, null);
-  if (null_is(each)) {
+  let item_made = property_get_or(eaches, function_name, null);
+  if (null_is(item_made)) {
     return null;
   }
   function each_words(each_this) {
@@ -35,9 +35,9 @@ export function app_learn_js_program_step_does_choices(does) {
     return r;
   }
   if (equal(method, "map")) {
-    let right = each_words(each);
+    let right = each_words(item_made);
     let wrongs = [];
-    let numbers = ["double", "triple", fn_name("add_1")];
+    let numbers = ["double", "triple", text_frozen("add_1")];
     if (list_includes(numbers, function_name)) {
       for (let other of numbers) {
         if (not_equal(other, function_name)) {
@@ -47,7 +47,10 @@ export function app_learn_js_program_step_does_choices(does) {
         }
       }
     }
-    list_add(wrongs, "Changes " + array_name + " itself, each item " + each);
+    list_add(
+      wrongs,
+      "Changes " + array_name + " itself, each item " + item_made,
+    );
     let guide = [
       "",
       "map",
@@ -69,7 +72,7 @@ export function app_learn_js_program_step_does_choices(does) {
   let keep_yes = list_first(keep);
   let keep_no = list_second(keep);
   let right2 = "Makes a new list of only the items that " + keep_yes;
-  let v = each_words(each);
+  let v = each_words(item_made);
   let wrongs2 = [
     "Makes a new list of only the items that " + keep_no,
     v,
