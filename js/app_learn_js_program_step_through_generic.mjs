@@ -1,3 +1,5 @@
+import { app_learn_js_program_step_does_choices } from "./app_learn_js_program_step_does_choices.mjs";
+import { identity } from "./identity.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
@@ -2075,6 +2077,40 @@ export function app_learn_js_program_step_through_generic(
               said,
             ],
           ];
+        }
+        ("2026-12-23, at the human's asking: a.map(f) and a.filter(f) are first asked what they do, from words where each wrong one changes one thing, and then what they give back, as a function called inside a line is");
+        let does = property_get_or(action, "does", null);
+        let does_choices = null_is(does)
+          ? null
+          : app_learn_js_program_step_does_choices(does);
+        if (null_not_is(does_choices)) {
+          let does_holder = {
+            button: null,
+          };
+          function does_get() {
+            let button2 = property_get(does_holder, "button");
+            return button2;
+          }
+          let does_right = property_get(does_choices, "right");
+          let value20 = property_get(does_choices, "guide");
+          guide_say([value20, ["So choose: ", does_right]], {
+            words: does_right,
+            button: true,
+            target_get: does_get,
+          });
+          app_learn_js_div_cycle_code(ask, ["What does ", name, " do?"]);
+          let decoys2 = property_get(does_choices, "wrongs");
+          let asked_does = app_learn_js_expression_value_choose_buttons_generic(
+            ask,
+            does_right,
+            decoys2,
+            on_wrong,
+            identity,
+          );
+          property_set(does_holder, "button", asked_does.right);
+          await asked_does.pressed;
+          on_step();
+          html_clear(ask);
         }
         guide_say(guide_sentences, {
           words: said,
