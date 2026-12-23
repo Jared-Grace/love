@@ -4,6 +4,7 @@ import { date_local_iso } from "./date_local_iso.mjs";
 import { facebook_posted_history_read } from "./facebook_posted_history_read.mjs";
 import { equal } from "./equal.mjs";
 import { facebook_post_timers } from "./facebook_post_timers.mjs";
+import { facebook_post_overdue_hours } from "./facebook_post_overdue_hours.mjs";
 import { greater_than } from "./greater_than.mjs";
 import { facebook_post_log_path } from "./facebook_post_log_path.mjs";
 import { file_read } from "./file_read.mjs";
@@ -29,7 +30,12 @@ export async function facebook_posts_today_problem() {
   }
   let missing = [];
   for (let timer of facebook_post_timers()) {
-    let due = new Date(now).setHours(timer.hour + 4, 0, 0, 0);
+    let due = new Date(now).setHours(
+      timer.hour + facebook_post_overdue_hours(),
+      0,
+      0,
+      0,
+    );
     function lambda2(k) {
       let eq2 = equal(k, timer.kind);
       return eq2;

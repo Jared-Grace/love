@@ -168,6 +168,17 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
   let over_run = property_get_or(piece, "over_run", null);
   if (null_not_is(over_run)) {
     ("2026-12-05, at the human's asking, for functions calling functions: a call of a function taught before, made inside the new function, reads its inputs first and is then one evaluate, as Math.floor(n / 10) is - pressed once and answered with what it gives back, in the call shape the expression lessons press f() in");
+    let callee_over = property_get(piece, "callee");
+    let from7 = property_get(callee_over, "start");
+    let to7 = property_get(callee_over, "end");
+    ("2026-12-10, for map: the call is named by its callee as written, so items.map(double) reads items.map, as Math.floor reads; a plain name reads as it did");
+    let over_name = text_slice(code, from7, to7);
+    ("2026-12-23: a parameter holding a function is read before the inputs, as JavaScript reads it, and the call is named by the function it holds, so test(list[i]) reads has_e(list[i])");
+    let callee_read = property_get_or(piece, "callee_read", false);
+    if (callee_read) {
+      let held = app_learn_js_program_trace_piece(state, callee_over, true);
+      over_name = js_value_code(held);
+    }
     let pieces_input = property_get(piece, "arguments");
     let inputs = [];
     for (let piece_input of pieces_input) {
@@ -175,11 +186,6 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       list_add(inputs, input);
     }
     let value_over = over_run(inputs);
-    ("2026-12-10, for map: the call is named by its callee as written, so items.map(double) reads items.map, as Math.floor reads; a plain name reads as it did");
-    let callee_over = property_get(piece, "callee");
-    let from7 = property_get(callee_over, "start");
-    let to7 = property_get(callee_over, "end");
-    let over_name = text_slice(code, from7, to7);
     let expression_over = {
       operator: over_name,
       inputs,

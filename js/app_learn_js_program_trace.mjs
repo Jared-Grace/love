@@ -844,6 +844,8 @@ export function app_learn_js_program_trace(code) {
         return value_over;
       }
       property_set(call, "over_run", over_run);
+      ("2026-12-23, at the human's asking, whose words were: should it solve the list[i] first and then solve the test to console.log (or whatever the right order is that JS does)? JavaScript reads the name called before its inputs, so a parameter holding a function, as test in test(list[i]), is read first, a press of its own, and the line reads has_e(list[i]) from then on");
+      property_set(call, "callee_read", param_called);
     }
     js_visit_type(body_node, "CallExpression", call_mark);
   }
