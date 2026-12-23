@@ -2,7 +2,7 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { date_time_zone_from_iso } from "./date_time_zone_from_iso.mjs";
 import { equal } from "./equal.mjs";
-import { calendar_meeting_minutes_overlap } from "./calendar_meeting_minutes_overlap.mjs";
+import { calendar_meeting_holds_minute } from "./calendar_meeting_holds_minute.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
 import { modulo } from "./modulo.mjs";
 import { greater_than } from "./greater_than.mjs";
@@ -31,8 +31,8 @@ export function calendar_openings_free(
   ("★ A CLOCK TIME THE HOST'S ZONE SKIPS IS NOT AN OPENING. On the night the clocks go forward an opening at 2:00 has no moment; the library moves it to 3:00, where it would be a second copy of the 3:00 block, so a block whose clock reads back different is left out.");
   ("A weekly meeting holds its weekday and minute on its first day and every week after it, never before.");
   ("★ A MEETING HOLDS EVERY BLOCK IT OVERLAPS, not only the one starting at its minute (see ",
-    fn_name("calendar_meeting_minutes_overlap"),
-    "), so a meeting off today's grid still keeps its whole time.");
+    fn_name("calendar_meeting_holds_minute"),
+    "), so a meeting off today's grid still keeps its whole time - and one from the day before that runs past midnight keeps the first minutes of this day.");
   let zone = host.timezone;
   let minutes_block = host.block_minutes;
   let minutes_meeting = host.meeting_minutes;
@@ -49,18 +49,14 @@ export function calendar_openings_free(
     return eq;
   }
   let meetings_active = meetings.filter(lambda);
-  function held(iso_day, weekday, minute) {
+  function held(iso_day, minute) {
     function lambda2(m) {
-      let r =
-        calendar_meeting_minutes_overlap(
-          m.start_minute,
-          minute,
-          minutes_meeting,
-        ) &&
-        (equal(m.day, iso_day) ||
-          (equal(m.weekly, 1) &&
-            equal(m.weekday, weekday) &&
-            less_than_equal(m.day, iso_day)));
+      let r = calendar_meeting_holds_minute(
+        m,
+        iso_day,
+        minute,
+        minutes_meeting,
+      );
       return r;
     }
     let r2 = meetings_active.some(lambda2);
@@ -148,7 +144,7 @@ export function calendar_openings_free(
           in_window &&
           not(touches_busy) &&
           not(minute_repeated) &&
-          not(held(iso_day, weekday, minute))
+          not(held(iso_day, minute))
         ) {
           slots.push({
             day: iso_day,

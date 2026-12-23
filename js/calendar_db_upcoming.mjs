@@ -37,11 +37,16 @@ WHERE meetings.cancelled_at IS NULL AND (meetings.host_uid = ?1 OR meetings.gues
     ("Someone else's meeting counts when it overlaps this one's minutes, not only when it starts at the same minute, the same rule the booking steps around (",
       fn_name("calendar_meeting_minutes_overlap"),
       ").");
+    ("A meeting the day before or after counts too when one runs across midnight into the other: it is moved 1440 minutes and read as the day it reaches, the same three days ",
+      fn_name("calendar_meeting_holds_minute"),
+      " checks.");
     let unavailable_utc = [];
     if (equal(meeting.weekly, 1) && not_equal(next_utc, null)) {
       let others = await db
         .prepare(
-          "SELECT day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute < ?3 + ?5 AND ?3 < start_minute + ?5 AND weekly = 0 AND cancelled_at IS NULL AND day < ?4",
+          "SELECT day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute < ?3 + ?5 AND ?3 < start_minute + ?5 AND weekly = 0 AND cancelled_at IS NULL AND day < ?4" +
+            " UNION SELECT date(day, '+1 day') AS day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute - 1440 < ?3 + ?5 AND ?3 < start_minute - 1440 + ?5 AND weekly = 0 AND cancelled_at IS NULL AND date(day, '+1 day') < ?4" +
+            " UNION SELECT date(day, '-1 day') AS day FROM meetings WHERE host_uid = ?1 AND guest_uid != ?2 AND start_minute + 1440 < ?3 + ?5 AND ?3 < start_minute + 1440 + ?5 AND weekly = 0 AND cancelled_at IS NULL AND date(day, '-1 day') < ?4",
         )
         .bind(
           meeting.host_uid,

@@ -1,9 +1,12 @@
+import { multiply } from "./multiply.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { text_combine_multiple } from "./text_combine_multiple.mjs";
+import { date_add_days } from "./date_add_days.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { equal } from "./equal.mjs";
 import { calendar_meeting_minutes_overlap } from "./calendar_meeting_minutes_overlap.mjs";
-import { greater_than } from "./greater_than.mjs";
+import { not } from "./not.mjs";
 import { less_than } from "./less_than.mjs";
 import { calendar_meeting_next_utc } from "./calendar_meeting_next_utc.mjs";
 import { list_map } from "./list_map.mjs";
@@ -26,16 +29,33 @@ export function calendar_slots_weekly_clashes(
     ': weekly, same weekday and start minute, day on or after), so the page can shut the every-week choice before a guest presses Book, and say which dates are in the way (human, 2026-11-25: "if others have scheduled meetings at this time in the future, then the future meetings that are not available should be listed").');
   ("weekly is true for a meeting that itself repeats - from its day on, every week is taken - and false for a single one, which takes only its own date.");
   function slot_clashes(s) {
-    let weekday = new Date(s.day + "T00:00:00Z").getUTCDay();
+    ("A meeting on the weekday before or after counts too, when it runs across midnight into a week's meeting or that meeting runs into it (see ",
+      fn_name("calendar_meeting_holds_minute"),
+      "); its day is then given as the week's own day it takes, since that is the week the series steps around.");
+    function week_taken(m) {
+      for (let shift of [-1, 0, 1]) {
+        let week_day = date_add_days(m.day, -shift);
+        let r6 =
+          greater_than(week_day, s.day) &&
+          equal(
+            new Date(week_day + "T00:00:00Z").getUTCDay(),
+            new Date(s.day + "T00:00:00Z").getUTCDay(),
+          ) &&
+          calendar_meeting_minutes_overlap(
+            m.start_minute + multiply(shift, 1440),
+            s.start_minute,
+            meeting_minutes,
+          );
+        if (r6) {
+          return week_day;
+        }
+      }
+      return null;
+    }
     function later_same(m) {
-      let r =
-        equal(m.weekday, weekday) &&
-        calendar_meeting_minutes_overlap(
-          m.start_minute,
-          s.start_minute,
-          meeting_minutes,
-        ) &&
-        greater_than(m.day, s.day);
+      let left = week_taken(m);
+      let b2 = equal(left, null);
+      let r = not(b2);
       return r;
     }
     function by_day(a, b) {
@@ -57,16 +77,16 @@ export function calendar_slots_weekly_clashes(
         s.start_utc,
       );
       let r3 = {
-        day: m.day,
+        day: week_taken(m),
         start_utc: at,
         weekly: equal(m.weekly, 1),
       };
       return r3;
     }
-    let later = meetings.filter(later_same).sort(by_day);
+    let later = meetings.filter(later_same);
     let r4 = {
       ...s,
-      weekly_clashes: list_map(later, clash_of),
+      weekly_clashes: list_map(later, clash_of).sort(by_day),
     };
     return r4;
   }

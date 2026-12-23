@@ -6,7 +6,7 @@ import { multiply } from "./multiply.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { less_than_equal } from "./less_than_equal.mjs";
-import { calendar_meeting_minutes_overlap } from "./calendar_meeting_minutes_overlap.mjs";
+import { calendar_meeting_holds_minute } from "./calendar_meeting_holds_minute.mjs";
 export function calendar_soon_slots(
   zone,
   now_iso,
@@ -41,19 +41,13 @@ export function calendar_soon_slots(
     }
     let day = moment_slot.toISODate();
     let minute = multiply(moment_slot.hour, 60) + moment_slot.minute;
-    let weekday = new Date(day + "T00:00:00Z").getUTCDay();
+    ("A quick call near midnight runs into the next day, so a meeting there holds it too (see ",
+      fn_name("calendar_meeting_holds_minute"),
+      ").");
     function held(m) {
       let r =
         equal(m.cancelled_at, null) &&
-        (equal(m.day, day) ||
-          (equal(m.weekly, 1) &&
-            equal(m.weekday, weekday) &&
-            less_than_equal(m.day, day))) &&
-        calendar_meeting_minutes_overlap(
-          m.start_minute,
-          minute,
-          meeting_minutes,
-        );
+        calendar_meeting_holds_minute(m, day, minute, meeting_minutes);
       return r;
     }
     if (meetings.some(held)) {
