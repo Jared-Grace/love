@@ -134,6 +134,28 @@ export function app_learn_js_lesson_function_filter() {
       " hands back a new array with only the words that have an ",
       "e",
     ]);
+    ("2026-12-23, at the human's asking: the name called is read before its inputs, said again here as it was in map, with this lesson's own names");
+    let box_order = app_learn_js_container_light_blue(root);
+    app_learn_js_div_cycle_code(box_order, [
+      "As with ",
+      "f",
+      " in ",
+      "map",
+      ", JavaScript reads ",
+      "test",
+      " first in ",
+      "test(list[i])",
+      ". ",
+      "test",
+      " holds ",
+      "has_e",
+      ", so the line reads ",
+      "has_e(list[i])",
+      ". Then it works out ",
+      "list[i]",
+      ", and then it calls ",
+      "has_e",
+    ]);
     let box_program = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
     let code3 = program_of(["peace", "kind", "obey"]);

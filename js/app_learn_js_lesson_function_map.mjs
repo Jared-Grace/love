@@ -121,6 +121,24 @@ export function app_learn_js_lesson_function_map() {
       "items",
       " doubled",
     ]);
+    ("2026-12-23, at the human's asking, whose words were: the walkthrough at the beginning of lessons should explain to choose fn name first to teach the student this order of fn name before inputs. This is the first lesson calling a name that holds a function, so the order is said here, where it first shows on the screen");
+    let box_order = app_learn_js_container_light_blue(root);
+    app_learn_js_div_cycle_code(box_order, [
+      "In ",
+      "f(list[i])",
+      ", JavaScript reads the name ",
+      "f",
+      " first. ",
+      "f",
+      " holds ",
+      "double",
+      ", so the line reads ",
+      "double(list[i])",
+      ". Then it works out ",
+      "list[i]",
+      ", and then it calls ",
+      "double",
+    ]);
     let box_program = app_learn_js_container_light_blue(root);
     app_learn_js_div_cycle_code(box_program, ["Here is the complete program:"]);
     let code3 = program_of([4, 2, 5]);
