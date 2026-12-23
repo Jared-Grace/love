@@ -1007,10 +1007,10 @@ export function app_learn_js_program_trace(code) {
       function over_run(inputs) {
         let items = property_get(values, array_name);
         let f_held = list_first(inputs);
-        let function_is = equal(typeof f_held, "function");
-        let held_name = function_is ? property_get(f_held, "code") : null;
+        let held_function_is = equal(typeof f_held, "function");
+        let held_name = held_function_is ? property_get(f_held, "code") : null;
         let declared =
-          function_is &&
+          held_function_is &&
           property_exists(function_values, held_name) &&
           equal(property_get(function_values, held_name), f_held);
         let b8 = list_is(items);
