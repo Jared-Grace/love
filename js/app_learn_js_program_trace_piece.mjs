@@ -182,6 +182,22 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let pieces_input = property_get(piece, "arguments");
     let inputs = [];
     for (let piece_input of pieces_input) {
+      ("2026-12-23, at the human's asking: a name holding the function of the same name, as double in items.map(double), is not asked, since choosing double for double changes nothing on the line");
+      let own_name_is = false;
+      let left6 = property_get(piece_input, "type");
+      if (equal(left6, "Identifier")) {
+        let name_input = property_get(piece_input, "name");
+        let held_input = property_get_or(values_held, name_input, null);
+        own_name_is =
+          equal(typeof held_input, "function") &&
+          equal(js_value_code(held_input), name_input);
+      }
+      if (own_name_is) {
+        let property_name2 = property_get(piece_input, "name");
+        let item = property_get(values_held, property_name2);
+        list_add(inputs, item);
+        continue;
+      }
       let input = app_learn_js_program_trace_piece(state, piece_input, true);
       list_add(inputs, input);
     }
