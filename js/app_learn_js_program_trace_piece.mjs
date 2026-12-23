@@ -199,6 +199,18 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       from,
       to,
     );
+    ("2026-12-23, at the human's asking, for a.map(f) and a.filter(f): the evaluate says which of the two it is, the function handed it and the array, so the learner is asked what it does before what it gives back");
+    let does_method = property_get_or(piece, "does_method", null);
+    if (null_not_is(does_method)) {
+      let actions_now = property_get(state, "actions");
+      let action_does = list_last(actions_now);
+      let held_handed = list_first(inputs);
+      property_set(action_does, "does", {
+        method: does_method,
+        function_name: js_value_code(held_handed),
+        array_name: property_get(piece, "does_array"),
+      });
+    }
     return value_solved;
   }
   if (equal(type, "Identifier")) {

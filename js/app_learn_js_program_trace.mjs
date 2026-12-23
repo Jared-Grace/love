@@ -1038,6 +1038,9 @@ export function app_learn_js_program_trace(code) {
         return mapped;
       }
       property_set(call, "over_run", over_run);
+      ("2026-12-23, at the human's asking: which of the two it is and what it is called on are kept, so the learner can be asked what it does before what it gives back");
+      property_set(call, "does_method", method_name);
+      property_set(call, "does_array", array_name);
     }
     js_visit_type(node, "CallExpression", map_mark);
   }

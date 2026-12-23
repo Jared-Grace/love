@@ -1,4 +1,4 @@
-import { fn_name } from "./fn_name.mjs";
+import { text_frozen } from "./text_frozen.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_get_or } from "./property_get_or.mjs";
@@ -37,7 +37,8 @@ export function app_learn_js_program_step_does_choices(does) {
   if (equal(method, "map")) {
     let right = each_words(item_made);
     let wrongs = [];
-    let numbers = ["double", "triple", text_frozen("add_1")];
+    let t = text_frozen("add_1");
+    let numbers = ["double", "triple", t];
     if (list_includes(numbers, function_name)) {
       for (let other of numbers) {
         if (not_equal(other, function_name)) {
