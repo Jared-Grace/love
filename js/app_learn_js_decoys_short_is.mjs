@@ -1,3 +1,7 @@
+import { text_is } from "./text_is.mjs";
+import { text_size } from "./text_size.mjs";
+import { text_empty_is } from "./text_empty_is.mjs";
+import { object_empty_is } from "./object_empty_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_value_kind } from "./app_learn_js_value_kind.mjs";
 import { json_equal } from "./json_equal.mjs";
@@ -32,12 +36,17 @@ export function app_learn_js_decoys_short_is(value, decoys) {
   let right = list_size(kind_other);
   let same_count = subtract(left2, right);
   let short_is = less_than(same_count, 2);
-  if (equal(value_kind, "boolean")) {
+  ("2026-12-24, picked while the check was carried over to expressions solved on a line of their own, where 1178 one-letter answers had one wrong letter each: a single letter is held to one wrong letter, as true and false are, since a letter changed in case has only its other case, and a letter read from two items has only the other item. Not picked: making up letters nothing in the program wrote, such as the next one in the alphabet, which no learner would choose by mistake");
+  let letter_is = text_is(value) && equal(text_size(value), 1);
+  if (equal(value_kind, "boolean") || letter_is) {
     short_is = less_than(same_count, 1);
   }
+  ("2026-12-24: empty text and the empty object are held as the empty array is, since anything else of their kind would hold letters or properties nothing in the program wrote");
   let empty_array_is = list_is(value) && list_empty_is(value);
+  let empty_text_is = text_is(value) && text_empty_is(value);
+  let empty_object_is = equal(value_kind, "object") && object_empty_is(value);
   let made_up_none = list_includes(["function", "undefined"], value_kind);
-  if (made_up_none || empty_array_is) {
+  if (made_up_none || empty_array_is || empty_text_is || empty_object_is) {
     short_is = less_than(left2, 1);
   }
   return short_is;

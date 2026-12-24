@@ -1,3 +1,5 @@
+import { text_upper_to } from "./text_upper_to.mjs";
+import { text_lower_to } from "./text_lower_to.mjs";
 import { app_learn_js_value_kind } from "./app_learn_js_value_kind.mjs";
 import { properties_get } from "./properties_get.mjs";
 import { property_get } from "./property_get.mjs";
@@ -114,6 +116,17 @@ export function app_learn_js_decoys_one_place(value) {
       let s = text_take(value, 2);
       let swapped = text_skip(s, 1) + text_take(value, 1) + text_skip(value, 2);
       list_add(variants, swapped);
+    }
+    ("2026-12-24: a single letter is offered its other case, the one change a letter can have that a learner would choose by mistake");
+    if (equal(size2, 1)) {
+      let upper = text_upper_to(value);
+      let lower = text_lower_to(value);
+      if (not_equal(upper, value)) {
+        list_add(variants, upper);
+      }
+      if (not_equal(lower, value)) {
+        list_add(variants, lower);
+      }
     }
     return variants;
   }
