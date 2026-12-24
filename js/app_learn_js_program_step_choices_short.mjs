@@ -1,3 +1,5 @@
+import { list_is } from "./list_is.mjs";
+import { list_empty_is } from "./list_empty_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
@@ -26,7 +28,7 @@ export function app_learn_js_program_step_choices_short() {
   ("2026-12-24, at the human's asking, after items.map(double) was offered wrong choices that were not arrays: a question whose only wrong choices are of another kind is given away by their look alone, so it asks nothing. The wrong choices are the page's own, from ",
     fn_name("app_learn_js_program_step_evaluate_decoys"),
     ", so the page and this cannot come to differ.");
-  ("Allowed fewer: true and false, which have only each other; and a function, since a function made up would be one the program never declares, so one wrong choice of any kind is enough. Not checked: an expression solved on a line of its own, whose steps are offered other wrong values, nor whether a wrong choice is a likely mistake, which no count can say.");
+  ("Allowed fewer: true and false, which have only each other; and a function, since a function made up would be one the program never declares, so one wrong choice of any kind is enough; and undefined and the empty array, for the same reason: there is no other undefined, and an array with an item in it would hold an item nothing in the program wrote. Not checked: an expression solved on a line of its own, whose steps are offered other wrong values, nor whether a wrong choice is a likely mistake, which no count can say.");
   ("held and held_before are kept as the page keeps them for the cases that offer choices: set by a declare with a value, an assign, a push and a pop. Not followed: a call ending, which takes its parameters off the page; a name left held here is one more choice offered, never one fewer, so it can hide a short question only where that name's value is of the same kind.");
   let rounds = 2;
   let walked = 0;
@@ -93,7 +95,12 @@ export function app_learn_js_program_step_choices_short() {
           if (equal(value_kind, "boolean")) {
             short_is = less_than(same_count, 1);
           }
-          if (equal(value_kind, "function")) {
+          let empty_array_is = list_is(value) && list_empty_is(value);
+          let made_up_none = list_includes(
+            ["function", "undefined"],
+            value_kind,
+          );
+          if (made_up_none || empty_array_is) {
             short_is = less_than(left2, 1);
           }
           if (short_is) {

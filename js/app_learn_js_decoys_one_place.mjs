@@ -85,7 +85,8 @@ export function app_learn_js_decoys_one_place(value) {
       for (let change of changes) {
         let changed = {};
         for (let name_copied of names) {
-          property_set(changed, name_copied, property_get(value, name_copied));
+          let value4 = property_get(value, name_copied);
+          property_set(changed, name_copied, value4);
         }
         property_set(changed, name_changed, change);
         list_add(variants, changed);
