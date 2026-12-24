@@ -1867,26 +1867,12 @@ export function app_learn_js_program_step_through_generic(
         function solve_decoys(current, node) {
           let current_after = app_learn_js_expression_solved(current, node);
           property_set(solve_state, "current", current_after);
-          if (app_learn_js_expression_name_is(node)) {
-            let value8 = property_get(node, "name");
-            let value9 = property_get(node, "value");
-            let decoys_named = app_learn_js_program_step_name_decoys(
-              value8,
-              value9,
-              state,
-            );
-            return decoys_named;
-          }
-          let decoys_solved = app_learn_js_program_step_solve_decoys(
+          let decoys_node = app_learn_js_program_step_solve_node_decoys(
             current,
             node,
+            state,
           );
-          let value10 = app_learn_js_expression_value(node);
-          let solved_near = app_learn_js_decoys_near_add(
-            decoys_solved,
-            value10,
-          );
-          return solved_near;
+          return decoys_node;
         }
         guide_say([["Solve ", name, " one step at a time"]], null);
         let said_box = html_div(ask);
