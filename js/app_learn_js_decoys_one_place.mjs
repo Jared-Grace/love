@@ -25,7 +25,7 @@ import { less_than } from "./less_than.mjs";
 import { not_equal } from "./not_equal.mjs";
 export function app_learn_js_decoys_one_place(value) {
   arguments_assert(arguments, 1);
-  ("2026-12-24, at the human's asking: wrong choices of the same kind as value and wrong in one place only, so none can be ruled out at a glance - for a number one or two either side of it, never below 0 unless it is below 0 itself; for an array the last item or the first left off, or the last item written again as the first; for one of the nine fruits of the Spirit, the other eight, the words the lessons hold their text in; for other text the last letter or the first left off, or the first two swapped; for an object one of its properties left off. Nothing for anything else: true and false have only each other, and a function made up would be one the program never declares");
+  ("2026-12-24, at the human's asking: wrong choices of the same kind as value and wrong in one place only, so none can be ruled out at a glance - for a number one or two either side of it, never below 0 unless it is below 0 itself; for an array the last item or the first left off, or the last item written again as the first; for one of the nine fruits of the Spirit, the other eight, the words the lessons hold their text in; for other text the last letter or the first left off, or the first two swapped; for an object one of its properties left off, or one property's value wrong in one place. Nothing for anything else: true and false have only each other, and a function made up would be one the program never declares");
   ("Not picked: values wrong everywhere, such as a much bigger number or a word of another shape, which the human found too easy to rule out");
   let variants = [];
   if (number_is(value)) {
@@ -77,6 +77,19 @@ export function app_learn_js_decoys_one_place(value) {
         }
       }
       list_add(variants, fewer);
+    }
+    ("and each property's value made wrong in one place itself, as { love: 3 } to { love: 2 }, so an object of one property has more than the empty one to stand beside it");
+    for (let name_changed of names) {
+      let property_value = property_get(value, name_changed);
+      let changes = app_learn_js_decoys_one_place(property_value);
+      for (let change of changes) {
+        let changed = {};
+        for (let name_copied of names) {
+          property_set(changed, name_copied, property_get(value, name_copied));
+        }
+        property_set(changed, name_changed, change);
+        list_add(variants, changed);
+      }
     }
     return variants;
   }

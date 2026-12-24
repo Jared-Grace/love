@@ -12,7 +12,6 @@ import { app_learn_js_program_step_evaluate_decoys } from "./app_learn_js_progra
 import { app_learn_js_value_kind } from "./app_learn_js_value_kind.mjs";
 import { json_equal } from "./json_equal.mjs";
 import { list_size } from "./list_size.mjs";
-import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { js_value_code } from "./js_value_code.mjs";
 import { list_map } from "./list_map.mjs";
 import { app_learn_js_lessons_exercises_each } from "./app_learn_js_lessons_exercises_each.mjs";
@@ -20,16 +19,15 @@ import { not_equal } from "./not_equal.mjs";
 import { equal } from "./equal.mjs";
 import { subtract } from "./subtract.mjs";
 import { less_than } from "./less_than.mjs";
-import { less_than_equal } from "./less_than_equal.mjs";
 import { not } from "./not.mjs";
 export function app_learn_js_program_step_choices_short() {
   arguments_assert(arguments, 0);
-  ("Every value a learner is asked for alone while stepping through a program whose wrong choices break the rule: at least two wrong choices, all of the right value's kind - an array against arrays, a number against numbers, text against text. Hands back how many questions were looked at beside them, since nothing found is also what this says on the day it stops reaching any.");
-  ("2026-12-24, at the human's asking, after items.map(double) was offered wrong choices that were not arrays: a wrong choice of another kind is given away by its look alone, so it asks nothing. The wrong choices are the page's own, from ",
+  ("Every value a learner is asked for alone while stepping through a program whose wrong choices break the rule: at least two wrong choices of the right value's kind - an array against arrays, a number against numbers, text against text. Choices of another kind may stand beside them, as the name written as text does on purpose. Hands back how many questions were looked at beside them, since nothing found is also what this says on the day it stops reaching any.");
+  ("2026-12-24, at the human's asking, after items.map(double) was offered wrong choices that were not arrays: a question whose only wrong choices are of another kind is given away by their look alone, so it asks nothing. The wrong choices are the page's own, from ",
     fn_name("app_learn_js_program_step_evaluate_decoys"),
     ", so the page and this cannot come to differ.");
-  ("Allowed fewer: true and false, which have only each other; and a function, since a function made up would be one the program never declares, so one the program does declare is enough. Not checked: an expression solved on a line of its own, whose steps are offered other wrong values, nor whether a wrong choice is a likely mistake, which no count can say.");
-  ("held and held_before are kept as the page keeps them for the cases that offer choices: set by a declare with a value, an assign, a push and a pop. Not followed: a call ending, which takes its parameters off the page; a name left held here is one more choice offered, never one fewer, so it can hide a short question only where that name is of the same kind.");
+  ("Allowed fewer: true and false, which have only each other; and a function, since a function made up would be one the program never declares, so one wrong choice of any kind is enough. Not checked: an expression solved on a line of its own, whose steps are offered other wrong values, nor whether a wrong choice is a likely mistake, which no count can say.");
+  ("held and held_before are kept as the page keeps them for the cases that offer choices: set by a declare with a value, an assign, a push and a pop. Not followed: a call ending, which takes its parameters off the page; a name left held here is one more choice offered, never one fewer, so it can hide a short question only where that name's value is of the same kind.");
   let rounds = 2;
   let walked = 0;
   let seen = [];
@@ -88,19 +86,17 @@ export function app_learn_js_program_step_choices_short() {
               }
             }
           }
-          let wanted = 2;
-          if (equal(value_kind, "boolean") || equal(value_kind, "function")) {
-            wanted = 1;
-          }
           let left2 = list_size(wrongs);
           let right = list_size(kind_other);
           let same_count = subtract(left2, right);
-          let a = list_size(wrongs);
-          let short_is = less_than(a, wanted);
-          let other_needless_is =
-            list_empty_not_is(kind_other) &&
-            less_than_equal(wanted, same_count);
-          if (short_is || other_needless_is) {
+          let short_is = less_than(same_count, 2);
+          if (equal(value_kind, "boolean")) {
+            short_is = less_than(same_count, 1);
+          }
+          if (equal(value_kind, "function")) {
+            short_is = less_than(left2, 1);
+          }
+          if (short_is) {
             list_add(found, {
               lesson,
               code,

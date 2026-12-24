@@ -21,7 +21,9 @@ export function app_learn_js_program_step_evaluate_decoys(action, state) {
   if (not(b)) {
     let operator_decoys = app_learn_js_program_step_operator_decoys(action);
     let near = app_learn_js_decoys_near_add(operator_decoys, value);
-    return near;
+    ("2026-12-24: filled up as a name's choices are, since a call written as an operator, as map(people, get), was otherwise offered only its own inputs - the people array and get - and so one wrong array");
+    let filled = app_learn_js_decoys_same_kind_fill(near, value);
+    return filled;
   }
   let named = app_learn_js_program_step_name_decoys(name, value, state);
   return named;
