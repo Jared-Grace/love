@@ -1,3 +1,5 @@
+import { text_is } from "./text_is.mjs";
+import { text_split_empty } from "./text_split_empty.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { list_concat } from "./list_concat.mjs";
@@ -12,6 +14,11 @@ export function app_learn_js_expression_node_index_decoys(node, value) {
   let items = property_get(node, "left");
   let index = property_get(node, "right");
   let candidates = list_concat([index], items);
+  ("2026-12-24, at the human's asking, after s[0] on \"Lo!\" was offered only 0 and the whole text: a letter read out of text is offered the text's other letters, as an item read out of an array is offered the array's other items. The whole text is still offered, as before");
+  if (text_is(items)) {
+    let letters = text_split_empty(items);
+    candidates = list_concat([index, items], letters);
+  }
   let right_code = js_value_code(value);
   let codes = [right_code];
   let wrong = [];

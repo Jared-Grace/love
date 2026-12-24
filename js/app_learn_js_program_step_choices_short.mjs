@@ -1,3 +1,11 @@
+import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
+import { app_learn_js_expression_node_is } from "./app_learn_js_expression_node_is.mjs";
+import { app_learn_js_expression_nodes_ready } from "./app_learn_js_expression_nodes_ready.mjs";
+import { list_first } from "./list_first.mjs";
+import { app_learn_js_expression_called_is } from "./app_learn_js_expression_called_is.mjs";
+import { app_learn_js_expression_solved } from "./app_learn_js_expression_solved.mjs";
+import { app_learn_js_program_step_solve_node_decoys } from "./app_learn_js_program_step_solve_node_decoys.mjs";
+import { app_learn_js_expression_code } from "./app_learn_js_expression_code.mjs";
 import { app_learn_js_decoys_short_is } from "./app_learn_js_decoys_short_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -80,6 +88,37 @@ export function app_learn_js_program_step_choices_short() {
               value: js_value_code(value),
               wrongs: list_map(decoys, js_value_code),
             });
+          }
+        }
+        if (equal(action_kind, "evaluate") && property_exists(action, "tree")) {
+          ("2026-12-24, at the human's asking: an expression solved on a line of its own is walked as the page walks it - the part JavaScript works out next, then the line it leaves - and every part the learner is asked for is held to the same rule. A part the page fills in by itself asks nothing, so it is not counted. A call stops the walk, since the page ends the solving there for now");
+          let current = property_get(action, "tree");
+          let asked_is = app_learn_js_program_step_value_asked_get(code);
+          while (app_learn_js_expression_node_is(current)) {
+            let list = app_learn_js_expression_nodes_ready(current);
+            let node = list_first(list);
+            if (app_learn_js_expression_called_is(node)) {
+              break;
+            }
+            if (asked_is(node)) {
+              walked++;
+              let value6 = app_learn_js_expression_solved(node, node);
+              let decoys2 = app_learn_js_program_step_solve_node_decoys(
+                current,
+                node,
+                state,
+              );
+              if (app_learn_js_decoys_short_is(value6, decoys2)) {
+                list_add(found, {
+                  lesson,
+                  code,
+                  name: app_learn_js_expression_code(node),
+                  value: js_value_code(value6),
+                  wrongs: list_map(decoys2, js_value_code),
+                });
+              }
+            }
+            current = app_learn_js_expression_solved(current, node);
           }
         }
         let declare_is =
