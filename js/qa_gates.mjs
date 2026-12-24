@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_choices_short_gate_run } from "./app_learn_js_program_step_choices_short_gate_run.mjs";
 import { guard_gate_run } from "./guard_gate_run.mjs";
 import { app_bible_sermons_copy_check } from "./app_bible_sermons_copy_check.mjs";
 import { memory_hook_gate_run } from "./memory_hook_gate_run.mjs";
@@ -1320,6 +1321,7 @@ export function qa_gates() {
     app_learn_js_quiz_lines_order_indent_gate_run,
     app_learn_js_program_step_presses_gate_run,
     app_learn_js_program_step_loop_runs_long_gate_run,
+    app_learn_js_program_step_choices_short_gate_run,
     bible_glyph_chapters_note_glyph_gate_run,
     functions_outside_direct_gate_run,
     app_learn_eng_gloss_urdu_bible_quotes_absent_gate_run,
