@@ -1,5 +1,5 @@
+import { app_learn_js_program_step_evaluate_decoys } from "./app_learn_js_program_step_evaluate_decoys.mjs";
 import { app_learn_js_program_step_name_decoys } from "./app_learn_js_program_step_name_decoys.mjs";
-import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_program_functions_hidden } from "./app_learn_js_program_functions_hidden.mjs";
@@ -159,7 +159,6 @@ import { html_move_animate_settle } from "./html_move_animate_settle.mjs";
 import { app_learn_js_expression_choose_order_ask } from "./app_learn_js_expression_choose_order_ask.mjs";
 import { app_learn_js_program_step_value_asked_get } from "./app_learn_js_program_step_value_asked_get.mjs";
 import { promise_wrap } from "./promise_wrap.mjs";
-import { app_learn_js_program_step_operator_decoys } from "./app_learn_js_program_step_operator_decoys.mjs";
 import { app_learn_js_expression_value_choose_buttons_generic } from "./app_learn_js_expression_value_choose_buttons_generic.mjs";
 import { html_component_past_window_is } from "./html_component_past_window_is.mjs";
 import { list_is } from "./list_is.mjs";
@@ -2058,18 +2057,8 @@ export function app_learn_js_program_step_through_generic(
           target_get: value_get,
         });
         app_learn_js_div_cycle_code(ask, ["What is ", name, "?"]);
-        let decoys = [];
         ("an operator solved is offered the wrong values the lessons on operators offer, the value the other operator would give on the same two values, so the same mistake is caught here as there");
-        let values_wrong_does = property_get_or(action, "values_wrong", []);
-        if (list_empty_not_is(values_wrong_does)) {
-          decoys = values_wrong_does;
-        } else if (operator_is) {
-          let operator_decoys =
-            app_learn_js_program_step_operator_decoys(action);
-          decoys = app_learn_js_decoys_near_add(operator_decoys, value);
-        } else {
-          decoys = app_learn_js_program_step_name_decoys(name, value, state);
-        }
+        let decoys = app_learn_js_program_step_evaluate_decoys(action, state);
         let asked = app_learn_js_expression_value_choose_buttons_generic(
           ask,
           value,
