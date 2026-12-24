@@ -46,14 +46,15 @@ android {
         }
     }
     // Two builds of one app (human 2026-11-25: a Record Bible app for the app store). debug is
-    // the owner's: it opens the development page, sends and backs up takes, and updates itself.
+    // the owner's: it opens the public site too (human 2026-12-24: load from the internet, not
+    // the home wifi - a change reaches it by deploy), sends and backs up takes, and updates itself.
     // release is the store's: it opens the public site, keeps every take on the phone alone,
     // and leaves updating to the store (src/release/AndroidManifest.xml drops the permission).
     buildTypes {
         // LOCAL: takes stay on the phone (no Send, no Back up). UPDATE_FOLDER: the storage folder
         // its Update app button downloads from, or "" for none.
         getByName("debug") {
-            buildConfigField("String", "START_URL", "\"https://omnibook5ml.local:8443/dev/bible_record.html\"")
+            buildConfigField("String", "START_URL", "\"https://christarose.org/bible_record\"")
             buildConfigField("boolean", "LOCAL", "false")
             buildConfigField("String", "UPDATE_FOLDER", "\"record\"")
         }
