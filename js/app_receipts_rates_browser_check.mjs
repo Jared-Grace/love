@@ -104,22 +104,22 @@ export async function app_receipts_rates_browser_check() {
     visit_last = r2;
     return r2;
   }
-  async function reload_read(visit, wait) {
+  async function reload_read(exercise_visit, wait) {
     let began = Date.now();
-    await visit.page.reload();
-    await visit.page.getByText("₱").first().waitFor({
+    await exercise_visit.page.reload();
+    await exercise_visit.page.getByText("₱").first().waitFor({
       timeout: 60000,
     });
     let first_ms = Date.now() - began;
-    let first = await visit.page.innerText("body");
-    await visit.page.waitForTimeout(wait);
-    let after = await visit.page.innerText("body");
+    let first = await exercise_visit.page.innerText("body");
+    await exercise_visit.page.waitForTimeout(wait);
+    let after = await exercise_visit.page.innerText("body");
     let r3 = {
       first_ms,
       first,
       after,
-      asked: [...visit.asked],
-      errors: [...visit.errors],
+      asked: [...exercise_visit.asked],
+      errors: [...exercise_visit.errors],
     };
     return r3;
   }
