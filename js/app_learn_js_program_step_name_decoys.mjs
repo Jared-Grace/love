@@ -24,9 +24,9 @@ export function app_learn_js_program_step_name_decoys(name, value, state) {
     list_add_if_not_includes(decoys, held_value);
   }
   ("2026-10-15, at the human's asking: a name given a new value is offered the value it held before as a wrong choice, the mix-up of reading only the line that declared it, which the lesson on giving a name a new value puts on its buttons on purpose");
-  let before2 = property_get(state, "held_before");
-  if (property_exists(before2, name)) {
-    let olds = property_get(before2, name);
+  let before = property_get(state, "held_before");
+  if (property_exists(before, name)) {
+    let olds = property_get(before, name);
     for (let old_value of olds) {
       list_add_if_not_includes(decoys, old_value);
     }
