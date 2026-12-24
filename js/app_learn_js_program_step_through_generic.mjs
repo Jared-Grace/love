@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_name_decoys } from "./app_learn_js_program_step_name_decoys.mjs";
 import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -43,10 +44,6 @@ import { not } from "./not.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { property_initialize_list_add } from "./property_initialize_list_add.mjs";
 import { property_set } from "./property_set.mjs";
-import { boolean_is } from "./boolean_is.mjs";
-import { list_add_if_not_includes } from "./list_add_if_not_includes.mjs";
-import { object_values } from "./object_values.mjs";
-import { list_remove_if_exists } from "./list_remove_if_exists.mjs";
 import { app_learn_js_decoys_near_add } from "./app_learn_js_decoys_near_add.mjs";
 import { app_learn_js_expression_chosen_background_color } from "./app_learn_js_expression_chosen_background_color.mjs";
 import { app_learn_js_lesson_quiz_wrong_code_background_color } from "./app_learn_js_lesson_quiz_wrong_code_background_color.mjs";
@@ -232,8 +229,8 @@ export function app_learn_js_program_step_through_generic(
   let nested = list_map_property(functions_hidden, "lines");
   let lines_hidden = list_flat(nested);
   function trace_entry_shown_is(trace_entry) {
-    let n2 = property_in_list_not(trace_entry, "line", lines_hidden);
-    return n2;
+    let n = property_in_list_not(trace_entry, "line", lines_hidden);
+    return n;
   }
   let list2 = app_learn_js_program_step_trace(code);
   let trace = list_filter(list2, trace_entry_shown_is);
@@ -405,33 +402,6 @@ export function app_learn_js_program_step_through_generic(
       property_initialize_list_add(before_all, name, value_old);
     }
     property_set(held_now, name, value);
-  }
-  function name_decoys(name, value) {
-    "2026-10-15, at the human's asking: a name may hold a string or a number as well as true or false. Wrong choices for true are false and for false true, as before; for anything else they are the name written as a string, the mix-up of a name with its own spelling, and each value another name holds, the mix-up of one name with another. Not picked: made-up values, which no step of the program could have led to";
-    let decoys = [];
-    if (boolean_is(value)) {
-      let n = not(value);
-      list_add(decoys, n);
-      return decoys;
-    }
-    list_add_if_not_includes(decoys, name);
-    let held = property_get(state, "held");
-    let held_values = object_values(held);
-    for (let held_value of held_values) {
-      list_add_if_not_includes(decoys, held_value);
-    }
-    ("2026-10-15, at the human's asking: a name given a new value is offered the value it held before as a wrong choice, the mix-up of reading only the line that declared it, which the lesson on giving a name a new value puts on its buttons on purpose");
-    let before2 = property_get(state, "held_before");
-    if (property_exists(before2, name)) {
-      let olds = property_get(before2, name);
-      for (let old_value of olds) {
-        list_add_if_not_includes(decoys, old_value);
-      }
-    }
-    list_remove_if_exists(decoys, value);
-    ("2026-10-29, at the human's asking: a number with too few wrong choices is offered one next to it as well. This replaces the earlier Not picked: made-up values, for that case only");
-    let near_added = app_learn_js_decoys_near_add(decoys, value);
-    return near_added;
   }
   let highlight = app_learn_js_expression_chosen_background_color();
   let wrong_color = app_learn_js_lesson_quiz_wrong_code_background_color();
@@ -1901,7 +1871,11 @@ export function app_learn_js_program_step_through_generic(
           if (app_learn_js_expression_name_is(node)) {
             let value8 = property_get(node, "name");
             let value9 = property_get(node, "value");
-            let decoys_named = name_decoys(value8, value9);
+            let decoys_named = app_learn_js_program_step_name_decoys(
+              value8,
+              value9,
+              state,
+            );
             return decoys_named;
           }
           let decoys_solved = app_learn_js_program_step_solve_decoys(
@@ -2094,7 +2068,7 @@ export function app_learn_js_program_step_through_generic(
             app_learn_js_program_step_operator_decoys(action);
           decoys = app_learn_js_decoys_near_add(operator_decoys, value);
         } else {
-          decoys = name_decoys(name, value);
+          decoys = app_learn_js_program_step_name_decoys(name, value, state);
         }
         let asked = app_learn_js_expression_value_choose_buttons_generic(
           ask,

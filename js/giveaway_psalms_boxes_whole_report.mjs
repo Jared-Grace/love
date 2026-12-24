@@ -1,3 +1,5 @@
+import { error_text_with_causes } from "./error_text_with_causes.mjs";
+import { null_is } from "./null_is.mjs";
 import { equal_not } from "./equal_not.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_psalms_chapters_uploaded } from "./giveaway_psalms_chapters_uploaded.mjs";
@@ -39,10 +41,25 @@ export async function giveaway_psalms_boxes_whole_report(folder_media) {
   for (let item of items) {
     let gone_is = list_includes(gone, item.chapter_code);
     if (gone_is) {
-      let plan = await giveaway_psalms_chapter_upload_plan(
-        item.chapter,
-        folder_media,
-      );
+      let plan = null;
+      let plan_why = null;
+      try {
+        plan = await giveaway_psalms_chapter_upload_plan(
+          item.chapter,
+          folder_media,
+        );
+      } catch (e) {
+        plan_why = error_text_with_causes(e);
+      }
+      let planned_is = null_is(plan_why);
+      if (not(planned_is)) {
+        list_add(unanswered, {
+          chapter: item.chapter,
+          identifier: null,
+          why: "what this box should hold could not be worked out: " + plan_why,
+        });
+        continue;
+      }
       let live = await giveaway_archive_item_read_or_null(plan.identifier);
       let said_is = null_not_is(live);
       let silent_is = not(said_is);
