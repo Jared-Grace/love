@@ -26,13 +26,13 @@ import { equal } from "./equal.mjs";
 import { not } from "./not.mjs";
 export function app_learn_js_program_step_choices_short() {
   arguments_assert(arguments, 0);
-  ("Every value a learner is asked for alone while stepping through a program whose wrong choices break the rule: at least two wrong choices of the right value's kind - an array against arrays, a number against numbers, text against text. Choices of another kind may stand beside them, as the name written as text does on purpose. Hands back how many questions were looked at beside them, since nothing found is also what this says on the day it stops reaching any.");
+  ("Every value a learner is asked for while stepping through a program, alone or as one part of an expression solved on a line of its own, whose wrong choices are too few: fewer than two of the right value's kind - an array against arrays, a number against numbers, text against text. Choices of another kind may stand beside them, as the name written as text does on purpose. Hands back how many questions were looked at beside them, since nothing found is also what this says on the day it stops reaching any.");
   ("2026-12-24, at the human's asking, after items.map(double) was offered wrong choices that were not arrays: a question whose only wrong choices are of another kind is given away by their look alone, so it asks nothing. The wrong choices are the page's own, from ",
     fn_name("app_learn_js_program_step_evaluate_decoys"),
     ", so the page and this cannot come to differ.");
   ("What counts as too few is ",
     fn_name("app_learn_js_decoys_short_is"),
-    ". Not checked: an expression solved on a line of its own, whose steps are offered other wrong values, nor whether a wrong choice is a likely mistake, which no count can say.");
+    ". Not checked: whether a wrong choice is a likely mistake, which no count can say.");
   ("held and held_before are kept as the page keeps them for the cases that offer choices: set by a declare with a value, an assign, a push and a pop. Not followed: a call ending, which takes its parameters off the page; a name left held here is one more choice offered, never one fewer, so it can hide a short question only where that name's value is of the same kind.");
   let rounds = 2;
   let walked = 0;

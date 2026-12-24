@@ -1,3 +1,4 @@
+import { list_empty_is } from "./list_empty_is.mjs";
 import { text_upper_to } from "./text_upper_to.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
 import { app_learn_js_value_kind } from "./app_learn_js_value_kind.mjs";
@@ -126,6 +127,10 @@ export function app_learn_js_decoys_one_place(value) {
       }
       if (not_equal(lower, value)) {
         list_add(variants, lower);
+      }
+      ('2026-12-24, after " ".toLowerCase() was asked with no wrong choice at all: a character with no other case, a space or a mark or a digit, is offered itself left off, the empty text, as longer text is offered its last letter left off. Not picked: the empty text for a letter too, which already has its other case and so does not need a choice this far from it');
+      if (list_empty_is(variants)) {
+        list_add(variants, "");
       }
     }
     return variants;
