@@ -34,20 +34,20 @@ export function app_learn_js_program_step_choices_short() {
   let walked = 0;
   let seen = [];
   let found = [];
-  function visit_each(visit) {
-    let exercise = property_get(visit, "exercise");
+  function visit_each(exercise_visit) {
+    let exercise = property_get(exercise_visit, "exercise");
     let info = property_get_or(exercise, "info", null);
     let correction = property_get_or(info, "correction", null);
     if (not_equal(correction, app_learn_js_program_step_correction)) {
       return;
     }
-    let qa = property_get(visit, "qa");
+    let qa = property_get(exercise_visit, "qa");
     let code = property_get(qa, "question");
     if (list_includes(seen, code)) {
       return;
     }
     list_add(seen, code);
-    let lesson = property_get(visit, "lesson");
+    let lesson = property_get(exercise_visit, "lesson");
     let entries = app_learn_js_program_step_trace(code);
     let held = {};
     let held_before = {};
