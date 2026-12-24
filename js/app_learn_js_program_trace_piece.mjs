@@ -216,29 +216,21 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       from,
       to,
     );
-    ("2026-12-23, at the human's asking, for a.map(f) and a.filter(f): the evaluate says which of the two it is, the function handed it and the array, so the learner is asked what it does before what it gives back");
+    ("2026-12-24, at the human's asking, for a.map(f) and a.filter(f): the evaluate says which of the two it is and the array, so what it gives back is offered wrong arrays a learner could mistake for it. Asking what it does as well was dropped the same day: choosing what it gives back already says it");
     let does_method = property_get_or(piece, "does_method", null);
     if (null_not_is(does_method)) {
       let actions_now = property_get(state, "actions");
       let action_does = list_last(actions_now);
-      let held_handed = list_first(inputs);
       let array_name_does = property_get(piece, "does_array");
       let array_held = property_get_or(values_held, array_name_does, null);
-      let fn_code = js_value_code(held_handed);
       let values_wrong = list_is(array_held)
         ? app_learn_js_program_step_does_values_wrong(
             does_method,
             array_held,
-            fn_code,
             value_over,
           )
         : [];
-      property_set(action_does, "does", {
-        method: does_method,
-        function_name: js_value_code(held_handed),
-        array_name: array_name_does,
-        values_wrong,
-      });
+      property_set(action_does, "values_wrong", values_wrong);
     }
     return value_solved;
   }
