@@ -1,3 +1,4 @@
+import { error_text_with_causes } from "./error_text_with_causes.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_archive_send_waits } from "./giveaway_archive_send_waits.mjs";
 import { sleep_seconds } from "./sleep_seconds.mjs";
@@ -40,7 +41,7 @@ export async function giveaway_archive_file_put_patient(
         headers_extra,
       );
     } catch (e) {
-      threw_why = String(e);
+      threw_why = error_text_with_causes(e);
     }
     let threw_is = null_not_is(threw_why);
     let answered_is = not(threw_is);
