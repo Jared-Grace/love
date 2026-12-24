@@ -1,3 +1,4 @@
+import { list_empty_not_is } from "./list_empty_not_is.mjs";
 import { app_learn_js_program_step_does_choices } from "./app_learn_js_program_step_does_choices.mjs";
 import { identity } from "./identity.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -2120,7 +2121,12 @@ export function app_learn_js_program_step_through_generic(
         app_learn_js_div_cycle_code(ask, ["What is ", name, "?"]);
         let decoys = [];
         ("an operator solved is offered the wrong values the lessons on operators offer, the value the other operator would give on the same two values, so the same mistake is caught here as there");
-        if (operator_is) {
+        let values_wrong_does = null_is(does)
+          ? []
+          : property_get(does, "values_wrong");
+        if (list_empty_not_is(values_wrong_does)) {
+          decoys = values_wrong_does;
+        } else if (operator_is) {
           let operator_decoys =
             app_learn_js_program_step_operator_decoys(action);
           decoys = app_learn_js_decoys_near_add(operator_decoys, value);

@@ -1,3 +1,4 @@
+import { app_learn_js_program_step_does_values_wrong } from "./app_learn_js_program_step_does_values_wrong.mjs";
 import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
@@ -221,10 +222,22 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
       let actions_now = property_get(state, "actions");
       let action_does = list_last(actions_now);
       let held_handed = list_first(inputs);
+      let array_name_does = property_get(piece, "does_array");
+      let array_held = property_get_or(values_held, array_name_does, null);
+      let fn_code = js_value_code(held_handed);
+      let values_wrong = list_is(array_held)
+        ? app_learn_js_program_step_does_values_wrong(
+            does_method,
+            array_held,
+            fn_code,
+            value_over,
+          )
+        : [];
       property_set(action_does, "does", {
         method: does_method,
         function_name: js_value_code(held_handed),
-        array_name: property_get(piece, "does_array"),
+        array_name: array_name_does,
+        values_wrong,
       });
     }
     return value_solved;
