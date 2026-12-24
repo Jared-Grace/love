@@ -1,0 +1,107 @@
+import { app_learn_js_value_kind } from "./app_learn_js_value_kind.mjs";
+import { properties_get } from "./properties_get.mjs";
+import { property_get } from "./property_get.mjs";
+import { property_set } from "./property_set.mjs";
+import { equal } from "./equal.mjs";
+import { arguments_assert } from "./arguments_assert.mjs";
+import { number_is } from "./number_is.mjs";
+import { list_add } from "./list_add.mjs";
+import { list_is } from "./list_is.mjs";
+import { list_size } from "./list_size.mjs";
+import { list_take } from "./list_take.mjs";
+import { list_skip } from "./list_skip.mjs";
+import { list_copy } from "./list_copy.mjs";
+import { list_first } from "./list_first.mjs";
+import { list_set } from "./list_set.mjs";
+import { text_is } from "./text_is.mjs";
+import { fruits_of_the_spirit } from "./fruits_of_the_spirit.mjs";
+import { list_includes } from "./list_includes.mjs";
+import { text_size } from "./text_size.mjs";
+import { text_take } from "./text_take.mjs";
+import { text_skip } from "./text_skip.mjs";
+import { subtract } from "./subtract.mjs";
+import { less_than_equal } from "./less_than_equal.mjs";
+import { less_than } from "./less_than.mjs";
+import { not_equal } from "./not_equal.mjs";
+export function app_learn_js_decoys_one_place(value) {
+  arguments_assert(arguments, 1);
+  ("2026-12-24, at the human's asking: wrong choices of the same kind as value and wrong in one place only, so none can be ruled out at a glance - for a number one or two either side of it, never below 0 unless it is below 0 itself; for an array the last item or the first left off, or the last item written again as the first; for one of the nine fruits of the Spirit, the other eight, the words the lessons hold their text in; for other text the last letter or the first left off, or the first two swapped; for an object one of its properties left off. Nothing for anything else: true and false have only each other, and a function made up would be one the program never declares");
+  ("Not picked: values wrong everywhere, such as a much bigger number or a word of another shape, which the human found too easy to rule out");
+  let variants = [];
+  if (number_is(value)) {
+    let difference = subtract(value, 2);
+    let difference2 = subtract(value, 1);
+    let neighbors = [difference, difference2, value + 1, value + 2];
+    let below_0 = less_than(value, 0);
+    for (let neighbor of neighbors) {
+      if (below_0 || less_than_equal(0, neighbor)) {
+        list_add(variants, neighbor);
+      }
+    }
+    return variants;
+  }
+  if (list_is(value)) {
+    let size = list_size(value);
+    if (less_than(1, size)) {
+      let count = subtract(size, 1);
+      let item = list_take(value, count);
+      list_add(variants, item);
+      let item2 = list_skip(value, 1);
+      list_add(variants, item2);
+      let first_again = list_copy(value);
+      let index = subtract(size, 1);
+      let value2 = list_first(value);
+      list_set(first_again, index, value2);
+      list_add(variants, first_again);
+    }
+    if (equal(size, 1)) {
+      ("an array of one item: the item left off, or written twice");
+      list_add(variants, []);
+      let first = list_first(value);
+      let first2 = list_first(value);
+      let item_twice = [first, first2];
+      list_add(variants, item_twice);
+    }
+    return variants;
+  }
+  let left = app_learn_js_value_kind(value);
+  if (equal(left, "object")) {
+    ("an object: each of its properties left off in turn, the mix-up of reading the note before the line that set it");
+    let names = properties_get(value);
+    for (let name_left_off of names) {
+      let fewer = {};
+      for (let name_kept of names) {
+        if (not_equal(name_kept, name_left_off)) {
+          let value3 = property_get(value, name_kept);
+          property_set(fewer, name_kept, value3);
+        }
+      }
+      list_add(variants, fewer);
+    }
+    return variants;
+  }
+  if (text_is(value)) {
+    let fruits = fruits_of_the_spirit();
+    if (list_includes(fruits, value)) {
+      for (let fruit of fruits) {
+        if (not_equal(fruit, value)) {
+          list_add(variants, fruit);
+        }
+      }
+      return variants;
+    }
+    let size2 = text_size(value);
+    if (less_than(1, size2)) {
+      let count2 = subtract(size2, 1);
+      let item3 = text_take(value, count2);
+      list_add(variants, item3);
+      let item4 = text_skip(value, 1);
+      list_add(variants, item4);
+      let s = text_take(value, 2);
+      let swapped = text_skip(s, 1) + text_take(value, 1) + text_skip(value, 2);
+      list_add(variants, swapped);
+    }
+    return variants;
+  }
+  return variants;
+}

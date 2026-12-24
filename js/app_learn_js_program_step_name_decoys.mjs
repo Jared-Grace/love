@@ -1,3 +1,4 @@
+import { app_learn_js_decoys_same_kind_fill } from "./app_learn_js_decoys_same_kind_fill.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { boolean_is } from "./boolean_is.mjs";
 import { not } from "./not.mjs";
@@ -7,7 +8,6 @@ import { property_get } from "./property_get.mjs";
 import { object_values } from "./object_values.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { list_remove_if_exists } from "./list_remove_if_exists.mjs";
-import { app_learn_js_decoys_near_add } from "./app_learn_js_decoys_near_add.mjs";
 export function app_learn_js_program_step_name_decoys(name, value, state) {
   arguments_assert(arguments, 3);
   ("2026-10-15, at the human's asking: a name may hold a string or a number as well as true or false. Wrong choices for true are false and for false true, as before; for anything else they are the name written as a string, the mix-up of a name with its own spelling, and each value another name holds, the mix-up of one name with another. Not picked: made-up values, which no step of the program could have led to");
@@ -32,7 +32,7 @@ export function app_learn_js_program_step_name_decoys(name, value, state) {
     }
   }
   list_remove_if_exists(decoys, value);
-  ("2026-10-29, at the human's asking: a number with too few wrong choices is offered one next to it as well. This replaces the earlier Not picked: made-up values, for that case only");
-  let near_added = app_learn_js_decoys_near_add(decoys, value);
-  return near_added;
+  ("2026-10-29, at the human's asking: a number with too few wrong choices is offered one next to it as well. This replaces the earlier Not picked: made-up values, for that case only. 2026-12-24, at the human's asking: every kind of value is now kept to wrong choices of its own kind, made up to three with ones wrong in one place - so the name written as a string stays a wrong choice only for a name holding text");
+  let filled = app_learn_js_decoys_same_kind_fill(decoys, value);
+  return filled;
 }
