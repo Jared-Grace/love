@@ -1,4 +1,3 @@
-import { qa_commit_judged_gates_code_only_split } from "./qa_commit_judged_gates_code_only_split.mjs";
 import { qa_commit_named_at } from "./qa_commit_named_at.mjs";
 import { property_get } from "./property_get.mjs";
 import { qa_commit_judged_gates_sorted } from "./qa_commit_judged_gates_sorted.mjs";
@@ -14,12 +13,10 @@ export async function qa_app_commit_gate_run_at_reach(search, commit, reach) {
   ("Whether the judging was written down is carried through rather than dropped here, because being sound and being on record are two different things and only one of them is asked about below. Sending reads the record, not this answer, so a caller handed soundness alone can build out of a commit and put the pieces where the sending reads from, and the sending will then refuse pieces this very run found sound - and refuse every other app's with them, because they all go out in one act.");
   ("The reading and the sorting are shared with the report that asks the same question with no app in hand, so they are named once and called from both. The sorting underneath is pure and lives on its own, where it can be asked a question without a commit being judged first. Every fault found in it so far was found by hand on a real afternoon, because reaching it meant spending fourteen minutes here.");
   let sorted = qa_commit_judged_gates_sorted(judged, reach);
-  let judged_blocking = property_get(sorted, "blocking");
   ("A red gate that only judges how the code is written is carried out beside the others rather than holding the app back: what decides is what a person using the app meets, and the list of those gates, with the ones refused a place on it, lives in its own function.");
   ("Those gates are named in the answer rather than only counted out of it. Setting one aside is a decision somebody may want to argue with, and an answer saying only that the app may ship gives them nothing to argue against; it was gathered and then dropped on the floor here until 2026-10-02, which read as the sorting being done and told nobody what it had decided.");
-  let parts = qa_commit_judged_gates_code_only_split(judged_blocking);
-  let code_only = property_get(parts, "code_only");
-  let blocking = property_get(parts, "blocking");
+  let code_only = property_get(sorted, "code_only");
+  let blocking = property_get(sorted, "blocking");
   let elsewhere = property_get(sorted, "elsewhere");
   let clear = list_empty_is(blocking);
   let r = {

@@ -1,4 +1,3 @@
-import { qa_commit_judged_gates_code_only_split } from "./qa_commit_judged_gates_code_only_split.mjs";
 import { list_map_property } from "./list_map_property.mjs";
 import { qa_commit_named_report } from "./qa_commit_named_report.mjs";
 import { qa_commit_named_report_newest } from "./qa_commit_named_report_newest.mjs";
@@ -37,17 +36,15 @@ export async function qa_commit_named_app_blocking_report(a_name) {
   let entry = property_get(known, commit);
   let reach = await qa_app_reachable_names(a_name);
   let sorted = qa_commit_judged_gates_sorted(entry, reach);
-  ("2026-12-25: the gates that only judge how the code is written are set aside here as a deployment sets them aside, and named beside the others rather than dropped. Until then this listed them as blocking, and twelve gates that held learn_js back from nothing read as twelve reasons it could not ship.");
-  let judged_blocking = property_get(sorted, "blocking");
-  let parts = qa_commit_judged_gates_code_only_split(judged_blocking);
+  ("2026-12-25: the gates that only judge how the code is written are named beside the others rather than dropped, since setting one aside is a decision somebody may want to argue with");
   let elsewhere = property_get(sorted, "elsewhere");
-  let list = property_get(parts, "code_only");
+  let list = property_get(sorted, "code_only");
   let r = {
     head,
     app: a_name,
     commit,
     behind,
-    blocking: property_get(parts, "blocking"),
+    blocking: property_get(sorted, "blocking"),
     code_only: list_map_property(list, "gate"),
     elsewhere: list_size(elsewhere),
   };

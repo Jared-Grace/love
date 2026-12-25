@@ -1,3 +1,4 @@
+import { qa_commit_judged_gates_code_only_split } from "./qa_commit_judged_gates_code_only_split.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_get_or_null } from "./property_get_or_null.mjs";
@@ -15,10 +16,13 @@ export function qa_commit_judged_gates_sorted(judged, reach) {
   let said = property_get_or_null(judged, "said");
   let listed = qa_gates_named_listed(named, said);
   let sorted = qa_app_gates_sorted(green, failed, listed, reach);
-  let blocking = property_get(sorted, "blocking");
+  ("2026-12-25: the gates that only judge how the code is written are split out here, so every reader of a judging - the deployment and the four reports - sets them aside alike. The deployment alone did until then, and the reports counted them as blocking: twelve such gates read as twelve reasons learn_js could not ship, when the deployment held it back for none.");
+  let reaching = property_get(sorted, "blocking");
+  let parts = qa_commit_judged_gates_code_only_split(reaching);
   let elsewhere = property_get(sorted, "elsewhere");
   let r = {
-    blocking,
+    blocking: property_get(parts, "blocking"),
+    code_only: property_get(parts, "code_only"),
     elsewhere,
   };
   return r;
