@@ -1,3 +1,4 @@
+import { app_learn_js_program_trace_name_own_function_is } from "./app_learn_js_program_trace_name_own_function_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse } from "./js_parse.mjs";
 import { property_set } from "./property_set.mjs";
@@ -529,6 +530,13 @@ export function app_learn_js_program_trace(code) {
             "only an input that is a value written out, a name, an operator, an array, an object or an item of an array is followed so far",
           code,
         });
+      }
+      ("2026-12-25, at the human's asking: a name holding the function of the same name, as double in twice(double, 3), is not asked here either, as it is not in items.map(double)");
+      if (app_learn_js_program_trace_name_own_function_is(values, arg2)) {
+        let own_name = property_get(arg2, "name");
+        let item10 = property_get(values, own_name);
+        list_add(arg_values, item10);
+        continue;
       }
       let arg_value = app_learn_js_program_trace_value(
         arg2,
