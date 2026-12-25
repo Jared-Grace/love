@@ -2901,6 +2901,7 @@ export function permission_grant_names() {
     fn_name("app_learn_js_tests_run_e2e_happy_prod"),
     fn_name("giveaway_psalms_chapter_upload_plan"),
     fn_name("qa_gates_code_only"),
+    fn_name("html_public_from_latest_unwalked_callers_gate_run"),
   ];
   return names;
 }

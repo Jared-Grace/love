@@ -3028,6 +3028,7 @@
       "Bash(node scripts/ai.mjs app_learn_js_tests_run_e2e_happy_prod:*)",
       "Bash(node scripts/ai.mjs giveaway_psalms_chapter_upload_plan:*)",
       "Bash(node scripts/ai.mjs qa_gates_code_only:*)",
+      "Bash(node scripts/ai.mjs html_public_from_latest_unwalked_callers_gate_run:*)",
       "Bash(node scripts/aig.mjs ai_git:*)",
       "Bash(node scripts/aig.mjs ai_log_add:*)",
       "Bash(node scripts/aig.mjs work_options:*)",
@@ -5918,7 +5919,8 @@
       "Bash(node scripts/aig.mjs g_arc_feedback_add_chapter_notes_temp:*)",
       "Bash(node scripts/aig.mjs app_learn_js_tests_run_e2e_happy_prod:*)",
       "Bash(node scripts/aig.mjs giveaway_psalms_chapter_upload_plan:*)",
-      "Bash(node scripts/aig.mjs qa_gates_code_only:*)"
+      "Bash(node scripts/aig.mjs qa_gates_code_only:*)",
+      "Bash(node scripts/aig.mjs html_public_from_latest_unwalked_callers_gate_run:*)"
     ],
     "defaultMode": "acceptEdits"
   },
