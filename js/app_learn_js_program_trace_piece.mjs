@@ -1,3 +1,4 @@
+import { app_learn_js_expression_value_long_is } from "./app_learn_js_expression_value_long_is.mjs";
 import { app_learn_js_program_step_does_values_wrong } from "./app_learn_js_program_step_does_values_wrong.mjs";
 import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -179,6 +180,24 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     if (callee_read) {
       let held = app_learn_js_program_trace_piece(state, callee_over, true);
       over_name = js_value_code(held);
+    }
+    ("2026-12-25, at the human's asking, so items.map(double) is seen as [3, 1, 4].map(double) before it is answered: the array a.map(f) and a.filter(f) act on is read first, as JavaScript reads it. Not picked, the 2026-12-10 reading, which kept the array's name as a.length and a[i] keep it. An array too long to write into a line, as ",
+      fn_name("app_learn_js_expression_value_long_is"),
+      " says, keeps its name, as it does in every other line");
+    let does_array_read = property_get_or(piece, "does_array", null);
+    let array_read_is = false;
+    if (null_not_is(does_array_read)) {
+      let array_value_read = property_get_or(
+        values_held,
+        does_array_read,
+        null,
+      );
+      let b3 = app_learn_js_expression_value_long_is(array_value_read);
+      array_read_is = not(b3);
+    }
+    if (array_read_is) {
+      let held_by_over = property_get(callee_over, "object");
+      app_learn_js_program_trace_piece(state, held_by_over, true);
     }
     let pieces_input = property_get(piece, "arguments");
     let inputs = [];
