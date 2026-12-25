@@ -1,3 +1,6 @@
+import { app_learn_js_expression_name_kept_is } from "./app_learn_js_expression_name_kept_is.mjs";
+import { app_learn_js_expression_names_kept_drawn } from "./app_learn_js_expression_names_kept_drawn.mjs";
+import { equal } from "./equal.mjs";
 import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { app_learn_js_expression_node_pair_is } from "./app_learn_js_expression_node_pair_is.mjs";
 import { app_learn_js_expression_pair_items } from "./app_learn_js_expression_pair_items.mjs";
@@ -32,6 +35,16 @@ export function app_learn_js_expression_code(item) {
   arguments_assert(arguments, 1);
   ("the code a learner reads for a whole expression shape: the shape for 1 + 2 * 3 prints as 1 + 2 * 3, and the shape for (1 + 2) * 3 prints with its parentheses");
   ("Parentheses are worked out rather than remembered. The shape says which operator holds which, so a parenthesis is needed exactly where leaving it out would let a reader take the parts in a different order - and that is a question the ranks answer. Remembering instead which parentheses were typed would let a shape print as a line that does not mean it.");
+  if (app_learn_js_expression_name_kept_is(item)) {
+    let name_kept = property_get(item, "name");
+    return name_kept;
+  }
+  let drawn = app_learn_js_expression_names_kept_drawn(item);
+  let b = equal(drawn, item);
+  if (not(b)) {
+    let code_drawn = app_learn_js_expression_code(drawn);
+    return code_drawn;
+  }
   let node_is = app_learn_js_expression_node_is(item);
   if (not(node_is)) {
     let text = app_learn_js_expression_value_code(item);

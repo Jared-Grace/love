@@ -1,3 +1,4 @@
+import { app_learn_js_expression_names_long_kept } from "./app_learn_js_expression_names_long_kept.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_parse_expression } from "./js_parse_expression.mjs";
 import { app_learn_js_expression_rights_unread } from "./app_learn_js_expression_rights_unread.mjs";
@@ -35,5 +36,6 @@ export function app_learn_js_program_step_slice_shape(
       : 0;
     property_set(called, "value", given);
   }
-  return apart;
+  let kept = app_learn_js_expression_names_long_kept(apart);
+  return kept;
 }
