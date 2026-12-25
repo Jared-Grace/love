@@ -1,3 +1,6 @@
+import { qa_app_e2e_happy_run_latest } from "./qa_app_e2e_happy_run_latest.mjs";
+import { catch_error_text_or_null_async } from "./catch_error_text_or_null_async.mjs";
+import { null_is } from "./null_is.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { text_split_comma } from "./text_split_comma.mjs";
 import { git_head_commit } from "./git_head_commit.mjs";
@@ -33,23 +36,39 @@ export async function html_update_latest_promote_deploy_multiple(
   for (let search of sound) {
     await app_shared_build(search);
   }
+  ("2026-12-25: each app is walked the whole way through after its build and before anything is copied, as the one-app sending does. Until then this sent with no walk at all. A walk that fails refuses that app alone, the same as a red gate does above. Rejected: throwing, which would hold every other app back for one course that cannot be finished.");
+  let walked = [];
+  for (let search of sound) {
+    async function search_walk() {
+      await qa_app_e2e_happy_run_latest(search);
+    }
+    let failed = await catch_error_text_or_null_async(search_walk);
+    if (null_is(failed)) {
+      walked.push(search);
+    } else {
+      refused.push({
+        search,
+        walk: failed,
+      });
+    }
+  }
   async function promote() {
     let copied = {};
-    for (let search of sound) {
+    for (let search of walked) {
       copied[search] = await html_public_from_latest(search);
     }
     return copied;
   }
   let published = null;
   let cloudflare = null;
-  if (greater_than(sound.length, 0)) {
+  if (greater_than(walked.length, 0)) {
     published = await firebase_deploy_promote_generic(promote);
     ("2026-11-03, at the human's asking: a standard send reaches Firebase and Cloudflare together, the same as the one-app sending beside this.");
     cloudflare = await cloudflare_pages_deploy();
   }
   let r = {
     head,
-    sent: sound,
+    sent: walked,
     refused,
     published,
     cloudflare,
