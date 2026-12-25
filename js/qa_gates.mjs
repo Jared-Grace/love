@@ -1,3 +1,4 @@
+import { html_public_from_latest_unwalked_callers_gate_run } from "./html_public_from_latest_unwalked_callers_gate_run.mjs";
 import { app_learn_js_program_step_choices_short_gate_run } from "./app_learn_js_program_step_choices_short_gate_run.mjs";
 import { guard_gate_run } from "./guard_gate_run.mjs";
 import { app_bible_sermons_copy_check } from "./app_bible_sermons_copy_check.mjs";
@@ -833,6 +834,7 @@ export function qa_gates() {
     function_top_level_comment_gate_run,
     functions_shadowing_gate_run,
     file_overwrite_unfenced_callers_gate_run,
+    html_public_from_latest_unwalked_callers_gate_run,
     functions_parameters_unread_gate_run,
     functions_locals_unread_gate_run,
     functions_parameters_unread_computed_gate_run,
