@@ -1,10 +1,8 @@
+import { qa_app_e2e_happy_run_latest } from "./qa_app_e2e_happy_run_latest.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { qa_app_commit_gate_run_reuse } from "./qa_app_commit_gate_run_reuse.mjs";
 import { property_get } from "./property_get.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
-import { app_shared_name_search } from "./app_shared_name_search.mjs";
-import { app_shared_name_latest_text } from "./app_shared_name_latest_text.mjs";
-import { qa_app_e2e_happy_run } from "./qa_app_e2e_happy_run.mjs";
 export async function html_public_from_latest_check(search) {
   "$plain search";
   "Refuses, by throwing, unless one app is fit to be moved from the stage it waits at into the folder people are sent: every gate that reaches what the app ships is green, and the app can be walked the whole way through as somebody who gets every question right.";
@@ -15,7 +13,5 @@ export async function html_public_from_latest_check(search) {
   let judged = await qa_app_commit_gate_run_reuse(search);
   let deployable = property_get(judged, "deployable");
   true_is_assert_json(deployable, judged);
-  let app_name = await app_shared_name_search(search);
-  let stage_name = app_shared_name_latest_text();
-  await qa_app_e2e_happy_run(app_name, stage_name);
+  await qa_app_e2e_happy_run_latest(search);
 }

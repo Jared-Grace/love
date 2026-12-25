@@ -1,3 +1,4 @@
+import { qa_app_e2e_happy_run_latest } from "./qa_app_e2e_happy_run_latest.mjs";
 import { qa_app_commit_gate_run_reuse } from "./qa_app_commit_gate_run_reuse.mjs";
 import { property_get } from "./property_get.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
@@ -17,6 +18,8 @@ export async function html_update_latest_promote_deploy(search) {
   true_is_assert_json(deployable, judged);
   await app_shared_build(search);
   ("An app with a browser walk must pass it before anything is copied or sent, and the walk runs here because the build just above has made the dev bundle from the same source about to ship - a walk run earlier would be checking the previous build.");
+  ("2026-12-25, at the human's asking: before deploying, the app is walked the whole way through on this machine, at the latest stage just built, as the two-step way of promoting already walked it. Until then this ran only the release walks, which name calendar alone, so learn_js went out with no walk at all.");
+  await qa_app_e2e_happy_run_latest(search);
   await app_release_walk_run(search);
   async function promote() {
     let copied = await html_public_from_latest(search);
