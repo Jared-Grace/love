@@ -1,3 +1,7 @@
+import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
+import { app_learn_js_operator_method_two_symbol } from "./app_learn_js_operator_method_two_symbol.mjs";
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { js_node_type } from "./js_node_type.mjs";
 import { equal } from "./equal.mjs";
@@ -103,6 +107,44 @@ export function app_learn_js_expression_parsed_meaning(node) {
         return acted;
       }
     }
+    ('2026-12-25: an action reached by a dot with nothing in its brackets, as "peace".toUpperCase(), or with two inputs, as "peace".slice(1, 3), means what it acts on, the dot and the action, then what each input means with only a comma between them, inside brackets of its own - as the shape writer spells each');
+    let member_called_is =
+      js_node_type_is(callee_node, "MemberExpression") &&
+      not(property_get(callee_node, "computed"));
+    if (member_called_is) {
+      let property_node = property_get(callee_node, "property");
+      let method_name = property_get(property_node, "name");
+      let symbol_none = app_learn_js_operator_method_none_symbol(method_name);
+      let symbol_two = app_learn_js_operator_method_two_symbol(method_name);
+      let none_is =
+        list_size_equal(handed_list, 0) &&
+        list_includes(
+          app_learn_js_operators_method_none_symbols(),
+          symbol_none,
+        );
+      let two_inputs_is =
+        list_size_equal(handed_list, 2) &&
+        list_includes(app_learn_js_operators_method_two_symbols(), symbol_two);
+      if (none_is || two_inputs_is) {
+        let acted_on_node2 = property_get(callee_node, "object");
+        let acted_meaning2 =
+          app_learn_js_expression_parsed_meaning(acted_on_node2);
+        let inputs_joined = list_map_join_separator(
+          handed_list,
+          app_learn_js_expression_parsed_meaning,
+          ",",
+        );
+        let acted_dotted = text_combine_multiple([
+          acted_meaning2,
+          ".",
+          method_name,
+          "(",
+          inputs_joined,
+          ")",
+        ]);
+        return acted_dotted;
+      }
+    }
     let handed = property_get(node, "arguments");
     let one_is = list_size_equal(handed, 1);
     if (one_is) {
@@ -161,6 +203,16 @@ export function app_learn_js_expression_parsed_meaning(node) {
       let read_meaning = app_learn_js_expression_parsed_meaning(read);
       let indexed = js_code_index(held_by_code, read_meaning);
       return indexed;
+    }
+    ('2026-12-25: a property read off anything but a name, as { name: "Ruth" }.name or people[1].first, means what it is read off inside brackets, then the dot and the name, as the shape writer spells one; read off a name, as a.length, it still means itself as written');
+    let held_by_named = property_get(node, "object");
+    let named_is = js_node_type_is(held_by_named, "Identifier");
+    if (not(named_is)) {
+      let held_meaning = app_learn_js_expression_parsed_meaning(held_by_named);
+      let key_node = property_get(node, "property");
+      let value = property_get(key_node, "name");
+      let read_off = text_combine_multiple(["(", held_meaning, ").", value]);
+      return read_off;
     }
     let property_read = js_unparse(node);
     return property_read;

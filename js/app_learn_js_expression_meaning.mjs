@@ -1,3 +1,7 @@
+import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
+import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
+import { app_learn_js_expression_pair_items } from "./app_learn_js_expression_pair_items.mjs";
+import { app_learn_js_operator_method_two_dotted } from "./app_learn_js_operator_method_two_dotted.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { list_is } from "./list_is.mjs";
 import { list_map_join_separator } from "./list_map_join_separator.mjs";
@@ -64,12 +68,37 @@ export function app_learn_js_expression_meaning(item) {
   }
   let before_is = app_learn_js_expression_node_before_is(item);
   if (before_is) {
+    ('2026-12-25: an action with nothing in its brackets, as .toUpperCase(), means what it acts on, then the action as it is written, as "peace".toUpperCase() - the way an action taking one input is written below, without its input');
+    let methods_none = app_learn_js_operators_method_none_symbols();
+    if (list_includes(methods_none, symbol)) {
+      let acted_none = text_combine_multiple([right_meaning, symbol]);
+      return acted_none;
+    }
     let one_sided = text_combine_multiple([symbol, "(", right_meaning, ")"]);
     return one_sided;
   }
   let left = property_get(item, "left");
   let left_meaning = app_learn_js_expression_meaning(left);
   ("2026-11-22: an action reached by a dot means what it acts on, then the dot and the action, then what is in its brackets inside brackets of its own, as a.slice((1+1)) - the way Math.floor((14/4)) is written above, so a pair a line needs round the inside is never forgiven");
+  ('2026-12-25: an action taking two inputs, as .slice(1, 3), means what it acts on, then the dot and the action, then what each input means with only a comma between them, inside brackets of its own, as "peace".slice(1,(1+2)). The two inputs mean the same whether they are still a pair to press or already pressed into a list, since either way they are what the brackets hold');
+  let methods_two = app_learn_js_operators_method_two_symbols();
+  if (list_includes(methods_two, symbol)) {
+    let inputs_two = app_learn_js_expression_pair_items(right);
+    let inputs_joined = list_map_join_separator(
+      inputs_two,
+      app_learn_js_expression_meaning,
+      ",",
+    );
+    let dotted = app_learn_js_operator_method_two_dotted(symbol);
+    let acted_two = text_combine_multiple([
+      left_meaning,
+      dotted,
+      "(",
+      inputs_joined,
+      ")",
+    ]);
+    return acted_two;
+  }
   let list = app_learn_js_operators_method();
   let method_is = list_includes(list, symbol);
   if (method_is) {

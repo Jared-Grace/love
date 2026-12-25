@@ -1,3 +1,4 @@
+import { app_learn_js_expression_written_shapes_dotted } from "./app_learn_js_expression_written_shapes_dotted.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_expression_written_shapes_numbers } from "./app_learn_js_expression_written_shapes_numbers.mjs";
 import { app_learn_js_expression_written_shapes_truths } from "./app_learn_js_expression_written_shapes_truths.mjs";
@@ -16,7 +17,8 @@ export function app_learn_js_expression_written_shapes() {
   let unpressed = app_learn_js_expression_written_shapes_unpressed();
   let arrays = app_learn_js_expression_written_shapes_arrays();
   let called = app_learn_js_expression_written_shapes_called();
-  let parts = [numbers, truths, unpressed, arrays, called];
+  let dotted = app_learn_js_expression_written_shapes_dotted();
+  let parts = [numbers, truths, unpressed, arrays, called, dotted];
   let shapes = list_concat_multiple(parts);
   return shapes;
 }
