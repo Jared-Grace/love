@@ -1,3 +1,4 @@
+import { g_verify_chapter_here_url } from "./g_verify_chapter_here_url.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { api_read } from "./api_read.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -6,7 +7,6 @@ import { equal } from "./equal.mjs";
 import { not_equal } from "./not_equal.mjs";
 import { g_chapter_code_next } from "./g_chapter_code_next.mjs";
 import { list_includes } from "./list_includes.mjs";
-import { g_verify_chapter_url } from "./g_verify_chapter_url.mjs";
 import { json_to } from "./json_to.mjs";
 import { app_g_verify_home_editing_now } from "./app_g_verify_home_editing_now.mjs";
 import { not } from "./not.mjs";
@@ -45,7 +45,7 @@ export async function app_g_verify_home_refresh(
         let object = await api_read(fn_name("g_verify_chapters_available"), []);
         let codes = property_get(object, "chapters");
         if (list_includes(codes, next_chapter)) {
-          location.href = g_verify_chapter_url(location.pathname, next_chapter);
+          location.href = g_verify_chapter_here_url(next_chapter);
           return;
         }
       }

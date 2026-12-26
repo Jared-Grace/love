@@ -24,7 +24,6 @@ import { emoji_arrow_right } from "./emoji_arrow_right.mjs";
 import { emoji_picture_frame } from "./emoji_picture_frame.mjs";
 import { emoji_home } from "./emoji_home.mjs";
 import { emoji_martial_arts_uniform } from "./emoji_martial_arts_uniform.mjs";
-import { emoji_check } from "./emoji_check.mjs";
 import { emoji_mobile } from "./emoji_mobile.mjs";
 import { emoji_music_notes } from "./emoji_music_notes.mjs";
 export function app_index_emojis() {
@@ -156,10 +155,6 @@ export function app_index_emojis() {
     {
       app_fn: fn_name("app_karate"),
       emoji: emoji_martial_arts_uniform(),
-    },
-    {
-      app_fn: fn_name("app_g_verify"),
-      emoji: emoji_check(),
     },
     {
       app_fn: fn_name("app_app"),

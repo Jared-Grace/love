@@ -21,12 +21,13 @@ export async function g_verify_books_urls() {
     port,
     slash,
     dev,
-    "/g_verify.html",
+    "/sandbox.html",
   ]);
   function book_url(book) {
     let chapter = property_get(book, "chapter");
     let url = g_verify_chapter_url(base, chapter);
-    return url;
+    let r = url + "#sermon_review";
+    return r;
   }
   let urls = list_map(books, book_url);
   return urls;

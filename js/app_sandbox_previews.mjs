@@ -1,3 +1,4 @@
+import { app_sandbox_previews_sermon_review_load } from "./app_sandbox_previews_sermon_review_load.mjs";
 import { app_sandbox_previews_g_ot_flags_load } from "./app_sandbox_previews_g_ot_flags_load.mjs";
 import { app_sandbox_previews_g_doctrine_issues_load } from "./app_sandbox_previews_g_doctrine_issues_load.mjs";
 import { fn_name } from "./fn_name.mjs";
@@ -100,6 +101,7 @@ export function app_sandbox_previews() {
     phone_photos: app_sandbox_previews_phone_photos_load,
     bible_offline_check: app_sandbox_previews_bible_offline_check_load,
     sermon_sweep: app_sandbox_previews_sermon_sweep_load,
+    sermon_review: app_sandbox_previews_sermon_review_load,
     photo_organizer: app_sandbox_previews_photo_organizer_load,
     picture_trial: app_sandbox_previews_picture_trial_load,
     g_doctrine_issues: app_sandbox_previews_g_doctrine_issues_load,
