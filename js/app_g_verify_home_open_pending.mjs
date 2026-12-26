@@ -12,12 +12,17 @@ export function app_g_verify_home_open_pending(
   selected_key,
   storage_key,
   verse_buttons,
+  approved_keys,
   view,
 ) {
-  arguments_assert(arguments, 5);
+  arguments_assert(arguments, 6);
   selected_key = verse;
   storage_session_specify_set(storage_key, verse);
-  app_g_verify_home_highlight_selected(selected_key, verse_buttons);
+  app_g_verify_home_highlight_selected(
+    selected_key,
+    verse_buttons,
+    approved_keys,
+  );
   html_clear(view);
   let msg = html_p_text(view, "Claude is writing v" + verse + "…");
   app_shared_text_deemphasized(msg);

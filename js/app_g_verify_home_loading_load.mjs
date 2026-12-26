@@ -14,6 +14,7 @@ export async function app_g_verify_home_loading_load(chapter_code) {
   let status = null;
   let chapter_state = null;
   let chapter_codes = [];
+  let done = null;
   async function initial_load() {
     chapter = await api_read_or(
       fn_name("g_sermon_write_read"),
@@ -48,6 +49,11 @@ export async function app_g_verify_home_loading_load(chapter_code) {
       chapters: [],
     });
     chapter_codes = property_get(object, "chapters");
+    done = await api_read_or(fn_name("g_verify_done"), [], {
+      chapters: [],
+      books: [],
+      progress: [],
+    });
   }
   await html_loading(initial_load);
   let included = list_includes(chapter_codes, chapter_code);
@@ -59,6 +65,7 @@ export async function app_g_verify_home_loading_load(chapter_code) {
     status,
     chapter_state,
     chapter_codes,
+    done,
   };
   return r;
 }

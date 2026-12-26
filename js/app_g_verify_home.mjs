@@ -23,6 +23,7 @@ export async function app_g_verify_home(context) {
   let status = property_get(loaded, "status");
   let chapter_state = property_get(loaded, "chapter_state");
   let chapter_codes = property_get(loaded, "chapter_codes");
+  let done = property_get(loaded, "done");
   function view_get() {
     let view = property_get(held, "view");
     return view;
@@ -44,6 +45,7 @@ export async function app_g_verify_home(context) {
       held,
       root,
       chapter_codes,
+      done,
       chapter_code,
       storage_key,
       refresh,

@@ -1,3 +1,6 @@
+import { list_first } from "./list_first.mjs";
+import { list_last } from "./list_last.mjs";
+import { greater_than } from "./greater_than.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { g_verify_chapters_available } from "./g_verify_chapters_available.mjs";
 import { property_get } from "./property_get.mjs";
@@ -18,10 +21,15 @@ export async function g_verify_done() {
   let available = await g_verify_chapters_available();
   let codes = property_get(available, "chapters");
   let chapters = [];
+  let started = [];
   for (let code of codes) {
     let state = await g_verify_chapter_next(code);
     if (g_verify_chapter_state_approved_is(state)) {
       list_add(chapters, code);
+    }
+    let approved_keys = property_get(state, "approved_keys");
+    if (greater_than(approved_keys.length, 0)) {
+      list_add(started, code);
     }
   }
   function book_of(code) {
@@ -56,9 +64,38 @@ export async function g_verify_done() {
       list_add(books, book);
     }
   }
+  ("A BOOK IS IN PROGRESS when at least one passage in it is approved and the book is not finished. It is paired with where review picks up: its first written chapter not yet finished, or its last written chapter when every written one is - opening a chapter already opens its first passage not yet approved.");
+  let list2 = started.map(book_of);
+  let started_books = list_unique(list2);
+  let progress = [];
+  for (let book_code of started_books) {
+    if (list_includes(books, book_code)) {
+      continue;
+    }
+    function in_book_started(c) {
+      let left3 = book_of(c);
+      let r4 = equal(left3, book_code);
+      return r4;
+    }
+    let written = codes.filter(in_book_started).sort();
+    function unfinished(c) {
+      let b2 = list_includes(chapters, c);
+      let r5 = not(b2);
+      return r5;
+    }
+    let open = written.filter(unfinished);
+    let chapter_code = greater_than(open.length, 0)
+      ? list_first(open)
+      : list_last(written);
+    list_add(progress, {
+      book_code,
+      chapter_code,
+    });
+  }
   let r2 = {
     chapters,
     books,
+    progress,
   };
   return r2;
 }

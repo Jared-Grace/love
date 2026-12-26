@@ -16,6 +16,7 @@ export function app_g_verify_home_render({
   held,
   root,
   chapter_codes,
+  done,
   chapter_code,
   storage_key,
   refresh,
@@ -40,12 +41,14 @@ export function app_g_verify_home_render({
   let wrap = app_g_verify_home_wrap(
     root,
     chapter_codes,
+    done,
     chapter_code,
     busy,
     status_shown,
     status_verse,
   );
   property_set(held, "view", null);
+  property_set(held, "approved_keys", approved_keys);
   let verse_buttons = {};
   let actions = app_g_verify_home_actions(
     held,

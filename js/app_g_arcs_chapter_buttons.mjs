@@ -23,5 +23,10 @@ export function app_g_arcs_chapter_buttons(
     status_working(code);
     await render();
   }
-  app_g_chapter_chooser(chooser, codes, chapter_code, go);
+  ("Nothing is coloured finished here: finished is the sermon review's word, and arcs have no review of their own yet.");
+  let done = {
+    chapters: [],
+    books: [],
+  };
+  app_g_chapter_chooser(chooser, codes, done, chapter_code, go);
 }

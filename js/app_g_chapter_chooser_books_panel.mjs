@@ -7,11 +7,12 @@ import { app_shared_bible_books_search_render } from "./app_shared_bible_books_s
 export function app_g_chapter_chooser_books_panel(
   destination,
   books_chapters,
+  done,
   chapter_code,
   go,
 ) {
   "The book picker of the verify page: the Bible readers' own searchable canon, offering only the books that have a sermon written; choosing one goes on to its chapters on the same sheet.";
-  arguments_assert(arguments, 4);
+  arguments_assert(arguments, 5);
   let panel = app_g_chapter_chooser_panel();
   let content = panel.content;
   app_shared_bible_panel_open(content, destination, panel.close);
@@ -31,6 +32,7 @@ export function app_g_chapter_chooser_books_panel(
       panel,
       destination,
       book_chapters,
+      done,
       book.book_code,
       chapter_code,
       go,
@@ -42,6 +44,6 @@ export function app_g_chapter_chooser_books_panel(
     books,
     on_open,
     book_code_current,
-    [],
+    done.books,
   );
 }

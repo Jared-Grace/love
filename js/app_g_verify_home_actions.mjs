@@ -26,7 +26,8 @@ export function app_g_verify_home_actions(
     let key = g_sermon_passage_verses_key(passage);
     property_set(held, "selected_key", key);
     storage_session_specify_set(storage_key, key);
-    app_g_verify_home_highlight_selected(key, verse_buttons);
+    let approved_keys = property_get(held, "approved_keys");
+    app_g_verify_home_highlight_selected(key, verse_buttons, approved_keys);
     let scripture = property_get(passage, "scripture");
     let lines = property_get(passage, "lines");
     let view = property_get(held, "view");
@@ -42,11 +43,13 @@ export function app_g_verify_home_actions(
   function open_pending(verse) {
     let selected_key = property_get(held, "selected_key");
     let view = property_get(held, "view");
+    let approved_keys = property_get(held, "approved_keys");
     let answer = app_g_verify_home_open_pending(
       verse,
       selected_key,
       storage_key,
       verse_buttons,
+      approved_keys,
       view,
     );
     let key = property_get(answer, "selected_key");
