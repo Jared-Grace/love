@@ -1,3 +1,4 @@
+import { page_route_fonts_google_cached } from "./page_route_fonts_google_cached.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_learn_js_happy_lesson_steps_max } from "./app_learn_js_happy_lesson_steps_max.mjs";
 import { app_learn_js_happy_walk_browsers } from "./app_learn_js_happy_walk_browsers.mjs";
@@ -76,6 +77,8 @@ export async function app_learn_js_happy_url_pieces_walked(
     async function on_page(page) {
       "the walk is taken on a screen the size of a phone, because a phone is what the course is held on - and the walk measures every screen it reaches, so a part too wide for a phone is caught there rather than by a learner scrolling sideways";
       await page_prepare(page);
+      ("2026-12-26: the fonts are fetched once for the whole walk rather than by every lesson's empty browser - three walks stopped at about lesson 430 with pages that never finished opening");
+      await page_route_fonts_google_cached(page);
       await page.goto(start);
       let size = {
         width: phone_test_width(),
