@@ -1,3 +1,4 @@
+import { app_shared_button_done_style_if } from "./app_shared_button_done_style_if.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div_centered } from "./html_div_centered.mjs";
 import { app_shared_spaced_small_gap } from "./app_shared_spaced_small_gap.mjs";
@@ -28,7 +29,9 @@ export function app_g_verify_home_verse_bar({
     function lambda9() {
       open_passage(passage);
     }
-    verse_buttons[key] = app_shared_button(bar, label, lambda9);
+    let button = app_shared_button(bar, label, lambda9);
+    app_shared_button_done_style_if(is_approved, false, button);
+    verse_buttons[key] = button;
   }
   passages.forEach(lambda10);
   if (not_equal(pending, null)) {
