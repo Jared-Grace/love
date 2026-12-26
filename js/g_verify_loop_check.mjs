@@ -1,4 +1,6 @@
-import {readFileSync} from "fs";
+import { g_verify_suggest_pending_first } from "./g_verify_suggest_pending_first.mjs";
+import { not_equal } from "./not_equal.mjs";
+import { readFileSync } from "fs";
 import { fn_name } from "./fn_name.mjs";
 import { g_verify_active_chapters_path } from "./g_verify_active_chapters_path.mjs";
 import { file_exists } from "./file_exists.mjs";
@@ -38,5 +40,14 @@ export async function g_verify_loop_check() {
   }
   let shared = chapters.filter(held_not);
   let result = await g_verify_loop_check_chapters(shared);
+  ("A suggestion sent on a chapter no writer is on - an older one being reviewed - is surfaced by this shared check alone, so exactly one loop answers it.");
+  let waiting = await g_verify_suggest_pending_first();
+  if (not_equal(waiting, null) && not(result.action.startsWith("suggest:"))) {
+    let r4 = {
+      books: result.books,
+      action: "suggest:" + waiting.chapter + ":" + waiting.key,
+    };
+    return r4;
+  }
   return result;
 }
