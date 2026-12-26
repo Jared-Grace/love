@@ -1,3 +1,5 @@
+import { app_learn_js_lesson_quiz_line_missing_variations_same_output } from "./app_learn_js_lesson_quiz_line_missing_variations_same_output.mjs";
+import { property_set } from "./property_set.mjs";
 import { property_get } from "./property_get.mjs";
 import { text_split_newline } from "./text_split_newline.mjs";
 import { html_div_code_dark } from "./html_div_code_dark.mjs";
@@ -56,8 +58,15 @@ export function app_learn_js_lesson_quiz_line_missing(
     answer_div,
   );
   ("ANY ORDER THAT WRITES OUT THE SAME THING IS RIGHT, because the line is asked inside its program: with only the first item logged, the items after it may come in any order");
-  let variations_kept = property_get(pieces, "variations");
-  let variation_first = list_first(variations_kept);
+  let variations_line = property_get(pieces, "variations");
+  let variation_first = list_first(variations_line);
+  let variations_kept =
+    app_learn_js_lesson_quiz_line_missing_variations_same_output(
+      lines,
+      index,
+      variations_line,
+    );
+  property_set(pieces, "variations", variations_kept);
   let variations_output =
     app_learn_js_lesson_quiz_line_missing_variations_output(
       lines,
