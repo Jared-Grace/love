@@ -1,3 +1,5 @@
+import { ebible_chapter_code_pad } from "./ebible_chapter_code_pad.mjs";
+import { giveaway_chapter_identifier } from "./giveaway_chapter_identifier.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_psalms_chapter_upload_plan } from "./giveaway_psalms_chapter_upload_plan.mjs";
 import { giveaway_archive_item_read_or_null } from "./giveaway_archive_item_read_or_null.mjs";
@@ -18,8 +20,10 @@ export async function giveaway_psalms_chapter_file_missing_send_parts(
   ("$plain folder_media");
   ("Sends ONE file that a psalm's box on archive.org is missing, in pieces, and answers what happened - the test that sending in pieces works before anything bigger leans on it.");
   ("It picks the biggest missing file, because a file of one piece would not test the joining at all. It sends only a file the box does not hold, so nothing public is written over.");
+  let chapter_code = ebible_chapter_code_pad("PSA", chapter);
+  let identifier = giveaway_chapter_identifier(chapter_code);
+  let live = await giveaway_archive_item_read_or_null(identifier);
   let plan = await giveaway_psalms_chapter_upload_plan(chapter, folder_media);
-  let live = await giveaway_archive_item_read_or_null(plan.identifier);
   let enabled = not_equal(live, null);
   true_is_assert_json(enabled, {
     identifier: plan.identifier,
