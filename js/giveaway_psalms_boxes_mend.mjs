@@ -1,3 +1,4 @@
+import { giveaway_archive_file_put_parts } from "./giveaway_archive_file_put_parts.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_psalms_boxes_whole_report } from "./giveaway_psalms_boxes_whole_report.mjs";
 import { equal } from "./equal.mjs";
@@ -7,7 +8,6 @@ import { giveaway_psalms_chapter_upload_plan } from "./giveaway_psalms_chapter_u
 import { list_includes } from "./list_includes.mjs";
 import { null_is } from "./null_is.mjs";
 import { file_read_buffer } from "./file_read_buffer.mjs";
-import { giveaway_archive_file_put_patient } from "./giveaway_archive_file_put_patient.mjs";
 import { true_is_assert_json } from "./true_is_assert_json.mjs";
 import { list_size } from "./list_size.mjs";
 import { giveaway_psalms_chapter_page_refresh } from "./giveaway_psalms_chapter_page_refresh.mjs";
@@ -60,7 +60,7 @@ export async function giveaway_psalms_boxes_mend(folder_media) {
           let body = made_is
             ? file.text
             : await file_read_buffer(file.path_on_disk);
-          let r = await giveaway_archive_file_put_patient(
+          let r = await giveaway_archive_file_put_parts(
             plan.identifier,
             file.path_in_item,
             body,
