@@ -1,9 +1,7 @@
-import { local_function_path_json } from "./local_function_path_json.mjs";
-import { file_overwrite_uncached } from "./file_overwrite_uncached.mjs";
-import { json_format_to } from "./json_format_to.mjs";
-import { g_verify_status_set } from "./g_verify_status_set.mjs";
+import { g_verify_status_path } from "./g_verify_status_path.mjs";
+import { firebase_storage_delete_absent_ok } from "./firebase_storage_delete_absent_ok.mjs";
 export async function g_verify_status_clear(chapter_code) {
-  let path = local_function_path_json(chapter_code, g_verify_status_set);
-  let status = { busy: false, verse: "", note: "" };
-  await file_overwrite_uncached(path, json_format_to(status));
+  "Removes the mark rather than writing an idle one: a missing mark already reads as not busy, so the bucket holds a file only for a chapter being written right now.";
+  let destination = g_verify_status_path(chapter_code);
+  await firebase_storage_delete_absent_ok(destination);
 }

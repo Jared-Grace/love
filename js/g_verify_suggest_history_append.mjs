@@ -1,8 +1,6 @@
-import { local_function_path_json } from "./local_function_path_json.mjs";
-import { file_exists } from "./file_exists.mjs";
-import { file_read_json } from "./file_read_json.mjs";
-import { file_overwrite_uncached } from "./file_overwrite_uncached.mjs";
-import { json_format_to } from "./json_format_to.mjs";
+import { g_verify_suggest_history_read } from "./g_verify_suggest_history_read.mjs";
+import { g_verify_suggest_history_path } from "./g_verify_suggest_history_path.mjs";
+import { firebase_upload_object_compressed } from "./firebase_upload_object_compressed.mjs";
 ("Append a submitted suggestion to a per-chapter history list, so the reviewer can");
 ("look back at any past suggestion for a passage. One growing list per chapter, in");
 ("submission order: a list of { verse, text }.");
@@ -11,20 +9,12 @@ export async function g_verify_suggest_history_append(
   verse,
   text,
 ) {
-  let path = local_function_path_json(
-    chapter_code,
-    g_verify_suggest_history_append,
-  );
-  let exists = await file_exists(path);
-  let list = [];
-  if (exists) {
-    list = await file_read_json(path);
-  }
+  let list = await g_verify_suggest_history_read(chapter_code);
   list.push({
     verse,
     text,
   });
-  let contents = json_format_to(list);
-  await file_overwrite_uncached(path, contents);
-  return path;
+  let destination = g_verify_suggest_history_path(chapter_code);
+  await firebase_upload_object_compressed(destination, list);
+  return destination;
 }

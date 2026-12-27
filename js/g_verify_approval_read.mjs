@@ -1,12 +1,10 @@
-import { local_function_path_json } from "./local_function_path_json.mjs";
-import { file_exists } from "./file_exists.mjs";
-import { file_read_json } from "./file_read_json.mjs";
-import { g_verify_approval_set } from "./g_verify_approval_set.mjs";
+import { g_verify_store_download } from "./g_verify_store_download.mjs";
+import { g_verify_approval_path } from "./g_verify_approval_path.mjs";
 export async function g_verify_approval_read(chapter_code) {
-  let path = local_function_path_json(chapter_code, g_verify_approval_set);
-  let exists = await file_exists(path);
-  if (exists) {
-    return await file_read_json(path);
-  }
-  return { approved: null };
+  "Read off the bucket, the one copy the review page and the sermon loop share wherever each is running.";
+  let destination = g_verify_approval_path(chapter_code);
+  let r = await g_verify_store_download(destination, {
+    approved: null,
+  });
+  return r;
 }
