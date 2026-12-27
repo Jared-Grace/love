@@ -1,6 +1,8 @@
+import { giveaway_psalms_boxes_whole_known } from "./giveaway_psalms_boxes_whole_known.mjs";
+import { giveaway_psalms_boxes_whole_report_skip } from "./giveaway_psalms_boxes_whole_report_skip.mjs";
+import { giveaway_psalms_boxes_whole_known_add } from "./giveaway_psalms_boxes_whole_known_add.mjs";
 import { giveaway_archive_file_put_parts } from "./giveaway_archive_file_put_parts.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
-import { giveaway_psalms_boxes_whole_report } from "./giveaway_psalms_boxes_whole_report.mjs";
 import { equal } from "./equal.mjs";
 import { list_add } from "./list_add.mjs";
 import { list_map_property } from "./list_map_property.mjs";
@@ -23,7 +25,13 @@ export async function giveaway_psalms_boxes_mend(folder_media) {
   ("★ THE SECOND ASKING IS THE PROOF, AND IT IS EXPECTED TO SAY FILING RATHER THAN WHOLE. A command that mends and then claims success on its own say-so has no way of being wrong. Asking the place again is the only honest answer. A box mended a moment ago is still being written into, so it comes back counted as filing - that is the right answer and not a half-failure, and a box that comes back short after this ran is a real one to look at.");
   ("★ A BOX HOLDING NOTHING AT ALL IS NAMED AND LEFT, BECAUSE SENDING THE WHOLE OF ONE IS NOT MENDING A GAP. The place answers about a box that was never made exactly as it answers about a box with no files in it, so a box whose very first file never went arrives here reported short of every file it was meant to hold. Treating that as a gap would make this command quietly send a whole box - forty-odd files and hundreds of megabytes - which is a new giving-away rather than the finishing of one, and is the sender's job and nobody else's. The difference matters most where the two answers could come apart: if the place ever said nothing about a box that does in fact hold files, mending the gap would send every public file in it again and put the box behind a person's review. Naming it and leaving it cannot be wrong in either case.");
   ("A box left this way is handed back under its own heading rather than counted among the failures, because nothing failed - the work is simply the sender's, run for that one chapter, and the page it writes comes with its first file.");
-  let before = await giveaway_psalms_boxes_whole_report(folder_media);
+  ("★ A BOX ALREADY SEEN WHOLE IS NOT ASKED ABOUT AGAIN. Asking every box costs an hour or two on a weak connection, and almost all of them are whole and stay whole, so the ones seen whole are written down and skipped. Deleting the written list makes the next run ask about every box again.");
+  let known_whole = await giveaway_psalms_boxes_whole_known();
+  let before = await giveaway_psalms_boxes_whole_report_skip(
+    folder_media,
+    known_whole,
+  );
+  await giveaway_psalms_boxes_whole_known_add(before.whole);
   let mended = [];
   let failed = [];
   let whole_box = [];
@@ -101,7 +109,14 @@ export async function giveaway_psalms_boxes_mend(folder_media) {
       });
     }
   }
-  let after = await giveaway_psalms_boxes_whole_report(folder_media);
+  let known_whole_after = await giveaway_psalms_boxes_whole_known();
+  let after = await giveaway_psalms_boxes_whole_report_skip(
+    folder_media,
+    known_whole_after,
+  );
+  let known_whole_now = await giveaway_psalms_boxes_whole_known_add(
+    after.whole,
+  );
   let done = {
     short_before: before.short_count,
     mended_count: list_size(mended),
@@ -114,6 +129,7 @@ export async function giveaway_psalms_boxes_mend(folder_media) {
     mended: mended,
     failed: failed,
     short: after.short,
+    whole_known_count: list_size(known_whole_now),
   };
   return done;
 }
