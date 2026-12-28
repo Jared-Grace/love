@@ -1,3 +1,4 @@
+import { error_text_with_causes } from "./error_text_with_causes.mjs";
 import { giveaway_psalms_boxes_whole_known } from "./giveaway_psalms_boxes_whole_known.mjs";
 import { giveaway_psalms_boxes_whole_report_skip } from "./giveaway_psalms_boxes_whole_report_skip.mjs";
 import { giveaway_psalms_boxes_whole_known_add } from "./giveaway_psalms_boxes_whole_known_add.mjs";
@@ -88,7 +89,7 @@ export async function giveaway_psalms_boxes_mend(folder_media) {
       }
       await giveaway_psalms_chapter_page_refresh(row.chapter, folder_media);
     } catch (e) {
-      threw_why = String(e);
+      threw_why = error_text_with_causes(e) + " @ " + (e.stack ?? "");
     }
     let well_is = null_is(threw_why);
     let row_done = {
