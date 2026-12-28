@@ -14,7 +14,33 @@ export async function facebook_composer_open(page) {
     await page.waitForSelector('[role=dialog][aria-label="Create post"]');
   } catch (e) {
     await sleep(5000);
-    await page.waitForSelector('[role=dialog][aria-label="Create post"]');
+    try {
+      await page.waitForSelector('[role=dialog][aria-label="Create post"]');
+    } catch (e2) {
+      ("★ A BOX NOT FOUND SAYS WHAT THE PAGE HELD. On 2026-12-25 and 2026-12-27 both waits failed with the finished box on screen, and the error stopped at the word 'failed' - so the cause behind the wait, the address, every dialog's label, and the labelled parents of each text box are kept in the error, which outlives the picture.");
+      let causes = [];
+      let x = e2;
+      while (x && causes.length < 4) {
+        let v = String(x.message || x);
+        causes.push(v);
+        x = x.cause;
+      }
+      function lambda(e3) {
+        let r = "the page could not be read: " + e3.message;
+        return r;
+      }
+      let held = await page
+        .evaluate(
+          "(function(){function up(e){var out=[];var x=e;var n=0;while(x&&n<40){var r=x.getAttribute&&x.getAttribute('role');var l=x.getAttribute&&x.getAttribute('aria-label');if(r||l){out.push((r?'[role='+r+']':'')+(l?'[aria-label='+l+']':''))}x=x.parentElement;n=n+1}return out.join(' < ')}var dialogs=[].slice.call(document.querySelectorAll('[role=dialog]')).map(function(e){return e.getAttribute('aria-label')||''});var boxes=[].slice.call(document.querySelectorAll('[role=textbox]')).map(up);return JSON.stringify({url:location.href,frames:window.frames.length,dialogs:dialogs,boxes:boxes})})()",
+        )
+        .catch(lambda);
+      throw new Error(
+        "the post box did not show: " +
+          causes.join(" / because ") +
+          "; page: " +
+          held,
+      );
+    }
   }
   await sleep(3000);
 }
