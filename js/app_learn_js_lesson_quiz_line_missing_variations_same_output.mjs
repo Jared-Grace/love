@@ -23,7 +23,9 @@ export function app_learn_js_lesson_quiz_line_missing_variations_same_output(
   function output_of(line) {
     let lines_filled = list_copy(lines);
     list_set(lines_filled, index, line);
-    let program = list_join_newline(lines_filled);
+    let joined = list_join_newline(lines_filled);
+    ("2026-12-28: the walk before a deploy froze for fourteen hours on a review, the page at a full core. An ordering of a line inside a loop can be a loop that never ends, n = 1 - n where the loop waits for n to reach 0, and every ordering is run here. The guard stops such a loop, the run then answers nothing, and the ordering is dropped as not writing out what the line did.");
+    let program = js_code_loops_guarded(joined);
     function run() {
       let written = eval_console_log_lines(program);
       let json = json_to(written);
