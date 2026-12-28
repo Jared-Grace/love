@@ -12,12 +12,10 @@ export async function g_verify_done_browser() {
   arguments_assert(arguments, 0);
   let available = await g_verify_chapters_available_browser();
   let codes = property_get(available, "chapters");
-  let approved_listed = await firebase_function_chapters_uploaded(
-    g_verify_approval_namespace(),
-  );
-  let generated = await firebase_function_chapters_uploaded(
-    g_sermon_generate_upload_namespace(),
-  );
+  let f_name = g_verify_approval_namespace();
+  let approved_listed = await firebase_function_chapters_uploaded(f_name);
+  let f_name2 = g_sermon_generate_upload_namespace();
+  let generated = await firebase_function_chapters_uploaded(f_name2);
   async function chapter_exists(code) {
     let r0 = list_includes(generated, code);
     return r0;
