@@ -17,6 +17,16 @@ service firebase.storage {
     match /function/g_verify_approval/uploads/{allPaths=**} {
       allow write: if request.auth != null && request.auth.token.email == "christrosetolife@gmail.com";
     }
+    // sermon review: the reviewer's suggestions, their history and the reviewed badge - sent from the review page, so only the owner, signed in
+    match /function/g_verify_suggest/uploads/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.token.email == "christrosetolife@gmail.com";
+    }
+    match /function/g_verify_suggest_history/uploads/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.token.email == "christrosetolife@gmail.com";
+    }
+    match /function/g_verify_reviewed/uploads/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.token.email == "christrosetolife@gmail.com";
+    }
     // bible_record: the owner's recorded passages - each one becomes a video posted with nobody looking again, so only the owner may add one
     match /bible_record/{allPaths=**} {
       allow write: if request.auth != null && request.auth.token.email == "christrosetolife@gmail.com";
