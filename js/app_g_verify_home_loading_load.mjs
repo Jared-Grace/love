@@ -21,38 +21,35 @@ export async function app_g_verify_home_loading_load(chapter_code) {
   let chapter_codes = [];
   let done = null;
   async function initial_load() {
-    chapter = await catch_value_async(
-      function chapter_get() {
-        return g_sermon_write_download_or_empty(chapter_code);
-      },
-      {
-        chapter_code: chapter_code,
-        passages: [],
-      },
-    );
-    status = await catch_value_async(
-      function status_get() {
-        return g_verify_status_read(chapter_code);
-      },
-      {
-        busy: false,
-        verse: "",
-        note: "",
-      },
-    );
-    chapter_state = await catch_value_async(
-      function state_get() {
-        return g_verify_chapter_next_browser(chapter_code);
-      },
-      {
-        approved: "",
-        approved_keys: [],
-        unreviewed: [],
-        latest: null,
-        next: null,
-        action: "wait",
-      },
-    );
+    async function chapter_get() {
+      let r2 = await g_sermon_write_download_or_empty(chapter_code);
+      return r2;
+    }
+    chapter = await catch_value_async(chapter_get, {
+      chapter_code: chapter_code,
+      passages: [],
+    });
+    async function status_get() {
+      let r3 = await g_verify_status_read(chapter_code);
+      return r3;
+    }
+    status = await catch_value_async(status_get, {
+      busy: false,
+      verse: "",
+      note: "",
+    });
+    async function state_get() {
+      let r4 = await g_verify_chapter_next_browser(chapter_code);
+      return r4;
+    }
+    chapter_state = await catch_value_async(state_get, {
+      approved: "",
+      approved_keys: [],
+      unreviewed: [],
+      latest: null,
+      next: null,
+      action: "wait",
+    });
     let object = await catch_value_async(g_verify_chapters_available_browser, {
       chapters: [],
     });
