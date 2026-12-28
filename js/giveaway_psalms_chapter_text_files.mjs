@@ -1,8 +1,8 @@
+import { ebible_chapter_verses_storage_outcome_patient } from "./ebible_chapter_verses_storage_outcome_patient.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { giveaway_bible_folder } from "./giveaway_bible_folder.mjs";
 import { ebible_chapter_code_pad } from "./ebible_chapter_code_pad.mjs";
 import { giveaway_passage_text_file_names } from "./giveaway_passage_text_file_names.mjs";
-import { ebible_chapter_verses_storage_outcome } from "./ebible_chapter_verses_storage_outcome.mjs";
 import { false_is_assert } from "./false_is_assert.mjs";
 import { list_empty_not_is_assert } from "./list_empty_not_is_assert.mjs";
 import { giveaway_bible_verses_rendered } from "./giveaway_bible_verses_rendered.mjs";
@@ -18,7 +18,7 @@ export async function giveaway_psalms_chapter_text_files(chapter) {
   let bible_folder = giveaway_bible_folder();
   let chapter_code = ebible_chapter_code_pad("PSA", chapter);
   let named = giveaway_passage_text_file_names(chapter_code, bible_folder);
-  let outcome = await ebible_chapter_verses_storage_outcome(
+  let outcome = await ebible_chapter_verses_storage_outcome_patient(
     bible_folder,
     chapter_code,
   );
