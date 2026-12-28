@@ -21,10 +21,8 @@ export function app_g_verify_view_approve_bar(
   html_centered(approve_bar);
   async function on_approve() {
     try {
-      await app_shared_api({
-        f_name: fn_name("g_verify_approval_add"),
-        args: [chapter_code, verse],
-      });
+      await app_g_verify_sign_in_ensure(approve_bar);
+      await g_verify_approval_add_browser(chapter_code, verse);
       html_clear(approve_bar);
       let done = html_p_text(approve_bar, "Approved v" + verse + " ✓");
       app_shared_text_deemphasized(done);

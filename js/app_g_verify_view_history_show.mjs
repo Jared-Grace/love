@@ -21,10 +21,7 @@ export async function app_g_verify_view_history_show(
 ) {
   arguments_assert(arguments, 3);
   try {
-    let all = await app_shared_api({
-      f_name: fn_name("g_verify_suggest_history_read"),
-      args: [chapter_code],
-    });
+    let all = await g_verify_suggest_history_read(chapter_code);
     let mine = [];
     function lambda_hist(h) {
       let left = property_get(h, "verse");

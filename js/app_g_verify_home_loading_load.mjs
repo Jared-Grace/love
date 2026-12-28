@@ -1,12 +1,17 @@
 import { arguments_assert } from "./arguments_assert.mjs";
-import { api_read_or } from "./api_read_or.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { property_get } from "./property_get.mjs";
 import { html_loading } from "./html_loading.mjs";
 import { list_includes } from "./list_includes.mjs";
 import { not } from "./not.mjs";
+import { catch_value_async } from "./catch_value_async.mjs";
+import { g_sermon_write_download_or_empty } from "./g_sermon_write_download_or_empty.mjs";
+import { g_verify_status_read } from "./g_verify_status_read.mjs";
+import { g_verify_chapter_next_browser } from "./g_verify_chapter_next_browser.mjs";
+import { g_verify_chapters_available_browser } from "./g_verify_chapters_available_browser.mjs";
+import { g_verify_done_browser } from "./g_verify_done_browser.mjs";
 export async function app_g_verify_home_loading_load(chapter_code) {
   "Everything the verify page has to fetch before it can draw anything: the chapter being written, how the writing is going, where the chapter has got to, and the list of chapters there are.";
+  "ALL OF IT IS READ OFF THE BUCKET, which anyone may read, so the page works away from the machine that writes the sermons.";
   "EACH READ IS GIVEN A STANDING-IN ANSWER rather than being allowed to fail, because the chapter may not have been started yet and an empty page is the right thing to show when it has not.";
   "THE CHAPTER BEING LOOKED AT IS PUT INTO THE LIST IF IT IS NOT THERE, so the chooser can always show where you are even before anything has been written for it.";
   arguments_assert(arguments, 1);
@@ -16,26 +21,29 @@ export async function app_g_verify_home_loading_load(chapter_code) {
   let chapter_codes = [];
   let done = null;
   async function initial_load() {
-    chapter = await api_read_or(
-      fn_name("g_sermon_write_read"),
-      [chapter_code],
+    chapter = await catch_value_async(
+      function chapter_get() {
+        return g_sermon_write_download_or_empty(chapter_code);
+      },
       {
         chapter_code: chapter_code,
         passages: [],
       },
     );
-    status = await api_read_or(
-      fn_name("g_verify_status_read"),
-      [chapter_code],
+    status = await catch_value_async(
+      function status_get() {
+        return g_verify_status_read(chapter_code);
+      },
       {
         busy: false,
         verse: "",
         note: "",
       },
     );
-    chapter_state = await api_read_or(
-      fn_name("g_verify_chapter_next"),
-      [chapter_code],
+    chapter_state = await catch_value_async(
+      function state_get() {
+        return g_verify_chapter_next_browser(chapter_code);
+      },
       {
         approved: "",
         approved_keys: [],
@@ -45,11 +53,11 @@ export async function app_g_verify_home_loading_load(chapter_code) {
         action: "wait",
       },
     );
-    let object = await api_read_or(fn_name("g_verify_chapters_available"), [], {
+    let object = await catch_value_async(g_verify_chapters_available_browser, {
       chapters: [],
     });
     chapter_codes = property_get(object, "chapters");
-    done = await api_read_or(fn_name("g_verify_done"), [], {
+    done = await catch_value_async(g_verify_done_browser, {
       chapters: [],
       books: [],
       progress: [],

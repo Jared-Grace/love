@@ -31,16 +31,11 @@ export function app_g_verify_view_suggest_and_reviewed_bars({
   async function on_suggest() {
     try {
       let value5 = html_value_get(suggest_area);
-      await app_shared_api({
-        f_name: fn_name("g_verify_suggest_set"),
-        args: [chapter_code, verse, value5],
-      });
+      await app_g_verify_sign_in_ensure(suggest_bar);
+      await g_verify_suggest_set_browser(chapter_code, verse, value5);
       ("also record it in the per-passage history so it can be viewed later; non-fatal if it fails");
       try {
-        await app_shared_api({
-          f_name: fn_name("g_verify_suggest_history_append"),
-          args: [chapter_code, verse, value5],
-        });
+        await g_verify_suggest_history_append_browser(chapter_code, verse, value5);
       } catch (ignore_hist) {
         ignore_hist;
       }
@@ -50,10 +45,7 @@ export function app_g_verify_view_suggest_and_reviewed_bars({
       app_g_verify_view_draft_drop(draft_key, base_key);
       ("a fresh suggestion supersedes any prior reviewed-badge, so clear the marker and hide the badge until this new one is reviewed");
       try {
-        await app_shared_api({
-          f_name: fn_name("g_verify_reviewed_set"),
-          args: [chapter_code, "", ""],
-        });
+        await g_verify_reviewed_set_browser(chapter_code, "", "");
       } catch (ignore_clear) {
         ignore_clear;
       }

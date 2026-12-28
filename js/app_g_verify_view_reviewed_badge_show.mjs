@@ -20,10 +20,7 @@ export function app_g_verify_view_reviewed_badge_show(
   arguments_assert(arguments, 6);
   async function reviewed_show() {
     try {
-      let r = await app_shared_api({
-        f_name: fn_name("g_verify_reviewed_read"),
-        args: [chapter_code],
-      });
+      let r = await g_verify_reviewed_read(chapter_code);
       let reviewed_verse = property_get(r, "verse");
       if (equal(reviewed_verse, verse)) {
         let note = property_get(r, "note");

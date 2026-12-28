@@ -23,20 +23,14 @@ export async function app_g_verify_home_refresh(
     return;
   }
   try {
-    let fresh_chapter = await api_read(fn_name("g_sermon_write_read"), [
-      chapter_code,
-    ]);
-    let fresh_status = await api_read(fn_name("g_verify_status_read"), [
-      chapter_code,
-    ]);
-    let fresh_state = await api_read(fn_name("g_verify_chapter_next"), [
-      chapter_code,
-    ]);
+    let fresh_chapter = await g_sermon_write_download_or_empty(chapter_code);
+    let fresh_status = await g_verify_status_read(chapter_code);
+    let fresh_state = await g_verify_chapter_next_browser(chapter_code);
     if (chapter_advance_armed) {
       let fully_approved = g_verify_chapter_state_approved_is(fresh_state);
       if (fully_approved) {
         let next_chapter = g_chapter_code_next(chapter_code);
-        let object = await api_read(fn_name("g_verify_chapters_available"), []);
+        let object = await g_verify_chapters_available_browser();
         let codes = property_get(object, "chapters");
         if (list_includes(codes, next_chapter)) {
           location.href = g_verify_chapter_here_url(next_chapter);

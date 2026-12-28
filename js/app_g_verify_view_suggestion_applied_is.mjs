@@ -12,10 +12,7 @@ export async function app_g_verify_view_suggestion_applied_is(
 ) {
   arguments_assert(arguments, 3);
   try {
-    let all = await app_shared_api({
-      f_name: fn_name("g_verify_suggest_history_read"),
-      args: [chapter_code],
-    });
+    let all = await g_verify_suggest_history_read(chapter_code);
     let mine = [];
     function lambda_mine(h) {
       let one = property_get(h, "verse");
