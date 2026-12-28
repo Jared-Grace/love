@@ -11,9 +11,8 @@ export async function g_verify_done() {
   ("Which chapters and which books the sermon review has finished, read off the written chapters on this machine.");
   let available = await g_verify_chapters_available();
   let codes = property_get(available, "chapters");
-  let approved_listed = await firebase_function_chapters_uploaded(
-    g_verify_approval_namespace(),
-  );
+  let f_name = g_verify_approval_namespace();
+  let approved_listed = await firebase_function_chapters_uploaded(f_name);
   let r = await g_verify_done_generic(
     codes,
     approved_listed,
