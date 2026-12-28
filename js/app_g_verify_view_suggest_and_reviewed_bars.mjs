@@ -1,11 +1,13 @@
+import { app_g_verify_sign_in_ensure } from "./app_g_verify_sign_in_ensure.mjs";
+import { g_verify_suggest_set_browser } from "./g_verify_suggest_set_browser.mjs";
+import { g_verify_suggest_history_append_browser } from "./g_verify_suggest_history_append_browser.mjs";
+import { g_verify_reviewed_set_browser } from "./g_verify_reviewed_set_browser.mjs";
 import { app_g_verify_view_reviewed_badge_show } from "./app_g_verify_view_reviewed_badge_show.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { html_div } from "./html_div.mjs";
 import { html_style_margin_top } from "./html_style_margin_top.mjs";
 import { html_centered } from "./html_centered.mjs";
 import { html_value_get } from "./html_value_get.mjs";
-import { app_shared_api } from "./app_shared_api.mjs";
-import { fn_name } from "./fn_name.mjs";
 import { html_clear } from "./html_clear.mjs";
 import { html_p_text } from "./html_p_text.mjs";
 import { app_shared_text_deemphasized } from "./app_shared_text_deemphasized.mjs";
@@ -35,7 +37,11 @@ export function app_g_verify_view_suggest_and_reviewed_bars({
       await g_verify_suggest_set_browser(chapter_code, verse, value5);
       ("also record it in the per-passage history so it can be viewed later; non-fatal if it fails");
       try {
-        await g_verify_suggest_history_append_browser(chapter_code, verse, value5);
+        await g_verify_suggest_history_append_browser(
+          chapter_code,
+          verse,
+          value5,
+        );
       } catch (ignore_hist) {
         ignore_hist;
       }
