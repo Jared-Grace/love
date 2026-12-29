@@ -1,3 +1,5 @@
+import { property_exists_not } from "./property_exists_not.mjs";
+import { js_code_index } from "./js_code_index.mjs";
 import { app_learn_js_expression_name_kept_is } from "./app_learn_js_expression_name_kept_is.mjs";
 import { app_learn_js_expression_names_kept_drawn } from "./app_learn_js_expression_names_kept_drawn.mjs";
 import { equal } from "./equal.mjs";
@@ -82,6 +84,37 @@ export function app_learn_js_expression_paint(parent, item, on_operator) {
     }
     html_span_text(node_span, ")");
     on_operator(item, function_piece, node_span);
+    return;
+  }
+  let index_read_is =
+    app_learn_js_expression_node_index_is(item) &&
+    property_exists_not(item, "name");
+  if (index_read_is) {
+    ("2026-12-29: an item read off an array that is a step of its own, as ",
+      fn_name("app_learn_js_expression_node_index_read"),
+      " makes one, is written as the array as it stands, pressed in its turn as a property's object is, then the brackets as the piece pressed: [0] whole once the index is a value, the opening bracket alone while the index is still to be worked out inside them");
+    let symbol_index = property_get(item, "operator");
+    let rank_index = app_learn_js_operator_rank(symbol_index);
+    let array_read = property_get(item, "left");
+    app_learn_js_expression_paint_side(
+      node_span,
+      array_read,
+      rank_index,
+      on_operator,
+    );
+    let index_read = property_get(item, "right");
+    let index_read_node_is = app_learn_js_expression_node_is(index_read);
+    if (not(index_read_node_is)) {
+      let index_read_code = app_learn_js_expression_code(index_read);
+      let brackets_text = js_code_index("", index_read_code);
+      let brackets_piece = html_span_text(node_span, brackets_text);
+      on_operator(item, brackets_piece, node_span);
+      return;
+    }
+    let bracket_piece = html_span_text(node_span, "[");
+    app_learn_js_expression_paint(node_span, index_read, on_operator);
+    html_span_text(node_span, "]");
+    on_operator(item, bracket_piece, node_span);
     return;
   }
   if (app_learn_js_expression_node_index_is(item)) {

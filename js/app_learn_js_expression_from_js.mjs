@@ -1,3 +1,6 @@
+import { list_is } from "./list_is.mjs";
+import { app_learn_js_expression_value_long_is } from "./app_learn_js_expression_value_long_is.mjs";
+import { app_learn_js_expression_node_index_read } from "./app_learn_js_expression_node_index_read.mjs";
 import { app_learn_js_expression_from_js_literal } from "./app_learn_js_expression_from_js_literal.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { app_learn_js_operator_method_none_symbol } from "./app_learn_js_operator_method_none_symbol.mjs";
@@ -227,8 +230,18 @@ export function app_learn_js_expression_from_js(node, values) {
       }
       let computed = property_get(node, "computed");
       let read = property_get(node, "property");
+      ("2026-12-29, at the human's asking, of a.length and a[i] in the lesson on adding two arrays item by item: it doesn't substitute [7, 8] for a first? So an array written out small, as their rule of 2026-12-25 has it, is read first, as JavaScript reads it - a, then .length or the index - and only a long one keeps its name as one press");
+      let array_read_is =
+        list_is(items) && not(app_learn_js_expression_value_long_is(items));
       if (computed) {
         let index = app_learn_js_expression_from_js(read, values);
+        if (array_read_is) {
+          let indexed_read = app_learn_js_expression_node_index_read(
+            held,
+            index,
+          );
+          return indexed_read;
+        }
         let indexed = app_learn_js_expression_node_index(
           array_name,
           items,
@@ -238,6 +251,15 @@ export function app_learn_js_expression_from_js(node, values) {
       }
       let read_name = property_get(read, "name");
       if (equal(read_name, "length")) {
+        if (array_read_is) {
+          let property_symbol_length = app_learn_js_operator_property_symbol();
+          let length_read = app_learn_js_expression_node(
+            held,
+            property_symbol_length,
+            read_name,
+          );
+          return length_read;
+        }
         let length_code = js_code_length(array_name);
         let size = list_size(items);
         let length = app_learn_js_expression_name(length_code, size);

@@ -295,6 +295,31 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     ("2026-11-11, so a for loop can run while i < a.length: a.length is read as one name holding the array's size, one press, as the expression lessons read it. Not picked: reading a first and then its length, the order JavaScript reads it in, which writes the whole array into the line in place of the name the lesson is about");
     let array_name2 = property_path_get_2(piece, "object", "name");
     let items3 = property_get(values_held, array_name2);
+    ("2026-12-29, at the human's asking, of a.length in the lesson on adding two arrays item by item: it doesn't substitute [7, 8] for a first? So an array written out small is read as p.name is below, a as its own step and then .length off the array it gave; a long one and a string are still one name holding the size");
+    let array_read_is =
+      list_is(items3) && not(app_learn_js_expression_value_long_is(items3));
+    if (array_read_is) {
+      let array_piece = property_get(piece, "object");
+      let array_read = app_learn_js_program_trace_piece(
+        state,
+        array_piece,
+        true,
+      );
+      let property_symbol_length = app_learn_js_operator_property_symbol();
+      let length_read = app_learn_js_expression_node(
+        array_read,
+        property_symbol_length,
+        "length",
+      );
+      let value_length = app_learn_js_program_trace_piece_solved(
+        state,
+        piece,
+        length_read,
+        from,
+        to,
+      );
+      return value_length;
+    }
     let length_code = js_code_length(array_name2);
     ("2026-11-13, so a loop can run over a string's letters while i < s.length: a string's length is read the same way, as one name holding how many letters it has");
     let size = null;

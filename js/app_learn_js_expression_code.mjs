@@ -1,3 +1,5 @@
+import { property_exists_not } from "./property_exists_not.mjs";
+import { fn_name } from "./fn_name.mjs";
 import { app_learn_js_expression_name_kept_is } from "./app_learn_js_expression_name_kept_is.mjs";
 import { app_learn_js_expression_names_kept_drawn } from "./app_learn_js_expression_names_kept_drawn.mjs";
 import { equal } from "./equal.mjs";
@@ -65,6 +67,22 @@ export function app_learn_js_expression_code(item) {
     let inputs_code = list_join_comma_space(input_codes);
     let called_code = js_code_called(function_name, inputs_code);
     return called_code;
+  }
+  let index_read_is =
+    app_learn_js_expression_node_index_is(item) &&
+    property_exists_not(item, "name");
+  if (index_read_is) {
+    ("2026-12-29: an item read off an array that is a step of its own, as ",
+      fn_name("app_learn_js_expression_node_index_read"),
+      " makes one, is written as the array as it stands, a or [7, 8], then the index in brackets");
+    let symbol_index = property_get(item, "operator");
+    let rank_index = app_learn_js_operator_rank(symbol_index);
+    let array_read = property_get(item, "left");
+    let array_code = app_learn_js_expression_side_code(array_read, rank_index);
+    let index_read = property_get(item, "right");
+    let index_read_code = app_learn_js_expression_code(index_read);
+    let indexed_read = js_code_index(array_code, index_read_code);
+    return indexed_read;
   }
   if (app_learn_js_expression_node_index_is(item)) {
     ("2026-11-09: an item read by its index is written with the array's name and the index inside its brackets, which gather the index whatever it holds");

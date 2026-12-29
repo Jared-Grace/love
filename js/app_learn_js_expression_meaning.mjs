@@ -1,3 +1,5 @@
+import { fn_name } from "./fn_name.mjs";
+import { property_exists_not } from "./property_exists_not.mjs";
 import { app_learn_js_operators_method_none_symbols } from "./app_learn_js_operators_method_none_symbols.mjs";
 import { app_learn_js_operators_method_two_symbols } from "./app_learn_js_operators_method_two_symbols.mjs";
 import { app_learn_js_expression_pair_items } from "./app_learn_js_expression_pair_items.mjs";
@@ -48,6 +50,16 @@ export function app_learn_js_expression_meaning(item) {
   let right = property_get(item, "right");
   let right_meaning = app_learn_js_expression_meaning(right);
   if (app_learn_js_expression_node_index_is(item)) {
+    ("2026-12-29: an array that is a step of its own, as ",
+      fn_name("app_learn_js_expression_node_index_read"),
+      " makes one, means what it means, in brackets as a property's object does");
+    if (property_exists_not(item, "name")) {
+      let array_read = property_get(item, "left");
+      let array_meaning = app_learn_js_expression_meaning(array_read);
+      let array_bracketed = text_combine_multiple(["(", array_meaning, ")"]);
+      let indexed_read = js_code_index(array_bracketed, right_meaning);
+      return indexed_read;
+    }
     let array_name = property_get(item, "name");
     let indexed = js_code_index(array_name, right_meaning);
     return indexed;
