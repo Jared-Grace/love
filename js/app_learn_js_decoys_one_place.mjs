@@ -65,6 +65,11 @@ export function app_learn_js_decoys_one_place(value) {
         list_set(last_changed, index, last_change);
         list_add(variants, last_changed);
       }
+      ("2026-12-29: and last of all the last item written once too often, as [{}, {}, {}] to [{}, {}, {}, {}], for an array whose last item has nothing wrong in one place to give, as an empty object has not");
+      let one_more = list_copy(value);
+      let last_again = list_last(value);
+      list_add(one_more, last_again);
+      list_add(variants, one_more);
     }
     if (equal(size, 1)) {
       ("an array of one item: the item left off, or written twice");
