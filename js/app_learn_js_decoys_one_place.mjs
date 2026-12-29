@@ -1,3 +1,4 @@
+import { list_last } from "./list_last.mjs";
 import { list_empty_is } from "./list_empty_is.mjs";
 import { text_upper_to } from "./text_upper_to.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
@@ -56,6 +57,14 @@ export function app_learn_js_decoys_one_place(value) {
       let value2 = list_first(value);
       list_set(first_again, index, value2);
       list_add(variants, first_again);
+      ("2026-12-29: and the last item made wrong in one place itself, as [2, 2, 2] to [2, 2, 3], so an array whose items are all alike, whose other wrong arrays all come out [2, 2] or itself, still has two of its own kind to stand beside it. Last, so an array the ones above already serve keeps the choices it had");
+      let last = list_last(value);
+      let last_changes = app_learn_js_decoys_one_place(last);
+      for (let last_change of last_changes) {
+        let last_changed = list_copy(value);
+        list_set(last_changed, index, last_change);
+        list_add(variants, last_changed);
+      }
     }
     if (equal(size, 1)) {
       ("an array of one item: the item left off, or written twice");
