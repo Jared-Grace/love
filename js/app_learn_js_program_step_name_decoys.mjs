@@ -1,3 +1,5 @@
+import { fn_name } from "./fn_name.mjs";
+import { list_copy_reverse } from "./list_copy_reverse.mjs";
 import { app_learn_js_decoys_same_kind_fill } from "./app_learn_js_decoys_same_kind_fill.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { boolean_is } from "./boolean_is.mjs";
@@ -27,7 +29,11 @@ export function app_learn_js_program_step_name_decoys(name, value, state) {
   let before = property_get(state, "held_before");
   if (property_exists(before, name)) {
     let olds = property_get(before, name);
-    for (let old_value of olds) {
+    ("2026-12-29: the most recent first, so that when the choices are cut down to a few, by ",
+      fn_name("app_learn_js_decoys_closest"),
+      ", a loop's counter keeps the value it held one step before rather than the value it started at");
+    let olds_newest_first = list_copy_reverse(olds);
+    for (let old_value of olds_newest_first) {
       list_add_if_not_includes(decoys, old_value);
     }
   }

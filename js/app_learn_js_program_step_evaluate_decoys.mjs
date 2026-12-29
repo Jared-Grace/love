@@ -1,3 +1,4 @@
+import { app_learn_js_decoys_closest } from "./app_learn_js_decoys_closest.mjs";
 import { app_learn_js_decoys_same_kind_fill } from "./app_learn_js_decoys_same_kind_fill.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { property_get } from "./property_get.mjs";
@@ -15,7 +16,8 @@ export function app_learn_js_program_step_evaluate_decoys(action, state) {
   let value = property_get(action, "value");
   let values_wrong_does = property_get_or(action, "values_wrong", []);
   if (list_empty_not_is(values_wrong_does)) {
-    return values_wrong_does;
+    let does_closest = app_learn_js_decoys_closest(values_wrong_does, value);
+    return does_closest;
   }
   let expression = property_get_or(action, "expression", null);
   let b = null_is(expression);
@@ -24,8 +26,10 @@ export function app_learn_js_program_step_evaluate_decoys(action, state) {
     let near = app_learn_js_decoys_near_add(operator_decoys, value);
     ("2026-12-24: filled up as a name's choices are, since a call written as an operator, as map(people, get), was otherwise offered only its own inputs - the people array and get - and so one wrong array");
     let filled = app_learn_js_decoys_same_kind_fill(near, value);
-    return filled;
+    let filled_closest = app_learn_js_decoys_closest(filled, value);
+    return filled_closest;
   }
   let named = app_learn_js_program_step_name_decoys(name, value, state);
-  return named;
+  let named_closest = app_learn_js_decoys_closest(named, value);
+  return named_closest;
 }
