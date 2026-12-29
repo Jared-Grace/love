@@ -1,3 +1,4 @@
+import { app_learn_js_expression_value_read_first_is } from "./app_learn_js_expression_value_read_first_is.mjs";
 import { app_learn_js_program_trace_name_own_function_is } from "./app_learn_js_program_trace_name_own_function_is.mjs";
 import { app_learn_js_expression_value_long_is } from "./app_learn_js_expression_value_long_is.mjs";
 import { app_learn_js_program_step_does_values_wrong } from "./app_learn_js_program_step_does_values_wrong.mjs";
@@ -296,8 +297,7 @@ export function app_learn_js_program_trace_piece(state, piece, side) {
     let array_name2 = property_path_get_2(piece, "object", "name");
     let items3 = property_get(values_held, array_name2);
     ("2026-12-29, at the human's asking, of a.length in the lesson on adding two arrays item by item: it doesn't substitute [7, 8] for a first? So an array written out small is read as p.name is below, a as its own step and then .length off the array it gave; a long one and a string are still one name holding the size");
-    let array_read_is =
-      list_is(items3) && not(app_learn_js_expression_value_long_is(items3));
+    let array_read_is = app_learn_js_expression_value_read_first_is(items3);
     if (array_read_is) {
       let array_piece = property_get(piece, "object");
       let array_read = app_learn_js_program_trace_piece(

@@ -1,3 +1,9 @@
+import { fn_name } from "./fn_name.mjs";
+import { number_is } from "./number_is.mjs";
+import { add } from "./add.mjs";
+import { list_index_is } from "./list_index_is.mjs";
+import { list_get } from "./list_get.mjs";
+import { subtract } from "./subtract.mjs";
 import { text_is } from "./text_is.mjs";
 import { text_split_empty } from "./text_split_empty.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
@@ -19,6 +25,26 @@ export function app_learn_js_expression_node_index_decoys(node, value) {
     let letters = text_split_empty(items);
     candidates = list_concat([index, items], letters);
   }
+  ("2026-12-29: once only three wrong choices are shown, as ",
+    fn_name("app_learn_js_decoys_closest"),
+    ' keeps, the items either side of the index come first, the mix-up of counting one too far or one too few, so "goodness"[4] is offered "d" and "e" rather than the first letter and the whole text. Not picked: leaving them in the array\'s order, which always kept the first item and so offered a[3] the item at 0');
+  let pool = items;
+  if (text_is(items)) {
+    pool = text_split_empty(items);
+  }
+  let near = [];
+  if (number_is(index)) {
+    let before = subtract(index, 1);
+    let after = add(index, 1);
+    for (let at of [before, after]) {
+      if (list_index_is(pool, at)) {
+        let item_near = list_get(pool, at);
+        list_add(near, item_near);
+      }
+    }
+  }
+  let b = list_concat(near, candidates);
+  candidates = list_concat([index], b);
   let right_code = js_value_code(value);
   let codes = [right_code];
   let wrong = [];
