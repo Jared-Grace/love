@@ -306,13 +306,6 @@
    ]
   },
   {
-   "name": "app_shared_hash_index_tree",
-   "keys": [
-    "name",
-    "seg"
-   ]
-  },
-  {
    "name": "app_shared_text_reader_door_arrivals",
    "keys": [
     "at"
