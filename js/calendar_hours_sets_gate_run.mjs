@@ -1,3 +1,4 @@
+import { calendar_hours_default_start } from "./calendar_hours_default_start.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { calendar_host_schedule_current } from "./calendar_host_schedule_current.mjs";
@@ -25,9 +26,11 @@ export function calendar_hours_sets_gate_run() {
     openings: [],
   };
   ("Each case: the sets saved, today, then the start and the number of hours of the set in force. With none started yet, the default start and no hours.");
+  let v = calendar_hours_default_start();
+  let v2 = calendar_hours_default_start();
   let cases = [
-    [[], "2026-12-11", "2026-12-01", 0],
-    [[c], "2026-12-11", "2026-12-01", 0],
+    [[], "2026-12-11", v, 0],
+    [[c], "2026-12-11", v2, 0],
     [[c, b, a], "2026-12-11", "2026-12-05", 1],
     [[a], "2026-12-11", "2026-11-20", 1],
     [[a, b, c], "2027-01-05", "2027-01-05", 0],

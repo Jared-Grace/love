@@ -50,9 +50,10 @@ export async function photo_organizer_folder_screen(root, key) {
   "Several photos can be chosen at once, from the gallery or the camera, and each shows at once and is kept online with the folder.";
   "Anybody may look, signed in or not (human, 2026-11-27: \"should be login protected to edit/upload etc. but can view without login\"); only the owner signed in is shown the buttons that change anything - making, adding, turning and deleting.";
   arguments_assert(arguments, 2);
-  html_clear(root);
+  ("What was on the screen stays under the loading cover until everything asked for has come, so the screen is never left blank over a wait.");
   let folders = await html_loading(photo_organizer_folders);
   let editor = await html_loading(photo_organizer_editor_is);
+  html_clear(root);
   let by_key = {};
   for (let f of folders) {
     let property_name = property_get(f, "key");
