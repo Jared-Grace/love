@@ -23,13 +23,14 @@
     "Count each one: one, two, three, four, five. So the answer is five."
   ], "press": "5"},
   {"say": [
+    {"text": "Congratulations! Great job!", "show": "Congratulations! Great job!"},
     {"text": "On to the next question. Press Next.", "show": "Next"}
   ], "press": "Next"},
   {"say": [
-    {"text": "Count: two.", "show": "Count:", "box": true},
+    {"text": "Count: one.", "show": "Count:", "box": true},
     {"text": "What symbols produce this count?", "show": "What symbols produce this count?"},
-    "We need exactly two symbols. This choice has two: five, and five, numbered one and two."
-  ], "press": "5 1 5 2"},
+    "We need exactly one symbol. This choice has just one: the five, numbered one."
+  ], "press": "5 1"},
   {"say": [
     "Correct! That's lesson two. See you in lesson three."
   ], "press": null}
