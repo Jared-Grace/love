@@ -1,4 +1,5 @@
 import { server_url } from "./server_url.mjs";
+import { cors_origins_addresses } from "./cors_origins_addresses.mjs";
 import { server_url_local } from "./server_url_local.mjs";
 import { firebase_project_url_jg } from "./firebase_project_url_jg.mjs";
 import { cloudflare_site_url } from "./cloudflare_site_url.mjs";
@@ -16,6 +17,9 @@ export function cors_origins() {
   let network_https = server_url_local_https();
   ("and over https on the plain port, which answers both, for a page opened at an address a browser rewrote to https");
   let network_https_plain = server_url_local_https_port_plain();
-  let r = [here, network, network_https, network_https_plain, published, site];
+  let named = [here, network, network_https, network_https_plain, published, site];
+  ("and the machine's number addresses as it has them now, for a network where the name does not answer");
+  let numbered = cors_origins_addresses();
+  let r = named.concat(numbered);
   return r;
 }
