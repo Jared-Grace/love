@@ -16,6 +16,7 @@ export async function app_g_day_gather_prayer_check() {
   let errors = [];
   let report = {
     prayers: [],
+    steps: [],
     errors,
   };
   let base = await app_shared_url_dev_local(app_g);
@@ -93,6 +94,8 @@ export async function app_g_day_gather_prayer_check() {
       for (let i = 0; i < 30 && not(done(now)); i++) {
         assert_message(now.gold, "the gold went out before it had led anywhere");
         now = await tap(now.gold);
+        let { player: at, gold } = now;
+        list_add(report.steps, json_to([at, gold]));
       }
       assert_message(done(now), "the gold never led there");
       return now;
