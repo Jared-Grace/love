@@ -9,11 +9,14 @@ export function cors_origins_addresses() {
   "Asked for on 2026-12-30: the sermon review opened by number on a phone hotspot and said no verses were written, because the store refused to let a page at that number read the sermons.";
   arguments_assert(arguments, 0);
   let p = https_prefix();
-  let ports = [server_port_https(), server_port()];
+  let v = server_port_https();
+  let v2 = server_port();
+  let ports = [v, v2];
   let r = [];
   for (let address of machine_addresses_network()) {
     for (let port of ports) {
-      r.push(text_combine_multiple([p, address, ":", port]));
+      let combined = text_combine_multiple([p, address, ":", port]);
+      r.push(combined);
     }
   }
   return r;

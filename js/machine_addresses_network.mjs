@@ -1,3 +1,4 @@
+import { not_equal } from "./not_equal.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import os from "os";
 export function machine_addresses_network() {
@@ -12,7 +13,7 @@ export function machine_addresses_network() {
       if (entry.internal) {
         continue;
       }
-      if (entry.family !== "IPv4") {
+      if (not_equal(entry.family, "IPv4")) {
         continue;
       }
       found.push(entry.address);
