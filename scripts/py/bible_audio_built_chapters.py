@@ -23,7 +23,14 @@ import json
 import os
 import sys
 
-from text_to_speech import g2p_ready, pieces_of, said_run, said_run_joined, said_text
+from text_to_speech import (
+    g2p_ready,
+    pieces_of,
+    said_phrases_marked,
+    said_run,
+    said_run_joined,
+    said_text,
+)
 
 
 def main(args_path):
@@ -45,7 +52,7 @@ def main(args_path):
                 text = fh.read()
             piece_changed = False
             for run in pieces_of(said_text(text)):
-                was, _ = before(said_run_joined(before, run))
+                was, _ = before(said_phrases_marked(before, said_run_joined(before, run)))
                 filed = set(after.lexicon.golds)
                 now, _ = after(said_run(after, run))
                 for word in set(after.lexicon.golds) - filed:

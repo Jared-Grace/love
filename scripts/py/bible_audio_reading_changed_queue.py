@@ -87,6 +87,9 @@ from text_to_speech import (  # noqa: E402
     g2p_plain,
     g2p_ready,
     g2p_with,
+    phrase_pattern,
+    phrases_fill,
+    said_phrases_marked,
     said_text,
     said_text_dashes_opened,
 )
@@ -95,10 +98,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 CMUDICT_FILE = "data/given/speech_pronunciations_cmudict.json"
 
+PHRASES_FILE = "data/given/speech_pronunciations_phrases.json"
+
+FILES_ADDED_LATER = (CMUDICT_FILE, PHRASES_FILE)
+
 READING_FILES = (
     "data/given/biblevox_lexicon.scm",
     "data/given/speech_pronunciations.json",
     CMUDICT_FILE,
+    PHRASES_FILE,
 )
 
 SOUND_STEPS = {
@@ -152,7 +160,7 @@ def sounds_of(g2p, marks, texts):
     """
     pieces = []
     for text in texts:
-        phonemes, tokens = g2p(marks(text))
+        phonemes, tokens = g2p(said_phrases_marked(g2p, marks(text)))
         words = []
         for t in tokens:
             word = (getattr(t, "text", "") or "").strip()
@@ -260,10 +268,11 @@ def reading_commit_at(second):
 def reading_text_at(commit, path):
     """One of the reading's files as that commit held it.
 
-    The CMUdict file came last, on the thirtieth of November 2026, so a commit
-    before that has none, and the reading of that day filled no gaps from it.
+    The CMUdict file came on the thirtieth of November 2026 and the list of
+    phrases on the thirtieth of December, so a commit before that has none, and
+    the reading of that day was given nothing from it.
     """
-    if path == CMUDICT_FILE and not git_out(["ls-tree", "--name-only", commit, "--", path]).strip():
+    if path in FILES_ADDED_LATER and not git_out(["ls-tree", "--name-only", commit, "--", path]).strip():
         return "{}"
     return git_out(["show", f"{commit}:{path}"])
 
@@ -280,9 +289,10 @@ def g2p_of_texts(texts):
     made every chapter holding a word like "crucified" look changed, though it
     had been recorded with the very same sounds.
     """
-    lexicon_text, said, cmudict_text = texts
+    lexicon_text, said, cmudict_text, phrases_text = texts
     g2p = g2p_with(lexicon_text, said)
     cmudict_fill(g2p, cmudict_text)
+    phrases_fill(g2p, phrases_text)
     return g2p
 
 
@@ -295,8 +305,19 @@ def reading_texts_now():
     return tuple(texts)
 
 
-def words_said_differently(then, now):
-    """Every word the two readings' dictionaries hold differently, as one pattern.
+def phrases_said_differently(then_text, now_text):
+    """The pattern of every phrase the two lists settle differently."""
+    then, now = json.loads(then_text), json.loads(now_text)
+    return [
+        phrase_pattern(phrase)
+        for phrase in sorted(set(then) | set(now))
+        if then.get(phrase) != now.get(phrase)
+    ]
+
+
+def words_said_differently(then, now, phrases):
+    """Every word the two readings' dictionaries hold differently, as one pattern,
+    together with the patterns of the phrases their lists settle differently.
 
     Only a word whose entry differs can be said differently, so a chapter
     holding none of them needs no reading at all - which is what keeps asking
@@ -310,9 +331,10 @@ def words_said_differently(then, now):
         for w in set(golds_then) | set(golds_now)
         if golds_then.get(w) != golds_now.get(w) and w.strip()
     ]
-    if not words:
+    alternatives = sorted((re.escape(w) for w in words), key=len, reverse=True) + phrases
+    if not alternatives:
         return None
-    alternation = "|".join(sorted((re.escape(w) for w in words), key=len, reverse=True))
+    alternation = "|".join(alternatives)
     return re.compile(rf"(?<!\w)(?:{alternation})(?!\w)", re.IGNORECASE)
 
 
@@ -385,7 +407,9 @@ def main(args_path):
             else:
                 g2p_then = g2p_of_texts(texts_then)
                 g2p_now = sound_step_of(built, "dictionary")
-                readings_then[commit] = (g2p_then, words_said_differently(g2p_then, g2p_now))
+                phrases = phrases_said_differently(texts_then[-1], texts_now[-1])
+                pattern = words_said_differently(g2p_then, g2p_now, phrases)
+                readings_then[commit] = (g2p_then, pattern)
         reading = readings_then[commit]
         if reading is None or reading[1] is None:
             continue
