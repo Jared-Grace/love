@@ -6,12 +6,14 @@ import { audio_file_duration } from "./audio_file_duration.mjs";
 import { playwright_chromium } from "./playwright_chromium.mjs";
 import { app_learn_js_screens_seed_script } from "./app_learn_js_screens_seed_script.mjs";
 import { ffmpeg_words_run } from "./ffmpeg_words_run.mjs";
+import { file_overwrite_buffer } from "./file_overwrite_buffer.mjs";
+import { file_write } from "./file_write.mjs";
 export async function app_learn_js_lesson_video_record(
   url_prefix,
   plan_path,
   folder,
 ) {
-  "Records a narrated video of the code app being used, upright at 1080 by 1920 for a YouTube Short. The plan is a JSON list of steps, each { say, press }: the words are spoken first, then a large cursor glides to the button whose text is press, pulses, and presses it. Writes speech/, the browser's raw recording, and video.mp4 into folder, and hands back the path of the video and how long it is.";
+  "Records a narrated video of the code app being used, upright at 1080 by 1920 for a YouTube Short. The plan is a JSON list of steps, each { say, press }: the words are spoken, and as they end a large cursor glides to the button whose text is press, pulses, and presses it. Writes speech/, frames/, and video.mp4 into folder, and hands back the path of the video and how long it is.";
   "THE SEED IS THE ONE THE SCREEN CRAWL USES, so the numbers a lesson draws come out the same every time the same buttons are pressed in the same order - which is what lets the words of a plan be written ahead, from a probe of the same path, and still match what the video shows.";
   "THE CURSOR IS DRAWN INTO THE PAGE, because a headless browser has no pointer of its own to film. It hangs off the document element rather than the body, so a screen that clears the body to draw itself does not take the cursor with it.";
   "THE SPEECH IS PLACED BY THE CLOCK, not joined end to end: the moment each line starts is read off the clock while the browser is filmed, so the words land on the screen they belong to however long a screen takes to draw.";
@@ -28,7 +30,7 @@ export async function app_learn_js_lesson_video_record(
   await text_to_speech({
     text: lines.join("\n"),
     path_output: speech_folder,
-    speed: 1,
+    speed: 0.85,
     voice: "am_adam",
   });
   let durations = [];
@@ -89,11 +91,18 @@ export async function app_learn_js_lesson_video_record(
     headless: true,
     args: ["--disable-dev-shm-usage"],
   });
+  "THE PICTURE IS THE BROWSER'S OWN SCREENCAST, not the video recorder: the recorder films the page at its CSS size and pastes it into the corner of the frame, so a phone page at three times its pixels came out as a small picture top left with grey around it. The screencast hands over every changed frame at full device pixels with the time it was drawn, and each frame is held until the next one.";
+  "THE PRESS STARTS BEFORE THE WORDS END, so the cursor travels while the last words are said and the click lands as the sentence finishes; waiting for silence and then moving made every press a pause.";
+  let lead_ms = 1500;
+  let settle_ms = 700;
   let starts = [];
   let ready = 0;
   let ended = 0;
-  let raw_path = null;
+  let frames = [];
   let missing = null;
+  function now() {
+    return Date.now() / 1000;
+  }
   try {
     let context = await browser.newContext({
       viewport: {
@@ -101,30 +110,37 @@ export async function app_learn_js_lesson_video_record(
         height: 640,
       },
       deviceScaleFactor: 3,
-      recordVideo: {
-        dir: raw_folder,
-        size: {
-          width: 1080,
-          height: 1920,
-        },
-      },
     });
     let page = await context.newPage();
-    let t0 = Date.now();
+    let cdp = await context.newCDPSession(page);
+    async function on_frame(f) {
+      frames.push({ t: f.metadata.timestamp, data: f.data });
+      await cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId });
+    }
+    cdp.on("Page.screencastFrame", on_frame);
     let script = app_learn_js_screens_seed_script();
     await page.addInitScript(script);
     await page.goto(url_prefix);
+    await cdp.send("Page.startScreencast", {
+      format: "jpeg",
+      quality: 92,
+      maxWidth: 1080,
+      maxHeight: 1920,
+      everyNthFrame: 1,
+    });
     await page.waitForTimeout(1500);
     await page.evaluate(cursor_script);
     await page.waitForTimeout(300);
-    ready = (Date.now() - t0) / 1000;
+    ready = now();
     for (let i = 0; i < steps.length; i++) {
       let step = steps[i];
-      starts.push((Date.now() - t0) / 1000);
-      await page.waitForTimeout(Math.round(durations[i] * 1000) + 300);
+      starts.push(now());
+      let speech_ms = Math.round(durations[i] * 1000);
       if (!step.press) {
+        await page.waitForTimeout(speech_ms + 400);
         continue;
       }
+      await page.waitForTimeout(Math.max(0, speech_ms - lead_ms));
       await page.evaluate(cursor_script);
       let found = await page.evaluate(
         target_script + "(" + JSON.stringify(step.press) + ")",
@@ -133,25 +149,47 @@ export async function app_learn_js_lesson_video_record(
         missing = step.press;
         break;
       }
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(400);
       await page.evaluate(move_script);
       await page.waitForTimeout(800);
       await page.evaluate(pulse_script);
       await page.waitForTimeout(200);
       await page.evaluate(click_script);
-      await page.waitForTimeout(1200);
+      let left = starts[i] + durations[i] - now();
+      await page.waitForTimeout(Math.max(0, Math.round(left * 1000)) + settle_ms);
     }
     await page.waitForTimeout(1500);
-    ended = (Date.now() - t0) / 1000;
-    let video = page.video();
-    await context.close();
-    raw_path = await video.path();
+    ended = now();
+    await cdp.send("Page.stopScreencast");
   } finally {
     await browser.close();
   }
+  let frames_folder = folder + "/frames";
+  await folder_exists_ensure(frames_folder);
+  let first = 0;
+  for (let i = 0; i < frames.length; i++) {
+    if (frames[i].t <= ready) {
+      first = i;
+    }
+  }
+  let kept = frames.slice(first);
+  let list = [];
+  for (let i = 0; i < kept.length; i++) {
+    let name = frames_folder + "/" + String(i).padStart(5, "0") + ".jpg";
+    await file_overwrite_buffer(name, Buffer.from(kept[i].data, "base64"));
+    let from = Math.max(kept[i].t, ready);
+    let to = ended;
+    if (i + 1 < kept.length) {
+      to = Math.max(kept[i + 1].t, ready);
+    }
+    list.push("file '" + name + "'");
+    list.push("duration " + Math.max(0, to - from).toFixed(4));
+  }
+  list.push("file '" + frames_folder + "/" + String(kept.length - 1).padStart(5, "0") + ".jpg'");
+  let list_path = folder + "/frames.txt";
+  await file_write(list_path, list.join("\n") + "\n");
   let output = folder + "/video.mp4";
-  let v2 = ready.toFixed(3);
-  let inputs = ["-ss", v2, "-i", raw_path];
+  let inputs = ["-f", "concat", "-safe", "0", "-i", list_path];
   let filters = [];
   let labels = [];
   let n = 0;
@@ -184,7 +222,7 @@ export async function app_learn_js_lesson_video_record(
     "-t",
     length,
     "-vf",
-    "scale=1080:1920,fps=30",
+    "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:white",
     "-c:v",
     "libx264",
     "-preset",
