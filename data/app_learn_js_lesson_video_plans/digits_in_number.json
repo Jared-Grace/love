@@ -33,5 +33,8 @@
   ], "press": "5 1"},
   {"say": [
     "Correct! That's lesson two. See you in lesson three."
+  ], "press": null},
+  {"card": "christarose.org", "say": [
+    "Try it yourself, free, at Christ arose dot org."
   ], "press": null}
 ]
