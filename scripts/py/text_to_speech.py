@@ -352,6 +352,7 @@ def g2p_ready():
 
     g2p = g2p_with(lexicon_text_now(), said_text_now())
     cmudict_fill(g2p, CMUDICT_PATH.read_text())
+    phrases_fill(g2p, PHRASES_PATH.read_text(encoding="utf-8"))
     return g2p
 
 
@@ -861,10 +862,71 @@ JOINED_WORD = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)+")
 
 def said_run(g2p, run):
     """One run as the reader is handed it, with each guessed word that is a
-    known word plus an ending filed as built (see `said_built_fill`)."""
+    known word plus an ending filed as built (see `said_built_fill`), and each
+    word of a listed phrase marked with its saying (see `said_phrases_marked`).
+
+    The marks go in last, because the steps before them read every run of
+    letters as a word and would take the sounds for one."""
     said = said_run_joined(g2p, run)
     said_built_fill(g2p, said)
-    return said
+    return said_phrases_marked(g2p, said)
+
+
+PHRASES_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "data/given/speech_pronunciations_phrases.json"
+)
+
+
+def phrase_pattern(phrase):
+    """What finds one listed phrase in a line, with the marked word as its group.
+
+    The phrase is written as bare words, so whatever stands between two of them
+    on the page - a comma, a quotation mark, a verse's own dash - is let
+    through.  Its capitals must match.  Either apostrophe is accepted, because
+    the page keeps the curly one and the reader is handed the straight one.
+    """
+    words = [
+        f"({re.escape(word[1:])})" if word.startswith("*") else re.escape(word)
+        for word in phrase.split()
+    ]
+    return r"(?<!\w)" + r"[^\w]+".join(words).replace("'", "['’]") + r"(?!\w)"
+
+
+def phrases_fill(g2p, phrases_text):
+    """Gives this reading its list of phrases that settle a word said two ways."""
+    g2p.said_phrases = [
+        (re.compile(phrase_pattern(phrase)), sounds)
+        for phrase, sounds in json.loads(phrases_text).items()
+    ]
+
+
+def said_phrases_marked(g2p, run):
+    """This run with each two-way word the list settles marked with its saying.
+
+    ★ ONE SPELLING WITH TWO SAYINGS CANNOT BE MENDED IN THE DICTIONARY.  "Lead"
+    is a metal and "lead" is what a shepherd does; the reader picks by the part
+    of speech it guesses, and over the BSB it guessed wrong in about 115 places:
+    "sank like lead" as "leed", "Seek Me and live" as in "live music".  Filing
+    either saying would break the places that were right.
+
+    ★ THE PLACE IS FOUND BY ITS WORDS, NOT ITS VERSE, because the step that
+    speaks is handed a line and never told which verse it came from.  So each
+    entry is a phrase just long enough to be about one place, or about places
+    that all want the same saying, with the word itself behind a star.
+
+    The mark is the reader's own way of being told a sound.  It takes the mark
+    off again before it splits the line into words, so the words around it are
+    read exactly as before.  A reading with no list, which is every one before
+    the thirtieth of December 2026, is left as it was.
+    """
+    found = {}
+    for pattern, sounds in getattr(g2p, "said_phrases", []):
+        for match in pattern.finditer(run):
+            found[match.span(1)] = sounds
+    for (start, end), sounds in sorted(found.items(), reverse=True):
+        run = f"{run[:start]}[{run[start:end]}](/{sounds}/){run[end:]}"
+    return run
 
 
 def said_run_joined(g2p, run):
