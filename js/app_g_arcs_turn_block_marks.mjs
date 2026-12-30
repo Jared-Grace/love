@@ -13,6 +13,7 @@ export function app_g_arcs_turn_block_marks({
   voice_color,
   before,
 }) {
+  "Draws the block for one turn of a conversation and hands back what the caller needs to go on: the block, the turned part, its marks, and the card's own notes on what moved and what was held.";
   arguments_assert(arguments, 1);
   let reference = property_get(card, "reference");
   let scripture = property_get(card, "scripture");
