@@ -1,0 +1,41 @@
+[
+  {"say": [
+    "Let's learn JavaScript, one lesson at a time.",
+    {"text": "Press lesson four.", "show": "4. Letters"}
+  ], "press": "4. Letters"},
+  {"say": [
+    {"text": "This lesson is called: Letters.", "show": "Identifiers: Letters"},
+    {"text": "The letter A can be written as big A, or small a.", "show": "The letter A can be written as A or a"},
+    {"text": "Big A is uppercase. Small a is lowercase.", "show": "A is uppercase"},
+    {"text": "Every letter has an uppercase and a lowercase version.", "show": "Every letter has an uppercase and a lowercase version"},
+    {"text": "In English, there are twenty six letters in the alphabet, a through z.", "show": "In English, there are 26 letters in the alphabet"},
+    {"text": "Those are written in lowercase. Here they are in uppercase, big A through big Z.", "show": "Here are the 26 English letters written in uppercase"},
+    {"text": "Remember, numbers are examples of symbols.", "show": "Remember, from the previous lesson, numbers are examples of symbols"},
+    {"text": "Both uppercase and lowercase letters are symbols too.", "show": "Also, both uppercase and lowercase letters are examples of symbols"},
+    {"text": "When we write computer programs, we use symbols, including letters and numbers.", "show": "When we write computer programs, we use symbols, including letters and numbers"},
+    {"text": "For a computer, lowercase letters may be different from uppercase letters.", "show": "For a computer, lowercase letters may be considered different than uppercase letters"},
+    {"text": "Here is an example. The symbols are big F, big O, and small r.", "show": "Symbols:", "box": true},
+    {"text": "That's three symbols.", "show": "Number of symbols"},
+    {"text": "Now the quiz. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "The symbols are small t, small h, small a, and big T.", "show": "Symbols:", "box": true},
+    {"text": "How many symbols are there?", "show": "How many symbols are there?"},
+    "Small t and big T are different symbols, so we count both: one, two, three, four."
+  ], "press": "4"},
+  {"say": [
+    {"text": "Keep it up! Well done!", "show": "Keep it up! Well done!"},
+    {"text": "On to the next question. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "Count: two.", "show": "Count:", "box": true},
+    {"text": "What symbols produce this count?", "show": "What symbols produce this count?"},
+    "We need exactly two symbols. Small i and big N: that's two."
+  ], "press": "i N"},
+  {"say": [
+    {"text": "Good job! That's lesson four. See you in lesson five.", "show": "Good job!"}
+  ], "press": null},
+  {"card": "christarose.org", "say": [
+    "Try it yourself, free, at Christ arose dot org."
+  ], "press": null}
+]

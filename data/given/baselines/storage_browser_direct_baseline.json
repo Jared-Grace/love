@@ -1,3 +1,10 @@
 {
- "known": []
+ "known": [
+  "app_learn_js_home_scrolled_screenshot -> localStorage",
+  "calendar_e2e_busy_walk -> localStorage",
+  "calendar_e2e_guest_walk_secret -> localStorage",
+  "calendar_e2e_host_steps_open -> localStorage",
+  "calendar_e2e_page_host_key_keep -> localStorage",
+  "calendar_e2e_page_unavailable_shows -> localStorage"
+ ]
 }

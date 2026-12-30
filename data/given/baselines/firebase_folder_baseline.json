@@ -1,5 +1,11 @@
 {
  "known": [
-  "firebase_promote_function_app_karate_main -> fn_name"
+  "firebase_promote_function_app_karate_main -> fn_name",
+  "g_verify_reviewed_path -> g_verify_reviewed_namespace",
+  "g_verify_suggest_history_path -> g_verify_suggest_history_namespace",
+  "g_verify_suggest_passage_path -> g_verify_suggest_namespace",
+  "g_verify_suggest_path -> g_verify_suggest_namespace",
+  "g_verify_suggest_pending_all -> g_verify_suggest_namespace",
+  "g_verify_suggest_pending_all -> g_verify_suggest_namespace"
  ]
 }

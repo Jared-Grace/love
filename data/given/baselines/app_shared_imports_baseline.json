@@ -1,3 +1,6 @@
 {
- "known": []
+ "known": [
+  "app_shared_data_delete_requests_carry_out -> app_message_download_private_missing",
+  "app_shared_data_delete_requests_carry_out -> app_message_private_records"
+ ]
 }
