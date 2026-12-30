@@ -3,8 +3,8 @@ import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_hash_index_settings } from "./app_shared_hash_index_settings.mjs";
 import { app_shared_dev_overlay } from "./app_shared_dev_overlay.mjs";
 import { app_shared_hash_index_render } from "./app_shared_hash_index_render.mjs";
-export function app_shared_dev_index_show(all, prefixes, app_fn) {
-  arguments_assert(arguments, 3);
+export function app_shared_dev_index_show(all, app_fn) {
+  arguments_assert(arguments, 2);
   ("Draws a game's dev directory: a full-screen panel headed Dev routes, holding every");
   ("screen the game answers to as a card you can tap.");
   ("Both games had this written out, and the copies were the same five lines each. What");
@@ -25,6 +25,6 @@ export function app_shared_dev_index_show(all, prefixes, app_fn) {
   let new_tab = true;
   let settings = app_shared_hash_index_settings(app_fn, new_tab);
   let column = app_shared_dev_overlay("Dev routes");
-  app_shared_hash_index_render(column, all, prefixes, settings);
+  app_shared_hash_index_render(column, all, settings);
   app_shared_dev_game_pill();
 }

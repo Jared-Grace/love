@@ -76,6 +76,6 @@ export function app_g_menu(overlay, player) {
   ("dev tools only where they are offered at all, so a player of the deployed game is not shown a button into somebody else's test screens - and never a button that opens a directory the screens behind it would refuse");
   let dev_shown = app_shared_dev_shown_is();
   if (dev_shown) {
-    app_g_button_uncolored(container, "🛠 Dev Tools", app_g_dev_tools_open);
+    app_g_button_uncolored(container, "🛠️ Dev Tools", app_g_dev_tools_open);
   }
 }

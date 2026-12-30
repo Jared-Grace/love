@@ -1,46 +1,56 @@
-import { property_exists_not } from "./property_exists_not.mjs";
-import { property_equals } from "./property_equals.mjs";
 import { fn_name } from "./fn_name.mjs";
 import { names_prefix_tree } from "./names_prefix_tree.mjs";
-import { assert_message } from "./assert_message.mjs";
-import { object_property_names } from "./object_property_names.mjs";
-import { equal } from "./equal.mjs";
+import { json_equal_assert } from "./json_equal_assert.mjs";
 export function names_prefix_tree_gate_run() {
-  ("the four things ",
+  ("what ",
     fn_name("names_prefix_tree"),
     " promises, asked of one made-up list of names. run: node scripts/ai.mjs ",
     fn_name("names_prefix_tree_gate_run"));
-  ("made up rather than taken from anywhere real, because a real list holds the cases it happens to have today and this has to hold the ones that decide the rule. the reason it is worth holding at all is that the rule REPLACED remembering: what used to be one typed line per name is now a count, so a count that quietly changed its mind would file things silently rather than fail");
-  let names = ["day_one", "day_two", "day_three", "gospel_share", "study"];
-  let minimum = 2;
-  let groups = names_prefix_tree(names, minimum);
-  let grouped = property_equals(groups, "day_one", "day");
-  assert_message(grouped, "names sharing a first word are grouped under it");
-  let members = object_property_names(groups).length;
-  let all_three = equal(members, 3);
-  assert_message(
-    all_three,
-    "EVERY name sharing that word is in the group, not just the first one met",
-  );
-  let b = property_exists_not(groups, "gospel_share");
-  assert_message(
-    b,
-    "a first word only one name has is no group - a heading saying what the name said",
-  );
-  let b2 = property_exists_not(groups, "study");
-  assert_message(
-    b2,
-    "a name with no separator is a whole word and joins nothing",
-  );
-  let minimum_high = 4;
-  let groups_high = names_prefix_tree(names, minimum_high);
-  let none = equal(object_property_names(groups_high).length, 0);
-  assert_message(
-    none,
-    "the minimum is obeyed - three names do not make a group of four",
-  );
-  let r = {
-    groups,
-  };
-  return r;
+  ("made up rather than taken from anywhere real, because a real list holds the cases it happens to have today and this has to hold the ones that decide the rule: a folder named by several words, a folder inside a folder, a name that is a screen and a folder at once, and two names that share nothing");
+  let names = [
+    "npc_path_clear_lane",
+    "npc_path_clear_part",
+    "day",
+    "day_one",
+    "talk_new_quick",
+    "talk_new_slow",
+    "talk_old",
+    "gospel_share",
+    "study",
+  ];
+  function leaf(hash) {
+    let v = {
+      hash,
+      children: {},
+    };
+    return v;
+  }
+  function folder(hash, children) {
+    let v = {
+      hash,
+      children,
+    };
+    return v;
+  }
+  let expected = folder(null, {
+    npc_path_clear: folder(null, {
+      lane: leaf("npc_path_clear_lane"),
+      part: leaf("npc_path_clear_part"),
+    }),
+    day: folder("day", {
+      one: leaf("day_one"),
+    }),
+    talk: folder(null, {
+      new: folder(null, {
+        quick: leaf("talk_new_quick"),
+        slow: leaf("talk_new_slow"),
+      }),
+      old: leaf("talk_old"),
+    }),
+    gospel_share: leaf("gospel_share"),
+    study: leaf("study"),
+  });
+  let tree = names_prefix_tree(names);
+  json_equal_assert(tree, expected);
+  return tree;
 }

@@ -10,7 +10,7 @@ import { app_g_view_phase_conversation } from "./app_g_view_phase_conversation.m
 import { app_g_dev_routes_npc_view_of } from "./app_g_dev_routes_npc_view_of.mjs";
 export async function app_g_dev_routes_quick() {
   arguments_assert(arguments, 0);
-  ("the #quick dev route: open an unbeliever whose conversation is trimmed to ONLY the gospel-share turn, so answering that one objection lands straight on the closing prayer that converts — the fast path to test convert-on-gospel-share without walking the how-are-you and believe turns first.");
+  ("the #conversation_unbeliever_quick dev route: open an unbeliever whose conversation is trimmed to ONLY the gospel-share turn, so answering that one objection lands straight on the closing prayer that converts — the fast path to test convert-on-gospel-share without walking the how-are-you and believe turns first.");
   let npc = await app_g_npc_unconverted_random();
   let gender = property_get(npc, "gender");
   let pronouns = g_gender_pronouns(gender);

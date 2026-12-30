@@ -1,45 +1,30 @@
 import { text_split } from "./text_split.mjs";
-import { list_first } from "./list_first.mjs";
-import { object_property_names } from "./object_property_names.mjs";
 import { property_exists } from "./property_exists.mjs";
 import { property_get } from "./property_get.mjs";
 import { property_set } from "./property_set.mjs";
-import { greater_than } from "./greater_than.mjs";
-import { greater_than_equal } from "./greater_than_equal.mjs";
-import { add } from "./add.mjs";
 import { not } from "./not.mjs";
-export function names_prefix_tree(names, minimum) {
-  "the group each name puts itself in by its own FIRST WORD, for the names that share one with enough others - answered as a record from name to that word, and holding nothing for a name that groups with nobody.";
-  "A GROUP NEEDS SEVERAL, which is what `minimum` says. One name alone under a heading of its own first word is a heading that says only what the name already said, and every reader pays to open it - so a first word earns a group by being shared, not by existing. Two is the usual answer.";
-  "A name with no separator in it is a whole word already: it proposes no group, and is counted toward none. Asking it for its first word would answer with the name.";
-  "Named for what it does to any list of underscore-separated names, because it knows nothing about what they name - a screen, a file, a function. Whoever asked decides what a group MEANS, and how to spell the heading.";
-  let counts = {};
-  let firsts = {};
+import { names_prefix_tree_node } from "./names_prefix_tree_node.mjs";
+import { names_prefix_tree_collapse } from "./names_prefix_tree_collapse.mjs";
+export function names_prefix_tree(names) {
+  "The folders a list of underscore-separated names already describes: wherever a_b and a_c both exist, a is a folder holding b and c, and the same is asked again of what is inside it, all the way down.";
+  "A FOLDER IS NAMED BY EVERYTHING ITS NAMES SHARE and not by their first word alone, so five names that all begin npc_path_clear_ make one folder called npc_path_clear rather than one called npc with the rest repeated on every line inside it.";
+  "A name that shares its beginning with nothing stays whole and in no folder: a folder of one says only what the name already said and costs a press to open.";
+  "Each place in the tree carries `hash`, the whole name when a name ends exactly there and nothing otherwise, and `children`, the places inside it by the part of the name that is left. A name that others continue - day beside day_hours - is both.";
+  "It knows nothing about what the names name. Whoever asked decides what a folder means.";
+  let root = names_prefix_tree_node();
   for (let name of names) {
-    let words = text_split(name, "_");
-    let more = greater_than(words.length, 1);
-    if (not(more)) {
-      continue;
+    let node = root;
+    for (let word of text_split(name, "_")) {
+      let children = property_get(node, "children");
+      let b = property_exists(children, word);
+      if (not(b)) {
+        let value = names_prefix_tree_node();
+        property_set(children, word, value);
+      }
+      node = property_get(children, word);
     }
-    let first = list_first(words);
-    property_set(firsts, name, first);
-    let counted = 0;
-    let seen = property_exists(counts, first);
-    if (seen) {
-      counted = property_get(counts, first);
-    }
-    let value = add(counted, 1);
-    property_set(counts, first, value);
+    property_set(node, "hash", name);
   }
-  let groups = {};
-  for (let name of object_property_names(firsts)) {
-    let first = property_get(firsts, name);
-    let count = property_get(counts, first);
-    let enough = greater_than_equal(count, minimum);
-    if (not(enough)) {
-      continue;
-    }
-    property_set(groups, name, first);
-  }
-  return groups;
+  let tree = names_prefix_tree_collapse(root);
+  return tree;
 }

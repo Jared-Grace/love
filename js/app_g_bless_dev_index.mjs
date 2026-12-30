@@ -3,7 +3,6 @@ import { bless_hash_openings } from "./bless_hash_openings.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { properties_get } from "./properties_get.mjs";
 import { list_concat } from "./list_concat.mjs";
-import { app_shared_hash_index_prefixes_derived } from "./app_shared_hash_index_prefixes_derived.mjs";
 import { app_shared_g_dev_index_hash_name } from "./app_shared_g_dev_index_hash_name.mjs";
 import { app_g_bless_storage_app } from "./app_g_bless_storage_app.mjs";
 import { app_g_bless_dev_routes } from "./app_g_bless_dev_routes.mjs";
@@ -24,17 +23,14 @@ export function app_g_bless_dev_index(world) {
   ("here, so a new one appears on this page by existing. Typed here as well, the openings");
   ("this game answers to and the ones a reader can find would be two lists that agree only");
   ("as long as somebody remembers to keep them agreeing.");
-  ("The folders come from what the names already say, with no typed list laid over them.");
-  ("Three names is too few to group and they group into nothing, which is the right answer");
-  ("rather than a missing one - the day there are two screens sharing a first word, the");
-  ("folder appears without anybody filing them.");
+  ("The folders come from what the names already say: the day two screens share the");
+  ("beginning of their names, their folder appears without anybody filing them.");
   let routes = app_g_bless_dev_routes(world);
   let names = properties_get(routes);
   let opened = bless_hash_openings();
   let v = app_shared_g_dev_index_hash_name();
   let openings = list_concat(opened, [v]);
   let all = list_concat(names, openings);
-  let prefixes = app_shared_hash_index_prefixes_derived(all);
   let app_fn = app_g_bless_storage_app();
-  app_shared_dev_index_show(all, prefixes, app_fn);
+  app_shared_dev_index_show(all, app_fn);
 }

@@ -17,23 +17,24 @@ export function app_g_dev_routes_collect(r, day_conversation, hru) {
   let gratitude = property_get(r, "gratitude");
   let disciple = property_get(r, "disciple");
   let characters = property_get(r, "characters");
+  ("THE KEY IS THE WORD AFTER THE # AND ALSO THE FOLDER THE SCREEN IS FILED IN, because the directory reads its folders off these names. The screens of a talk with an unbeliever say so in their own names for that reason, rather than being put in a folder by a list kept somewhere else.");
   let routes = {
     study,
-    unbeliever,
-    quick,
+    conversation_unbeliever: unbeliever,
+    conversation_unbeliever_quick: quick,
+    conversation_unbeliever_gospel_share: gospel_share,
+    conversation_unbeliever_hru: hru,
+    conversation_unbeliever_believe: believe,
+    conversation_unbeliever_pray: pray,
     day_unbelievers,
     day_baptisms_collect,
     day_conversation,
     day_parts,
     day_hours,
-    gospel_share,
-    hru,
-    believe,
     disciple,
     discern,
     dove,
     gratitude,
-    pray,
     characters,
   };
   return routes;
