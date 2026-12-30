@@ -22,7 +22,7 @@ export async function app_learn_js_lesson_video_record(
   let speech_folder = folder + "/speech";
   let raw_folder = folder + "/raw";
   await each_async([speech_folder, raw_folder], folder_exists_ensure);
-  "A STEP'S say IS A STRING OR A LIST OF PHRASES. A phrase is a string or { text, show, box }: text is spoken, show is the words on screen lit up while it is spoken (matched ignoring spaces and case, across the page's elements), and box lights the whole block those words head instead of the words alone. Each phrase is its own sound file, so the light moves exactly when the voice moves on.";
+  "A STEP'S say IS A STRING OR A LIST OF PHRASES. A phrase is a string or { text, show, box }: text is spoken, show is the words on screen lit up while it is spoken (matched ignoring spaces and case, across the page's elements), and box frames those words together with the one thing right after them on the page (a label and the row of symbols it names, or a label and its box). Each phrase is its own sound file, so the light moves exactly when the voice moves on.";
   let phrases = [];
   let lines = [];
   for (let i = 0; i < steps.length; i++) {
@@ -128,8 +128,13 @@ export async function app_learn_js_lesson_video_record(
     "  let el = r.commonAncestorContainer;",
     "  if (el.nodeType === 3) el = el.parentElement;",
     "  if (seg.box) {",
-    "    while (el.parentElement && el.textContent.replace(/\\s+/g, '').length <= want.length) el = el.parentElement;",
-    "    rects = [el.getBoundingClientRect()];",
+    "    let next = el;",
+    "    while (next && !next.nextElementSibling) next = next.parentElement;",
+    "    next = next ? next.nextElementSibling : null;",
+    "    const a = el.getBoundingClientRect();",
+    "    const b = next ? next.getBoundingClientRect() : a;",
+    "    const left = Math.min(a.left, b.left), right = Math.max(a.right, b.right);",
+    "    rects = [{left, top: Math.min(a.top, b.top), width: right - left, height: Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom)}];",
     "  }",
     "  const top = Math.min(...rects.map(q => q.top)), bottom = Math.max(...rects.map(q => q.bottom));",
     "  if (top < 0 || bottom > innerHeight) el.scrollIntoView({block: 'center', behavior: 'smooth'});",
