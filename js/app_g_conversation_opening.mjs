@@ -1,9 +1,7 @@
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_g_day_talkable_is } from "./app_g_day_talkable_is.mjs";
 import { not } from "./not.mjs";
-import { g_busy } from "./g_busy.mjs";
-import { app_g_npc_says } from "./app_g_npc_says.mjs";
-import { app_g_button_conversation_end } from "./app_g_button_conversation_end.mjs";
+import { app_g_npc_busy_say } from "./app_g_npc_busy_say.mjs";
 import { app_g_day_blocked_is } from "./app_g_day_blocked_is.mjs";
 import { app_g_discern_prevented_overlay } from "./app_g_discern_prevented_overlay.mjs";
 import { app_g_conversation_meet } from "./app_g_conversation_meet.mjs";
@@ -21,9 +19,7 @@ export async function app_g_conversation_opening(
   arguments_assert(arguments, 4);
   let talkable = app_g_day_talkable_is(npc);
   if (not(talkable)) {
-    let npc_says = g_busy();
-    app_g_npc_says(npc, overlay, npc_says);
-    app_g_button_conversation_end(overlay, overlay_close);
+    app_g_npc_busy_say(npc, overlay, overlay_close);
     let r = {
       stopped: true,
       meet: null,

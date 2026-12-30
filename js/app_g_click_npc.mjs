@@ -6,6 +6,7 @@ import { g_direction } from "./g_direction.mjs";
 import { app_shared_game_npc_face } from "./app_shared_game_npc_face.mjs";
 import { app_shared_game_character_turn_start } from "./app_shared_game_character_turn_start.mjs";
 import { app_g_npc_phase_get } from "./app_g_npc_phase_get.mjs";
+import { app_g_day_busy_tap_if } from "./app_g_day_busy_tap_if.mjs";
 import { app_g_view_npc } from "./app_g_view_npc.mjs";
 import { app_g_view_set_render } from "./app_g_view_set_render.mjs";
 export async function app_g_click_npc(div_map, npcs_matched, player_img_c) {
@@ -26,6 +27,10 @@ export async function app_g_click_npc(div_map, npcs_matched, player_img_c) {
   app_shared_game_npc_face(npc, direction_npc);
   let direction_player = g_direction(player, npc);
   app_shared_game_character_turn_start(player, player_img_c, direction_player);
+  let busy = app_g_day_busy_tap_if(div_map, npc);
+  if (busy) {
+    return;
+  }
   let phase = app_g_npc_phase_get(player);
   let view = app_g_view_npc(npc, phase);
   await app_g_view_set_render(view, div_map);
