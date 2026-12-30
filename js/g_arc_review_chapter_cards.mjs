@@ -58,7 +58,7 @@ export async function g_arc_review_chapter_cards(chapter_code) {
     let wanted = number_from_text(index);
     let nickname = list_get(nicknames, wanted);
     let gender = list_get_property(dealt, wanted, "gender");
-    let base = g_arc_review_base(reviewed, previous, backup, wanted);
+    let base = g_arc_review_base(reviewed, previous, backup, noted, wanted);
     let asked = g_arc_noted_person(noted, wanted);
     let approved_arc = g_arc_chapter_person_or_null(approved_arcs, wanted);
     let picked = g_arc_chapter_person_or_null(wrongs, wanted);
