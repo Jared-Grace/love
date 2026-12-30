@@ -21,9 +21,7 @@ export async function file_overwrite_unfenced_callers_gate_run() {
       " if a person should see it granted",
     ]),
   });
-  let callers = await data_identifiers_search_names(
-    fn_name("file_overwrite_unfenced"),
-  );
+  let callers = await file_overwrite_unfenced_callers();
   let r = {
     callers: list_size(callers),
   };

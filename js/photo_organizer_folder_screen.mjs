@@ -52,7 +52,7 @@ export async function photo_organizer_folder_screen(root, key) {
   arguments_assert(arguments, 2);
   html_clear(root);
   let folders = await html_loading(photo_organizer_folders);
-  let editor = await photo_organizer_editor_is();
+  let editor = await html_loading(photo_organizer_editor_is);
   let by_key = {};
   for (let f of folders) {
     let property_name = property_get(f, "key");

@@ -45,6 +45,10 @@ export function baseline_writers_growth_exempt() {
       why: "the one writer every ratchet ends at, and the one the refusal itself would have to call. putting the check here would put it inside the thing it checks",
     },
     {
+      f_name: fn_name("object_baseline_grow_write"),
+      why: "the shared writer the entry after this one ends at, and the place its refusal lives: before writing anything it refuses whenever an entry the record holds has moved or gone. only a new entry gets in, and each caller has to say for itself why a new entry is honest there",
+    },
+    {
       f_name: fn_name("ebible_language_codes_iso_639_3_renamed_baseline_write"),
       why: "its record is of language codes already handed out in links, and a new code is not a fault. what it is for is the opposite direction: that a code somebody kept goes on opening the same language. so the shared writer it ends at refuses, before writing anything, whenever an entry the record holds has moved or gone, and lets only a new one in",
     },

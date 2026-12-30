@@ -98,6 +98,8 @@ The rubric for `app_learn_original` and `app_ceb_bible`: the interlinear already
 
 **Adding a translation, or arguing about a licence, is a different question — [notes/bible_sources.md](notes/bible_sources.md).** Where the text comes from, and why the words of the terms decide rather than the label on them.
 
+**Writing or refiling a `g` arc: read [notes/g_arcs.md](notes/g_arcs.md) first.**
+
 ## Conventions
 
 - **Refactors get their own commit.** A symbol rename (via `ri` / `function_rename`) is behavior-preserving, so isolate it — a peer can then verify it trivially and it won't entangle with logic changes. Do the refactor first, then build on top.
