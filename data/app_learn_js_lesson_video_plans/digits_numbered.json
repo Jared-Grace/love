@@ -1,0 +1,36 @@
+[
+  {"say": [
+    "Let's learn JavaScript, one lesson at a time.",
+    {"text": "Press Start.", "show": "Start!"}
+  ], "press": "Start!"},
+  {"say": [
+    {"text": "This lesson is called: Digits, numbered.", "show": "Digits, numbered"},
+    {"text": "The numbers zero, one, two, three, four, five, six, seven, eight, and nine are called digits.", "show": "The numbers 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 are called digits"},
+    {"text": "In a number, its digits are examples of symbols.", "show": "In a number, its digits (0, 1, 2, ..., 9) are examples of symbols"},
+    {"text": "When we write computer programs, we use symbols, including numbers.", "show": "When we write computer programs, we use symbols, including numbers"}
+  ], "press": null},
+  {"say": [
+    {"text": "Here is an example.", "show": "Here is an example"},
+    {"text": "The symbols are four, six, two, and three. Each one has a small number under it, counting it: one, two, three, four.", "show": "Symbols:", "box": true},
+    {"text": "So the number of symbols is four.", "show": "Number of symbols"},
+    {"text": "Now let's try the quiz. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "Please answer the following quiz question.", "show": "Please answer the following quiz question"},
+    {"text": "The symbols are five, four, five.", "show": "Symbols:", "box": true},
+    {"text": "How many symbols are there?", "show": "How many symbols are there?"},
+    "Count each one: one, two, three. So the answer is three."
+  ], "press": "3"},
+  {"say": [
+    {"text": "Keep it up! Good job!", "show": "Keep it up! Good job!"},
+    {"text": "On to the next question. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "Count: one.", "show": "Count:", "box": true},
+    {"text": "What symbols produce this count?", "show": "What symbols produce this count?"},
+    "We need exactly one symbol. This choice has just one symbol, the three, numbered one."
+  ], "press": "3 1"},
+  {"say": [
+    {"text": "Correct! That's lesson one. See you in lesson two.", "show": "Congratulations"}
+  ], "press": null}
+]

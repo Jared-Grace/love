@@ -7,7 +7,7 @@ import { playwright_chromium } from "./playwright_chromium.mjs";
 import { app_learn_js_screens_seed_script } from "./app_learn_js_screens_seed_script.mjs";
 import { ffmpeg_words_run } from "./ffmpeg_words_run.mjs";
 import { file_overwrite_buffer } from "./file_overwrite_buffer.mjs";
-import { file_write } from "./file_write.mjs";
+import { file_overwrite } from "./file_overwrite.mjs";
 export async function app_learn_js_lesson_video_record(
   url_prefix,
   plan_path,
@@ -267,7 +267,7 @@ export async function app_learn_js_lesson_video_record(
   }
   list.push("file '" + frames_folder + "/" + String(kept.length - 1).padStart(5, "0") + ".jpg'");
   let list_path = folder + "/frames.txt";
-  await file_write(list_path, list.join("\n") + "\n");
+  await file_overwrite(list_path, list.join("\n") + "\n");
   let output = folder + "/video.mp4";
   let inputs = ["-f", "concat", "-safe", "0", "-i", list_path];
   let filters = [];
