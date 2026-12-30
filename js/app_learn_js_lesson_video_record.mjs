@@ -22,11 +22,24 @@ export async function app_learn_js_lesson_video_record(
   let speech_folder = folder + "/speech";
   let raw_folder = folder + "/raw";
   await each_async([speech_folder, raw_folder], folder_exists_ensure);
-  function lambda(s) {
-    let r2 = s.say || "";
-    return r2;
+  "A STEP'S say IS A STRING OR A LIST OF PHRASES. A phrase is a string or { text, show, box }: text is spoken, show is the words on screen lit up while it is spoken (matched ignoring spaces and case, across the page's elements), and box lights the whole block those words head instead of the words alone. Each phrase is its own sound file, so the light moves exactly when the voice moves on.";
+  let phrases = [];
+  let lines = [];
+  for (let i = 0; i < steps.length; i++) {
+    let say = steps[i].say || "";
+    if (!Array.isArray(say)) {
+      say = [say];
+    }
+    let list = [];
+    for (let p of say) {
+      if (typeof p === "string") {
+        p = { text: p };
+      }
+      list.push({ ...p, line: lines.length });
+      lines.push(p.text);
+    }
+    phrases.push(list);
   }
-  let lines = steps.map(lambda);
   await text_to_speech({
     text: lines.join("\n"),
     path_output: speech_folder,
@@ -47,7 +60,7 @@ export async function app_learn_js_lesson_video_record(
     "  if (c) return;",
     "  c = document.createElement('div');",
     "  c.id = 'video_cursor';",
-    "  c.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;transition:transform 0.7s cubic-bezier(.45,.05,.25,1);transform:translate(180px,560px)';",
+    "  c.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;opacity:0;transition:transform 0.7s cubic-bezier(.45,.05,.25,1),opacity 0.3s;transform:translate(180px,560px)';",
     "  c.innerHTML = '<div id=video_ripple style=\"position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:rgba(255,200,0,0.55);border:4px solid rgba(255,140,0,0.95);transform:scale(0);opacity:0\"></div>' +",
     '    \'<svg id=video_arrow width="52" height="62" viewBox="0 0 26 31" style="position:absolute;left:-3px;top:-2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.6));transition:transform 0.12s"><path d="M2 2 L2 24 L8 18.5 L12.5 28 L16.5 26.2 L12 17 L20 17 Z" fill="white" stroke="black" stroke-width="2" stroke-linejoin="round"/></svg>\';',
     "  document.documentElement.appendChild(c);",
@@ -86,6 +99,53 @@ export async function app_learn_js_lesson_video_record(
     "})()",
   ].join("\n");
   let click_script = "document.querySelector('[data-video-target]').click()";
+  "THE CURSOR SHOWS ONLY WHILE IT MOVES AND PRESSES, so it never sits over the words being read.";
+  let cursor_show_script =
+    "document.getElementById('video_cursor').style.opacity = '1'";
+  let cursor_hide_script =
+    "document.getElementById('video_cursor').style.opacity = '0'";
+  let mark_script = [
+    "((seg) => {",
+    "  document.querySelectorAll('.video_mark').forEach(e => { e.style.opacity = '0'; setTimeout(() => e.remove(), 250); });",
+    "  if (!seg || !seg.show) return true;",
+    "  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);",
+    "  const at_of = [];",
+    "  let s = '';",
+    "  for (let n = walker.nextNode(); n; n = walker.nextNode()) {",
+    "    const p = n.parentElement;",
+    "    if (!p || !p.getClientRects().length) continue;",
+    "    const t = n.textContent;",
+    "    for (let i = 0; i < t.length; i++) { if (/\\s/.test(t[i])) continue; s += t[i].toLowerCase(); at_of.push([n, i]); }",
+    "  }",
+    "  const want = seg.show.replace(/\\s+/g, '').toLowerCase();",
+    "  const at = s.indexOf(want);",
+    "  if (at < 0) return false;",
+    "  const r = document.createRange();",
+    "  r.setStart(at_of[at][0], at_of[at][1]);",
+    "  const last = at_of[at + want.length - 1];",
+    "  r.setEnd(last[0], last[1] + 1);",
+    "  let rects = [...r.getClientRects()].filter(q => q.width > 0 && q.height > 0);",
+    "  let el = r.commonAncestorContainer;",
+    "  if (el.nodeType === 3) el = el.parentElement;",
+    "  if (seg.box) {",
+    "    while (el.parentElement && el.textContent.replace(/\\s+/g, '').length <= want.length) el = el.parentElement;",
+    "    rects = [el.getBoundingClientRect()];",
+    "  }",
+    "  const top = Math.min(...rects.map(q => q.top)), bottom = Math.max(...rects.map(q => q.bottom));",
+    "  if (top < 0 || bottom > innerHeight) el.scrollIntoView({block: 'center', behavior: 'smooth'});",
+    "  for (const q of rects) {",
+    "    const m = document.createElement('div');",
+    "    m.className = 'video_mark';",
+    "    const pad = seg.box ? 3 : 2;",
+    "    m.style.cssText = 'position:absolute;pointer-events:none;z-index:2147483646;border-radius:5px;opacity:0;transition:opacity 0.25s;' +",
+    "      'left:' + (q.left + scrollX - pad) + 'px;top:' + (q.top + scrollY - pad) + 'px;width:' + (q.width + 2 * pad) + 'px;height:' + (q.height + 2 * pad) + 'px;' +",
+    "      (seg.box ? 'border:3px solid rgba(255,150,0,0.95);box-shadow:0 0 10px rgba(255,190,0,0.8)' : 'background:rgba(255,225,0,0.55);mix-blend-mode:multiply');",
+    "    document.documentElement.appendChild(m);",
+    "    requestAnimationFrame(() => requestAnimationFrame(() => { m.style.opacity = '1'; }));",
+    "  }",
+    "  return true;",
+    "})",
+  ].join("\n");
   let chromium = await playwright_chromium();
   let browser = await chromium.launch({
     headless: true,
@@ -93,9 +153,11 @@ export async function app_learn_js_lesson_video_record(
   });
   "THE PICTURE IS THE BROWSER'S OWN SCREENCAST, not the video recorder: the recorder films the page at its CSS size and pastes it into the corner of the frame, so a phone page at three times its pixels came out as a small picture top left with grey around it. The screencast hands over every changed frame at full device pixels with the time it was drawn, and each frame is held until the next one.";
   "THE PRESS STARTS BEFORE THE WORDS END, so the cursor travels while the last words are said and the click lands as the sentence finishes; waiting for silence and then moving made every press a pause.";
-  let lead_ms = 1500;
+  let lead_ms = 1700;
   let settle_ms = 700;
-  let starts = [];
+  let gap_ms = 150;
+  let starts = lines.map(() => null);
+  let unmarked = [];
   let ready = 0;
   let ended = 0;
   let frames = [];
@@ -132,32 +194,50 @@ export async function app_learn_js_lesson_video_record(
     await page.evaluate(cursor_script);
     await page.waitForTimeout(300);
     ready = now();
-    for (let i = 0; i < steps.length; i++) {
+    for (let i = 0; i < steps.length && missing === null; i++) {
       let step = steps[i];
-      starts.push(now());
-      let speech_ms = Math.round(durations[i] * 1000);
-      if (!step.press) {
-        await page.waitForTimeout(speech_ms + 400);
-        continue;
+      let list = phrases[i];
+      for (let j = 0; j < list.length; j++) {
+        let seg = list[j];
+        let k = seg.line;
+        starts[k] = now();
+        let marked = await page.evaluate(
+          mark_script + "(" + JSON.stringify(seg) + ")",
+        );
+        if (!marked) {
+          unmarked.push(seg.show);
+        }
+        let speech_ms = Math.round(durations[k] * 1000);
+        if (j < list.length - 1 || !step.press) {
+          await page.waitForTimeout(speech_ms + gap_ms);
+          continue;
+        }
+        await page.waitForTimeout(Math.max(0, speech_ms - lead_ms));
+        await page.evaluate(cursor_script);
+        let found = await page.evaluate(
+          target_script + "(" + JSON.stringify(step.press) + ")",
+        );
+        if (!found) {
+          missing = step.press;
+          break;
+        }
+        await page.evaluate(cursor_show_script);
+        await page.waitForTimeout(400);
+        await page.evaluate(move_script);
+        await page.waitForTimeout(800);
+        await page.evaluate(pulse_script);
+        await page.waitForTimeout(200);
+        await page.evaluate(click_script);
+        await page.evaluate(mark_script + "(null)");
+        await page.waitForTimeout(350);
+        await page.evaluate(cursor_hide_script);
+        let left = starts[k] + durations[k] - now();
+        await page.waitForTimeout(
+          Math.max(0, Math.round(left * 1000)) + settle_ms,
+        );
       }
-      await page.waitForTimeout(Math.max(0, speech_ms - lead_ms));
-      await page.evaluate(cursor_script);
-      let found = await page.evaluate(
-        target_script + "(" + JSON.stringify(step.press) + ")",
-      );
-      if (!found) {
-        missing = step.press;
-        break;
-      }
-      await page.waitForTimeout(400);
-      await page.evaluate(move_script);
-      await page.waitForTimeout(800);
-      await page.evaluate(pulse_script);
-      await page.waitForTimeout(200);
-      await page.evaluate(click_script);
-      let left = starts[i] + durations[i] - now();
-      await page.waitForTimeout(Math.max(0, Math.round(left * 1000)) + settle_ms);
     }
+    await page.evaluate(mark_script + "(null)");
     await page.waitForTimeout(1500);
     ended = now();
     await cdp.send("Page.stopScreencast");
@@ -194,7 +274,7 @@ export async function app_learn_js_lesson_video_record(
   let labels = [];
   let n = 0;
   for (let i = 0; i < starts.length; i++) {
-    if (durations[i] === 0) {
+    if (durations[i] === 0 || starts[i] === null) {
       continue;
     }
     n = n + 1;
@@ -244,6 +324,7 @@ export async function app_learn_js_lesson_video_record(
     output,
     seconds: Number(length),
     missing,
+    unmarked,
     starts,
     durations,
   };
