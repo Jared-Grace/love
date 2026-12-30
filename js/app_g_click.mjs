@@ -6,8 +6,12 @@ import { app_g_menu_new } from "./app_g_menu_new.mjs";
 import { g_distance_0 } from "./g_distance_0.mjs";
 import { app_g_event_target_closest_tile_coordinates } from "./app_g_event_target_closest_tile_coordinates.mjs";
 import { app_g_tutorials_each_remove_try } from "./app_g_tutorials_each_remove_try.mjs";
+import { null_is } from "./null_is.mjs";
 export async function app_g_click(e, div_map, player_img_c) {
   let clicked_coordinates = app_g_event_target_closest_tile_coordinates(e);
+  if (null_is(clicked_coordinates)) {
+    return;
+  }
   app_g_tutorials_each_remove_try();
   let player = await app_g_player_get();
   let clicked_on_player = g_distance_0(player, clicked_coordinates);
