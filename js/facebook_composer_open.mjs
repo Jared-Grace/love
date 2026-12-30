@@ -9,7 +9,8 @@ export async function facebook_composer_open(page) {
   let e2 = null;
   while (i < tries) {
     if (i > 0) {
-      await page.goBack().catch(function lambda2() {});
+      function lambda2() {}
+      await page.goBack().catch(lambda2);
       await sleep(5000);
     }
     let opened = await page.evaluate(
