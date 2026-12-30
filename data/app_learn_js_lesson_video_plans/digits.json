@@ -1,8 +1,31 @@
 [
-  {"say": "a", "press": "3. Digits"},
-  {"say": "b", "press": "Next"},
-  {"say": "c", "press": "?"},
-  {"say": "d", "press": "Next"},
-  {"say": "e", "press": "?"},
-  {"say": "f", "press": null}
+  {"say": [
+    "Let's learn JavaScript, one lesson at a time.",
+    {"text": "Press lesson three.", "show": "3. Digits"}
+  ], "press": "3. Digits"},
+  {"say": [
+    {"text": "This lesson is called: Digits.", "show": "Identifiers: Digits"},
+    {"text": "This lesson is the same as lesson one, except there are not numbers underneath.", "show": "This lesson is the same as lesson 1, except there are not numbers underneath"},
+    {"text": "Here is an example.", "show": "Here is an example"},
+    {"text": "The symbols are four, six, two, and three. There are no small numbers now, so we count them ourselves: one, two, three, four.", "show": "Symbols:", "box": true},
+    {"text": "So the number of symbols is four.", "show": "Number of symbols"},
+    {"text": "Now the quiz. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "The symbols are five, four, five.", "show": "Symbols:", "box": true},
+    {"text": "How many symbols are there?", "show": "How many symbols are there?"},
+    "Count each one: one, two, three. So the answer is three."
+  ], "press": "3"},
+  {"say": [
+    {"text": "Keep it up! Good job!", "show": "Keep it up! Good job!"},
+    {"text": "On to the next question. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "Count: one.", "show": "Count:", "box": true},
+    {"text": "What symbols produce this count?", "show": "What symbols produce this count?"},
+    "We need exactly one symbol. This choice has just one: the three."
+  ], "press": "3"},
+  {"say": [
+    {"text": "Congratulations! That's lesson three. See you in lesson four.", "show": "Congratulations"}
+  ], "press": null}
 ]
