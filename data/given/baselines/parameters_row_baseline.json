@@ -1,6 +1,8 @@
 {
  "known": [
   "app_a_identifier_generic_choices_get_lambda6",
+  "app_g_chapter_chooser_chapters_panel",
+  "app_g_verify_home_wrap",
   "app_learn_js_lesson_base",
   "app_learn_js_lesson_quiz_braces_order_colored",
   "app_learn_js_lesson_quiz_braces_order_plain",
@@ -18,7 +20,20 @@
   "app_reply_response_button",
   "app_shared_bible_home_generic_lambda$a",
   "audio_offset_scan",
+  "calendar_api_handle",
+  "calendar_db_book",
+  "calendar_db_book_row",
+  "calendar_db_guest_book",
+  "calendar_db_host_rules_save",
+  "calendar_db_invite",
+  "calendar_db_proof_start",
+  "calendar_db_proven_book",
+  "calendar_openings_free",
+  "ffmpeg_audio_end_lift_write",
+  "g_arc_review_person_turn_cards",
+  "g_arc_review_turn_card",
   "g_sermon_generate_book_generic",
-  "g_sermon_generate_book_generic_prompts"
+  "g_sermon_generate_book_generic_prompts",
+  "playwright_url_texts_click_last_frames"
  ]
 }

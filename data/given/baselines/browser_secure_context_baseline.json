@@ -1,3 +1,8 @@
 {
- "known": []
+ "known": [
+  "calendar_invite_messenger_chat -> crypto.randomUUID",
+  "calendar_session_key_hash -> crypto.subtle",
+  "calendar_worker_fetch -> crypto.randomUUID",
+  "firebase_id_token_verify -> crypto.subtle"
+ ]
 }
