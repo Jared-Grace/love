@@ -1,0 +1,36 @@
+[
+  {"say": [
+    "Let's learn JavaScript, one lesson at a time.",
+    {"text": "Press lesson two.", "show": "Digits in a number"}
+  ], "press": "Digits in a number"},
+  {"say": [
+    {"text": "This lesson is called: Digits in a number.", "show": "Digits in a number"},
+    {"text": "Thirty-seven is a number.", "show": "37 is a number"},
+    {"text": "It is made of two digits: three, and seven.", "show": "It is made of 2 digits: 3, 7"},
+    {"text": "A number is made of one or more digits.", "show": "A number is made of one or more digits"},
+    {"text": "A digit is one of the ten symbols, zero to nine.", "show": "A digit is one of the ten symbols 0 to 9"},
+    {"text": "Here is an example, with just one symbol.", "show": "Here is an example", "box": true},
+    {"text": "Let's see a longer one.", "show": "See another example"}
+  ], "press": "See another example"},
+  {"say": [
+    {"text": "The symbols are four, eight, seven, and five. Each one is numbered: one, two, three, four.", "show": "Symbols:", "box": true},
+    {"text": "So the number of symbols is four.", "show": "Number of symbols"},
+    {"text": "Now the quiz. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "The symbols are six, four, five, four, five.", "show": "Symbols:", "box": true},
+    {"text": "How many symbols are there?", "show": "How many symbols are there?"},
+    "Count each one: one, two, three, four, five. So the answer is five."
+  ], "press": "5"},
+  {"say": [
+    {"text": "On to the next question. Press Next.", "show": "Next"}
+  ], "press": "Next"},
+  {"say": [
+    {"text": "Count: two.", "show": "Count:", "box": true},
+    {"text": "What symbols produce this count?", "show": "What symbols produce this count?"},
+    "We need exactly two symbols. This choice has two: five, and five, numbered one and two."
+  ], "press": "5 1 5 2"},
+  {"say": [
+    "Correct! That's lesson two. See you in lesson three."
+  ], "press": null}
+]
