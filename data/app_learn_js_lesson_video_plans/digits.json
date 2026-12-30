@@ -27,5 +27,8 @@
   ], "press": "3"},
   {"say": [
     {"text": "Congratulations! That's lesson three. See you in lesson four.", "show": "Congratulations"}
+  ], "press": null},
+  {"card": "christarose.org", "say": [
+    "Try it yourself, free, at Christ arose dot org."
   ], "press": null}
 ]

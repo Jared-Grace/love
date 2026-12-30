@@ -196,12 +196,31 @@ export async function app_learn_js_lesson_video_record(
       everyNthFrame: 1,
     });
     await page.waitForTimeout(1500);
+    let card_script = [
+      "((text) => {",
+      "  const d = document.createElement('div');",
+      "  d.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:sans-serif;opacity:0;transition:opacity 0.4s';",
+      "  const a = document.createElement('div');",
+      "  a.textContent = 'Try it yourself, free:';",
+      "  a.style.cssText = 'font-size:22px;color:#444';",
+      "  const b = document.createElement('div');",
+      "  b.textContent = text;",
+      "  b.style.cssText = 'font-size:34px;font-weight:bold;color:#1a56c4';",
+      "  d.append(a, b);",
+      "  document.documentElement.append(d);",
+      "  requestAnimationFrame(() => { d.style.opacity = '1'; });",
+      "})",
+    ].join("\n");
     await page.evaluate(cursor_script);
     await page.waitForTimeout(300);
     ready = now();
     for (let i = 0; i < steps.length && missing === null; i++) {
       let step = steps[i];
       let list = phrases[i];
+      if (step.card) {
+        await page.evaluate(card_script + "(" + JSON.stringify(step.card) + ")");
+        await page.waitForTimeout(500);
+      }
       for (let j = 0; j < list.length; j++) {
         let seg = list[j];
         let k = seg.line;
