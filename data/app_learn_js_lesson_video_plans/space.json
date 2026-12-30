@@ -1,0 +1,8 @@
+[
+  {"say": ["a"], "press": "5. Space"},
+  {"say": ["b"], "press": "Next"},
+  {"say": ["c"], "press": "?"},
+  {"say": ["d"], "press": "Next"},
+  {"say": ["e"], "press": "?"},
+  {"say": ["f"], "press": null}
+]
