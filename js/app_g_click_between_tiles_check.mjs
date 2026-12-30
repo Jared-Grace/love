@@ -10,7 +10,7 @@ import { equal_not } from "./equal_not.mjs";
 export async function app_g_click_between_tiles_check() {
   arguments_assert(arguments, 0);
   ("A tap pressed on one tile and let go on the next one still walks the player, and nothing is thrown.");
-  ("This is what a tap during a walk is: the map slides under the finger between the press and the release, so the two land on different tiles and the browser hands the click to the whole map instead of to either of them. It is made here by moving the pointer rather than the map, which the browser cannot tell apart, so it happens every time instead of now and then.");
+  ("This is what a tap during a walk is: the map slides under the finger between the press and the release, so the two land on different tiles and the browser hands the click to the whole map instead of to either of them. It is made here by sliding the map one tile between the press and the release, so it happens every time instead of now and then. Moving the pointer instead would not do: that starts dragging the tile's picture, and no click comes at all.");
   ("The last part is the thing as it was reported - taps while a walk is really going - and is only asked not to throw, because where that walk ends depends on when each tap lands.");
   let url = await app_shared_url_dev_local(app_g);
   let errors = [];
@@ -44,7 +44,9 @@ export async function app_g_click_between_tiles_check() {
       let y = box.y + box.height / 2 + tiles_y * box.height;
       await page.mouse.move(x, y);
       await page.mouse.down();
-      await page.mouse.move(x + box.width, y);
+      await page.evaluate(
+        "(() => { let e = document.querySelector('img[style*=\"pulseGlow\"]'); let width = e.getBoundingClientRect().width; while (e && !(e.scrollWidth > e.clientWidth && getComputedStyle(e).overflowX !== 'visible')) { e = e.parentElement; } e = e || document.scrollingElement; let before = e.scrollLeft; e.scrollTo({ left: before + width, behavior: 'instant' }); if (e.scrollLeft === before) { e.scrollTo({ left: before - width, behavior: 'instant' }); } })()",
+      );
       await page.mouse.up();
     }
     let before = await place();
