@@ -8,10 +8,13 @@ export async function app_shared_game_click_between_tiles(url) {
   ("This is what a tap during a walk is: the map slides under the finger between the press and the release, so the two land on different tiles and the browser hands the click to the whole map instead of to either of them. It is made here by sliding the map one tile between the press and the release, so it happens every time instead of now and then. Moving the pointer instead would not do: that starts dragging the tile's picture, and no click comes at all.");
   ("The last part is the thing as it was reported - taps while a walk is really going - and is only asked not to throw, because where that walk ends depends on when each tap lands.");
   let errors = [];
-  let report = { url };
+  let report = {
+    url,
+  };
   async function walk(page) {
     function on_error(error) {
-      list_add(errors, String(error));
+      let item = String(error);
+      list_add(errors, item);
     }
     function on_console(message) {
       let text = message.text();
@@ -44,17 +47,17 @@ export async function app_shared_game_click_between_tiles(url) {
       await page.mouse.up();
     }
     let before = await place();
-    ("one of the four sides may be water, so each is tried until the player has moved");
+    ("some of these may be water, or road shut to people on foot, so each is tried until the player has moved. The map slides one tile left under the finger, so each lands one tile to the right of where it is written");
     let sides = [
       [1, 0],
+      [-1, -2],
       [-3, 0],
-      [0, 2],
-      [0, -2],
+      [-1, 2],
     ];
     report.moved = false;
     for (let [x, y] of sides) {
       await tap_between(x, y);
-      await page.waitForTimeout(2500);
+      await page.waitForTimeout(4000);
       let after = await place();
       if (equal_not(before, after)) {
         report.moved = true;
