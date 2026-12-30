@@ -8,7 +8,7 @@ import { greater_than } from "./greater_than.mjs";
 import { greater_than_equal } from "./greater_than_equal.mjs";
 import { add } from "./add.mjs";
 import { not } from "./not.mjs";
-export function names_first_word_groups(names, minimum) {
+export function names_prefix_tree(names, minimum) {
   "the group each name puts itself in by its own FIRST WORD, for the names that share one with enough others - answered as a record from name to that word, and holding nothing for a name that groups with nobody.";
   "A GROUP NEEDS SEVERAL, which is what `minimum` says. One name alone under a heading of its own first word is a heading that says only what the name already said, and every reader pays to open it - so a first word earns a group by being shared, not by existing. Two is the usual answer.";
   "A name with no separator in it is a whole word already: it proposes no group, and is counted toward none. Asking it for its first word would answer with the name.";

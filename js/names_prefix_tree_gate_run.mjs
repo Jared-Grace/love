@@ -1,19 +1,19 @@
 import { property_exists_not } from "./property_exists_not.mjs";
 import { property_equals } from "./property_equals.mjs";
 import { fn_name } from "./fn_name.mjs";
-import { names_first_word_groups } from "./names_first_word_groups.mjs";
+import { names_prefix_tree } from "./names_prefix_tree.mjs";
 import { assert_message } from "./assert_message.mjs";
 import { object_property_names } from "./object_property_names.mjs";
 import { equal } from "./equal.mjs";
-export function names_first_word_groups_gate_run() {
+export function names_prefix_tree_gate_run() {
   ("the four things ",
-    fn_name("names_first_word_groups"),
+    fn_name("names_prefix_tree"),
     " promises, asked of one made-up list of names. run: node scripts/ai.mjs ",
-    fn_name("names_first_word_groups_gate_run"));
+    fn_name("names_prefix_tree_gate_run"));
   ("made up rather than taken from anywhere real, because a real list holds the cases it happens to have today and this has to hold the ones that decide the rule. the reason it is worth holding at all is that the rule REPLACED remembering: what used to be one typed line per name is now a count, so a count that quietly changed its mind would file things silently rather than fail");
   let names = ["day_one", "day_two", "day_three", "gospel_share", "study"];
   let minimum = 2;
-  let groups = names_first_word_groups(names, minimum);
+  let groups = names_prefix_tree(names, minimum);
   let grouped = property_equals(groups, "day_one", "day");
   assert_message(grouped, "names sharing a first word are grouped under it");
   let members = object_property_names(groups).length;
@@ -33,7 +33,7 @@ export function names_first_word_groups_gate_run() {
     "a name with no separator is a whole word and joins nothing",
   );
   let minimum_high = 4;
-  let groups_high = names_first_word_groups(names, minimum_high);
+  let groups_high = names_prefix_tree(names, minimum_high);
   let none = equal(object_property_names(groups_high).length, 0);
   assert_message(
     none,

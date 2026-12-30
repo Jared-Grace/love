@@ -940,7 +940,7 @@ export function permission_grant_names() {
     fn_name("apps_boot_cold_report"),
     fn_name("js_statements_span_outputs_cases_gate_run"),
     fn_name("app_g_dev_index_prefixes_check"),
-    fn_name("names_first_word_groups_gate_run"),
+    fn_name("names_prefix_tree_gate_run"),
     fn_name("function_param_move_first"),
     fn_name("function_param_move_last"),
     fn_name("function_param_rename"),

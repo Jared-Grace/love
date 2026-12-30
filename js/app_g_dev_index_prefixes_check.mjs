@@ -12,7 +12,7 @@ export async function app_g_dev_index_prefixes_check() {
   ("the #index folders, asked of the game's REAL dev routes. run: node scripts/ai.mjs ",
     fn_name("app_g_dev_index_prefixes_check"));
   ("the rule itself is not checked here - it belongs to no app and is gated where it lives (",
-    fn_name("names_first_word_groups_gate_run"),
+    fn_name("names_prefix_tree_gate_run"),
     "). what is left is the one question a rule cannot answer about itself: is every route whose NAME says its folder actually filed in one. that is the failure that put day_baptisms_collect at the top level while its four siblings sat under day");
   ("the merged view is what answers it, because a path written by hand is a decision and counts as filed - the check is for a route falling through BOTH, not for one the typed list caught");
   ("the names come from building the registry and reading it back (",
