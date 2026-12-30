@@ -1,3 +1,4 @@
+import { catch_error_text_collect_async } from "./catch_error_text_collect_async.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { prayer_lead_all_creation_verbs } from "./prayer_lead_all_creation_verbs.mjs";
 import { prayer_lead_all_creation } from "./prayer_lead_all_creation.mjs";
@@ -91,10 +92,13 @@ export async function prayer_lead_all_creation_gate_run() {
   for (let reach of reaches) {
     let importer = property_get(reach, "importer");
     let imported = property_get(reach, "imported");
-    let imports = await function_imports(importer);
-    if (list_includes_not(imports, imported)) {
-      list_add(wrong, importer + " no longer reads " + imported);
+    async function reach_check() {
+      let imports = await function_imports(importer);
+      if (list_includes_not(imports, imported)) {
+        list_add(wrong, importer + " no longer reads " + imported);
+      }
     }
+    await catch_error_text_collect_async(wrong, reach, reach_check);
   }
   list_empty_is_assert_json(wrong, {
     hint: "the autopray card promises five things prayed for all creation over every verse of the Bible - say the same five, in the same order, in the prayer and in the card, and leave the page reading them",

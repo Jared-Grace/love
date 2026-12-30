@@ -1,3 +1,4 @@
+import { catch_error_text_collect_async } from "./catch_error_text_collect_async.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_description } from "./app_shared_description.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
@@ -93,17 +94,20 @@ export async function app_shared_bible_verses_choices_gate_run() {
     let page = property_get(one, "page");
     let reached = property_get(one, "reached");
     let control = property_get(one, "control");
-    let imports = await function_imports(page);
-    let there = list_includes(imports, reached);
-    if (not(there)) {
-      list_add(wrong, {
-        fault:
-          "this page no longer reaches for the one thing that gives a reader this control, so the card promises something the page has stopped offering",
-        control,
-        page,
-        reached,
-      });
+    async function control_check() {
+      let imports = await function_imports(page);
+      let there = list_includes(imports, reached);
+      if (not(there)) {
+        list_add(wrong, {
+          fault:
+            "this page no longer reaches for the one thing that gives a reader this control, so the card promises something the page has stopped offering",
+          control,
+          page,
+          reached,
+        });
+      }
     }
+    await catch_error_text_collect_async(wrong, one, control_check);
   }
   list_empty_is_assert_json(wrong, {
     hint: "these are the ways the page that gathers encouraging verses would stop offering what its card promises, and the card is what a stranger reads before deciding whether to open anything at all",

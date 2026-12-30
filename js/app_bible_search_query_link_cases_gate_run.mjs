@@ -1,3 +1,4 @@
+import { catch_error_text_collect_async } from "./catch_error_text_collect_async.mjs";
 import { arguments_assert } from "./arguments_assert.mjs";
 import { app_shared_description } from "./app_shared_description.mjs";
 import { text_lower_to } from "./text_lower_to.mjs";
@@ -116,18 +117,21 @@ export async function app_bible_search_query_link_cases_gate_run() {
   for (let one of doors) {
     let page = property_get(one, "page");
     let door = property_get(one, "door");
-    let imports = await function_imports(page);
-    let b4 = list_includes(imports, door);
-    if (not(b4)) {
-      list_add(
-        wrong,
-        page +
-          " no longer goes through " +
-          door +
-          " to " +
-          property_get(one, "what"),
-      );
+    async function door_check() {
+      let imports = await function_imports(page);
+      let b4 = list_includes(imports, door);
+      if (not(b4)) {
+        list_add(
+          wrong,
+          page +
+            " no longer goes through " +
+            door +
+            " to " +
+            property_get(one, "what"),
+        );
+      }
     }
+    await catch_error_text_collect_async(wrong, one, door_check);
   }
   list_empty_is_assert_json(wrong, {
     hint:
