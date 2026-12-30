@@ -1,3 +1,4 @@
+import { bible_glyph_chapter_rosetta_lines_isa47 } from "./bible_glyph_chapter_rosetta_lines_isa47.mjs";
 import { bible_glyph_chapter_rosetta_lines_1ki07 } from "./bible_glyph_chapter_rosetta_lines_1ki07.mjs";
 import { bible_glyph_chapter_rosetta_lines_ezk45 } from "./bible_glyph_chapter_rosetta_lines_ezk45.mjs";
 import { bible_glyph_chapter_rosetta_lines_2ch24 } from "./bible_glyph_chapter_rosetta_lines_2ch24.mjs";
@@ -3571,6 +3572,7 @@ export function bible_glyph_chapters_rosetta_lines() {
     chapter1186,
     chapter1187,
     chapter1188,
+    bible_glyph_chapter_rosetta_lines_isa47(),
   ];
   return chapters;
 }
