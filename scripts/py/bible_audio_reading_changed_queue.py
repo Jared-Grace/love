@@ -83,6 +83,7 @@ from bible_audio_words_dropped import (  # noqa: E402
     word_is,
 )
 from text_to_speech import (  # noqa: E402
+    cmudict_fill,
     g2p_plain,
     g2p_ready,
     g2p_with,
@@ -92,7 +93,13 @@ from text_to_speech import (  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-READING_FILES = ("data/given/biblevox_lexicon.scm", "data/given/speech_pronunciations.json")
+CMUDICT_FILE = "data/given/speech_pronunciations_cmudict.json"
+
+READING_FILES = (
+    "data/given/biblevox_lexicon.scm",
+    "data/given/speech_pronunciations.json",
+    CMUDICT_FILE,
+)
 
 SOUND_STEPS = {
     "silent": g2p_as_it_was,
@@ -250,13 +257,37 @@ def reading_commit_at(second):
     return out.strip() or None
 
 
+def reading_text_at(commit, path):
+    """One of the reading's files as that commit held it.
+
+    The CMUdict file came last, on the thirtieth of November 2026, so a commit
+    before that has none, and the reading of that day filled no gaps from it.
+    """
+    if path == CMUDICT_FILE and not git_out(["ls-tree", "--name-only", commit, "--", path]).strip():
+        return "{}"
+    return git_out(["show", f"{commit}:{path}"])
+
+
 def reading_texts_at(commit):
-    """The reading's two files as that commit held them."""
-    return tuple(git_out(["show", f"{commit}:{path}"]) for path in READING_FILES)
+    """The reading's files as that commit held them."""
+    return tuple(reading_text_at(commit, path) for path in READING_FILES)
+
+
+def g2p_of_texts(texts):
+    """The reading's letters-to-sound step, built from the contents of its files.
+
+    The gaps are filled from CMUdict as g2p_ready fills them.  Leaving that out
+    made every chapter holding a word like "crucified" look changed, though it
+    had been recorded with the very same sounds.
+    """
+    lexicon_text, said, cmudict_text = texts
+    g2p = g2p_with(lexicon_text, said)
+    cmudict_fill(g2p, cmudict_text)
+    return g2p
 
 
 def reading_texts_now():
-    """The reading's two files as they stand on disk."""
+    """The reading's files as they stand on disk."""
     texts = []
     for path in READING_FILES:
         with open(os.path.join(REPO, path), encoding="utf-8") as fh:
@@ -331,7 +362,7 @@ def main(args_path):
             queue_changed_only.append(name)
 
     # Chapters recorded after every door were spoken by the dictionary step,
-    # but with its two files as they stood that day.  A pronunciation mended
+    # but with its files as they stood that day.  A pronunciation mended
     # since then is in no door, so those files are fetched from the history.
     texts_now = reading_texts_now()
     readings_then = {}
@@ -352,7 +383,7 @@ def main(args_path):
             if texts_then == texts_now:
                 readings_then[commit] = None
             else:
-                g2p_then = g2p_with(*texts_then)
+                g2p_then = g2p_of_texts(texts_then)
                 g2p_now = sound_step_of(built, "dictionary")
                 readings_then[commit] = (g2p_then, words_said_differently(g2p_then, g2p_now))
         reading = readings_then[commit]
