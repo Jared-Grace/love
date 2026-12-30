@@ -43,7 +43,7 @@ export async function app_learn_js_lesson_video_record(
   await text_to_speech({
     text: lines.join("\n"),
     path_output: speech_folder,
-    speed: 0.85,
+    speed: 0.78,
     voice: "am_adam",
   });
   let durations = [];
