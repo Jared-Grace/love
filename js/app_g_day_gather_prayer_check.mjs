@@ -73,12 +73,6 @@ export async function app_g_day_gather_prayer_check() {
     async function pray() {
       let now = await look();
       await tap(now.player);
-      report.screen = await page.locator("body").innerText();
-      report.now = await look();
-      report.box = await player.boundingBox();
-      report.under = await page.evaluate(
-        "(b => { let e = document.elementsFromPoint(b.x + b.width / 2, b.y + b.height / 2); return e.slice(0, 5).map(x => x.outerHTML.slice(0, 160)); })(document.querySelector('img[style*=\"pulseGlow\"]').getBoundingClientRect())",
-      );
       await page.getByText("🙏 Pray", { exact: true }).click();
       let words = page.getByText(/amen/i);
       await words.first().waitFor();
@@ -93,9 +87,20 @@ export async function app_g_day_gather_prayer_check() {
       let now = await look();
       for (let i = 0; i < 30 && not(done(now)); i++) {
         assert_message(now.gold, "the gold went out before it had led anywhere");
+        let before = json_to(now);
         now = await tap(now.gold);
-        let { player: at, gold } = now;
-        list_add(report.steps, json_to([at, gold]));
+        let after = json_to(now);
+        list_add(report.steps, json_to([now.player, now.gold]));
+        if (equal(before, after)) {
+          report.stuck = {
+            now,
+            screen: await page.locator("body").innerText(),
+          };
+        }
+        assert_message(
+          not(equal(before, after)),
+          "a tap on the gold changed nothing",
+        );
       }
       assert_message(done(now), "the gold never led there");
       return now;
