@@ -2383,6 +2383,7 @@ export function bible_glyph_chapters_rosetta_lines() {
   let chapter1186 = bible_glyph_chapter_rosetta_lines_2ch24();
   let chapter1187 = bible_glyph_chapter_rosetta_lines_ezk45();
   let chapter1188 = bible_glyph_chapter_rosetta_lines_1ki07();
+  let chapter1189 = bible_glyph_chapter_rosetta_lines_isa47();
   let chapters = [
     chapter,
     chapter2,
@@ -3572,7 +3573,7 @@ export function bible_glyph_chapters_rosetta_lines() {
     chapter1186,
     chapter1187,
     chapter1188,
-    bible_glyph_chapter_rosetta_lines_isa47(),
+    chapter1189,
   ];
   return chapters;
 }
