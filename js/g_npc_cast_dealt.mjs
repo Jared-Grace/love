@@ -1,8 +1,8 @@
+import { fn_name } from "./fn_name.mjs";
 import { g_npc_pool_drawn } from "./g_npc_pool_drawn.mjs";
 import { list_size } from "./list_size.mjs";
 import { g_profiles } from "./g_profiles.mjs";
 import { random_seed_generator_from_text } from "./random_seed_generator_from_text.mjs";
-import { g_profiles_dealt } from "./g_profiles_dealt.mjs";
 import { g_profiles_dealt_rounds } from "./g_profiles_dealt_rounds.mjs";
 export async function g_npc_cast_dealt() {
   "Who every person of the convert pool is - one settled profile each, in pool order, dealt exactly as a real run deals them.";
@@ -13,7 +13,7 @@ export async function g_npc_cast_dealt() {
   let pool = await g_npc_pool_drawn();
   let cast = list_size(pool);
   let deck = g_profiles();
-  let deal_next = random_seed_generator_from_text(g_profiles_dealt.name);
+  let deal_next = random_seed_generator_from_text(fn_name("g_profiles_dealt"));
   let dealt = g_profiles_dealt_rounds(deck, cast, deal_next);
   return dealt;
 }
