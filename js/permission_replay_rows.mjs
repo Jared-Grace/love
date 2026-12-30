@@ -26,7 +26,7 @@ export async function permission_replay_rows(days, count) {
   await permission_prompt_rows_verdicts(checking);
   let unchecked = list_slice(rows, checking.length, rows.length);
   ("a shape keyed by a function name is a shape one grant could answer, so the name is written onto the row for the grant reading to pick up. A shape keyed by a command line gets no name: no rule naming a function covers it, and offering one would promise a prompt gone that goes on happening.");
-  ("the exception is a command-line label that is itself a dispatcher call. Lines piped or chained are keyed that way, node scripts/ai.mjs followed by the function, and the guard folds a pipeline, so one grant does answer them. Measured 2026-11-03: every candidate was piped, so all thirteen read as nameless and the grant reading came back empty while ten of them passed the safety check.");
+  ("the exception is a command-line label that is itself a dispatcher call. Lines piped or chained are keyed that way, the dispatcher and then the function, and the guard folds a pipeline, so one grant does answer them. Measured 2026-11-03: every candidate was piped, so all thirteen read as nameless and the grant reading came back empty while ten of them passed the safety check.");
   let function_keys = permission_replay_events_function_keys(keyed);
   let already_allowed = [];
   let denied = [];

@@ -96,6 +96,7 @@ export function js_global_names() {
     "clearTimeout",
     "confirm",
     "console",
+    "createImageBitmap",
     "crypto",
     "document",
     "fetch",

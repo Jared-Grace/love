@@ -12,19 +12,16 @@ export async function file_overwrite_unfenced_callers_gate_run() {
   "This reports and does not prevent: a red gate stops no command that has already run. The refusals are in the landing check, the grant check and the safe edit; this catches what reached the repo some other way.";
   arguments_assert(arguments, 0);
   let extra = await file_overwrite_unfenced_callers_extra();
-  let has_extra = list_empty_not_is(extra);
-  if (has_extra) {
-    error_json({
-      extra,
-      hint: text_combine_multiple([
-        "these use the writer that refuses no path - call ",
-        fn_name("file_overwrite_uncached_node"),
-        ", or ",
-        fn_name("file_overwrite_deciding"),
-        " if a person should see it granted",
-      ]),
-    });
-  }
+  list_empty_is_assert_json(extra, {
+    extra,
+    hint: text_combine_multiple([
+      "these use the writer that refuses no path - call ",
+      fn_name("file_overwrite_uncached_node"),
+      ", or ",
+      fn_name("file_overwrite_deciding"),
+      " if a person should see it granted",
+    ]),
+  });
   let callers = await data_identifiers_search_names(
     fn_name("file_overwrite_unfenced"),
   );

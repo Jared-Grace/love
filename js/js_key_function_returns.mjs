@@ -25,7 +25,7 @@ export function js_key_function_returns(ast, reassigned) {
   }
   js_visit(ast, declaration_read);
   let found = new Map();
-  for (let [name, declaration] of declarations) {
+  for (let name of declarations.keys()) {
     let left = bindings.get(name);
     if (not_equal(left, 1) || reassigned.has(name)) {
       continue;

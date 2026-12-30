@@ -858,7 +858,7 @@ export function app_learn_js_program_step_through_generic(
       );
       list_add(slides, item8);
     }
-    let slid = await list_wait(slides);
+    await list_wait(slides);
     return hidden_item;
   }
   async function comment_draw_room(
